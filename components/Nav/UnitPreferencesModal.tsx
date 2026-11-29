@@ -1,5 +1,6 @@
 'use client';
 
+import FormGroup from '@/components/Form/FormGroup';
 import { Button } from '@/components/ui/button';
 import {
 	Dialog,
@@ -110,41 +111,54 @@ const UnitPreferencesModal = () => {
 
 				<Form {...form}>
 					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-						{unitQuantities.map((quantity) => (
-							<FormField
-								key={quantity.value}
-								control={form.control}
-								name={quantity.value}
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>{quantity.label}</FormLabel>
+						{unitQuantities
+							.filter((_, index) => index % 2 === 0)
+							.map((firstQuantity, pairIndex) => (
+								<FormGroup key={firstQuantity.value}>
+									{unitQuantities
+										.slice(pairIndex * 2, pairIndex * 2 + 2)
+										.map((quantity) => (
+											<FormField
+												key={quantity.value}
+												control={form.control}
+												name={quantity.value}
+												render={({ field }) => (
+													<FormItem className="w-full">
+														<FormLabel>{quantity.label}</FormLabel>
 
-										<Select onValueChange={field.onChange} value={field.value}>
-											<FormControl>
-												<SelectTrigger>
-													<SelectValue
-														placeholder={`Select a ${quantity.value} unit`}
-													/>
-												</SelectTrigger>
-											</FormControl>
+														<Select
+															onValueChange={field.onChange}
+															value={field.value}
+														>
+															<FormControl>
+																<SelectTrigger>
+																	<SelectValue
+																		placeholder={`Select a ${quantity.value} unit`}
+																	/>
+																</SelectTrigger>
+															</FormControl>
 
-											<SelectContent>
-												{getUnitOptions(quantity.value).map((option) => (
-													<SelectItem
-														key={`${quantity.value}-${option.value}`}
-														value={option.value}
-													>
-														{option.label}
-													</SelectItem>
-												))}
-											</SelectContent>
-										</Select>
+															<SelectContent>
+																{getUnitOptions(quantity.value).map(
+																	(option) => (
+																		<SelectItem
+																			key={`${quantity.value}-${option.value}`}
+																			value={option.value}
+																		>
+																			{option.label}
+																		</SelectItem>
+																	)
+																)}
+															</SelectContent>
+														</Select>
 
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-						))}
+														<FormMessage />
+													</FormItem>
+												)}
+											/>
+										))}
+								</FormGroup>
+							))}
 
 						<Button type="submit" className="w-full">
 							Save
