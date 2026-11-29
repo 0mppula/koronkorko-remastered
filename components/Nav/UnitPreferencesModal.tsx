@@ -131,7 +131,8 @@ const UnitPreferencesModal = () => {
 															value={field.value}
 														>
 															<FormControl>
-																<SelectTrigger>
+																{/* Buttons center text; a truncated value would sit centered. */}
+																<SelectTrigger className="text-left">
 																	<SelectValue
 																		placeholder={`Select a ${quantity.value} unit`}
 																	/>
