@@ -32,6 +32,7 @@ import {
 	fuelPlanningFormDataSchema,
 	glideDistanceFormDataSchema,
 	headingFormDataSchema,
+	heartRateZonesFormDataSchema,
 	investmentTimeFormDataSchema,
 	liquidationPriceFormDataSchema,
 	markupFormDataSchema,
@@ -3129,6 +3130,108 @@ describe('oneRepMaxFormDataSchema', () => {
 		);
 
 		expect(createOneRepMaxFormDataSchema(units).safeParse(formData).success).toBe(true);
+	});
+});
+
+describe('heartRateZonesFormDataSchema', () => {
+	const schema = heartRateZonesFormDataSchema;
+	const base = { age: 40 };
+	const full = { age: 40, restingHeartRate: 60, maxHeartRate: 185 };
+
+	it('accepts valid input with and without the optional fields', () => {
+		expect(schema.parse(base)).toEqual(base);
+		expect(schema.parse(full)).toEqual(full);
+	});
+
+	itRejectsMissingFields(schema, base);
+
+	itRejectsNegativeFields(schema, full, ['age', 'restingHeartRate', 'maxHeartRate']);
+
+	it.each([undefined, '', null])('treats optional heart rates of %j as none', (value) => {
+		const result = schema.safeParse({ age: 40, restingHeartRate: value, maxHeartRate: value });
+
+		expect(result.success).toBe(true);
+		expect(result.success && result.data.restingHeartRate).toBeUndefined();
+		expect(result.success && result.data.maxHeartRate).toBeUndefined();
+	});
+
+	it.each([
+		['age', 18, 17, 'Age must be at least 18'],
+		['age', 100, 101, 'Age cannot be greater than 100'],
+		['restingHeartRate', 30, 29, 'Resting heart rate must be at least 30 bpm'],
+		['restingHeartRate', 120, 121, 'Resting heart rate cannot be greater than 120 bpm'],
+		['maxHeartRate', 230, 231, 'Maximum heart rate cannot be greater than 230 bpm'],
+	])('accepts %s of %d and rejects %d', (field, limit, beyond, message) => {
+		const input = { age: 40, restingHeartRate: 60, maxHeartRate: 200 };
+
+		expect(schema.safeParse({ ...input, [field]: limit }).success).toBe(true);
+
+		const result = schema.safeParse({ ...input, [field]: beyond });
+
+		expect(issueFields(result)).toEqual([field]);
+		expect(issueMessages(result)).toEqual([message]);
+	});
+
+	it('accepts a measured maximum of 100 bpm and rejects 99 bpm', () => {
+		expect(schema.safeParse({ age: 40, maxHeartRate: 100 }).success).toBe(true);
+
+		const result = schema.safeParse({ age: 40, maxHeartRate: 99 });
+
+		expect(issueFields(result)).toEqual(['maxHeartRate']);
+		expect(issueMessages(result)).toEqual(['Maximum heart rate must be at least 100 bpm']);
+	});
+
+	it.each([
+		['age', 40.5, 'Age must be a whole number'],
+		['restingHeartRate', 60.5, 'Resting heart rate must be a whole number'],
+		['maxHeartRate', 185.5, 'Maximum heart rate must be a whole number'],
+	])('rejects a %s that is not a whole number', (field, value, message) => {
+		const result = schema.safeParse({ ...full, [field]: value });
+
+		expect(issueFields(result)).toEqual([field]);
+		expect(issueMessages(result)).toEqual([message]);
+	});
+
+	it.each([
+		[110, 'Resting heart rate must be lower than the maximum heart rate (110 bpm)'],
+		[105, 'Resting heart rate must be lower than the maximum heart rate (105 bpm)'],
+	])('rejects a resting heart rate of 110 bpm with a measured maximum of %d', (max, message) => {
+		const result = schema.safeParse({ age: 40, restingHeartRate: 110, maxHeartRate: max });
+
+		expect(issueFields(result)).toEqual(['restingHeartRate']);
+		expect(issueMessages(result)).toEqual([message]);
+	});
+
+	it('accepts a resting heart rate 1 bpm below the measured maximum', () => {
+		expect(
+			schema.safeParse({ age: 40, restingHeartRate: 109, maxHeartRate: 110 }).success
+		).toBe(true);
+	});
+
+	// The lowest estimate (age 100) is 138 bpm, above the highest resting heart rate (120 bpm).
+	it('accepts the highest resting heart rate with the lowest estimated maximum', () => {
+		expect(schema.safeParse({ age: 100, restingHeartRate: 120 }).success).toBe(true);
+	});
+
+	it.each([
+		[{ age: 40, restingHeartRate: 121, maxHeartRate: 110 }, ['restingHeartRate']],
+		[{ age: 40, restingHeartRate: 110, maxHeartRate: 99 }, ['maxHeartRate']],
+		[{ age: 40, restingHeartRate: 110, maxHeartRate: 109.5 }, ['maxHeartRate']],
+	])('adds no cross-field issue when a field already failed: %j', (input, fields) => {
+		expect(issueFields(schema.safeParse(input))).toEqual(fields);
+	});
+
+	// Zod 3.22 z.preprocess skips its inner schema once any earlier field has an issue.
+	it.fails('BUG: reports an invalid resting heart rate together with an invalid age', () => {
+		const result = schema.safeParse({ age: 17, restingHeartRate: 121 });
+
+		expect(issueFields(result)).toEqual(['age', 'restingHeartRate']);
+	});
+
+	it('coerces numeric strings', () => {
+		expect(schema.parse({ age: '40', restingHeartRate: '60', maxHeartRate: '185' })).toEqual(
+			full
+		);
 	});
 });
 

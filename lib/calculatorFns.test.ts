@@ -16,6 +16,7 @@ import {
 	calculateFuelPlanning,
 	calculateGlideDistance,
 	calculateHeading,
+	calculateHeartRateZones,
 	calculateInvestmentTime,
 	calculateLiquidationPrice,
 	calculateMach,
@@ -27,6 +28,7 @@ import {
 	calculateTurnPerformance,
 	calculateWeightAndBalance,
 	calculateWindTriangle,
+	estimateMaxHeartRate,
 } from '@/lib/calculatorFns';
 import {
 	BASE_UNITS,
@@ -2777,5 +2779,133 @@ describe('calculateOneRepMax', () => {
 		expect(fromBaseUnit(result.epley, 'weight', 'lb')).toBeCloseTo(262.5, 9);
 		expect(fromBaseUnit(result.brzycki, 'weight', 'lb')).toBeCloseTo(253.125, 9);
 		expect(formatBaseValue(result.epley, 'weight', 'lb')).toBe('262.50 lb');
+	});
+});
+
+// Expected values: exact derivations of Tanaka 208 − 0.7 × age and Karvonen rest + % × (max − rest),
+// computed with Python decimal (/tmp/heart_rate_zones.py), plus the Polar and Wikipedia examples.
+describe('calculateHeartRateZones', () => {
+	const bounds = (result: ReturnType<typeof calculateHeartRateZones>) =>
+		result.zones.flatMap(({ low, high }) => [low, high]);
+
+	it.each([
+		[18, 195.4],
+		[20, 194],
+		[25, 190.5],
+		[40, 180],
+		[100, 138],
+	])('estimates the maximum heart rate at age %d as %d', (age, expected) => {
+		expect(estimateMaxHeartRate(age)).toBeCloseTo(expected, 9);
+	});
+
+	it('keeps a half-bpm estimate exact', () => {
+		expect(estimateMaxHeartRate(25)).toBe(190.5);
+	});
+
+	it('gives the zones as percentages of the estimated maximum without a resting heart rate', () => {
+		const result = calculateHeartRateZones({ age: 40 });
+
+		expect(result.maxHeartRateUsed).toBe(180);
+		expect(result.isMaxHeartRateMeasured).toBe(false);
+		expect(result.method).toBe('maxHeartRate');
+		expect(
+			result.zones.map(({ zone, minPercent, maxPercent }) => [zone, minPercent, maxPercent])
+		).toEqual([
+			[1, 50, 60],
+			[2, 60, 70],
+			[3, 70, 80],
+			[4, 80, 90],
+			[5, 90, 100],
+		]);
+		expect(bounds(result)).toEqual([90, 108, 108, 126, 126, 144, 144, 162, 162, 180]);
+	});
+
+	it('gives the zones for age 20 (HRmax 194)', () => {
+		const expected = [97, 116.4, 116.4, 135.8, 135.8, 155.2, 155.2, 174.6, 174.6, 194];
+
+		bounds(calculateHeartRateZones({ age: 20 })).forEach((value, index) => {
+			expect(value).toBeCloseTo(expected[index], 9);
+		});
+	});
+
+	// Polar: zone 2 (60–70%) is "108–126 bpm" or "120–140 bpm" (HRmax 180 and 200).
+	it('matches the Polar zone 2 examples', () => {
+		const estimated = calculateHeartRateZones({ age: 40 }).zones[1];
+		const measured = calculateHeartRateZones({ age: 40, maxHeartRate: 200 }).zones[1];
+
+		expect([estimated.low, estimated.high]).toEqual([108, 126]);
+		expect([measured.low, measured.high]).toEqual([120, 140]);
+	});
+
+	it('uses the measured maximum instead of the estimate', () => {
+		const result = calculateHeartRateZones({ age: 40, maxHeartRate: 190 });
+
+		expect(result.maxHeartRateUsed).toBe(190);
+		expect(result.isMaxHeartRateMeasured).toBe(true);
+		expect(result.zones[4].high).toBe(190);
+	});
+
+	it('keeps exact half-bpm bounds', () => {
+		const result = calculateHeartRateZones({ age: 40, maxHeartRate: 181 });
+
+		expect(result.zones[0].low).toBe(90.5);
+		expect(result.zones[0].high).toBeCloseTo(108.6, 9);
+	});
+
+	// Wikipedia, "Heart rate" (Karvonen): HRmax 180, HRrest 70, 50% → 125 bpm.
+	it('uses the heart rate reserve with a resting heart rate', () => {
+		const result = calculateHeartRateZones({
+			age: 40,
+			restingHeartRate: 70,
+			maxHeartRate: 180,
+		});
+
+		expect(result.method).toBe('heartRateReserve');
+		expect(bounds(result)).toEqual([125, 136, 136, 147, 147, 158, 158, 169, 169, 180]);
+	});
+
+	it('uses the heart rate reserve with the estimated maximum', () => {
+		const result = calculateHeartRateZones({ age: 40, restingHeartRate: 60 });
+
+		expect(result.isMaxHeartRateMeasured).toBe(false);
+		expect(bounds(result)).toEqual([120, 132, 132, 144, 144, 156, 156, 168, 168, 180]);
+	});
+
+	// Independent check: the inverse (bpm − rest) / (max − rest) gives back each percentage.
+	it.each([
+		[{ age: 25 }, 0],
+		[{ age: 33, restingHeartRate: 57 }, 57],
+		[{ age: 61, restingHeartRate: 48, maxHeartRate: 171 }, 48],
+	])('inverts the zone bounds for %j', (formData, rest) => {
+		const { maxHeartRateUsed, zones } = calculateHeartRateZones(formData);
+
+		zones.forEach(({ minPercent, maxPercent, low, high }) => {
+			expect(((low - rest) / (maxHeartRateUsed - rest)) * 100).toBeCloseTo(minPercent, 9);
+			expect(((high - rest) / (maxHeartRateUsed - rest)) * 100).toBeCloseTo(maxPercent, 9);
+		});
+	});
+
+	it('inverts the Tanaka estimate back to the age', () => {
+		[18, 25, 40, 77, 100].forEach((age) => {
+			expect((208 - estimateMaxHeartRate(age)) / 0.7).toBeCloseTo(age, 9);
+		});
+	});
+
+	it('treats null optional fields (Prisma) as not given', () => {
+		const result = calculateHeartRateZones({
+			age: 40,
+			restingHeartRate: null,
+			maxHeartRate: null,
+		});
+
+		expect(result.method).toBe('maxHeartRate');
+		expect(result.isMaxHeartRateMeasured).toBe(false);
+		expect(result.maxHeartRateUsed).toBe(180);
+	});
+
+	it('returns the inputs unchanged', () => {
+		const formData = { age: 52, restingHeartRate: 64, maxHeartRate: 175 };
+
+		expect(calculateHeartRateZones(formData)).toMatchObject(formData);
 	});
 });

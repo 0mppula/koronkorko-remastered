@@ -182,4 +182,11 @@ export const calculators = [
 		description:
 			'Estimate your one-rep max with the Epley and Brzycki formulas and see training loads at percentages of it, given the weight lifted and the number of reps. Additionally, logged in users can save their calculations.',
 	},
+	{
+		name: 'Heart Rate Zones Calculator',
+		url: 'heart-rate-zones-calculator',
+		category: 'fitness',
+		description:
+			'Calculate your maximum heart rate and five training zones, given your age and optionally your resting and measured maximum heart rate. Additionally, logged in users can save their calculations.',
+	},
 ] as const;

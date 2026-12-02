@@ -32,6 +32,7 @@ export const DESCENT_PLANNING_CALCULATIONS_API_URL = '/api/descent-planning-calc
 export const WEIGHT_AND_BALANCE_CALCULATIONS_API_URL =
 	'/api/weight-and-balance-calculations' as const;
 export const ONE_REP_MAX_CALCULATIONS_API_URL = '/api/one-rep-max-calculations' as const;
+export const HEART_RATE_ZONES_CALCULATIONS_API_URL = '/api/heart-rate-zones-calculations' as const;
 
 export const API_URLS = [
 	ANNUALIZED_RETURN_CALCULATIONS_API_URL,
@@ -59,6 +60,7 @@ export const API_URLS = [
 	DESCENT_PLANNING_CALCULATIONS_API_URL,
 	WEIGHT_AND_BALANCE_CALCULATIONS_API_URL,
 	ONE_REP_MAX_CALCULATIONS_API_URL,
+	HEART_RATE_ZONES_CALCULATIONS_API_URL,
 ] as const;
 
 // Tanstack query keys
@@ -92,6 +94,7 @@ export const TURN_PERFORMANCE_CALCULATIONS_QUERY_KEY = 'turn-performance-calcula
 export const DESCENT_PLANNING_CALCULATIONS_QUERY_KEY = 'descent-planning-calculations' as const;
 export const WEIGHT_AND_BALANCE_CALCULATIONS_QUERY_KEY = 'weight-and-balance-calculations' as const;
 export const ONE_REP_MAX_CALCULATIONS_QUERY_KEY = 'one-rep-max-calculations' as const;
+export const HEART_RATE_ZONES_CALCULATIONS_QUERY_KEY = 'heart-rate-zones-calculations' as const;
 
 export const QUERY_KEYS = [
 	ANNUALIZED_RETURN_CALCULATIONS_QUERY_KEY,
@@ -119,4 +122,5 @@ export const QUERY_KEYS = [
 	DESCENT_PLANNING_CALCULATIONS_QUERY_KEY,
 	WEIGHT_AND_BALANCE_CALCULATIONS_QUERY_KEY,
 	ONE_REP_MAX_CALCULATIONS_QUERY_KEY,
+	HEART_RATE_ZONES_CALCULATIONS_QUERY_KEY,
 ] as const;

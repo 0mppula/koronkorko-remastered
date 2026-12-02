@@ -15,7 +15,7 @@
 
 Check out the [previous version][KoronKorkoOld] of KoronKorko or its [source code][KoronKorkoCodeOld].
 
-[KoronKorko][site] is a full-stack web-app developed by [Omar Kraidié][dev]. KoronKorko has 12 finance calculators (investing, business and trading), 12 aviation calculators (for pilots and student pilots) and 1 fitness calculator (strength training). Anyone can use the calculators without an account. All the available calculators are listed below in this `README.md` file.
+[KoronKorko][site] is a full-stack web-app developed by [Omar Kraidié][dev]. KoronKorko has 12 finance calculators (investing, business and trading), 12 aviation calculators (for pilots and student pilots) and 2 fitness calculators (strength training and cardio). Anyone can use the calculators without an account. All the available calculators are listed below in this `README.md` file.
 
 The calculators on the home page can be searched by name or description and filtered by category (All, Finance, Aviation or Fitness). The search and the selected category are kept in the URL (e.g. `/?q=wind&category=aviation`), so a filtered list can be shared as a link.
 
@@ -196,6 +196,10 @@ Calculators for training and exercise. Weights can be entered and shown in the p
 
 Estimate the one-rep max with the Epley and Brzycki formulas, given the weight lifted and the number of reps (1 to 20), and see the training loads from 95% down to 50% of the Epley estimate.
 
+### [Heart Rate Zones Calculator][26]
+
+Calculate the maximum heart rate (measured, or estimated from the age with the Tanaka formula) and five training zones from 50% to 100% in whole bpm, given the age and optionally the resting heart rate (zones from the heart rate reserve, Karvonen method) and the measured maximum heart rate.
+
 ---
 
 ## How to set up the project locally
@@ -343,5 +347,6 @@ The [CI workflow](.github/workflows/ci.yml) runs the same checks (after `npx pri
 [23]: https://www.koronkorko.com/descent-planning-calculator
 [24]: https://www.koronkorko.com/weight-and-balance-calculator
 [25]: https://www.koronkorko.com/one-rep-max-calculator
+[26]: https://www.koronkorko.com/heart-rate-zones-calculator
 [KoronKorkoOld]: https://koronkorko.herokuapp.com/
 [KoronKorkoCodeOld]: https://github.com/0mppula/KoronKorko

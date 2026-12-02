@@ -15,6 +15,7 @@ import {
 	fuelPlanningFormDataSchema,
 	glideDistanceFormDataSchema,
 	headingFormDataSchema,
+	heartRateZonesFormDataSchema,
 	investmentTimeFormDataSchema,
 	liquidationPriceFormDataSchema,
 	markupFormDataSchema,
@@ -42,6 +43,7 @@ import {
 	FuelPlanningCalculation,
 	GlideDistanceCalculation,
 	HeadingCalculation,
+	HeartRateZonesCalculation,
 	InvestmentTimeCalculation,
 	LiquidationPriceCalculation,
 	MarkupCalculation,
@@ -349,6 +351,26 @@ export interface OneRepMaxReportProps extends IOneRepMaxFormData {
 	percentageRows: OneRepMaxPercentageRow[];
 }
 
+// Heart Rate Zones Calculation
+export type IHeartRateZonesFormData = z.infer<typeof heartRateZonesFormDataSchema>;
+
+export interface HeartRateZoneRow {
+	zone: number;
+	minPercent: number;
+	maxPercent: number;
+	// bpm, unrounded
+	low: number;
+	high: number;
+}
+
+export interface HeartRateZonesReportProps extends IHeartRateZonesFormData {
+	maxHeartRateUsed: number;
+	isMaxHeartRateMeasured: boolean;
+	// Percentages of the heart rate reserve (Karvonen) when a resting heart rate is given.
+	method: 'maxHeartRate' | 'heartRateReserve';
+	zones: HeartRateZoneRow[];
+}
+
 export type CalculationType =
 	| BreakEvenPointCalculation
 	| MarkupCalculation
@@ -374,4 +396,5 @@ export type CalculationType =
 	| TurnPerformanceCalculation
 	| DescentPlanningCalculation
 	| WeightAndBalanceCalculation
-	| OneRepMaxCalculation;
+	| OneRepMaxCalculation
+	| HeartRateZonesCalculation;

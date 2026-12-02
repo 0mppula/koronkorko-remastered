@@ -13,6 +13,7 @@ import {
 	FuelPlanningReportProps,
 	GlideDistanceReportProps,
 	HeadingReportProps,
+	HeartRateZonesReportProps,
 	IAnnualizedReturnFormData,
 	IBreakEvenPointFormData,
 	ICloudBaseFormData,
@@ -27,6 +28,7 @@ import {
 	IFuelPlanningFormData,
 	IGlideDistanceFormData,
 	IHeadingFormData,
+	IHeartRateZonesFormData,
 	IInvestmentTimeFormData,
 	ILiquidationPriceFormData,
 	IMarkupFormData,
@@ -728,6 +730,43 @@ export const calculateOneRepMax = (formData: IOneRepMaxFormData): OneRepMaxRepor
 		percentageRows: ONE_REP_MAX_PERCENTAGES.map((percentage) => ({
 			percentage,
 			load: (epley * percentage) / 100,
+		})),
+	};
+};
+
+// Polar's five zones, as percentages of HRmax (or of the heart rate reserve with Karvonen).
+const HEART_RATE_ZONES = [
+	{ zone: 1, minPercent: 50, maxPercent: 60 },
+	{ zone: 2, minPercent: 60, maxPercent: 70 },
+	{ zone: 3, minPercent: 70, maxPercent: 80 },
+	{ zone: 4, minPercent: 80, maxPercent: 90 },
+	{ zone: 5, minPercent: 90, maxPercent: 100 },
+] as const;
+
+// Tanaka, Monahan and Seals (2001): 208 − 0.7 × age; 7/10 keeps half-bpm results exact.
+export const estimateMaxHeartRate = (age: number): number => 208 - (7 * age) / 10;
+
+export const calculateHeartRateZones = (
+	formData: IHeartRateZonesFormData
+): HeartRateZonesReportProps => {
+	const { age, restingHeartRate, maxHeartRate } = formData;
+
+	const maxHeartRateUsed = maxHeartRate ?? estimateMaxHeartRate(age);
+	const rest = restingHeartRate ?? 0;
+	// Karvonen: rest + % × (max − rest); without a resting heart rate, % of max.
+	const heartRateAt = (percent: number) => rest + (percent * (maxHeartRateUsed - rest)) / 100;
+
+	return {
+		...formData,
+		maxHeartRateUsed,
+		isMaxHeartRateMeasured: maxHeartRate != null,
+		method: restingHeartRate != null ? 'heartRateReserve' : 'maxHeartRate',
+		zones: HEART_RATE_ZONES.map(({ zone, minPercent, maxPercent }) => ({
+			zone,
+			minPercent,
+			maxPercent,
+			low: heartRateAt(minPercent),
+			high: heartRateAt(maxPercent),
 		})),
 	};
 };
