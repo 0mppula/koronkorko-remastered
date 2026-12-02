@@ -39,6 +39,14 @@ const Report = ({ report }: ReportProps) => {
 
 			<ReportGroup header="Estimated 1RM (Brzycki)" value={formatWeight(brzycki)} />
 
+			{reps > 10 && (
+				<ReportGroup
+					header="Accuracy"
+					value="Above about 10 reps the formulas diverge greatly; the estimates are less reliable."
+					fullWidth
+				/>
+			)}
+
 			<Table>
 				<TableHeader>
 					<TableRow>

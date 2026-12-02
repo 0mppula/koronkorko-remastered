@@ -90,7 +90,9 @@ true, max: 1000 })` → `"Weight must be greater than 0.00 lb"`, `"Weight cannot
   `Input type="number" step="1" min={1}`, as `eventTries`, but without setting an empty value to
   0 on blur; an empty value is reported as "Reps must be at least 1").
 - `Report.tsx`: Weight Lifted and Reps, `ReportDivider`, "Estimated 1RM (Epley)" and "Estimated
-  1RM (Brzycki)" (`formatBaseValue`), then a `Table` ("% of 1RM (Epley)" | "Load", right-aligned
+  1RM (Brzycki)" (`formatBaseValue`), then, only when reps > 10, a full-width "Accuracy"
+  `ReportGroup` ("Above about 10 reps the formulas diverge greatly; the estimates are less
+  reliable.", as the weight and balance "Weight Check"), then a `Table` ("% of 1RM (Epley)" | "Load", right-aligned
   load, `whitespace-nowrap`, as in weight and balance), `<CalculatorDisclaimer category="fitness" />`.
 - `Info.tsx`: what a 1RM is, both formulas, why reps = 1 returns the weight, the Wikipedia worked
   example, the table percentages, accuracy ("10% or more"; 1 to 20 reps accepted, but above about
