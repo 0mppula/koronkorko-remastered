@@ -23,6 +23,7 @@ import {
 	oneRepMaxFormDataSchema,
 	presentValueFormDataSchema,
 	priceToEarningsRatioFormDataSchema,
+	runningPaceFormDataSchema,
 	timeSpeedDistanceFormDataSchema,
 	trueAirspeedFormDataSchema,
 	turnPerformanceFormDataSchema,
@@ -52,6 +53,7 @@ import {
 	OneRepMaxCalculation,
 	PresentValueCalculation,
 	PriceToEarningsRatioCalculation,
+	RunningPaceCalculation,
 	TimeSpeedDistanceCalculation,
 	TrueAirspeedCalculation,
 	TurnPerformanceCalculation,
@@ -382,6 +384,17 @@ export interface CaloriesBurnedReportProps extends ICaloriesBurnedFormData {
 	calories: number;
 }
 
+// Running Pace Calculation
+export type IRunningPaceFormData = z.infer<typeof runningPaceFormDataSchema>;
+
+// Base units: km, minutes and min/km.
+export interface RunningPaceReportProps {
+	solveFor: IRunningPaceFormData['solveFor'];
+	distance: number;
+	time: number;
+	pace: number;
+}
+
 export type CalculationType =
 	| BreakEvenPointCalculation
 	| MarkupCalculation
@@ -409,4 +422,5 @@ export type CalculationType =
 	| WeightAndBalanceCalculation
 	| OneRepMaxCalculation
 	| HeartRateZonesCalculation
-	| CaloriesBurnedCalculation;
+	| CaloriesBurnedCalculation
+	| RunningPaceCalculation;

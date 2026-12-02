@@ -196,4 +196,11 @@ export const calculators = [
 		description:
 			'Estimate the calories burned during an activity, given the activity, your body weight and the duration. Additionally, logged in users can save their calculations.',
 	},
+	{
+		name: 'Running Pace Calculator',
+		url: 'running-pace-calculator',
+		category: 'fitness',
+		description:
+			'Calculate your running pace, time or distance, given the other two. Additionally, logged in users can save their calculations.',
+	},
 ] as const;

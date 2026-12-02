@@ -24,6 +24,7 @@ import {
 	calculateMarkup,
 	calculateOneRepMax,
 	calculatePresentValue,
+	calculateRunningPace,
 	calculateTimeSpeedDistance,
 	calculateTrueAirspeed,
 	calculateTurnPerformance,
@@ -54,6 +55,7 @@ import {
 	IDollarCostAverageFormData,
 	IEventProbabilityFormData,
 	IFuelPlanningFormData,
+	IRunningPaceFormData,
 	ITimeSpeedDistanceFormData,
 	IWeightAndBalanceFormData,
 } from '@/types/calculations';
@@ -2982,5 +2984,88 @@ describe('calculateCaloriesBurned', () => {
 
 		expect(result.bodyWeight).toBeCloseTo(68.0388555, 9);
 		expect(result.calories).toBeCloseTo(163.2932532, 9);
+	});
+});
+
+// Expected values: /tmp/running_pace.py (Python decimal); pace = time / distance by definition.
+describe('calculateRunningPace', () => {
+	it('calculates the pace for 10 km in 50 min as 5 min/km', () => {
+		expect(
+			calculateRunningPace({ solveFor: 'pace', distance: 10, time: 50, pace: null })
+		).toEqual({ solveFor: 'pace', distance: 10, time: 50, pace: 5 });
+	});
+
+	it('calculates the time for 5 km at 5.5 min/km as 27.5 min', () => {
+		expect(
+			calculateRunningPace({ solveFor: 'time', distance: 5, time: null, pace: 5.5 })
+		).toEqual({ solveFor: 'time', distance: 5, time: 27.5, pace: 5.5 });
+	});
+
+	it('calculates the distance for 60 min at 4 min/km as 15 km', () => {
+		expect(
+			calculateRunningPace({ solveFor: 'distance', distance: null, time: 60, pace: 4 })
+		).toEqual({ solveFor: 'distance', distance: 15, time: 60, pace: 4 });
+	});
+
+	it('ignores a hidden value in the solved field', () => {
+		expect(
+			calculateRunningPace({ solveFor: 'pace', distance: 10, time: 50, pace: 99 }).pace
+		).toBe(5);
+		expect(
+			calculateRunningPace({ solveFor: 'time', distance: 5, time: -1, pace: 5.5 }).time
+		).toBe(27.5);
+		expect(
+			calculateRunningPace({ solveFor: 'distance', distance: 999, time: 60, pace: 4 })
+				.distance
+		).toBe(15);
+	});
+
+	// Independent check: distance = time / pace and time = pace × distance give back the inputs.
+	it('reproduces the inputs when a result is fed back in the other modes', () => {
+		const start: IRunningPaceFormData = {
+			solveFor: 'pace',
+			distance: 21.0824064,
+			time: 120,
+			pace: null,
+		};
+		const { pace } = calculateRunningPace(start);
+
+		expect(pace).toBeCloseTo(5.691949852556, 12);
+		expect(
+			calculateRunningPace({ ...start, solveFor: 'distance', distance: null, pace }).distance
+		).toBeCloseTo(21.0824064, 12);
+		expect(
+			calculateRunningPace({ ...start, solveFor: 'time', time: null, pace }).time
+		).toBeCloseTo(120, 12);
+	});
+
+	const unitFields: UnitFields<IRunningPaceFormData> = {
+		distance: 'runningDistance',
+		pace: 'pace',
+	};
+
+	// 13.1 mi × 1.609344 = 21.0824064 km; 120 / 13.1 = 9.160305343511 min/mi.
+	it('works with a distance in miles and shows the pace in min/mi', () => {
+		const formData = formDataToBaseUnits<IRunningPaceFormData>(
+			{ solveFor: 'pace', distance: 13.1, time: 120, pace: null },
+			unitFields,
+			{ ...BASE_UNITS, runningDistance: 'mi', pace: 'minmi' }
+		);
+		const { distance, pace } = calculateRunningPace(formData);
+
+		expect(distance).toBeCloseTo(21.0824064, 12);
+		expect(pace).toBeCloseTo(5.691949852556, 12);
+		expect(fromBaseUnit(pace, 'pace', 'minmi')).toBeCloseTo(9.160305343511, 12);
+	});
+
+	// Same-unit arithmetic: 8.04672 min/mi × 6.213711922373 mi = 50 min.
+	it('works with a pace in min/mi and a distance in km', () => {
+		const formData = formDataToBaseUnits<IRunningPaceFormData>(
+			{ solveFor: 'time', distance: 10, time: null, pace: 8.04672 },
+			unitFields,
+			{ ...BASE_UNITS, pace: 'minmi' }
+		);
+
+		expect(calculateRunningPace(formData).time).toBeCloseTo(50, 12);
 	});
 });

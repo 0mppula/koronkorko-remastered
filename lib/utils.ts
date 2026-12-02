@@ -112,6 +112,15 @@ export const formatMinutesSeconds = (seconds: number) => {
 	return `${minutes} min ${totalSeconds - minutes * 60} s`;
 };
 
+// Rounded to whole seconds, so 59 min 59.6 s is "1 h 0 min 0 s".
+export const formatHoursMinutesSeconds = (minutes: number) => {
+	const totalSeconds = Math.round(isNaN(minutes) ? 0 : minutes * 60);
+	const hours = Math.floor(totalSeconds / 3600);
+	const remainingMinutes = Math.floor((totalSeconds - hours * 3600) / 60);
+
+	return `${hours} h ${remainingMinutes} min ${totalSeconds - hours * 3600 - remainingMinutes * 60} s`;
+};
+
 // Whole bpm, halves up, so adjacent zones show the same shared bound.
 const roundHeartRate = (bpm: number) => Math.round(isNaN(bpm) ? 0 : bpm);
 

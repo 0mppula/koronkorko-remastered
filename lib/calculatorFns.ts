@@ -37,6 +37,7 @@ import {
 	IOneRepMaxFormData,
 	IPresentValueFormData,
 	IPriceToEarningsRatioFormData,
+	IRunningPaceFormData,
 	ITrueAirspeedFormData,
 	ITimeSpeedDistanceFormData,
 	ITurnPerformanceFormData,
@@ -48,6 +49,7 @@ import {
 	OneRepMaxReportProps,
 	PresentValueReportProps,
 	PriceToEarningsRatioReportProps,
+	RunningPaceReportProps,
 	TimeSpeedDistanceReportProps,
 	TrueAirspeedReportProps,
 	TurnPerformanceReportProps,
@@ -785,4 +787,21 @@ export const calculateCaloriesBurned = (
 		met,
 		calories: (met * bodyWeight * duration) / 60,
 	};
+};
+
+export const calculateRunningPace = (formData: IRunningPaceFormData): RunningPaceReportProps => {
+	const { solveFor } = formData;
+	const distance = formData.distance ?? NaN;
+	const time = formData.time ?? NaN;
+	const pace = formData.pace ?? NaN;
+
+	// Pace is time per distance by definition (min/km = min ÷ km).
+	switch (solveFor) {
+		case 'pace':
+			return { solveFor, distance, time, pace: time / distance };
+		case 'time':
+			return { solveFor, distance, time: pace * distance, pace };
+		case 'distance':
+			return { solveFor, distance: time / pace, time, pace };
+	}
 };

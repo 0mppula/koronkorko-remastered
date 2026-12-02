@@ -6,6 +6,7 @@ import {
 	formatHeartRate,
 	formatHeartRateRange,
 	formatHoursMinutes,
+	formatHoursMinutesSeconds,
 	formatMinutes,
 	formatMinutesSeconds,
 	getFitnessActivity,
@@ -134,6 +135,26 @@ describe('formatMinutesSeconds', () => {
 
 	it('falls back to zero for NaN', () => {
 		expect(formatMinutesSeconds(NaN)).toBe('0 min 0 s');
+	});
+});
+
+// Expected values: /tmp/running_pace.py (Python decimal, whole seconds, halves up).
+describe('formatHoursMinutesSeconds', () => {
+	it('splits minutes into hours, minutes and seconds', () => {
+		expect(formatHoursMinutesSeconds(27.5)).toBe('0 h 27 min 30 s');
+		expect(formatHoursMinutesSeconds(90)).toBe('1 h 30 min 0 s');
+		expect(formatHoursMinutesSeconds(1440)).toBe('24 h 0 min 0 s');
+		expect(formatHoursMinutesSeconds(0)).toBe('0 h 0 min 0 s');
+	});
+
+	it('rounds to whole seconds before splitting', () => {
+		expect(formatHoursMinutesSeconds(59 + 59.6 / 60)).toBe('1 h 0 min 0 s');
+		expect(formatHoursMinutesSeconds(59 + 59.4 / 60)).toBe('0 h 59 min 59 s');
+		expect(formatHoursMinutesSeconds(0.004)).toBe('0 h 0 min 0 s');
+	});
+
+	it('falls back to zero for NaN', () => {
+		expect(formatHoursMinutesSeconds(NaN)).toBe('0 h 0 min 0 s');
 	});
 });
 

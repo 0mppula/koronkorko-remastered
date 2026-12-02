@@ -19,6 +19,7 @@ import {
 	createFuelPlanningFormDataSchema,
 	createGlideDistanceFormDataSchema,
 	createOneRepMaxFormDataSchema,
+	createRunningPaceFormDataSchema,
 	createTimeSpeedDistanceFormDataSchema,
 	createTrueAirspeedFormDataSchema,
 	createTurnPerformanceFormDataSchema,
@@ -41,6 +42,7 @@ import {
 	oneRepMaxFormDataSchema,
 	presentValueFormDataSchema,
 	priceToEarningsRatioFormDataSchema,
+	runningPaceFormDataSchema,
 	timeSpeedDistanceFormDataSchema,
 	trueAirspeedFormDataSchema,
 	turnPerformanceFormDataSchema,
@@ -3305,6 +3307,233 @@ describe('heartRateZonesFormDataSchema', () => {
 		expect(schema.parse({ age: '40', restingHeartRate: '60', maxHeartRate: '185' })).toEqual(
 			full
 		);
+	});
+});
+
+// Expected values: /tmp/running_pace.py (Python decimal, 1 mi = 1.609344 km).
+describe('runningPaceFormDataSchema', () => {
+	const schema = runningPaceFormDataSchema;
+	const schemaIn = (units: Partial<typeof BASE_UNITS>) =>
+		createRunningPaceFormDataSchema({ ...BASE_UNITS, ...units });
+
+	const bases = {
+		pace: { solveFor: 'pace', distance: 10, time: 50 },
+		time: { solveFor: 'time', distance: 5, pace: 5.5 },
+		distance: { solveFor: 'distance', time: 60, pace: 4 },
+	} as const;
+
+	const givenFields = {
+		pace: ['distance', 'time'],
+		time: ['distance', 'pace'],
+		distance: ['time', 'pace'],
+	} as const;
+
+	const fieldNames = { distance: 'Distance', time: 'Time', pace: 'Pace' };
+
+	describe.each(['pace', 'time', 'distance'] as const)('solving for %s', (solveFor) => {
+		const base = bases[solveFor];
+
+		it('accepts valid input and outputs the solved field as null', () => {
+			expect(schema.parse(base)).toEqual({
+				distance: null,
+				time: null,
+				pace: null,
+				...base,
+				[solveFor]: null,
+			});
+		});
+
+		it.each([undefined, '', null, -1, 1e9, 'abc'])(
+			'ignores a hidden value of %s in the solved field',
+			(value) => {
+				const result = schema.safeParse({ ...base, [solveFor]: value });
+
+				expect(result.success).toBe(true);
+				expect(result.success && result.data[solveFor]).toBeNull();
+			}
+		);
+
+		it.each(givenFields[solveFor])('requires the given %s', (field) => {
+			for (const value of [undefined, '', null]) {
+				const result = schema.safeParse({ ...base, [field]: value });
+
+				expect(issueFields(result)).toEqual([field]);
+				expect(issueMessages(result)).toEqual([`${fieldNames[field]} is required`]);
+			}
+		});
+
+		it('reports both given fields when both are invalid', () => {
+			const [first, second] = givenFields[solveFor];
+			const result = schema.safeParse({ ...base, [first]: 0, [second]: 'abc' });
+
+			expect(issueFields(result)).toEqual([first, second]);
+		});
+	});
+
+	it('shows the given-field limit messages in base units', () => {
+		expect(issueMessages(schema.safeParse({ ...bases.pace, distance: 0 }))).toEqual([
+			'Distance must be greater than 0.00 km',
+		]);
+		expect(issueMessages(schema.safeParse({ ...bases.pace, time: 0 }))).toEqual([
+			'Time must be greater than 0',
+		]);
+		expect(issueMessages(schema.safeParse({ ...bases.time, pace: 0.99 }))).toEqual([
+			'Pace cannot be lower than 1.00 min/km',
+		]);
+		expect(
+			issueMessages(schema.safeParse({ ...bases.time, distance: 1, pace: 30.01 }))
+		).toEqual(['Pace cannot be greater than 30.00 min/km']);
+		expect(issueMessages(schema.safeParse({ ...bases.distance, time: 1440.01 }))).toEqual([
+			'Time cannot be greater than 24 h',
+		]);
+	});
+
+	it('accepts given values at the limits in base units', () => {
+		expect(schema.safeParse({ solveFor: 'time', distance: 500, pace: 1 }).success).toBe(true);
+		expect(schema.safeParse({ solveFor: 'time', distance: 1, pace: 30 }).success).toBe(true);
+		expect(schema.safeParse({ solveFor: 'distance', time: 1440, pace: 30 }).success).toBe(true);
+		expect(
+			issueMessages(schema.safeParse({ solveFor: 'time', distance: 500.01, pace: 1 }))
+		).toEqual(['Distance cannot be greater than 500.00 km']);
+	});
+
+	// 310.68 mi = 499.991 km, 310.69 mi = 500.007 km.
+	it('accepts a given distance at the limit in miles', () => {
+		const s = schemaIn({ runningDistance: 'mi' });
+		const input = { solveFor: 'time', pace: 1 };
+
+		expect(s.safeParse({ ...input, distance: 310.68 }).success).toBe(true);
+		expect(issueMessages(s.safeParse({ ...input, distance: 310.69 }))).toEqual([
+			'Distance cannot be greater than 310.68 mi',
+		]);
+	});
+
+	// 1.61 min/mi = 1.000408 min/km, 1.60 = 0.994194; 48.28 = 29.999801, 48.29 = 30.006015.
+	it('accepts a given pace at the limits in min/mi', () => {
+		const s = schemaIn({ pace: 'minmi' });
+		const input = { solveFor: 'time', distance: 1 };
+
+		expect(s.safeParse({ ...input, pace: 1.61 }).success).toBe(true);
+		expect(issueMessages(s.safeParse({ ...input, pace: 1.6 }))).toEqual([
+			'Pace cannot be lower than 1.61 min/mi',
+		]);
+		expect(s.safeParse({ ...input, pace: 48.28 }).success).toBe(true);
+		expect(issueMessages(s.safeParse({ ...input, pace: 48.29 }))).toEqual([
+			'Pace cannot be greater than 48.28 min/mi',
+		]);
+	});
+
+	describe('the solved value', () => {
+		// 50 min / 50 km = 1 min/km; 49.99 / 50 = 0.9998.
+		it.each([
+			['minkm', '1.00 min/km'],
+			['minmi', '1.61 min/mi'],
+		] as const)('rejects a pace faster than the limit in %s', (pace, shown) => {
+			const input = { solveFor: 'pace', distance: 50 };
+
+			expect(schemaIn({ pace }).safeParse({ ...input, time: 50 }).success).toBe(true);
+
+			const result = schemaIn({ pace }).safeParse({ ...input, time: 49.99 });
+
+			expect(issueFields(result)).toEqual(['solveFor']);
+			expect(issueMessages(result)).toEqual([
+				`The resulting pace would be faster than ${shown}`,
+			]);
+		});
+
+		// 1,440 min / 48 km = 30 min/km; 1,440 / 47.99 = 30.006251.
+		it.each([
+			['minkm', '30.00 min/km'],
+			['minmi', '48.28 min/mi'],
+		] as const)('rejects a pace slower than the limit in %s', (pace, shown) => {
+			const input = { solveFor: 'pace', time: 1440 };
+
+			expect(schemaIn({ pace }).safeParse({ ...input, distance: 48 }).success).toBe(true);
+
+			const result = schemaIn({ pace }).safeParse({ ...input, distance: 47.99 });
+
+			expect(issueFields(result)).toEqual(['solveFor']);
+			expect(issueMessages(result)).toEqual([
+				`The resulting pace would be slower than ${shown}`,
+			]);
+		});
+
+		// 1,440 min / 2.88 min/km = 500 km; 1,440 / 2.87 = 501.742.
+		it.each([
+			['km', '500.00 km'],
+			['mi', '310.68 mi'],
+		] as const)(
+			'accepts a distance at its limit and rejects more in %s',
+			(runningDistance, shown) => {
+				const input = { solveFor: 'distance', time: 1440 };
+
+				expect(
+					schemaIn({ runningDistance }).safeParse({ ...input, pace: 2.88 }).success
+				).toBe(true);
+
+				const result = schemaIn({ runningDistance }).safeParse({ ...input, pace: 2.87 });
+
+				expect(issueFields(result)).toEqual(['solveFor']);
+				expect(issueMessages(result)).toEqual([
+					`The resulting distance would exceed ${shown}`,
+				]);
+			}
+		);
+
+		// 500 km × 2.88 min/km = 1,440 min; × 2.89 = 1,445.
+		it('accepts a time of 24 h and rejects more', () => {
+			const input = { solveFor: 'time', distance: 500 };
+
+			expect(schema.safeParse({ ...input, pace: 2.88 }).success).toBe(true);
+
+			const result = schema.safeParse({ ...input, pace: 2.89 });
+
+			expect(issueFields(result)).toEqual(['solveFor']);
+			expect(issueMessages(result)).toEqual(['The resulting time would exceed 24 h']);
+		});
+
+		it('is not checked when a given field already failed', () => {
+			const result = schema.safeParse({ solveFor: 'pace', distance: 500.01, time: 1 });
+
+			expect(issueFields(result)).toEqual(['distance']);
+		});
+	});
+
+	it('accepts imported values at the limits in every distance and pace unit', () => {
+		const unitFields = { distance: 'runningDistance', pace: 'pace' } as const;
+		const storedValues = [
+			{ solveFor: 'time', distance: 500, time: null, pace: 1 },
+			{ solveFor: 'time', distance: 48, time: null, pace: 30 },
+		];
+
+		for (const runningDistance of ['km', 'mi'] as const) {
+			for (const pace of ['minkm', 'minmi'] as const) {
+				const units = { ...BASE_UNITS, runningDistance, pace };
+
+				for (const stored of storedValues) {
+					expect(
+						schemaIn(units).safeParse(formDataFromBaseUnits(stored, unitFields, units))
+							.success
+					).toBe(true);
+				}
+			}
+		}
+	});
+
+	it('rejects an unknown solveFor with one issue', () => {
+		const result = schema.safeParse({ ...bases.pace, solveFor: 'speed' });
+
+		expect(issueFields(result)).toEqual(['solveFor']);
+		expect(issueMessages(result)).toEqual(['Solve for must be pace, time or distance']);
+	});
+
+	it('coerces numeric strings', () => {
+		expect(schema.parse({ solveFor: 'pace', distance: '10', time: '50' })).toEqual({
+			solveFor: 'pace',
+			distance: 10,
+			time: 50,
+			pace: null,
+		});
 	});
 });
 

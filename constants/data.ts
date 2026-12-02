@@ -246,6 +246,12 @@ export const stationTypes = [
 	{ value: 'fuel', label: 'Fuel' },
 ] as const;
 
+export const runningPaceSolveForOptions = [
+	{ value: 'pace', label: 'Pace' },
+	{ value: 'time', label: 'Time' },
+	{ value: 'distance', label: 'Distance' },
+] as const;
+
 // 2024 Adult Compendium (pacompendium.com: walking, running, bicycling, water-activities,
 // conditioning-exercise), measured values only. km/h = mph × 1.609344, rounded to 1 decimal.
 export const fitnessActivities = [
