@@ -1287,6 +1287,21 @@ export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => 
 
 export const weightAndBalanceFormDataSchema = createWeightAndBalanceFormDataSchema(BASE_UNITS);
 
+export const createOneRepMaxFormDataSchema = (units: UnitPreferences) =>
+	z.object({
+		weight: unitNumberFieldSchema('Weight', 'weight', units.weight, {
+			min: 0,
+			minExclusive: true,
+			max: 1000,
+		}),
+		reps: numberFieldSchema('Reps')
+			.int({ message: 'Reps must be a whole number' })
+			.min(1, { message: 'Reps must be at least 1' })
+			.max(10, { message: 'Reps cannot be greater than 10' }),
+	});
+
+export const oneRepMaxFormDataSchema = createOneRepMaxFormDataSchema(BASE_UNITS);
+
 const unitValueSchema = <Q extends UnitQuantity>(quantity: Q) => {
 	const values = getUnitOptions(quantity).map((o) => o.value);
 

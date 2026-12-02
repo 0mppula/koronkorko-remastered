@@ -30,6 +30,7 @@ import {
 	IInvestmentTimeFormData,
 	ILiquidationPriceFormData,
 	IMarkupFormData,
+	IOneRepMaxFormData,
 	IPresentValueFormData,
 	IPriceToEarningsRatioFormData,
 	ITrueAirspeedFormData,
@@ -40,6 +41,7 @@ import {
 	InvestmentTimeReportProps,
 	LiquidationPriceReportProps,
 	MarkupReportProps,
+	OneRepMaxReportProps,
 	PresentValueReportProps,
 	PriceToEarningsRatioReportProps,
 	TimeSpeedDistanceReportProps,
@@ -707,5 +709,25 @@ export const calculateWeightAndBalance = (
 				? null
 				: totalWeight >
 					maxTakeoffWeight + UNIT_LIMIT_TOLERANCE * Math.max(1, maxTakeoffWeight),
+	};
+};
+
+const ONE_REP_MAX_PERCENTAGES = [95, 90, 85, 80, 75, 70, 65, 60, 55, 50] as const;
+
+export const calculateOneRepMax = (formData: IOneRepMaxFormData): OneRepMaxReportProps => {
+	const { weight, reps } = formData;
+
+	// Epley w(1 + r/30) for r > 1, Brzycki w·36/(37 − r) (Wikipedia, "One-repetition maximum").
+	const epley = reps === 1 ? weight : weight * (1 + reps / 30);
+	const brzycki = (weight * 36) / (37 - reps);
+
+	return {
+		...formData,
+		epley,
+		brzycki,
+		percentageRows: ONE_REP_MAX_PERCENTAGES.map((percentage) => ({
+			percentage,
+			load: (epley * percentage) / 100,
+		})),
 	};
 };

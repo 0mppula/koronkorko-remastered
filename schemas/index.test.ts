@@ -16,6 +16,7 @@ import {
 	createDescentPlanningFormDataSchema,
 	createFuelPlanningFormDataSchema,
 	createGlideDistanceFormDataSchema,
+	createOneRepMaxFormDataSchema,
 	createTimeSpeedDistanceFormDataSchema,
 	createTrueAirspeedFormDataSchema,
 	createTurnPerformanceFormDataSchema,
@@ -34,6 +35,7 @@ import {
 	investmentTimeFormDataSchema,
 	liquidationPriceFormDataSchema,
 	markupFormDataSchema,
+	oneRepMaxFormDataSchema,
 	presentValueFormDataSchema,
 	priceToEarningsRatioFormDataSchema,
 	timeSpeedDistanceFormDataSchema,
@@ -3063,6 +3065,70 @@ describe('weightAndBalanceFormDataSchema', () => {
 				true
 			);
 		}
+	});
+});
+
+describe('oneRepMaxFormDataSchema', () => {
+	const schema = oneRepMaxFormDataSchema;
+	const base = { weight: 100, reps: 5 };
+
+	it('accepts valid input', () => {
+		expect(schema.parse(base)).toEqual(base);
+	});
+
+	itRejectsMissingFields(schema, base);
+
+	itRejectsNegativeFields(schema, base, ['weight', 'reps']);
+
+	it.each([
+		['weight', 0.01, 0, 'Weight must be greater than 0.00 kg'],
+		['weight', 1000, 1000.01, 'Weight cannot be greater than 1,000.00 kg'],
+		['reps', 1, 0, 'Reps must be at least 1'],
+		['reps', 10, 11, 'Reps cannot be greater than 10'],
+	])('accepts %s of %d and rejects %d', (field, limit, beyond, message) => {
+		expect(schema.safeParse({ ...base, [field]: limit }).success).toBe(true);
+
+		const result = schema.safeParse({ ...base, [field]: beyond });
+
+		expect(issueFields(result)).toEqual([field]);
+		expect(issueMessages(result)).toEqual([message]);
+	});
+
+	it('rejects reps that are not a whole number', () => {
+		const result = schema.safeParse({ ...base, reps: 2.5 });
+
+		expect(issueFields(result)).toEqual(['reps']);
+		expect(issueMessages(result)).toEqual(['Reps must be a whole number']);
+	});
+
+	it('coerces numeric strings', () => {
+		expect(schema.parse({ weight: '100.5', reps: '5' })).toEqual({ weight: 100.5, reps: 5 });
+	});
+
+	// Python decimal: 1000 kg = 2204.6226 lb (shown rounded inwards); 2204.63 lb = 1000.0033 kg.
+	it.each([
+		['weight', 0.01, 0, 'Weight must be greater than 0.00 lb'],
+		['weight', 2204.62, 2204.63, 'Weight cannot be greater than 2,204.62 lb'],
+	])('shows the %s limit in lb: accepts %d and rejects %d', (field, limit, beyond, message) => {
+		const lbSchema = createOneRepMaxFormDataSchema({ ...BASE_UNITS, weight: 'lb' });
+
+		expect(lbSchema.safeParse({ ...base, [field]: limit }).success).toBe(true);
+
+		const result = lbSchema.safeParse({ ...base, [field]: beyond });
+
+		expect(issueFields(result)).toEqual([field]);
+		expect(issueMessages(result)).toEqual([message]);
+	});
+
+	it('accepts the form value of the weight limit set from base units', () => {
+		const units = { ...BASE_UNITS, weight: 'lb' } as const;
+		const formData = formDataFromBaseUnits(
+			{ weight: 1000, reps: 10 },
+			{ weight: 'weight' },
+			units
+		);
+
+		expect(createOneRepMaxFormDataSchema(units).safeParse(formData).success).toBe(true);
 	});
 });
 

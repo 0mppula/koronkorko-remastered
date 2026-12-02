@@ -18,6 +18,7 @@ import {
 	investmentTimeFormDataSchema,
 	liquidationPriceFormDataSchema,
 	markupFormDataSchema,
+	oneRepMaxFormDataSchema,
 	presentValueFormDataSchema,
 	priceToEarningsRatioFormDataSchema,
 	timeSpeedDistanceFormDataSchema,
@@ -44,6 +45,7 @@ import {
 	InvestmentTimeCalculation,
 	LiquidationPriceCalculation,
 	MarkupCalculation,
+	OneRepMaxCalculation,
 	PresentValueCalculation,
 	PriceToEarningsRatioCalculation,
 	TimeSpeedDistanceCalculation,
@@ -331,6 +333,22 @@ export interface WeightAndBalanceReportProps extends IWeightAndBalanceFormData {
 	exceedsMaxTakeoffWeight: boolean | null;
 }
 
+// One-Rep Max Calculation
+export type IOneRepMaxFormData = z.infer<typeof oneRepMaxFormDataSchema>;
+
+export interface OneRepMaxPercentageRow {
+	percentage: number;
+	// kg
+	load: number;
+}
+
+export interface OneRepMaxReportProps extends IOneRepMaxFormData {
+	epley: number;
+	brzycki: number;
+	// Loads at percentages of the Epley 1RM.
+	percentageRows: OneRepMaxPercentageRow[];
+}
+
 export type CalculationType =
 	| BreakEvenPointCalculation
 	| MarkupCalculation
@@ -355,4 +373,5 @@ export type CalculationType =
 	| GlideDistanceCalculation
 	| TurnPerformanceCalculation
 	| DescentPlanningCalculation
-	| WeightAndBalanceCalculation;
+	| WeightAndBalanceCalculation
+	| OneRepMaxCalculation;
