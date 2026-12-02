@@ -4,6 +4,7 @@ import {
 	currencies,
 	depositFrequencies,
 	durationMultipliers,
+	fitnessActivities,
 	fuelTypes,
 } from '@/constants/data';
 import type { UnitContext } from '@/lib/units';
@@ -79,6 +80,20 @@ export const getFuelUnitContext = ({ fuelType }: { fuelType: string }): UnitCont
 
 export const getFuelTypeLabel = (value: string) => {
 	return fuelTypes.find((type) => type.value === value)?.label || 'AVGAS';
+};
+
+export type FitnessActivity = (typeof fitnessActivities)[number]['value'];
+
+export const getFitnessActivity = (value: FitnessActivity) => {
+	return fitnessActivities.find((activity) => activity.value === value)!;
+};
+
+export const formatCalories = (kcal: number) => {
+	const formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(
+		isNaN(kcal) ? 0 : kcal
+	);
+
+	return `${formatted} kcal`;
 };
 
 // Rounded to whole minutes, so 59.6 min is "1 h 0 min", not "0 h 60 min".
