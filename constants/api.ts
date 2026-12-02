@@ -124,3 +124,5 @@ export const QUERY_KEYS = [
 	ONE_REP_MAX_CALCULATIONS_QUERY_KEY,
 	HEART_RATE_ZONES_CALCULATIONS_QUERY_KEY,
 ] as const;
+
+export const SAVE_CALCULATION_MUTATION_KEY = 'saveCalculation' as const;

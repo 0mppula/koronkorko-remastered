@@ -1,4 +1,4 @@
-import { QUERY_KEYS } from '@/constants/api';
+import { QUERY_KEYS, SAVE_CALCULATION_MUTATION_KEY } from '@/constants/api';
 import {
 	IDeleteCalculationParam,
 	IRenameCalculationParam,
@@ -57,6 +57,7 @@ const useCalculationMutations = <
 	const { setIsGlobalLoading } = useLoadingStore();
 
 	const saveMutation = useMutation<TCalculation, unknown, ISaveCalculationParam<TFormData>>({
+		mutationKey: [SAVE_CALCULATION_MUTATION_KEY],
 		mutationFn: saveMutationFn,
 		onMutate: () => {
 			setIsGlobalLoading(true);
