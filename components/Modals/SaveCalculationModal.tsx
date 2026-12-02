@@ -141,7 +141,7 @@ const SaveCalculationModal = <
 								Cancel
 							</Button>
 
-							<Button type="submit" className="basis-1/2">
+							<Button type="submit" className="basis-1/2" disabled={saveLoading}>
 								Save
 							</Button>
 						</div>
