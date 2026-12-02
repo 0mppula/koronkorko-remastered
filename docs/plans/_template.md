@@ -77,7 +77,7 @@ that was not opened as **not opened** and don't rely on it.
 6. `constants/calculators.ts`: `{ name: '<Name> Calculator', url: '<x>-calculator', category:
 '<category>', description: '<...> Additionally, logged in users can save their calculations.' }`.
 7. `app/api/<x>-calculations/route.ts` and `[id]/route.ts`.
-8. `app/(calculators)/<x>-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`, `Info.tsx`.
+8. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`, `Info.tsx`.
 9. `README.md` entry; epic/status file (mark NN done).
 
 ## Test cases

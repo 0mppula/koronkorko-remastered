@@ -118,7 +118,7 @@ heading, given the true heading, magnetic variation and compass deviation correc
 Additionally, logged in users can save their calculations.' }`.
 9. `app/api/heading-calculations/route.ts` and `[id]/route.ts` (`POST` saves `null` as
    `?? undefined`).
-10. `app/(calculators)/heading-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+10. `app/(calculators)/(aviation)/heading-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
     `Info.tsx`.
 11. `README.md` aviation entry; `00-epic.md` follow-up (mark 08 done).
 

@@ -463,7 +463,7 @@ Callers (all must send `units`, since the route replaces the whole object):
   `unitQuantities` entry: `FormLabel` with the quantity label and a `Select` /
   `SelectTrigger` / `SelectContent` / `SelectItem` listing `getUnitOptions(quantity)` labels,
   exactly like the "Distribution Frequency" select in
-  `app/(calculators)/dividend-yield-calculator/Calculator.tsx`. Because the fields are generated
+  `app/(calculators)/(finance)/dividend-yield-calculator/Calculator.tsx`. Because the fields are generated
   from `unitQuantities`, 04/05 only extend `lib/units.ts` and `unitPreferencesSchema`.
 - Reset the form to the store's `units` every time the dialog opens.
 - Save button: `<Button type="submit" className="w-full">Save</Button>`. On submit: close the

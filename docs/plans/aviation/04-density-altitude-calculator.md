@@ -41,7 +41,7 @@ the density altitude. Adds the **pressure** unit preference.
   checked in base units, messages rounded inwards in the user's unit).
 - `hooks/useCalculator.ts` `unitFields`; `NumberInputWithIcon iconType="unit"` (`min0={false}` for
   negative values); `category` in `constants/calculators.ts`.
-- `app/(calculators)/crosswind-calculator/` as the closest example.
+- `app/(calculators)/(aviation)/crosswind-calculator/` as the closest example.
 
 If any name differs in the merged code, follow the code.
 
@@ -188,7 +188,7 @@ IDensityAltitudeFormData { pressureAltitude; isaTemperature; isaDeviation; densi
 7. `constants/calculators.ts`:
    `{ name: 'Density Altitude Calculator', url: 'density-altitude-calculator', category: 'aviation', description: 'Calculate the pressure altitude, ISA temperature deviation and density altitude, given the field elevation, QNH and outside air temperature. Additionally, logged in users can save their calculations.' }`.
 8. `app/api/density-altitude-calculations/route.ts` and `[id]/route.ts`.
-9. `app/(calculators)/density-altitude-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+9. `app/(calculators)/(aviation)/density-altitude-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
    `Info.tsx`.
 10. `README.md` aviation entry and units sentence (pressure), check off 04 in `00-epic.md` (not
     `AGENTS.md`: it points to `constants/calculators.ts` for the aviation calculators).

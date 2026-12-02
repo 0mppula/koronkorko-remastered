@@ -32,7 +32,7 @@ in persisted Zustand stores (localStorage) and synced to `User.preferences` for 
 
 ## Structure
 
-- `app/(calculators)/<name>-calculator/` – one route per calculator
+- `app/(calculators)/(<category>)/<name>-calculator/` – one route per calculator
 - `app/api/<name>-calculations/` – calculation CRUD; `app/api/auth/` – user + preferences
 - `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`), `subscription.ts` (server action)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
@@ -75,7 +75,7 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
    search, metadata).
 9. `app/api/<x>-calculations/route.ts` (`POST` with session + free-plan limit check, `GET`) and
    `[id]/route.ts` (`PUT`, `DELETE`, scoped by `userId`). Parse bodies with the zod schemas.
-10. `app/(calculators)/<x>-calculator/`: `page.tsx` (metadata via `getCalculatorWithPathname`),
+10. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (metadata via `getCalculatorWithPathname`),
     `Calculator.tsx` (form + `useCalculator` + `useQuery(getCalculations)` + `FormControlsTop`),
     `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
     `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (static explanation, then
