@@ -1297,7 +1297,7 @@ export const createOneRepMaxFormDataSchema = (units: UnitPreferences) =>
 		reps: numberFieldSchema('Reps')
 			.int({ message: 'Reps must be a whole number' })
 			.min(1, { message: 'Reps must be at least 1' })
-			.max(10, { message: 'Reps cannot be greater than 10' }),
+			.max(20, { message: 'Reps cannot be greater than 20' }),
 	});
 
 export const oneRepMaxFormDataSchema = createOneRepMaxFormDataSchema(BASE_UNITS);

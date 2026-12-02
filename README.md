@@ -194,7 +194,7 @@ Calculators for training and exercise. Weights can be entered and shown in the p
 
 ### [One-Rep Max Calculator][25]
 
-Estimate the one-rep max with the Epley and Brzycki formulas, given the weight lifted and the number of reps (1 to 10), and see the training loads from 95% down to 50% of the Epley estimate.
+Estimate the one-rep max with the Epley and Brzycki formulas, given the weight lifted and the number of reps (1 to 20), and see the training loads from 95% down to 50% of the Epley estimate.
 
 ---
 

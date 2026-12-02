@@ -45,8 +45,8 @@ const Info = () => {
 
 				<p className="mt-4">
 					An estimate is often reasonable, but it may differ from the actual 1RM by 10% or
-					more. The formulas diverge more and more above about 10 reps, so the calculator
-					accepts 1 to 10 reps.
+					more. The calculator accepts 1 to 20 reps, but above about 10 reps the formulas
+					diverge greatly, so the estimates become less reliable.
 				</p>
 			</div>
 

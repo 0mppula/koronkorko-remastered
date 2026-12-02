@@ -2695,6 +2695,7 @@ describe('calculateOneRepMax', () => {
 		[100, 5, 116.666667, 112.5],
 		[60, 8, 76, 74.482759],
 		[100, 10, 133.333333, 133.333333],
+		[100, 20, 166.666667, 211.764706],
 	])('%d kg for %d reps gives Epley %d and Brzycki %d', (weight, reps, epley, brzycki) => {
 		const result = calculateOneRepMax({ weight, reps });
 
@@ -2716,7 +2717,7 @@ describe('calculateOneRepMax', () => {
 	});
 
 	// Independent check: the inverse formulas give back the weight lifted.
-	it.each([2, 3, 4, 5, 6, 7, 8, 9, 10])('inverts both formulas at %d reps', (reps) => {
+	it.each([2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20])('inverts both formulas at %d reps', (reps) => {
 		const weight = 87.5;
 		const { epley, brzycki } = calculateOneRepMax({ weight, reps });
 

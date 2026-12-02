@@ -3084,7 +3084,7 @@ describe('oneRepMaxFormDataSchema', () => {
 		['weight', 0.01, 0, 'Weight must be greater than 0.00 kg'],
 		['weight', 1000, 1000.01, 'Weight cannot be greater than 1,000.00 kg'],
 		['reps', 1, 0, 'Reps must be at least 1'],
-		['reps', 10, 11, 'Reps cannot be greater than 10'],
+		['reps', 20, 21, 'Reps cannot be greater than 20'],
 	])('accepts %s of %d and rejects %d', (field, limit, beyond, message) => {
 		expect(schema.safeParse({ ...base, [field]: limit }).success).toBe(true);
 

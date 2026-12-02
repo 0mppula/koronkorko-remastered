@@ -18,17 +18,19 @@ preference (kg, lb; base kg). No new unit preference.
 
 ## Decisions
 
-- **Inputs:** weight lifted (weight unit) and reps (whole number, 1 to 10).
+- **Inputs:** weight lifted (weight unit) and reps (whole number, 1 to 20).
 - **Outputs:** estimated 1RM by Epley and by Brzycki, each in its own `ReportGroup`. No average.
 - **Reps = 1:** both results equal the weight lifted (Epley alone would give 1.0333 × weight;
   Brzycki gives the weight exactly).
 - **Percentage table:** a shadcn `Table` with two columns, "% of 1RM (Epley)" and "Load" (no reps
   column), based on the **Epley** 1RM, 95% down to 50% in 5% steps (10 rows). The percentages are
   a design decision, not a cited value.
-- **Limits (base units), confirmed:** weight > 0 and ≤ 1,000 kg; reps integer 1 to 10. Defaults
+- **Limits (base units), confirmed:** weight > 0 and ≤ 1,000 kg; reps integer 1 to 20 (raised from 10;
+  Info says the estimates diverge and become less reliable above about 10 reps). Defaults
   `{ weight: 100, reps: 5 }`.
-  **Computed results** need no extra check: both formulas are at most 4/3 × weight for reps ≤ 10
-  (Epley `1 + 10/30`, Brzycki `36/27`), so they stay finite and positive.
+  **Computed results** need no extra check: for reps ≤ 20 Epley is at most `1 + 20/30 = 5/3` ×
+  weight and Brzycki at most `36/17` × weight (denominator `37 − r ≥ 17`), so they stay finite and
+  positive.
 - **Number formatting:** weights with `formatBaseValue`; reps (`toFixed(0)`) and percentages are
   fixed, not `formatNumber`.
 - **Rules of thumb:** none.
@@ -41,14 +43,14 @@ preference (kg, lb; base kg). No new unit preference.
 ## Out of scope
 
 - Other 1RM formulas (Lombardi, Mayhew, O'Conner, Wathan, Lander), an average of formulas.
-- Reps above 10, RPE/RIR input, a reps column in the table, plate rounding or plate loading.
+- Reps above 20, RPE/RIR input, a reps column in the table, plate rounding or plate loading.
 
 ## Inputs and outputs (base units)
 
 | Field                   | Base unit | Preference | Notes                                              |
 | ----------------------- | --------- | ---------- | -------------------------------------------------- |
 | `weight` (input)        | kg        | weight     | > 0, ≤ 1,000                                       |
-| `reps` (input)          | —         | none       | integer 1–10; Prisma `Int` (like `eventTries`)     |
+| `reps` (input)          | —         | none       | integer 1–20; Prisma `Int` (like `eventTries`)     |
 | report `epley`          | kg        | weight     | `weight` when `reps` is 1                          |
 | report `brzycki`        | kg        | weight     |                                                    |
 | report `percentageRows` | kg        | weight     | `{ percentage, load }[]`, load = % × the Epley 1RM |
@@ -91,7 +93,8 @@ true, max: 1000 })` → `"Weight must be greater than 0.00 lb"`, `"Weight cannot
   1RM (Brzycki)" (`formatBaseValue`), then a `Table` ("% of 1RM (Epley)" | "Load", right-aligned
   load, `whitespace-nowrap`, as in weight and balance), `<CalculatorDisclaimer category="fitness" />`.
 - `Info.tsx`: what a 1RM is, both formulas, why reps = 1 returns the weight, the Wikipedia worked
-  example, the table percentages, accuracy ("10% or more", divergence above about 10 reps), then
+  example, the table percentages, accuracy ("10% or more"; 1 to 20 reps accepted, but above about
+  10 reps the formulas diverge greatly and the estimates become less reliable), then
   `<p>{calculatorDisclaimers.fitness}</p>`, `ReportSource` (Wikipedia, "One-repetition maximum").
 
 ## Files to create or change
@@ -119,18 +122,19 @@ Additionally, logged in users can save their calculations.' }`.
 `calculateOneRepMax` (`toBeCloseTo(x, 6)`), exact derivations from the formulas above, computed in
 a standalone Python `decimal` script (`/tmp/one_rep_max.py`, not committed):
 
-| Weight | Reps | Epley                 | Brzycki                  | Source                      |
-| ------ | ---- | --------------------- | ------------------------ | --------------------------- |
-| 100 kg | 1    | 100 kg                | 100 kg                   | decision, `36/36`           |
-| 100 kg | 5    | 116.666… kg (`350/3`) | 112.5 kg (`36/32`)       | exact derivation            |
-| 60 kg  | 8    | 76 kg                 | 74.482759 kg (`2160/29`) | exact derivation            |
-| 100 kg | 10   | 133.333… kg (`400/3`) | 133.333… kg (`36/27`)    | exact derivation            |
-| 100 lb | 6    | 120                   | 116.129032               | Wikipedia ≈120/≈116 (± 0.5) |
+| Weight | Reps | Epley                   | Brzycki                   | Source                      |
+| ------ | ---- | ----------------------- | ------------------------- | --------------------------- |
+| 100 kg | 1    | 100 kg                  | 100 kg                    | decision, `36/36`           |
+| 100 kg | 5    | 116.666… kg (`350/3`)   | 112.5 kg (`36/32`)        | exact derivation            |
+| 60 kg  | 8    | 76 kg                   | 74.482759 kg (`2160/29`)  | exact derivation            |
+| 100 kg | 10   | 133.333… kg (`400/3`)   | 133.333… kg (`36/27`)     | exact derivation            |
+| 100 kg | 20   | 166.666667 kg (`500/3`) | 211.764706 kg (`3600/17`) | exact derivation            |
+| 100 lb | 6    | 120                     | 116.129032                | Wikipedia ≈120/≈116 (± 0.5) |
 
 - Wikipedia rounds to whole pounds, so the 6- and 10-rep examples assert the exact value and a
   0.5 tolerance to the source's figure (133 for both at 10 reps).
 - Independent verification: the inverse formulas (`w = epley / (1 + r/30)`,
-  `w = brzycki × (37 − r)/36`) give back the weight for reps 2–10; at 10 reps both formulas give
+  `w = brzycki × (37 − r)/36`) give back the weight for reps 2–10, 15 and 20; at 10 reps both formulas give
   `4/3 × w`.
 - Units (through `formDataToBaseUnits`): 225 lb × 5 → 102.05828325 kg, Epley 262.5 lb
   (`225 × 7/6`, shown "262.50 lb"), Brzycki 253.125 lb (`225 × 36/32`).
@@ -142,8 +146,9 @@ a standalone Python `decimal` script (`/tmp/one_rep_max.py`, not committed):
 Schema: valid input; missing and negative fields; weight 0.01 accepted, 0 rejected ("Weight must be
 greater than 0.00 kg"), 1,000 accepted, 1,000.01 rejected ("… 1,000.00 kg"); in lb 2,204.62
 accepted, 2,204.63 rejected ("Weight cannot be greater than 2,204.62 lb"), 0 rejected ("… 0.00
-lb"); the lb form value of 1,000 kg (from `formDataFromBaseUnits`) accepted; reps 0, 11 and 2.5
-rejected with their messages, 1 and 10 accepted; numeric strings coerced.
+lb"); the lb form value of 1,000 kg (from `formDataFromBaseUnits`) accepted; reps 0, 21 and 2.5
+rejected with their messages ("Reps cannot be greater than 20" for 21), 1 and 20 accepted; numeric
+strings coerced.
 
 ## Acceptance criteria
 
