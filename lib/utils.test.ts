@@ -1,14 +1,20 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+	formatCalories,
 	formatCurrency,
+	formatHeartRate,
+	formatHeartRateRange,
 	formatHoursMinutes,
+	formatHoursMinutesSeconds,
 	formatMinutes,
 	formatMinutesSeconds,
+	getFitnessActivity,
 	getFuelDensity,
 	getFuelTypeLabel,
 	getFuelUnitContext,
 } from '@/lib/utils';
+import { fitnessActivities } from '@/constants/data';
 
 // Intl uses non-breaking spaces (e.g. fi-FI), so compare with plain spaces.
 const normalize = (value: string) => value.replace(/\s/g, ' ');
@@ -132,11 +138,134 @@ describe('formatMinutesSeconds', () => {
 	});
 });
 
+// Expected values: /tmp/running_pace.py (Python decimal, whole seconds, halves up).
+describe('formatHoursMinutesSeconds', () => {
+	it('splits minutes into hours, minutes and seconds', () => {
+		expect(formatHoursMinutesSeconds(27.5)).toBe('0 h 27 min 30 s');
+		expect(formatHoursMinutesSeconds(90)).toBe('1 h 30 min 0 s');
+		expect(formatHoursMinutesSeconds(1440)).toBe('24 h 0 min 0 s');
+		expect(formatHoursMinutesSeconds(0)).toBe('0 h 0 min 0 s');
+	});
+
+	it('rounds to whole seconds before splitting', () => {
+		expect(formatHoursMinutesSeconds(59 + 59.6 / 60)).toBe('1 h 0 min 0 s');
+		expect(formatHoursMinutesSeconds(59 + 59.4 / 60)).toBe('0 h 59 min 59 s');
+		expect(formatHoursMinutesSeconds(0.004)).toBe('0 h 0 min 0 s');
+	});
+
+	it('falls back to zero for NaN', () => {
+		expect(formatHoursMinutesSeconds(NaN)).toBe('0 h 0 min 0 s');
+	});
+});
+
 describe('formatMinutes', () => {
 	it('formats minutes with up to 2 decimals', () => {
 		expect(formatMinutes(45)).toBe('45 min');
 		expect(formatMinutes(30.5)).toBe('30.5 min');
 		expect(formatMinutes(0)).toBe('0 min');
 		expect(formatMinutes(NaN)).toBe('0 min');
+	});
+});
+
+describe('formatHeartRate', () => {
+	it('formats whole bpm', () => {
+		expect(formatHeartRate(180)).toBe('180 bpm');
+		expect(formatHeartRate(0)).toBe('0 bpm');
+	});
+
+	it('rounds to whole bpm, halves up', () => {
+		expect(formatHeartRate(190.5)).toBe('191 bpm');
+		expect(formatHeartRate(195.4)).toBe('195 bpm');
+		expect(formatHeartRate(116.6)).toBe('117 bpm');
+	});
+
+	it('falls back to zero for NaN', () => {
+		expect(formatHeartRate(NaN)).toBe('0 bpm');
+	});
+});
+
+describe('formatHeartRateRange', () => {
+	it('formats a range in whole bpm', () => {
+		expect(formatHeartRateRange(114, 133)).toBe('114–133 bpm');
+		expect(formatHeartRateRange(108, 126)).toBe('108–126 bpm');
+	});
+
+	it('rounds each bound to whole bpm, halves up', () => {
+		expect(formatHeartRateRange(90.5, 108.6)).toBe('91–109 bpm');
+		expect(formatHeartRateRange(95.25, 114.3)).toBe('95–114 bpm');
+	});
+
+	it('falls back to zero for NaN', () => {
+		expect(formatHeartRateRange(NaN, NaN)).toBe('0–0 bpm');
+	});
+});
+
+// Codes and METs copied from the 2024 Adult Compendium pages on pacompendium.com (opened 2026-12-02),
+// all measured values (not marked red). km/h = mph × 1.609344 rounded half up to 1 decimal, computed
+// with Python decimal (/tmp/calories_burned.py).
+describe('fitnessActivities', () => {
+	it.each([
+		// /walking/
+		['walkingModerate', '17190', 3.8, 'Walking, 2.8 to 3.4 mph / 4.5–5.5 km/h, moderate pace'],
+		[
+			'walkingBrisk',
+			'17200',
+			4.8,
+			'Walking, 3.5 to 3.9 mph / 5.6–6.3 km/h, brisk, for exercise',
+		],
+		['hiking', '17082', 5.3, 'Hiking, normal pace, fields and hillsides, no load'],
+		// /running/
+		['runningSlow', '12030', 8.5, 'Running, 5.0 to 5.2 mph / 8.0–8.4 km/h (12 min/mile)'],
+		['runningModerate', '12050', 9.3, 'Running, 6-6.3 mph / 9.7–10.1 km/h (10 min/mile)'],
+		['runningFast', '12080', 11.8, 'Running, 7.5 mph / 12.1 km/h (8 min/mile)'],
+		// /bicycling/
+		['cyclingLeisure', '01010', 4.0, 'Bicycling, <10 mph / <16.1 km/h, leisure'],
+		[
+			'cyclingModerate',
+			'01030',
+			8.0,
+			'Bicycling, 12-13.9 mph / 19.3–22.4 km/h, leisure, moderate effort',
+		],
+		// /water-activities/
+		['swimmingSlow', '18240', 5.8, 'Swimming laps, freestyle, slow, recreational'],
+		['swimmingFast', '18230', 9.8, 'Swimming laps, freestyle, fast, vigorous effort'],
+		// /conditioning-exercise/
+		['weightTraining', '02054', 3.5, 'Weight training, multiple exercises, 8–15 reps'],
+		[
+			'weightTrainingVigorous',
+			'02050',
+			6.0,
+			'Weight lifting, power lifting or body building, vigorous',
+		],
+		['ellipticalModerate', '02048', 5.0, 'Elliptical trainer, moderate effort'],
+		['rowingMachineModerate', '02071', 5.0, 'Rowing, stationary ergometer, <100 W, moderate'],
+		['yoga', '02175', 2.3, 'Yoga, general'],
+	] as const)('%s is Compendium code %s, %d MET', (value, compendiumCode, met, label) => {
+		expect(getFitnessActivity(value)).toEqual({ value, label, met, compendiumCode });
+	});
+
+	it('has 15 activities with unique values and codes', () => {
+		expect(fitnessActivities).toHaveLength(15);
+		expect(new Set(fitnessActivities.map((a) => a.value)).size).toBe(15);
+		expect(new Set(fitnessActivities.map((a) => a.compendiumCode)).size).toBe(15);
+	});
+});
+
+describe('formatCalories', () => {
+	it('shows whole kcal with grouping', () => {
+		expect(formatCalories(651)).toBe('651 kcal');
+		expect(formatCalories(1029)).toBe('1,029 kcal');
+		expect(formatCalories(163.2932532)).toBe('163 kcal');
+		expect(formatCalories(141600)).toBe('141,600 kcal');
+	});
+
+	it('rounds halves up', () => {
+		expect(formatCalories(0.5)).toBe('1 kcal');
+		expect(formatCalories(210.5)).toBe('211 kcal');
+		expect(formatCalories(0.0003833)).toBe('0 kcal');
+	});
+
+	it('falls back to zero for NaN', () => {
+		expect(formatCalories(NaN)).toBe('0 kcal');
 	});
 });

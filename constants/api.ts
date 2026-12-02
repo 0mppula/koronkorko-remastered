@@ -31,6 +31,10 @@ export const TURN_PERFORMANCE_CALCULATIONS_API_URL = '/api/turn-performance-calc
 export const DESCENT_PLANNING_CALCULATIONS_API_URL = '/api/descent-planning-calculations' as const;
 export const WEIGHT_AND_BALANCE_CALCULATIONS_API_URL =
 	'/api/weight-and-balance-calculations' as const;
+export const ONE_REP_MAX_CALCULATIONS_API_URL = '/api/one-rep-max-calculations' as const;
+export const HEART_RATE_ZONES_CALCULATIONS_API_URL = '/api/heart-rate-zones-calculations' as const;
+export const CALORIES_BURNED_CALCULATIONS_API_URL = '/api/calories-burned-calculations' as const;
+export const RUNNING_PACE_CALCULATIONS_API_URL = '/api/running-pace-calculations' as const;
 
 export const API_URLS = [
 	ANNUALIZED_RETURN_CALCULATIONS_API_URL,
@@ -57,6 +61,10 @@ export const API_URLS = [
 	TURN_PERFORMANCE_CALCULATIONS_API_URL,
 	DESCENT_PLANNING_CALCULATIONS_API_URL,
 	WEIGHT_AND_BALANCE_CALCULATIONS_API_URL,
+	ONE_REP_MAX_CALCULATIONS_API_URL,
+	HEART_RATE_ZONES_CALCULATIONS_API_URL,
+	CALORIES_BURNED_CALCULATIONS_API_URL,
+	RUNNING_PACE_CALCULATIONS_API_URL,
 ] as const;
 
 // Tanstack query keys
@@ -89,6 +97,10 @@ export const GLIDE_DISTANCE_CALCULATIONS_QUERY_KEY = 'glide-distance-calculation
 export const TURN_PERFORMANCE_CALCULATIONS_QUERY_KEY = 'turn-performance-calculations' as const;
 export const DESCENT_PLANNING_CALCULATIONS_QUERY_KEY = 'descent-planning-calculations' as const;
 export const WEIGHT_AND_BALANCE_CALCULATIONS_QUERY_KEY = 'weight-and-balance-calculations' as const;
+export const ONE_REP_MAX_CALCULATIONS_QUERY_KEY = 'one-rep-max-calculations' as const;
+export const HEART_RATE_ZONES_CALCULATIONS_QUERY_KEY = 'heart-rate-zones-calculations' as const;
+export const CALORIES_BURNED_CALCULATIONS_QUERY_KEY = 'calories-burned-calculations' as const;
+export const RUNNING_PACE_CALCULATIONS_QUERY_KEY = 'running-pace-calculations' as const;
 
 export const QUERY_KEYS = [
 	ANNUALIZED_RETURN_CALCULATIONS_QUERY_KEY,
@@ -115,6 +127,10 @@ export const QUERY_KEYS = [
 	TURN_PERFORMANCE_CALCULATIONS_QUERY_KEY,
 	DESCENT_PLANNING_CALCULATIONS_QUERY_KEY,
 	WEIGHT_AND_BALANCE_CALCULATIONS_QUERY_KEY,
+	ONE_REP_MAX_CALCULATIONS_QUERY_KEY,
+	HEART_RATE_ZONES_CALCULATIONS_QUERY_KEY,
+	CALORIES_BURNED_CALCULATIONS_QUERY_KEY,
+	RUNNING_PACE_CALCULATIONS_QUERY_KEY,
 ] as const;
 
 export const SAVE_CALCULATION_MUTATION_KEY = 'saveCalculation' as const;

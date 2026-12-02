@@ -4,6 +4,7 @@ import {
 	currencies,
 	depositFrequencies,
 	durationMultipliers,
+	fitnessActivities,
 	fuelTypes,
 } from '@/constants/data';
 import type { UnitContext } from '@/lib/units';
@@ -81,6 +82,20 @@ export const getFuelTypeLabel = (value: string) => {
 	return fuelTypes.find((type) => type.value === value)?.label || 'AVGAS';
 };
 
+export type FitnessActivity = (typeof fitnessActivities)[number]['value'];
+
+export const getFitnessActivity = (value: FitnessActivity) => {
+	return fitnessActivities.find((activity) => activity.value === value)!;
+};
+
+export const formatCalories = (kcal: number) => {
+	const formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(
+		isNaN(kcal) ? 0 : kcal
+	);
+
+	return `${formatted} kcal`;
+};
+
 // Rounded to whole minutes, so 59.6 min is "1 h 0 min", not "0 h 60 min".
 export const formatHoursMinutes = (minutes: number) => {
 	const totalMinutes = Math.round(isNaN(minutes) ? 0 : minutes);
@@ -96,6 +111,23 @@ export const formatMinutesSeconds = (seconds: number) => {
 
 	return `${minutes} min ${totalSeconds - minutes * 60} s`;
 };
+
+// Rounded to whole seconds, so 59 min 59.6 s is "1 h 0 min 0 s".
+export const formatHoursMinutesSeconds = (minutes: number) => {
+	const totalSeconds = Math.round(isNaN(minutes) ? 0 : minutes * 60);
+	const hours = Math.floor(totalSeconds / 3600);
+	const remainingMinutes = Math.floor((totalSeconds - hours * 3600) / 60);
+
+	return `${hours} h ${remainingMinutes} min ${totalSeconds - hours * 3600 - remainingMinutes * 60} s`;
+};
+
+// Whole bpm, halves up, so adjacent zones show the same shared bound.
+const roundHeartRate = (bpm: number) => Math.round(isNaN(bpm) ? 0 : bpm);
+
+export const formatHeartRate = (bpm: number) => `${roundHeartRate(bpm)} bpm`;
+
+export const formatHeartRateRange = (low: number, high: number) =>
+	`${roundHeartRate(low)}–${roundHeartRate(high)} bpm`;
 
 export const formatMinutes = (minutes: number) => {
 	const formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(

@@ -3,6 +3,7 @@ import {
 	breakEvenPointFormDataSchema,
 	calculationNameFormDataSchema,
 	calculationNameStringSchema,
+	caloriesBurnedFormDataSchema,
 	cloudBaseFormDataSchema,
 	compoundInterestFormDataSchema,
 	crosswindFormDataSchema,
@@ -15,11 +16,14 @@ import {
 	fuelPlanningFormDataSchema,
 	glideDistanceFormDataSchema,
 	headingFormDataSchema,
+	heartRateZonesFormDataSchema,
 	investmentTimeFormDataSchema,
 	liquidationPriceFormDataSchema,
 	markupFormDataSchema,
+	oneRepMaxFormDataSchema,
 	presentValueFormDataSchema,
 	priceToEarningsRatioFormDataSchema,
+	runningPaceFormDataSchema,
 	timeSpeedDistanceFormDataSchema,
 	trueAirspeedFormDataSchema,
 	turnPerformanceFormDataSchema,
@@ -29,6 +33,7 @@ import {
 import {
 	AnnualizedReturnCalculation,
 	BreakEvenPointCalculation,
+	CaloriesBurnedCalculation,
 	CloudBaseCalculation,
 	CompoundInterestCalculation,
 	CrosswindCalculation,
@@ -41,11 +46,14 @@ import {
 	FuelPlanningCalculation,
 	GlideDistanceCalculation,
 	HeadingCalculation,
+	HeartRateZonesCalculation,
 	InvestmentTimeCalculation,
 	LiquidationPriceCalculation,
 	MarkupCalculation,
+	OneRepMaxCalculation,
 	PresentValueCalculation,
 	PriceToEarningsRatioCalculation,
+	RunningPaceCalculation,
 	TimeSpeedDistanceCalculation,
 	TrueAirspeedCalculation,
 	TurnPerformanceCalculation,
@@ -331,6 +339,62 @@ export interface WeightAndBalanceReportProps extends IWeightAndBalanceFormData {
 	exceedsMaxTakeoffWeight: boolean | null;
 }
 
+// One-Rep Max Calculation
+export type IOneRepMaxFormData = z.infer<typeof oneRepMaxFormDataSchema>;
+
+export interface OneRepMaxPercentageRow {
+	percentage: number;
+	// kg
+	load: number;
+}
+
+export interface OneRepMaxReportProps extends IOneRepMaxFormData {
+	epley: number;
+	brzycki: number;
+	// Loads at percentages of the Epley 1RM.
+	percentageRows: OneRepMaxPercentageRow[];
+}
+
+// Heart Rate Zones Calculation
+export type IHeartRateZonesFormData = z.infer<typeof heartRateZonesFormDataSchema>;
+
+export interface HeartRateZoneRow {
+	zone: number;
+	minPercent: number;
+	maxPercent: number;
+	// bpm, unrounded
+	low: number;
+	high: number;
+}
+
+export interface HeartRateZonesReportProps extends IHeartRateZonesFormData {
+	maxHeartRateUsed: number;
+	isMaxHeartRateMeasured: boolean;
+	// Percentages of the heart rate reserve (Karvonen) when a resting heart rate is given.
+	method: 'maxHeartRate' | 'heartRateReserve';
+	zones: HeartRateZoneRow[];
+}
+
+// Calories Burned Calculation
+export type ICaloriesBurnedFormData = z.infer<typeof caloriesBurnedFormDataSchema>;
+
+export interface CaloriesBurnedReportProps extends ICaloriesBurnedFormData {
+	met: number;
+	// kcal
+	calories: number;
+}
+
+// Running Pace Calculation
+export type IRunningPaceFormData = z.infer<typeof runningPaceFormDataSchema>;
+
+// Base units: km, minutes and min/km.
+export interface RunningPaceReportProps {
+	solveFor: IRunningPaceFormData['solveFor'];
+	distance: number;
+	time: number;
+	pace: number;
+}
+
 export type CalculationType =
 	| BreakEvenPointCalculation
 	| MarkupCalculation
@@ -355,4 +419,8 @@ export type CalculationType =
 	| GlideDistanceCalculation
 	| TurnPerformanceCalculation
 	| DescentPlanningCalculation
-	| WeightAndBalanceCalculation;
+	| WeightAndBalanceCalculation
+	| OneRepMaxCalculation
+	| HeartRateZonesCalculation
+	| CaloriesBurnedCalculation
+	| RunningPaceCalculation;

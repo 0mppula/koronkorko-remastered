@@ -27,15 +27,17 @@ model Account {
 }
 
 type unitPreferences {
-  speed         String?
-  altitude      String?
-  temperature   String?
-  pressure      String?
-  fuel          String?
-  distance      String?
-  verticalSpeed String?
-  weight        String?
-  arm           String?
+  speed           String?
+  altitude        String?
+  temperature     String?
+  pressure        String?
+  fuel            String?
+  distance        String?
+  verticalSpeed   String?
+  weight          String?
+  arm             String?
+  runningDistance String?
+  pace            String?
 }
 
 type preferences {
@@ -81,6 +83,10 @@ model User {
   TurnPerformanceCalculations      TurnPerformanceCalculation[]
   DescentPlanningCalculations      DescentPlanningCalculation[]
   WeightAndBalanceCalculations     WeightAndBalanceCalculation[]
+  OneRepMaxCalculations            OneRepMaxCalculation[]
+  HeartRateZonesCalculations       HeartRateZonesCalculation[]
+  CaloriesBurnedCalculations       CaloriesBurnedCalculation[]
+  RunningPaceCalculations          RunningPaceCalculation[]
 }
 
 enum Plan {
@@ -584,6 +590,99 @@ model WeightAndBalanceCalculation {
   formData  WeightAndBalanceCalculationFormData
   createdAt DateTime                            @default(now())
   updatedAt DateTime                            @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+type OneRepMaxCalculationFormData {
+  weight Float
+  reps   Int
+}
+
+model OneRepMaxCalculation {
+  id        String                       @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String                       @db.ObjectId
+  name      String
+  formData  OneRepMaxCalculationFormData
+  createdAt DateTime                     @default(now())
+  updatedAt DateTime                     @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+type HeartRateZonesCalculationFormData {
+  age              Int
+  restingHeartRate Int?
+  maxHeartRate     Int?
+}
+
+model HeartRateZonesCalculation {
+  id        String                            @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String                            @db.ObjectId
+  name      String
+  formData  HeartRateZonesCalculationFormData
+  createdAt DateTime                          @default(now())
+  updatedAt DateTime                          @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum FitnessActivity {
+  walkingModerate
+  walkingBrisk
+  hiking
+  runningSlow
+  runningModerate
+  runningFast
+  cyclingLeisure
+  cyclingModerate
+  swimmingSlow
+  swimmingFast
+  weightTraining
+  weightTrainingVigorous
+  ellipticalModerate
+  rowingMachineModerate
+  yoga
+}
+
+type CaloriesBurnedCalculationFormData {
+  activity   FitnessActivity
+  bodyWeight Float
+  duration   Float
+}
+
+model CaloriesBurnedCalculation {
+  id        String                            @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String                            @db.ObjectId
+  name      String
+  formData  CaloriesBurnedCalculationFormData
+  createdAt DateTime                          @default(now())
+  updatedAt DateTime                          @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum RunningPaceSolveFor {
+  pace
+  time
+  distance
+}
+
+// The solved field is null.
+type RunningPaceCalculationFormData {
+  solveFor RunningPaceSolveFor
+  distance Float?
+  time     Float?
+  pace     Float?
+}
+
+model RunningPaceCalculation {
+  id        String                         @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String                         @db.ObjectId
+  name      String
+  formData  RunningPaceCalculationFormData
+  createdAt DateTime                       @default(now())
+  updatedAt DateTime                       @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

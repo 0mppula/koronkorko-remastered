@@ -26,8 +26,10 @@ when they have unit tests.
 3. **Units.** Body weight and lifted weight reuse the existing **weight** quantity (kg, lb; base
    kg). Calculators with unit fields follow the unit steps of "Adding an aviation calculator" in
    `AGENTS.md` (base units in storage, API and math; module-level `unitFields`; `formatBaseValue`
-   in reports). Running distance is an open question (05).
-4. **Disclaimer.** `calculatorDisclaimers.fitness` (text open, see below) ends every fitness report
+   in reports). Running distance and pace have their own preferences, `runningDistance` (km, mi)
+   and `pace` (min/km, min/mi) (05).
+4. **Disclaimer.** `calculatorDisclaimers.fitness` ("For informational and educational purposes
+   only. Not medical advice.") ends every fitness report
    (`<CalculatorDisclaimer category="fitness" />`) and every `Info.tsx`.
 5. **Sources.** Formula statements that are part of the decisions are written down; their original
    sources, constants, MET values and worked examples stay **to verify** until opened and checked
@@ -95,14 +97,14 @@ in `app/page.tsx` (`Record<CalculatorCategory, LucideIcon>`), `lib/filterCalcula
 
 Each feature has its own plan file. Update this checklist in the feature's PR.
 
-- [ ] **01 Category** – `01-category.md` – built with 02 on `feature/one-rep-max-calculator`
-- [ ] **02 One-Rep Max Calculator** – `02-one-rep-max.md` – `feature/one-rep-max-calculator`
-- [ ] **03 Heart Rate Zones Calculator** – `03-heart-rate-zones.md` –
+- [x] **01 Category** – `01-category.md` – built with 02 on `feature/one-rep-max-calculator`
+- [x] **02 One-Rep Max Calculator** – `02-one-rep-max.md` – `feature/one-rep-max-calculator`
+- [x] **03 Heart Rate Zones Calculator** – `03-heart-rate-zones.md` –
       `feature/heart-rate-zones-calculator`
-- [ ] **04 Calories Burned Calculator** – `04-calories-burned.md` –
+- [x] **04 Calories Burned Calculator** – `04-calories-burned.md` –
       `feature/calories-burned-calculator`
-- [ ] **05 Running Pace Calculator** – `05-running-pace.md` – `feature/running-pace-calculator`
-      (last; may add a running distance unit)
+- [x] **05 Running Pace Calculator** – `05-running-pace.md` – `feature/running-pace-calculator`
+      (last; adds the `runningDistance` and `pace` unit preferences)
 
 01 and 02 are one branch (01 as the first commit), because the filter test fails for an empty
 category. 03 and 04 depend only on 01. 05 is last because it may extend `lib/units.ts`, Prisma
@@ -124,27 +126,19 @@ category. 03 and 04 depend only on 01. 05 is last because it may extend `lib/uni
 - [ ] The epic's Vercel preview has been tested manually:
     - [ ] Landing page shows Finance, Aviation and Fitness sections; search and the category filter
           work across all three.
-    - [ ] Each fitness calculator calculates correctly in kg and lb (and the running distance
-          units, if added).
+    - [ ] Each fitness calculator calculates correctly in kg and lb, km and mi, and min/km and
+          min/mi.
     - [ ] Signed in: save, rename, update, import, delete and the free-plan limit work.
     - [ ] The fitness disclaimer appears under every fitness report and in every fitness
           `Info.tsx`.
     - [ ] Finance and aviation calculators behave exactly as before.
 - [ ] The epic is merged into `master`.
 
-## Open questions
+## Decided questions
 
-Each is open; the recommendation is marked.
-
-1. **Fitness disclaimer text** (`calculatorDisclaimers.fitness`):
-    - (a) "For informational and educational purposes only. Not medical advice." **(recommended)**:
-      same form as the finance text.
-    - (b) (a) plus "Consult a healthcare professional before starting a new exercise program."
-2. **Category icon** (lucide, all exist in the installed `lucide-react`): `Dumbbell`
-   **(recommended)**, `HeartPulse`, `Activity`, `Footprints`.
+1. **Fitness disclaimer text:** "For informational and educational purposes only. Not medical
+   advice." (same form as the finance text).
+2. **Category icon:** `Dumbbell` (lucide).
 3. **Number formatting** of non-unit values (bpm, kcal, reps, percentages): fixed `en-US` like the
-   aviation values **(recommended)**, so they match `formatBaseValue`; or `formatNumber` with the
-   browser locale like the finance calculators.
-4. **Units modal:** fitness users see all unit preferences (speed, altitude, …) in one modal.
-   Keep it as is **(recommended)**, no new UI; or group quantities by category (new UI, out of
-   scope).
+   aviation values, not `formatNumber`.
+4. **Units modal:** unchanged (all unit preferences in one modal; no new UI).

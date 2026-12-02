@@ -10,13 +10,14 @@ import {
 import { featuredApps } from '@/constants/data';
 import { filterCalculators, parseCategory, splitHighlight } from '@/lib/filterCalculators';
 import { cn } from '@/lib/utils';
-import { Coins, ExternalLink, Plane, type LucideIcon } from 'lucide-react';
+import { Coins, Dumbbell, ExternalLink, Plane, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import CalculatorSearch from './CalculatorSearch';
 
 const categoryIcons: Record<CalculatorCategory, LucideIcon> = {
 	finance: Coins,
 	aviation: Plane,
+	fitness: Dumbbell,
 };
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => {
