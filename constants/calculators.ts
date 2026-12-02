@@ -189,4 +189,11 @@ export const calculators = [
 		description:
 			'Calculate your maximum heart rate and five training zones, given your age and optionally your resting and measured maximum heart rate. Additionally, logged in users can save their calculations.',
 	},
+	{
+		name: 'Calories Burned Calculator',
+		url: 'calories-burned-calculator',
+		category: 'fitness',
+		description:
+			'Estimate the calories burned during an activity, given the activity, your body weight and the duration. Additionally, logged in users can save their calculations.',
+	},
 ] as const;

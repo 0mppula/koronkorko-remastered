@@ -8,8 +8,10 @@ import {
 	breakEvenPointFormDataSchema,
 	calculationNameFormDataSchema,
 	calculationNameStringSchema,
+	caloriesBurnedFormDataSchema,
 	cloudBaseFormDataSchema,
 	compoundInterestFormDataSchema,
+	createCaloriesBurnedFormDataSchema,
 	createCloudBaseFormDataSchema,
 	createCrosswindFormDataSchema,
 	createDensityAltitudeFormDataSchema,
@@ -3130,6 +3132,77 @@ describe('oneRepMaxFormDataSchema', () => {
 		);
 
 		expect(createOneRepMaxFormDataSchema(units).safeParse(formData).success).toBe(true);
+	});
+});
+
+describe('caloriesBurnedFormDataSchema', () => {
+	const schema = caloriesBurnedFormDataSchema;
+	const base = { activity: 'runningModerate', bodyWeight: 70, duration: 60 };
+
+	it('accepts valid input', () => {
+		expect(schema.parse(base)).toEqual(base);
+	});
+
+	itRejectsMissingFields(schema, base);
+
+	itRejectsNegativeFields(schema, base, ['bodyWeight', 'duration']);
+
+	it.each(['running', '', 'RunningModerate', 3])(
+		'rejects the unknown activity %j',
+		(activity) => {
+			const result = schema.safeParse({ ...base, activity });
+
+			expect(issueFields(result)).toEqual(['activity']);
+			expect(issueMessages(result)).toEqual(['Choose an activity from the list']);
+		}
+	);
+
+	it.each([
+		['bodyWeight', 0.01, 0, 'Body weight must be greater than 0.00 kg'],
+		['bodyWeight', 500, 500.01, 'Body weight cannot be greater than 500.00 kg'],
+		['duration', 0.01, 0, 'Duration must be greater than 0'],
+		['duration', 1440, 1440.01, 'Duration cannot be greater than 24 h'],
+	])('accepts %s of %d and rejects %d', (field, limit, beyond, message) => {
+		expect(schema.safeParse({ ...base, [field]: limit }).success).toBe(true);
+
+		const result = schema.safeParse({ ...base, [field]: beyond });
+
+		expect(issueFields(result)).toEqual([field]);
+		expect(issueMessages(result)).toEqual([message]);
+	});
+
+	it('coerces numeric strings', () => {
+		expect(schema.parse({ ...base, bodyWeight: '72.5', duration: '90' })).toEqual({
+			...base,
+			bodyWeight: 72.5,
+			duration: 90,
+		});
+	});
+
+	// Python decimal: 500 kg = 1102.3113 lb (shown rounded inwards); 1102.32 lb = 500.0039 kg.
+	it.each([
+		['bodyWeight', 0.01, 0, 'Body weight must be greater than 0.00 lb'],
+		['bodyWeight', 1102.31, 1102.32, 'Body weight cannot be greater than 1,102.31 lb'],
+	])('shows the %s limit in lb: accepts %d and rejects %d', (field, limit, beyond, message) => {
+		const lbSchema = createCaloriesBurnedFormDataSchema({ ...BASE_UNITS, weight: 'lb' });
+
+		expect(lbSchema.safeParse({ ...base, [field]: limit }).success).toBe(true);
+
+		const result = lbSchema.safeParse({ ...base, [field]: beyond });
+
+		expect(issueFields(result)).toEqual([field]);
+		expect(issueMessages(result)).toEqual([message]);
+	});
+
+	it('accepts the form value of the body weight limit set from base units', () => {
+		const units = { ...BASE_UNITS, weight: 'lb' } as const;
+		const formData = formDataFromBaseUnits(
+			{ ...base, bodyWeight: 500 },
+			{ bodyWeight: 'weight' },
+			units
+		);
+
+		expect(createCaloriesBurnedFormDataSchema(units).safeParse(formData).success).toBe(true);
 	});
 });
 

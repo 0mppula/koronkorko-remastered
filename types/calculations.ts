@@ -3,6 +3,7 @@ import {
 	breakEvenPointFormDataSchema,
 	calculationNameFormDataSchema,
 	calculationNameStringSchema,
+	caloriesBurnedFormDataSchema,
 	cloudBaseFormDataSchema,
 	compoundInterestFormDataSchema,
 	crosswindFormDataSchema,
@@ -31,6 +32,7 @@ import {
 import {
 	AnnualizedReturnCalculation,
 	BreakEvenPointCalculation,
+	CaloriesBurnedCalculation,
 	CloudBaseCalculation,
 	CompoundInterestCalculation,
 	CrosswindCalculation,
@@ -371,6 +373,15 @@ export interface HeartRateZonesReportProps extends IHeartRateZonesFormData {
 	zones: HeartRateZoneRow[];
 }
 
+// Calories Burned Calculation
+export type ICaloriesBurnedFormData = z.infer<typeof caloriesBurnedFormDataSchema>;
+
+export interface CaloriesBurnedReportProps extends ICaloriesBurnedFormData {
+	met: number;
+	// kcal
+	calories: number;
+}
+
 export type CalculationType =
 	| BreakEvenPointCalculation
 	| MarkupCalculation
@@ -397,4 +408,5 @@ export type CalculationType =
 	| DescentPlanningCalculation
 	| WeightAndBalanceCalculation
 	| OneRepMaxCalculation
-	| HeartRateZonesCalculation;
+	| HeartRateZonesCalculation
+	| CaloriesBurnedCalculation;

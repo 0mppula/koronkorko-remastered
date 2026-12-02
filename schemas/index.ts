@@ -2,6 +2,7 @@ import {
 	currencies,
 	descentInputOptions,
 	descentSolveForOptions,
+	fitnessActivities,
 	fuelTypes,
 	stationTypes,
 	themes,
@@ -32,7 +33,7 @@ import {
 	UnitQuantity,
 	UnitValue,
 } from '@/lib/units';
-import { formatHeartRate, FuelType, getFuelDensity } from '@/lib/utils';
+import { FitnessActivity, formatHeartRate, FuelType, getFuelDensity } from '@/lib/utils';
 import { z } from 'zod';
 
 export const calculationNameStringSchema = z
@@ -1372,6 +1373,24 @@ export const heartRateZonesFormDataSchema = z
 			});
 		}
 	});
+
+export const createCaloriesBurnedFormDataSchema = (units: UnitPreferences) =>
+	z.object({
+		activity: z.enum(
+			fitnessActivities.map((a) => a.value) as [FitnessActivity, ...FitnessActivity[]],
+			{ errorMap: () => ({ message: 'Choose an activity from the list' }) }
+		),
+		bodyWeight: unitNumberFieldSchema('Body weight', 'weight', units.weight, {
+			min: 0,
+			minExclusive: true,
+			max: 500,
+		}),
+		duration: greaterThanZeroNumberFieldSchema('Duration').max(1440, {
+			message: 'Duration cannot be greater than 24 h',
+		}),
+	});
+
+export const caloriesBurnedFormDataSchema = createCaloriesBurnedFormDataSchema(BASE_UNITS);
 
 const unitValueSchema = <Q extends UnitQuantity>(quantity: Q) => {
 	const values = getUnitOptions(quantity).map((o) => o.value);

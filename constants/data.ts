@@ -246,6 +246,96 @@ export const stationTypes = [
 	{ value: 'fuel', label: 'Fuel' },
 ] as const;
 
+// 2024 Adult Compendium (pacompendium.com: walking, running, bicycling, water-activities,
+// conditioning-exercise), measured values only. km/h = mph × 1.609344, rounded to 1 decimal.
+export const fitnessActivities = [
+	{
+		value: 'walkingModerate',
+		label: 'Walking, 2.8 to 3.4 mph / 4.5–5.5 km/h, moderate pace',
+		met: 3.8,
+		compendiumCode: '17190',
+	},
+	{
+		value: 'walkingBrisk',
+		label: 'Walking, 3.5 to 3.9 mph / 5.6–6.3 km/h, brisk, for exercise',
+		met: 4.8,
+		compendiumCode: '17200',
+	},
+	{
+		value: 'hiking',
+		label: 'Hiking, normal pace, fields and hillsides, no load',
+		met: 5.3,
+		compendiumCode: '17082',
+	},
+	{
+		value: 'runningSlow',
+		label: 'Running, 5.0 to 5.2 mph / 8.0–8.4 km/h (12 min/mile)',
+		met: 8.5,
+		compendiumCode: '12030',
+	},
+	{
+		value: 'runningModerate',
+		label: 'Running, 6-6.3 mph / 9.7–10.1 km/h (10 min/mile)',
+		met: 9.3,
+		compendiumCode: '12050',
+	},
+	{
+		value: 'runningFast',
+		label: 'Running, 7.5 mph / 12.1 km/h (8 min/mile)',
+		met: 11.8,
+		compendiumCode: '12080',
+	},
+	{
+		value: 'cyclingLeisure',
+		label: 'Bicycling, <10 mph / <16.1 km/h, leisure',
+		met: 4.0,
+		compendiumCode: '01010',
+	},
+	{
+		value: 'cyclingModerate',
+		label: 'Bicycling, 12-13.9 mph / 19.3–22.4 km/h, leisure, moderate effort',
+		met: 8.0,
+		compendiumCode: '01030',
+	},
+	{
+		value: 'swimmingSlow',
+		label: 'Swimming laps, freestyle, slow, recreational',
+		met: 5.8,
+		compendiumCode: '18240',
+	},
+	{
+		value: 'swimmingFast',
+		label: 'Swimming laps, freestyle, fast, vigorous effort',
+		met: 9.8,
+		compendiumCode: '18230',
+	},
+	{
+		value: 'weightTraining',
+		label: 'Weight training, multiple exercises, 8–15 reps',
+		met: 3.5,
+		compendiumCode: '02054',
+	},
+	{
+		value: 'weightTrainingVigorous',
+		label: 'Weight lifting, power lifting or body building, vigorous',
+		met: 6.0,
+		compendiumCode: '02050',
+	},
+	{
+		value: 'ellipticalModerate',
+		label: 'Elliptical trainer, moderate effort',
+		met: 5.0,
+		compendiumCode: '02048',
+	},
+	{
+		value: 'rowingMachineModerate',
+		label: 'Rowing, stationary ergometer, <100 W, moderate',
+		met: 5.0,
+		compendiumCode: '02071',
+	},
+	{ value: 'yoga', label: 'Yoga, general', met: 2.3, compendiumCode: '02175' },
+] as const;
+
 export const plans = [
 	{
 		title: 'Weekly Plan',

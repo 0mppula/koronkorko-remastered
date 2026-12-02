@@ -100,7 +100,7 @@ Each feature has its own plan file. Update this checklist in the feature's PR.
 - [x] **02 One-Rep Max Calculator** – `02-one-rep-max.md` – `feature/one-rep-max-calculator`
 - [x] **03 Heart Rate Zones Calculator** – `03-heart-rate-zones.md` –
       `feature/heart-rate-zones-calculator`
-- [ ] **04 Calories Burned Calculator** – `04-calories-burned.md` –
+- [x] **04 Calories Burned Calculator** – `04-calories-burned.md` –
       `feature/calories-burned-calculator`
 - [ ] **05 Running Pace Calculator** – `05-running-pace.md` – `feature/running-pace-calculator`
       (last; may add a running distance unit)

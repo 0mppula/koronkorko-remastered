@@ -4,6 +4,7 @@ import {
 	calcualteBreakEvenPoint,
 	calcualteCoumpoundInterest,
 	calculateAnnualizedReturn,
+	calculateCaloriesBurned,
 	calculateCloudBase,
 	calculateCrosswind,
 	calculateDensityAltitude,
@@ -47,6 +48,7 @@ import {
 	US_GALLON_IN_LITRES,
 } from '@/lib/units';
 import {
+	ICaloriesBurnedFormData,
 	ICompoundInterestFormData,
 	IDescentPlanningFormData,
 	IDollarCostAverageFormData,
@@ -2907,5 +2909,78 @@ describe('calculateHeartRateZones', () => {
 		const formData = { age: 52, restingHeartRate: 64, maxHeartRate: 175 };
 
 		expect(calculateHeartRateZones(formData)).toMatchObject(formData);
+	});
+});
+
+// 2024 Adult Compendium (pacompendium.com): 1 MET = 1 kcal/kg/h, so kcal = MET × kg × h. Expected
+// values computed with Python decimal (/tmp/calories_burned.py); the source has no worked example.
+describe('calculateCaloriesBurned', () => {
+	it.each([
+		{ activity: 'runningModerate', met: 9.3, kg: 70, min: 60, kcal: 651 },
+		{ activity: 'swimmingFast', met: 9.8, kg: 70, min: 90, kcal: 1029 },
+		{ activity: 'weightTraining', met: 3.5, kg: 80, min: 45, kcal: 210 },
+		{ activity: 'runningFast', met: 11.8, kg: 500, min: 1440, kcal: 141600 },
+		{ activity: 'yoga', met: 2.3, kg: 0.01, min: 1, kcal: 0.000383333333 },
+	] as const)(
+		'$activity, $kg kg for $min min is $kcal kcal',
+		({ activity, met, kg, min, kcal }) => {
+			const result = calculateCaloriesBurned({ activity, bodyWeight: kg, duration: min });
+
+			expect(result.met).toBe(met);
+			expect(result.calories).toBeCloseTo(kcal, 9);
+		}
+	);
+
+	// Independent check: the calories per kg per hour give back the activity's MET.
+	it.each([
+		['walkingModerate', 3.8],
+		['hiking', 5.3],
+		['cyclingLeisure', 4.0],
+		['rowingMachineModerate', 5.0],
+	] as const)('gives back the MET of %s from the result', (activity, met) => {
+		const { calories } = calculateCaloriesBurned({ activity, bodyWeight: 63.7, duration: 37 });
+
+		expect(calories / (63.7 * (37 / 60))).toBeCloseTo(met, 12);
+	});
+
+	it('doubles the calories when the weight or the duration doubles', () => {
+		const formData: ICaloriesBurnedFormData = {
+			activity: 'cyclingModerate',
+			bodyWeight: 72.5,
+			duration: 50,
+		};
+		const { calories } = calculateCaloriesBurned(formData);
+
+		expect(calculateCaloriesBurned({ ...formData, bodyWeight: 145 }).calories).toBeCloseTo(
+			2 * calories,
+			9
+		);
+		expect(calculateCaloriesBurned({ ...formData, duration: 100 }).calories).toBeCloseTo(
+			2 * calories,
+			9
+		);
+	});
+
+	it('returns the inputs unchanged', () => {
+		const formData: ICaloriesBurnedFormData = {
+			activity: 'walkingBrisk',
+			bodyWeight: 81.3,
+			duration: 47.5,
+		};
+
+		expect(calculateCaloriesBurned(formData)).toMatchObject(formData);
+	});
+
+	// 150 lb × 0.45359237 = 68.0388555 kg; 4.8 × 68.0388555 × 0.5 h = 163.2932532 kcal.
+	it('works with a body weight entered in lb', () => {
+		const formData = formDataToBaseUnits<ICaloriesBurnedFormData>(
+			{ activity: 'walkingBrisk', bodyWeight: 150, duration: 30 },
+			{ bodyWeight: 'weight' },
+			{ ...BASE_UNITS, weight: 'lb' }
+		);
+		const result = calculateCaloriesBurned(formData);
+
+		expect(result.bodyWeight).toBeCloseTo(68.0388555, 9);
+		expect(result.calories).toBeCloseTo(163.2932532, 9);
 	});
 });

@@ -1,6 +1,7 @@
 import {
 	AnnualizedReturnReportProps,
 	BreakEvenPointReportProps,
+	CaloriesBurnedReportProps,
 	CloudBaseReportProps,
 	CompoundInterestReportProps,
 	CrosswindReportProps,
@@ -16,6 +17,7 @@ import {
 	HeartRateZonesReportProps,
 	IAnnualizedReturnFormData,
 	IBreakEvenPointFormData,
+	ICaloriesBurnedFormData,
 	ICloudBaseFormData,
 	ICompoundInterestFormData,
 	ICrosswindFormData,
@@ -62,7 +64,7 @@ import {
 	toRadians,
 	UNIT_LIMIT_TOLERANCE,
 } from '@/lib/units';
-import { getFuelDensity } from '@/lib/utils';
+import { getFitnessActivity, getFuelDensity } from '@/lib/utils';
 
 export const calculateMarkup = (formData: IMarkupFormData): MarkupReportProps => {
 	const { cost, salesPrice } = formData;
@@ -768,5 +770,19 @@ export const calculateHeartRateZones = (
 			low: heartRateAt(minPercent),
 			high: heartRateAt(maxPercent),
 		})),
+	};
+};
+
+// 2024 Adult Compendium (pacompendium.com): 1 MET = 1 kcal/kg/h, so kcal = MET × kg × h.
+export const calculateCaloriesBurned = (
+	formData: ICaloriesBurnedFormData
+): CaloriesBurnedReportProps => {
+	const { activity, bodyWeight, duration } = formData;
+	const { met } = getFitnessActivity(activity);
+
+	return {
+		...formData,
+		met,
+		calories: (met * bodyWeight * duration) / 60,
 	};
 };
