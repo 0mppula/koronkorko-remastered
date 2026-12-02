@@ -97,6 +97,14 @@ export const formatMinutesSeconds = (seconds: number) => {
 	return `${minutes} min ${totalSeconds - minutes * 60} s`;
 };
 
+// Whole bpm, halves up, so adjacent zones show the same shared bound.
+const roundHeartRate = (bpm: number) => Math.round(isNaN(bpm) ? 0 : bpm);
+
+export const formatHeartRate = (bpm: number) => `${roundHeartRate(bpm)} bpm`;
+
+export const formatHeartRateRange = (low: number, high: number) =>
+	`${roundHeartRate(low)}–${roundHeartRate(high)} bpm`;
+
 export const formatMinutes = (minutes: number) => {
 	const formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(
 		isNaN(minutes) ? 0 : minutes

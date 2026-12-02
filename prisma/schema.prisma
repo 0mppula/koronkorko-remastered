@@ -82,6 +82,7 @@ model User {
   DescentPlanningCalculations      DescentPlanningCalculation[]
   WeightAndBalanceCalculations     WeightAndBalanceCalculation[]
   OneRepMaxCalculations            OneRepMaxCalculation[]
+  HeartRateZonesCalculations       HeartRateZonesCalculation[]
 }
 
 enum Plan {
@@ -601,6 +602,23 @@ model OneRepMaxCalculation {
   formData  OneRepMaxCalculationFormData
   createdAt DateTime                     @default(now())
   updatedAt DateTime                     @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+type HeartRateZonesCalculationFormData {
+  age              Int
+  restingHeartRate Int?
+  maxHeartRate     Int?
+}
+
+model HeartRateZonesCalculation {
+  id        String                            @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String                            @db.ObjectId
+  name      String
+  formData  HeartRateZonesCalculationFormData
+  createdAt DateTime                          @default(now())
+  updatedAt DateTime                          @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

@@ -15,6 +15,7 @@ import {
 	calculateMach,
 	calculateTimeSpeedDistance,
 	calculateWeightAndBalance,
+	estimateMaxHeartRate,
 } from '@/lib/calculatorFns';
 import {
 	BASE_UNITS,
@@ -31,7 +32,7 @@ import {
 	UnitQuantity,
 	UnitValue,
 } from '@/lib/units';
-import { FuelType, getFuelDensity } from '@/lib/utils';
+import { formatHeartRate, FuelType, getFuelDensity } from '@/lib/utils';
 import { z } from 'zod';
 
 export const calculationNameStringSchema = z
@@ -1301,6 +1302,76 @@ export const createOneRepMaxFormDataSchema = (units: UnitPreferences) =>
 	});
 
 export const oneRepMaxFormDataSchema = createOneRepMaxFormDataSchema(BASE_UNITS);
+
+const HEART_RATE_ZONES_LIMITS = {
+	age: { min: 18, max: 100 },
+	restingHeartRate: { min: 30, max: 120 },
+	maxHeartRate: { min: 100, max: 230 },
+} as const;
+
+const wholeNumberWithinFieldSchema = (
+	fieldName: string,
+	{ min, max }: { min: number; max: number },
+	unit = ''
+) =>
+	numberFieldSchema(fieldName)
+		.int({ message: `${fieldName} must be a whole number` })
+		.min(min, { message: `${fieldName} must be at least ${min}${unit}` })
+		.max(max, { message: `${fieldName} cannot be greater than ${max}${unit}` });
+
+const isWholeNumberWithin = (
+	value: unknown,
+	{ min, max }: { min: number; max: number }
+): value is number =>
+	typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
+
+export const heartRateZonesFormDataSchema = z
+	.object({
+		age: wholeNumberWithinFieldSchema('Age', HEART_RATE_ZONES_LIMITS.age),
+		// Nullish to match Prisma's optional fields; empty input means none.
+		restingHeartRate: z.preprocess(
+			emptyToUndefined,
+			wholeNumberWithinFieldSchema(
+				'Resting heart rate',
+				HEART_RATE_ZONES_LIMITS.restingHeartRate,
+				' bpm'
+			).nullish()
+		),
+		maxHeartRate: z.preprocess(
+			emptyToUndefined,
+			wholeNumberWithinFieldSchema(
+				'Maximum heart rate',
+				HEART_RATE_ZONES_LIMITS.maxHeartRate,
+				' bpm'
+			).nullish()
+		),
+	})
+	.superRefine(({ age, restingHeartRate, maxHeartRate }, ctx) => {
+		// Zod runs this even when a field failed its own checks; avoid duplicate issues.
+		if (!isWholeNumberWithin(restingHeartRate, HEART_RATE_ZONES_LIMITS.restingHeartRate)) {
+			return;
+		}
+
+		let maxHeartRateUsed: number;
+
+		if (maxHeartRate != null) {
+			if (!isWholeNumberWithin(maxHeartRate, HEART_RATE_ZONES_LIMITS.maxHeartRate)) return;
+
+			maxHeartRateUsed = maxHeartRate;
+		} else {
+			if (!isWholeNumberWithin(age, HEART_RATE_ZONES_LIMITS.age)) return;
+
+			maxHeartRateUsed = estimateMaxHeartRate(age);
+		}
+
+		if (restingHeartRate >= maxHeartRateUsed) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				path: ['restingHeartRate'],
+				message: `Resting heart rate must be lower than the maximum heart rate (${formatHeartRate(maxHeartRateUsed)})`,
+			});
+		}
+	});
 
 const unitValueSchema = <Q extends UnitQuantity>(quantity: Q) => {
 	const values = getUnitOptions(quantity).map((o) => o.value);

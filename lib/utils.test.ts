@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	formatCurrency,
+	formatHeartRate,
+	formatHeartRateRange,
 	formatHoursMinutes,
 	formatMinutes,
 	formatMinutesSeconds,
@@ -138,5 +140,38 @@ describe('formatMinutes', () => {
 		expect(formatMinutes(30.5)).toBe('30.5 min');
 		expect(formatMinutes(0)).toBe('0 min');
 		expect(formatMinutes(NaN)).toBe('0 min');
+	});
+});
+
+describe('formatHeartRate', () => {
+	it('formats whole bpm', () => {
+		expect(formatHeartRate(180)).toBe('180 bpm');
+		expect(formatHeartRate(0)).toBe('0 bpm');
+	});
+
+	it('rounds to whole bpm, halves up', () => {
+		expect(formatHeartRate(190.5)).toBe('191 bpm');
+		expect(formatHeartRate(195.4)).toBe('195 bpm');
+		expect(formatHeartRate(116.6)).toBe('117 bpm');
+	});
+
+	it('falls back to zero for NaN', () => {
+		expect(formatHeartRate(NaN)).toBe('0 bpm');
+	});
+});
+
+describe('formatHeartRateRange', () => {
+	it('formats a range in whole bpm', () => {
+		expect(formatHeartRateRange(114, 133)).toBe('114–133 bpm');
+		expect(formatHeartRateRange(108, 126)).toBe('108–126 bpm');
+	});
+
+	it('rounds each bound to whole bpm, halves up', () => {
+		expect(formatHeartRateRange(90.5, 108.6)).toBe('91–109 bpm');
+		expect(formatHeartRateRange(95.25, 114.3)).toBe('95–114 bpm');
+	});
+
+	it('falls back to zero for NaN', () => {
+		expect(formatHeartRateRange(NaN, NaN)).toBe('0–0 bpm');
 	});
 });
