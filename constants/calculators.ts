@@ -1,6 +1,7 @@
 export const calculatorCategories = [
 	{ value: 'finance', label: 'Finance' },
 	{ value: 'aviation', label: 'Aviation' },
+	{ value: 'fitness', label: 'Fitness' },
 ] as const;
 
 export type CalculatorCategory = (typeof calculatorCategories)[number]['value'];

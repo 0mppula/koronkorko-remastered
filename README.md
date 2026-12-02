@@ -17,13 +17,13 @@ Check out the [previous version][KoronKorkoOld] of KoronKorko or its [source cod
 
 [KoronKorko][site] is a full-stack web-app developed by [Omar Kraidié][dev]. KoronKorko has 12 finance calculators (investing, business and trading) and 12 aviation calculators (for pilots and student pilots). Anyone can use the calculators without an account. All the available calculators are listed below in this `README.md` file.
 
-The calculators on the home page can be searched by name or description and filtered by category (All, Finance or Aviation). The search and the selected category are kept in the URL (e.g. `/?q=wind&category=aviation`), so a filtered list can be shared as a link.
+The calculators on the home page can be searched by name or description and filtered by category (All, Finance, Aviation or Fitness). The search and the selected category are kept in the URL (e.g. `/?q=wind&category=aviation`), so a filtered list can be shared as a link.
 
 The users of KoronKorko can select a preferred currency in which all the monetary values are printed. The preferred currency will be saved either in local storage or in the authenticated users preferences.
 
-Users can also choose their preferred units (speed, altitude, temperature, pressure, fuel, distance, vertical speed, weight and arm) for the aviation calculators. The unit preferences are stored the same way as the preferred currency, and so is the preferred theme (light, dark or system).
+Users can also choose their preferred units (speed, altitude, temperature, pressure, fuel, distance, vertical speed, weight and arm) for the aviation and fitness calculators. The unit preferences are stored the same way as the preferred currency, and so is the preferred theme (light, dark or system).
 
-Every calculator shows a disclaimer: the finance calculators are for informational and educational purposes only and are not financial advice, and the aviation calculators are for training and educational use only and not for flight planning or navigation.
+Every calculator shows a disclaimer: the finance calculators are for informational and educational purposes only and are not financial advice, and the aviation calculators are for training and educational use only and not for flight planning or navigation. The fitness calculators are for informational and educational purposes only and are not medical advice.
 
 Authenticated users can:
 
@@ -187,6 +187,10 @@ Calculate where to start the descent (top of descent) from a vertical speed or d
 Calculate the total weight, the moment of each station, the total moment (also divided by 1,000) and the center of gravity of an aircraft, given up to 20 stations with a weight or a fuel quantity and an arm, and optionally check the total against a maximum takeoff weight.
 
 ---
+
+## Fitness Calculators
+
+Calculators for training and exercise. Weights can be entered and shown in the preferred weight unit.
 
 ## How to set up the project locally
 

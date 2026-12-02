@@ -18,7 +18,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
 	title: `Home - ${appName}`,
-	description: 'A web-application with easy to use finance and aviation calculators.',
+	description: 'A web-application with easy to use finance, aviation and fitness calculators.',
 };
 
 export default function RootLayout({

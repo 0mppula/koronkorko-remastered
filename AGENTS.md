@@ -2,11 +2,12 @@
 
 ## Project
 
-KoronKorko is a full-stack web app (www.koronkorko.com) with finance and aviation calculators.
+KoronKorko is a full-stack web app (www.koronkorko.com) with finance, aviation and fitness
+calculators.
 Finance (12): compound interest, annualized return/CAGR, present value, investment time,
 break-even point, markup, event probability, P/E ratio, dollar cost average, enterprise value,
-liquidation price, dividend yield. Aviation calculators are listed in `constants/calculators.ts`
-(`category: 'aviation'`). Anyone can use them; signed-in users can save, rename, update, import and delete
+liquidation price, dividend yield. Aviation and fitness calculators are listed in
+`constants/calculators.ts` (`category: 'aviation'`, `category: 'fitness'`). Anyone can use them; signed-in users can save, rename, update, import and delete
 calculations. Free-plan users are limited to `FREE_PLAN_CALCULATION_LIMIT` saves per calculator;
 premium is bought via Stripe. Currency and unit preferences (speed, altitude, temperature,
 pressure, fuel, distance, vertical speed, weight, arm; `unitQuantities` in `lib/units.ts`) are kept
@@ -47,7 +48,7 @@ in persisted Zustand stores (localStorage) and synced to `User.preferences` for 
   page search and category filter), `db.ts`, `stripe.ts`, `queryFns/`
 - `schemas/index.ts` – all zod schemas · `types/calculations.ts` – form/report/calculation types
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; aviation in
-  `docs/plans/aviation/`, `00-epic.md` tracks status)
+  `docs/plans/aviation/`, fitness in `docs/plans/fitness/`, `00-epic.md` tracks status)
 
 ## Environment (names only)
 
@@ -120,6 +121,16 @@ Follow "Adding a calculator" with these differences:
 9. Tests: formula tests with expected values from ICAO/FAA/E6B worked examples or exact
    derivations; schema tests in base units and in at least one non-base unit (message shows the
    user's unit).
+
+## Adding a fitness calculator
+
+Follow "Adding a calculator". Fields with a unit preference (weight) follow steps 1–6 of "Adding
+an aviation calculator" (base units, `unitNumberFieldSchema`, module-level `unitFields`,
+`formatBaseValue`). Other values (reps, percentages) are formatted in fixed `en-US`, not
+`formatNumber`. Reports end with `<CalculatorDisclaimer category="fitness" />`; `Info.tsx` has
+`<p>{calculatorDisclaimers.fitness}</p>` before `ReportSource`. Sources, worked examples and
+expected test values follow the aviation pitfalls (only cite sources that were opened). Add the
+calculator to README's fitness section.
 
 ## Pitfalls in aviation calculators
 
