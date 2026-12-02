@@ -10,7 +10,7 @@ liquidation price, dividend yield. Aviation and fitness calculators are listed i
 `constants/calculators.ts` (`category: 'aviation'`, `category: 'fitness'`). Anyone can use them; signed-in users can save, rename, update, import and delete
 calculations. Free-plan users are limited to `FREE_PLAN_CALCULATION_LIMIT` saves per calculator;
 premium is bought via Stripe. Currency and unit preferences (speed, altitude, temperature,
-pressure, fuel, distance, vertical speed, weight, arm; `unitQuantities` in `lib/units.ts`) are kept
+pressure, fuel, distance, vertical speed, weight, arm, running distance, pace; `unitQuantities` in `lib/units.ts`) are kept
 in persisted Zustand stores (localStorage) and synced to `User.preferences` for signed-in users.
 
 ## Stack
@@ -124,7 +124,7 @@ Follow "Adding a calculator" with these differences:
 
 ## Adding a fitness calculator
 
-Follow "Adding a calculator". Fields with a unit preference (weight) follow steps 1–6 of "Adding
+Follow "Adding a calculator". Fields with a unit preference (weight, running distance, pace) follow steps 1–6 of "Adding
 an aviation calculator" (base units, `unitNumberFieldSchema`, module-level `unitFields`,
 `formatBaseValue`). Other values (reps, percentages) are formatted in fixed `en-US`, not
 `formatNumber`. Reports end with `<CalculatorDisclaimer category="fitness" />`; `Info.tsx` has

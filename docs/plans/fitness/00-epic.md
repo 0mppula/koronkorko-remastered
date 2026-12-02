@@ -26,7 +26,8 @@ when they have unit tests.
 3. **Units.** Body weight and lifted weight reuse the existing **weight** quantity (kg, lb; base
    kg). Calculators with unit fields follow the unit steps of "Adding an aviation calculator" in
    `AGENTS.md` (base units in storage, API and math; module-level `unitFields`; `formatBaseValue`
-   in reports). Running distance is an open question (05).
+   in reports). Running distance and pace have their own preferences, `runningDistance` (km, mi)
+   and `pace` (min/km, min/mi) (05).
 4. **Disclaimer.** `calculatorDisclaimers.fitness` ("For informational and educational purposes
    only. Not medical advice.") ends every fitness report
    (`<CalculatorDisclaimer category="fitness" />`) and every `Info.tsx`.
@@ -102,8 +103,8 @@ Each feature has its own plan file. Update this checklist in the feature's PR.
       `feature/heart-rate-zones-calculator`
 - [x] **04 Calories Burned Calculator** – `04-calories-burned.md` –
       `feature/calories-burned-calculator`
-- [ ] **05 Running Pace Calculator** – `05-running-pace.md` – `feature/running-pace-calculator`
-      (last; may add a running distance unit)
+- [x] **05 Running Pace Calculator** – `05-running-pace.md` – `feature/running-pace-calculator`
+      (last; adds the `runningDistance` and `pace` unit preferences)
 
 01 and 02 are one branch (01 as the first commit), because the filter test fails for an empty
 category. 03 and 04 depend only on 01. 05 is last because it may extend `lib/units.ts`, Prisma
@@ -125,8 +126,8 @@ category. 03 and 04 depend only on 01. 05 is last because it may extend `lib/uni
 - [ ] The epic's Vercel preview has been tested manually:
     - [ ] Landing page shows Finance, Aviation and Fitness sections; search and the category filter
           work across all three.
-    - [ ] Each fitness calculator calculates correctly in kg and lb (and the running distance
-          units, if added).
+    - [ ] Each fitness calculator calculates correctly in kg and lb, km and mi, and min/km and
+          min/mi.
     - [ ] Signed in: save, rename, update, import, delete and the free-plan limit work.
     - [ ] The fitness disclaimer appears under every fitness report and in every fitness
           `Info.tsx`.
