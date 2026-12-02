@@ -40,6 +40,8 @@ export const unitQuantities = [
 	{ value: 'verticalSpeed', label: 'Vertical speed' },
 	{ value: 'weight', label: 'Weight' },
 	{ value: 'arm', label: 'Arm' },
+	{ value: 'runningDistance', label: 'Running distance' },
+	{ value: 'pace', label: 'Pace' },
 ] as const;
 
 export type UnitQuantity = (typeof unitQuantities)[number]['value'];
@@ -244,6 +246,38 @@ export const unitOptions = {
 			fromBase: (value: number) => value / INCH_IN_MILLIMETRES,
 		},
 	],
+	runningDistance: [
+		{
+			value: 'km',
+			label: 'Kilometres (km)',
+			symbol: 'km',
+			toBase: identity,
+			fromBase: identity,
+		},
+		{
+			value: 'mi',
+			label: 'Miles (mi)',
+			symbol: 'mi',
+			toBase: (value: number) => value * (MILE_IN_METRES / 1000),
+			fromBase: (value: number) => value / (MILE_IN_METRES / 1000),
+		},
+	],
+	pace: [
+		{
+			value: 'minkm',
+			label: 'Minutes per kilometre (min/km)',
+			symbol: 'min/km',
+			toBase: identity,
+			fromBase: identity,
+		},
+		{
+			value: 'minmi',
+			label: 'Minutes per mile (min/mi)',
+			symbol: 'min/mi',
+			toBase: (value: number) => value / (MILE_IN_METRES / 1000),
+			fromBase: (value: number) => value * (MILE_IN_METRES / 1000),
+		},
+	],
 } as const satisfies Record<UnitQuantity, readonly UnitOption[]>;
 
 export type UnitValue<Q extends UnitQuantity> = (typeof unitOptions)[Q][number]['value'];
@@ -259,6 +293,8 @@ export const BASE_UNITS: UnitPreferences = {
 	verticalSpeed: 'fpm',
 	weight: 'kg',
 	arm: 'mm',
+	runningDistance: 'km',
+	pace: 'minkm',
 };
 export const DEFAULT_UNIT_PREFERENCES: UnitPreferences = BASE_UNITS;
 
@@ -272,6 +308,8 @@ export const unitFractionDigits: Record<UnitQuantity, number> = {
 	verticalSpeed: 0,
 	weight: 2,
 	arm: 0,
+	runningDistance: 2,
+	pace: 2,
 };
 
 export const getUnitOptions = (quantity: UnitQuantity): readonly UnitOption[] =>

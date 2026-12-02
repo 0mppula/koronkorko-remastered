@@ -15,6 +15,8 @@ const units = {
 	verticalSpeed: 'ms',
 	weight: 'lb',
 	arm: 'in',
+	runningDistance: 'mi',
+	pace: 'minmi',
 } as const;
 
 describe('updateUserPreferences', () => {

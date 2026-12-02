@@ -1411,6 +1411,8 @@ export const unitPreferencesSchema = z.object(
 		verticalSpeed: unitValueSchema('verticalSpeed'),
 		weight: unitValueSchema('weight'),
 		arm: unitValueSchema('arm'),
+		runningDistance: unitValueSchema('runningDistance'),
+		pace: unitValueSchema('pace'),
 	},
 	{ required_error: 'Unit preferences are required' }
 ) satisfies z.ZodType<UnitPreferences>;

@@ -91,6 +91,44 @@ describe('distance conversions', () => {
 	});
 });
 
+describe('running distance and pace conversions', () => {
+	// Expected values: /tmp/running_pace.py (Python decimal, 1 mi = 1.609344 km).
+	it('converts kilometres to and from miles (1 mi = 1609.344 m)', () => {
+		expect(fromBaseUnit(10, 'runningDistance', 'mi')).toBeCloseTo(6.213711922373, 12);
+		expect(toBaseUnit(6.21, 'runningDistance', 'mi')).toBeCloseTo(9.99402624, 12);
+		expect(toBaseUnit(1, 'runningDistance', 'mi')).toBe(1.609344);
+	});
+
+	it('converts min/km to and from min/mi (a mile takes 1.609344 times as long)', () => {
+		expect(fromBaseUnit(5, 'pace', 'minmi')).toBeCloseTo(8.04672, 12);
+		expect(toBaseUnit(8.04672, 'pace', 'minmi')).toBeCloseTo(5, 12);
+		expect(toBaseUnit(1.61, 'pace', 'minmi')).toBeCloseTo(1.000407619502, 12);
+	});
+
+	it('returns to the same value after a round trip', () => {
+		const miles = fromBaseUnit(21.1, 'runningDistance', 'mi');
+
+		expect(toBaseUnit(miles, 'runningDistance', 'mi')).toBeCloseTo(21.1, 12);
+		expect(toBaseUnit(fromBaseUnit(5.5, 'pace', 'minmi'), 'pace', 'minmi')).toBeCloseTo(
+			5.5,
+			12
+		);
+	});
+
+	it('formats running distances and paces with 2 decimals', () => {
+		expect(normalize(formatBaseValue(500, 'runningDistance', 'mi'))).toBe('310.69 mi');
+		expect(normalize(formatUnitValue(10, 'runningDistance', 'km'))).toBe('10.00 km');
+		expect(normalize(formatBaseValue(30, 'pace', 'minmi'))).toBe('48.28 min/mi');
+		expect(normalize(formatUnitValue(5.5, 'pace', 'minkm'))).toBe('5.50 min/km');
+		expect(getUnitFractionDigits('runningDistance', 'mi')).toBe(2);
+		expect(getUnitFractionDigits('pace', 'minkm')).toBe(2);
+	});
+
+	it('keeps the aviation distance units unchanged', () => {
+		expect(unitOptions.distance.map((o) => o.value)).toEqual(['nm', 'km', 'sm']);
+	});
+});
+
 describe('vertical speed conversions', () => {
 	it('converts ft/min to and from m/s (1 ft = 0.3048 m)', () => {
 		// 600 ft/min × 0.3048 m / 60 s = 3.048 m/s
@@ -817,6 +855,8 @@ describe('withDefaultUnitPreferences', () => {
 			verticalSpeed: 'fpm',
 			weight: 'kg',
 			arm: 'mm',
+			runningDistance: 'km',
+			pace: 'minkm',
 		});
 	});
 
@@ -840,6 +880,8 @@ describe('withDefaultUnitPreferences', () => {
 			verticalSpeed: 'fpm',
 			weight: 'kg',
 			arm: 'mm',
+			runningDistance: 'km',
+			pace: 'minkm',
 		});
 	});
 
@@ -861,6 +903,8 @@ describe('withDefaultUnitPreferences', () => {
 			verticalSpeed: 'fpm',
 			weight: 'kg',
 			arm: 'mm',
+			runningDistance: 'km',
+			pace: 'minkm',
 		});
 	});
 
@@ -883,6 +927,8 @@ describe('withDefaultUnitPreferences', () => {
 			verticalSpeed: 'fpm',
 			weight: 'kg',
 			arm: 'mm',
+			runningDistance: 'km',
+			pace: 'minkm',
 		});
 	});
 
@@ -901,6 +947,8 @@ describe('withDefaultUnitPreferences', () => {
 			verticalSpeed: 'fpm',
 			weight: 'kg',
 			arm: 'mm',
+			runningDistance: 'km',
+			pace: 'minkm',
 		});
 	});
 
@@ -915,10 +963,36 @@ describe('withDefaultUnitPreferences', () => {
 			verticalSpeed: 'ms',
 		} as const;
 
-		expect(withDefaultUnitPreferences(saved)).toEqual({ ...saved, weight: 'kg', arm: 'mm' });
+		expect(withDefaultUnitPreferences(saved)).toEqual({
+			...saved,
+			weight: 'kg',
+			arm: 'mm',
+			runningDistance: 'km',
+			pace: 'minkm',
+		});
 		expect(withDefaultUnitPreferences({})).toEqual(
 			expect.objectContaining({ weight: 'kg', arm: 'mm' })
 		);
+	});
+
+	it('keeps the other choices when only running distance and pace are missing', () => {
+		const saved = {
+			speed: 'mph',
+			altitude: 'm',
+			temperature: 'f',
+			pressure: 'inhg',
+			fuel: 'lb',
+			distance: 'km',
+			verticalSpeed: 'ms',
+			weight: 'lb',
+			arm: 'in',
+		} as const;
+
+		expect(withDefaultUnitPreferences(saved)).toEqual({
+			...saved,
+			runningDistance: 'km',
+			pace: 'minkm',
+		});
 	});
 
 	it('falls back to the default for invalid values', () => {

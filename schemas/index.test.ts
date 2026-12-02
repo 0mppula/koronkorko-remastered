@@ -3319,10 +3319,36 @@ describe('unitPreferencesSchema', () => {
 		verticalSpeed: 'ms',
 		weight: 'lb',
 		arm: 'in',
+		runningDistance: 'mi',
+		pace: 'minmi',
 	};
 
 	it('accepts valid input', () => {
 		expect(unitPreferencesSchema.parse(base)).toEqual(base);
+	});
+
+	it('accepts every running distance and pace unit', () => {
+		for (const runningDistance of ['km', 'mi']) {
+			expect(unitPreferencesSchema.parse({ ...base, runningDistance }).runningDistance).toBe(
+				runningDistance
+			);
+		}
+
+		for (const pace of ['minkm', 'minmi']) {
+			expect(unitPreferencesSchema.parse({ ...base, pace }).pace).toBe(pace);
+		}
+	});
+
+	it('rejects unknown running distance and pace units', () => {
+		let result = unitPreferencesSchema.safeParse({ ...base, runningDistance: 'nm' });
+
+		expect(issueFields(result)).toEqual(['runningDistance']);
+		expect(issueMessages(result)).toEqual(['Invalid runningDistance unit']);
+
+		result = unitPreferencesSchema.safeParse({ ...base, pace: 'kmh' });
+
+		expect(issueFields(result)).toEqual(['pace']);
+		expect(issueMessages(result)).toEqual(['Invalid pace unit']);
 	});
 
 	it('accepts every weight unit', () => {
@@ -3416,6 +3442,8 @@ describe('userPreferencesSchema', () => {
 			verticalSpeed: 'fpm',
 			weight: 'kg',
 			arm: 'mm',
+			runningDistance: 'km',
+			pace: 'minkm',
 		},
 	};
 

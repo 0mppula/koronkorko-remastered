@@ -27,15 +27,17 @@ model Account {
 }
 
 type unitPreferences {
-  speed         String?
-  altitude      String?
-  temperature   String?
-  pressure      String?
-  fuel          String?
-  distance      String?
-  verticalSpeed String?
-  weight        String?
-  arm           String?
+  speed           String?
+  altitude        String?
+  temperature     String?
+  pressure        String?
+  fuel            String?
+  distance        String?
+  verticalSpeed   String?
+  weight          String?
+  arm             String?
+  runningDistance String?
+  pace            String?
 }
 
 type preferences {
