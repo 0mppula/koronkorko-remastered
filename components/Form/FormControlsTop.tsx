@@ -1,9 +1,13 @@
+'use client';
+
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { SAVE_CALCULATION_MUTATION_KEY } from '@/constants/api';
 import {
 	CalculationType,
 	ICalculationNameFormData,
 	IHasFormDataAndName,
 } from '@/types/calculations';
+import { useIsMutating } from '@tanstack/react-query';
 import { RotateCw, X } from 'lucide-react';
 import { FieldValues } from 'react-hook-form';
 import ImportCalculationModal from '../Modals/ImportCalculationModal';
@@ -56,7 +60,7 @@ const FormControlsTop = <
 	handleImportStart,
 	closeImportModal,
 }: FormControlsTopProps<TCalculation>) => {
-	const saveLoading = false;
+	const saveLoading = useIsMutating({ mutationKey: [SAVE_CALCULATION_MUTATION_KEY] }) > 0;
 
 	return (
 		<>

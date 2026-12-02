@@ -1,4 +1,4 @@
-import { API_URLS, QUERY_KEYS } from '@/constants/api';
+import { API_URLS, QUERY_KEYS, SAVE_CALCULATION_MUTATION_KEY } from '@/constants/api';
 import {
 	deleteCalculation,
 	renameCalculation,
@@ -20,6 +20,7 @@ import {
 	withRowIds,
 } from '@/lib/units';
 import { ICalculationNameFormData, IHasFormDataAndName } from '@/types/calculations';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FieldValues, UseFormReturn } from 'react-hook-form';
@@ -60,6 +61,7 @@ const useCalculator = <
 
 	const { status: sessionStatus } = useSession();
 	const { units } = useUnitsStore();
+	const queryClient = useQueryClient();
 
 	const isAuthenticated = sessionStatus === 'authenticated';
 
@@ -235,13 +237,18 @@ const useCalculator = <
 
 	const handleSave = useCallback(
 		(data: ICalculationNameFormData) => {
+			// Read from the cache: isPending only updates after a re-render.
+			if (queryClient.isMutating({ mutationKey: [SAVE_CALCULATION_MUTATION_KEY] }) > 0) {
+				return;
+			}
+
 			saveMutate({
 				apiUrl,
 				name: data.name,
 				formData: stripRowIds(toBaseUnits(form.getValues())),
 			});
 		},
-		[saveMutate, apiUrl, form, toBaseUnits, stripRowIds]
+		[saveMutate, apiUrl, form, toBaseUnits, stripRowIds, queryClient]
 	);
 
 	const handleRename = useCallback(
