@@ -118,7 +118,7 @@ level, given the temperature, dew point and field elevation. Additionally, logge
 save their calculations.' }`.
 7. `app/api/cloud-base-calculations/route.ts` and `[id]/route.ts` (`POST` saves `null` as
    `?? undefined`).
-8. `app/(calculators)/cloud-base-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+8. `app/(calculators)/(aviation)/cloud-base-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
    `Info.tsx`.
 9. `README.md` aviation entry; `00-epic.md` follow-up (mark 09 done).
 

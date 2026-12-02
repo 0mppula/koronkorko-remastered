@@ -169,7 +169,7 @@ time and descent rate, given the altitude, terrain elevation, glide ratio and wi
 logged in users can save their calculations.' }`.
 8. `app/api/glide-distance-calculations/route.ts` and `[id]/route.ts` (`POST` saves `null` as
    `?? undefined` for `glideTrueAirspeed`, `windSpeed` and `windType`).
-9. `app/(calculators)/glide-distance-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+9. `app/(calculators)/(aviation)/glide-distance-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
    `Info.tsx`.
 10. `README.md` aviation entry; `00-epic.md` follow-up (mark 10 done).
 

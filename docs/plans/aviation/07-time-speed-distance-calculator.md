@@ -144,7 +144,7 @@ groundspeed Float? time Float? }`, `model TimeSpeedDistanceCalculation`,
 groundspeed or flight time, given the other two. Additionally, logged in users can save their
 calculations.' }`.
 9. `app/api/time-speed-distance-calculations/route.ts` and `[id]/route.ts`.
-10. `app/(calculators)/time-speed-distance-calculator/`: `page.tsx`, `Calculator.tsx`,
+10. `app/(calculators)/(aviation)/time-speed-distance-calculator/`: `page.tsx`, `Calculator.tsx`,
     `Report.tsx`, `Info.tsx`.
 11. `README.md` aviation entry and units sentence (distance); the second-wave follow-up in
     `00-epic.md` (mark 07 done).

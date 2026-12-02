@@ -175,7 +175,7 @@ ITrueAirspeedFormData { mach: number; trueAirspeed: number; densityAltitude: num
 Mach number and density altitude, given the calibrated airspeed, pressure altitude and outside
 air temperature. Additionally, logged in users can save their calculations.' }`.
 7. `app/api/true-airspeed-calculations/route.ts` and `[id]/route.ts`.
-8. `app/(calculators)/true-airspeed-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+8. `app/(calculators)/(aviation)/true-airspeed-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
    `Info.tsx`.
 9. `README.md` aviation entry; the second-wave follow-up in `00-epic.md` (mark 06 done).
 

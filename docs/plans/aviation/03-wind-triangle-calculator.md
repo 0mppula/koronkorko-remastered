@@ -37,7 +37,7 @@ computation.
 - `NumberInputWithIcon` `iconType="unit"` + `unitSymbol`; `CalculatorDisclaimer`
   (`category="aviation"`) and `calculatorDisclaimers.aviation`; `category` in
   `constants/calculators.ts`.
-- `app/(calculators)/crosswind-calculator/` as the closest example.
+- `app/(calculators)/(aviation)/crosswind-calculator/` as the closest example.
 
 If any name differs in the merged code, follow the code.
 
@@ -159,7 +159,7 @@ IWindTriangleFormData { windCorrectionAngle; trueHeading; groundspeed }`, add to
    `{ name: 'Wind Triangle Calculator', url: 'wind-triangle-calculator', category: 'aviation', description: 'Calculate the true heading, wind correction angle and groundspeed, given the true course, true airspeed and the wind direction and speed. Additionally, logged in users can save their calculations.' }`.
 9. `app/api/wind-triangle-calculations/route.ts` and `[id]/route.ts` (copy the dividend yield
    routes; `db.windTriangleCalculation`, `windTriangleFormDataSchema`).
-10. `app/(calculators)/wind-triangle-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+10. `app/(calculators)/(aviation)/wind-triangle-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
     `Info.tsx`.
 11. `README.md` aviation entry and check off 03 in `00-epic.md` (not `AGENTS.md`:
     `constants/calculators.ts` is the source of truth for the calculator list).

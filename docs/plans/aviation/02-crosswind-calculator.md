@@ -221,7 +221,7 @@ gustCrosswind?; gustHeadwind? }`, add `CrosswindCalculation` to `CalculationType
     with `db.crosswindCalculation` and `crosswindFormDataSchema`. The `POST` destructures and saves
     `gustSpeed` too, as `gustSpeed ?? undefined` (omitted when empty). The `PUT` replaces the whole
     `formData`, so a removed gust is removed from the document.
-11. `app/(calculators)/crosswind-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+11. `app/(calculators)/(aviation)/crosswind-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
     `Info.tsx`.
 12. `README.md`: aviation section entry. `docs/plans/aviation/00-epic.md`: check off 02 (not
     `AGENTS.md`: it points to `constants/calculators.ts` for the aviation calculators).

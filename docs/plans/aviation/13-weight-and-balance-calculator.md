@@ -388,7 +388,7 @@ Additionally, logged in users can save their calculations.' }`.
 8. `app/api/weight-and-balance-calculations/route.ts` and `[id]/route.ts`: both `POST` and `PUT`
    map rows explicitly to `{ name, type, weight: weight ?? undefined, fuel: fuel ?? undefined, arm
 }` (drops any `rowId`) and `maxTakeoffWeight ?? undefined`; `PUT` replaces the whole `formData`.
-9. `app/(calculators)/weight-and-balance-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+9. `app/(calculators)/(aviation)/weight-and-balance-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
    `Info.tsx`.
 10. `README.md` aviation entry and units sentence (weight, arm); `00-epic.md` follow-up (13 done);
     this plan (mark Part B done, note differences from the code).

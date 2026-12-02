@@ -193,7 +193,7 @@ descentAngle Float? distance Float? }`, `model DescentPlanningCalculation`,
 descent or the vertical speed needed, and the descent gradient, given the altitudes and
 groundspeed. Additionally, logged in users can save their calculations.' }`.
 9. `app/api/descent-planning-calculations/route.ts` and `[id]/route.ts`.
-10. `app/(calculators)/descent-planning-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+10. `app/(calculators)/(aviation)/descent-planning-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
     `Info.tsx`.
 11. `README.md` aviation entry and units sentence (vertical speed); `00-epic.md` follow-up (mark 12
     done).

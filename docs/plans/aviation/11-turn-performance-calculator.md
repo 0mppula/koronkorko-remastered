@@ -147,7 +147,7 @@ TurnPerformanceCalculation[]` on `User`. Run `npx prisma generate`.
 turn radius, load factor and standard-rate bank angle, given the true airspeed and bank angle.
 Additionally, logged in users can save their calculations.' }`.
 8. `app/api/turn-performance-calculations/route.ts` and `[id]/route.ts`.
-9. `app/(calculators)/turn-performance-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+9. `app/(calculators)/(aviation)/turn-performance-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
    `Info.tsx`.
 10. `README.md` aviation entry; `00-epic.md` follow-up (mark 11 done).
 

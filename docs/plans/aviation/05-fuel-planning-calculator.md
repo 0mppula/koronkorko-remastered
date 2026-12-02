@@ -46,9 +46,9 @@ density. Adds the **fuel** unit preference (L, US gal, kg, lb).
   `CalculatorDisclaimer` (`category="aviation"`) and `calculatorDisclaimers.aviation`; `category`
   in `constants/calculators.ts`.
 - Select pattern: "Distribution Frequency" in
-  `app/(calculators)/dividend-yield-calculator/Calculator.tsx` (`Select` with
+  `app/(calculators)/(finance)/dividend-yield-calculator/Calculator.tsx` (`Select` with
   `onValueChange={field.onChange}`; the fuel type is already a string, so `value={field.value}`).
-- `app/(calculators)/crosswind-calculator/` as the closest aviation example.
+- `app/(calculators)/(aviation)/crosswind-calculator/` as the closest aviation example.
 
 If any name differs in the merged code, follow the code.
 
@@ -286,7 +286,7 @@ IFuelPlanningFormData { fuelDensity; tripFuel; reserveFuel; totalFuel; totalFuel
 11. `app/api/fuel-planning-calculations/route.ts` and `[id]/route.ts` (the `POST` saves `taxiFuel`
     and `extraFuel` as `?? undefined`, so they are omitted when empty; the `PUT` replaces the whole
     `formData`, so removed taxi or extra fuel is removed from the document).
-12. `app/(calculators)/fuel-planning-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
+12. `app/(calculators)/(aviation)/fuel-planning-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`,
     `Info.tsx`.
 13. `README.md` aviation entry and units sentence (fuel), check off 05 in `00-epic.md` (the
     calculator is not listed in `AGENTS.md`).
