@@ -1,6 +1,7 @@
 export const calculatorCategories = [
 	{ value: 'finance', label: 'Finance' },
 	{ value: 'aviation', label: 'Aviation' },
+	{ value: 'fitness', label: 'Fitness' },
 ] as const;
 
 export type CalculatorCategory = (typeof calculatorCategories)[number]['value'];
@@ -173,5 +174,12 @@ export const calculators = [
 		category: 'aviation',
 		description:
 			'Calculate the total weight, moment and center of gravity of an aircraft from its stations, with fuel by volume or weight. Additionally, logged in users can save their calculations.',
+	},
+	{
+		name: 'One-Rep Max Calculator',
+		url: 'one-rep-max-calculator',
+		category: 'fitness',
+		description:
+			'Estimate your one-rep max with the Epley and Brzycki formulas and see training loads at percentages of it, given the weight lifted and the number of reps. Additionally, logged in users can save their calculations.',
 	},
 ] as const;

@@ -18,15 +18,21 @@ preference (kg, lb; base kg). No new unit preference.
 
 ## Decisions
 
-- **Inputs:** weight lifted (weight unit) and reps (whole number, 1 to 10).
+- **Inputs:** weight lifted (weight unit) and reps (whole number, 1 to 20).
 - **Outputs:** estimated 1RM by Epley and by Brzycki, each in its own `ReportGroup`. No average.
 - **Reps = 1:** both results equal the weight lifted (Epley alone would give 1.0333 × weight;
   Brzycki gives the weight exactly).
-- **Percentage table:** a shadcn `Table` with two columns, % and load (no reps column). The base
-  1RM and the percentages are open questions below.
-- **Limits (base units), proposed, to confirm:** weight > 0 and ≤ 1,000 kg; reps integer 1 to 10.
-  **Computed results** need no extra check: both formulas are at most 4/3 × weight for reps ≤ 10
-  (Epley `1 + 10/30`, Brzycki `36/27`), so they stay finite and positive.
+- **Percentage table:** a shadcn `Table` with two columns, "% of 1RM (Epley)" and "Load" (no reps
+  column), based on the **Epley** 1RM, 95% down to 50% in 5% steps (10 rows). The percentages are
+  a design decision, not a cited value.
+- **Limits (base units), confirmed:** weight > 0 and ≤ 1,000 kg; reps integer 1 to 20 (raised from 10;
+  Info says the estimates diverge and become less reliable above about 10 reps). Defaults
+  `{ weight: 100, reps: 5 }`.
+  **Computed results** need no extra check: for reps ≤ 20 Epley is at most `1 + 20/30 = 5/3` ×
+  weight and Brzycki at most `36/17` × weight (denominator `37 − r ≥ 17`), so they stay finite and
+  positive.
+- **Number formatting:** weights with `formatBaseValue`; reps (`toFixed(0)`) and percentages are
+  fixed, not `formatNumber`.
 - **Rules of thumb:** none.
 
 ## Scope
@@ -37,29 +43,32 @@ preference (kg, lb; base kg). No new unit preference.
 ## Out of scope
 
 - Other 1RM formulas (Lombardi, Mayhew, O'Conner, Wathan, Lander), an average of formulas.
-- Reps above 10, RPE/RIR input, a reps column in the table, plate rounding or plate loading.
+- Reps above 20, RPE/RIR input, a reps column in the table, plate rounding or plate loading.
 
 ## Inputs and outputs (base units)
 
-| Field                   | Base unit | Preference | Notes                                                |
-| ----------------------- | --------- | ---------- | ---------------------------------------------------- |
-| `weight` (input)        | kg        | weight     | > 0, ≤ 1,000 (proposed)                              |
-| `reps` (input)          | —         | none       | integer 1–10; Prisma `Int` (like `eventTries`)       |
-| report `epley`          | kg        | weight     | `weight` when `reps` is 1                            |
-| report `brzycki`        | kg        | weight     |                                                      |
-| report `percentageRows` | kg        | weight     | `{ percentage, load }[]`, load = % × the table's 1RM |
+| Field                   | Base unit | Preference | Notes                                              |
+| ----------------------- | --------- | ---------- | -------------------------------------------------- |
+| `weight` (input)        | kg        | weight     | > 0, ≤ 1,000                                       |
+| `reps` (input)          | —         | none       | integer 1–20; Prisma `Int` (like `eventTries`)     |
+| report `epley`          | kg        | weight     | `weight` when `reps` is 1                          |
+| report `brzycki`        | kg        | weight     |                                                    |
+| report `percentageRows` | kg        | weight     | `{ percentage, load }[]`, load = % × the Epley 1RM |
 
 `oneRepMaxUnitFields`: `{ weight: 'weight' }`.
 
 ## Formulas
 
-Sources: Epley (1985) and Brzycki (1993), **to verify** (not opened). The formula statements below
-are part of the decisions; the original publications and any worked examples must be opened before
-they are cited in `Info.tsx` or tests.
+Source: Wikipedia, "One-repetition maximum" (opened; formula table in the page's wikitext). It gives
+Epley `w · (1 + r/30)` "assuming r > 1" and Brzycki `w · 36/(37 − r)`; the worked example "100
+pounds … for 10 reps … 133 pounds for both formulae" and for 6 reps "approximately 120 pounds"
+(Epley) and "approximately 116 pounds" (Brzycki); "the estimate may vary by 10% or more"; and the
+chart caption "The formulas greatly diverge after about 10 reps." The original publications (Epley
+1985, Brzycki) were **not opened** and are not cited.
 
 - Epley: `1RM = w × (1 + r / 30)`; for `r = 1`, `1RM = w`.
 - Brzycki: `1RM = w × 36 / (37 − r)`.
-- Table: `load = 1RM × p / 100` for each percentage `p`.
+- Table: `load = Epley 1RM × p / 100` for `p` = 95, 90, …, 50.
 
 ## Zod schema rules (`schemas/index.ts`)
 
@@ -76,16 +85,19 @@ true, max: 1000 })` → `"Weight must be greater than 0.00 lb"`, `"Weight cannot
 ## UI
 
 - `Calculator.tsx`: module-level `oneRepMaxUnitFields`, defaults (base units)
-  `{ weight: 100, reps: 5 }` (proposed). Inputs in one `FormGroup`: "Weight Lifted"
+  `{ weight: 100, reps: 5 }`. Inputs in one `FormGroup`: "Weight Lifted"
   (`NumberInputWithIcon iconType="unit"`, `getUnitSymbol('weight', units.weight)`), "Reps" (shadcn
-  `Input type="number" step="1" min={1}`, as `eventTries`).
+  `Input type="number" step="1" min={1}`, as `eventTries`, but without setting an empty value to
+  0 on blur; an empty value is reported as "Reps must be at least 1").
 - `Report.tsx`: Weight Lifted and Reps, `ReportDivider`, "Estimated 1RM (Epley)" and "Estimated
-  1RM (Brzycki)" (`formatBaseValue`), then a `Table` (% | Load, right-aligned load,
-  `whitespace-nowrap`, as in weight and balance), `<CalculatorDisclaimer category="fitness" />`.
-- `Info.tsx`: what a 1RM is, both formulas, why reps = 1 returns the weight, that estimates are
-  less accurate at higher reps (only with an opened source), `<p>{calculatorDisclaimers.fitness}
-
-</p>`, `ReportSource` (source to verify).
+  1RM (Brzycki)" (`formatBaseValue`), then, only when reps > 10, a full-width "Accuracy"
+  `ReportGroup` ("Above about 10 reps the formulas diverge greatly; the estimates are less
+  reliable.", as the weight and balance "Weight Check"), then a `Table` ("% of 1RM (Epley)" | "Load", right-aligned
+  load, `whitespace-nowrap`, as in weight and balance), `<CalculatorDisclaimer category="fitness" />`.
+- `Info.tsx`: what a 1RM is, both formulas, why reps = 1 returns the weight, the Wikipedia worked
+  example, the table percentages, accuracy ("10% or more"; 1 to 20 reps accepted, but above about
+  10 reps the formulas diverge greatly and the estimates become less reliable), then
+  `<p>{calculatorDisclaimers.fitness}</p>`, `ReportSource` (Wikipedia, "One-repetition maximum").
 
 ## Files to create or change
 
@@ -109,25 +121,36 @@ Additionally, logged in users can save their calculations.' }`.
 
 ## Test cases
 
-`calculateOneRepMax` (`toBeCloseTo(x, 6)`), exact derivations from the formulas above (computed in
-a standalone script, e.g. Python `fractions`):
+`calculateOneRepMax` (`toBeCloseTo(x, 6)`), exact derivations from the formulas above, computed in
+a standalone Python `decimal` script (`/tmp/one_rep_max.py`, not committed):
 
-| Weight | Reps | Epley                 | Brzycki               | Source            |
-| ------ | ---- | --------------------- | --------------------- | ----------------- |
-| 100 kg | 1    | 100 kg                | 100 kg                | decision, `36/36` |
-| 100 kg | 5    | 116.666… kg (`350/3`) | 112.5 kg (`36/32`)    | exact derivation  |
-| 100 kg | 10   | 133.333… kg (`400/3`) | 133.333… kg (`36/27`) | exact derivation  |
+| Weight | Reps | Epley                   | Brzycki                   | Source                      |
+| ------ | ---- | ----------------------- | ------------------------- | --------------------------- |
+| 100 kg | 1    | 100 kg                  | 100 kg                    | decision, `36/36`           |
+| 100 kg | 5    | 116.666… kg (`350/3`)   | 112.5 kg (`36/32`)        | exact derivation            |
+| 60 kg  | 8    | 76 kg                   | 74.482759 kg (`2160/29`)  | exact derivation            |
+| 100 kg | 10   | 133.333… kg (`400/3`)   | 133.333… kg (`36/27`)     | exact derivation            |
+| 100 kg | 20   | 166.666667 kg (`500/3`) | 211.764706 kg (`3600/17`) | exact derivation            |
+| 100 lb | 6    | 120                     | 116.129032                | Wikipedia ≈120/≈116 (± 0.5) |
 
-- Independent verification: at 10 reps both formulas give `4/3 × w` (two different expressions,
-  same value); Epley inverted (`w = 1RM / (1 + r/30)`) reproduces the input.
-- Units (through `formDataToBaseUnits`): 225 lb × 5 → Epley 262.5 lb (`225 × 7/6`), Brzycki
-  253.125 lb (`225 × 36/32`).
-- Table: each load is `p/100 × 1RM` of the decided base; row count and order match the decided
-  percentages.
+- Wikipedia rounds to whole pounds, so the 6- and 10-rep examples assert the exact value and a
+  0.5 tolerance to the source's figure (133 for both at 10 reps).
+- Independent verification: the inverse formulas (`w = epley / (1 + r/30)`,
+  `w = brzycki × (37 − r)/36`) give back the weight for reps 2–10, 15 and 20; at 10 reps both formulas give
+  `4/3 × w`.
+- Units (through `formDataToBaseUnits`): 225 lb × 5 → 102.05828325 kg, Epley 262.5 lb
+  (`225 × 7/6`, shown "262.50 lb"), Brzycki 253.125 lb (`225 × 36/32`).
+- Table for 100 kg × 5: 95 → 110.833333, 90 → 105, 85 → 99.166667, 80 → 93.333333, 75 → 87.5,
+  70 → 81.666667, 65 → 75.833333, 60 → 70, 55 → 64.166667, 50 → 58.333333 (in this order).
+  For 140 kg × 1 the table is based on 140 (95% → 133, 50% → 70).
+- The inputs are returned unchanged.
 
-Schema: valid input; missing fields; weight 0 rejected, 1,000 kg accepted, above rejected (message
-in lb); reps 0, 11 and 2.5 rejected with their messages, 1 and 10 accepted; numeric strings
-coerced.
+Schema: valid input; missing and negative fields; weight 0.01 accepted, 0 rejected ("Weight must be
+greater than 0.00 kg"), 1,000 accepted, 1,000.01 rejected ("… 1,000.00 kg"); in lb 2,204.62
+accepted, 2,204.63 rejected ("Weight cannot be greater than 2,204.62 lb"), 0 rejected ("… 0.00
+lb"); the lb form value of 1,000 kg (from `formDataFromBaseUnits`) accepted; reps 0, 21 and 2.5
+rejected with their messages ("Reps cannot be greater than 20" for 21), 1 and 20 accepted; numeric
+strings coerced.
 
 ## Acceptance criteria
 
@@ -138,11 +161,9 @@ coerced.
 
 ## Open questions
 
-1. **Which 1RM the percentage table uses:**
-    - (a) Epley **(recommended)**: one table, keeps the two columns as decided.
-    - (b) Brzycki
-    - (c) one table per formula (two tables)
-    - (d) the lower of the two (conservative; no source)
-2. **Percentages:** 95% down to 50% in 5% steps (10 rows) **(recommended)**, or 100% down to 50%.
-   No source opened for either; the choice is a design decision, not a cited value.
-3. **Limits:** weight ≤ 1,000 kg and defaults `{ weight: 100, reps: 5 }`, as proposed?
+None. Decided: the table uses the Epley 1RM; 95% down to 50% in 5% steps; weight ≤ 1,000 kg and
+defaults `{ weight: 100, reps: 5 }`; source Wikipedia (opened), originals not cited.
+
+**Status: done** (commit "Add one-rep max calculator" on `feature/one-rep-max-calculator`, after
+"Add fitness category"). `calculateOneRepMax` keeps the percentages in a module constant
+(`ONE_REP_MAX_PERCENTAGES`); the report props type the rows as `OneRepMaxPercentageRow`.

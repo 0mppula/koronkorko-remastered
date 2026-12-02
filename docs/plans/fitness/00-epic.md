@@ -27,7 +27,8 @@ when they have unit tests.
    kg). Calculators with unit fields follow the unit steps of "Adding an aviation calculator" in
    `AGENTS.md` (base units in storage, API and math; module-level `unitFields`; `formatBaseValue`
    in reports). Running distance is an open question (05).
-4. **Disclaimer.** `calculatorDisclaimers.fitness` (text open, see below) ends every fitness report
+4. **Disclaimer.** `calculatorDisclaimers.fitness` ("For informational and educational purposes
+   only. Not medical advice.") ends every fitness report
    (`<CalculatorDisclaimer category="fitness" />`) and every `Info.tsx`.
 5. **Sources.** Formula statements that are part of the decisions are written down; their original
    sources, constants, MET values and worked examples stay **to verify** until opened and checked
@@ -95,8 +96,8 @@ in `app/page.tsx` (`Record<CalculatorCategory, LucideIcon>`), `lib/filterCalcula
 
 Each feature has its own plan file. Update this checklist in the feature's PR.
 
-- [ ] **01 Category** – `01-category.md` – built with 02 on `feature/one-rep-max-calculator`
-- [ ] **02 One-Rep Max Calculator** – `02-one-rep-max.md` – `feature/one-rep-max-calculator`
+- [x] **01 Category** – `01-category.md` – built with 02 on `feature/one-rep-max-calculator`
+- [x] **02 One-Rep Max Calculator** – `02-one-rep-max.md` – `feature/one-rep-max-calculator`
 - [ ] **03 Heart Rate Zones Calculator** – `03-heart-rate-zones.md` –
       `feature/heart-rate-zones-calculator`
 - [ ] **04 Calories Burned Calculator** – `04-calories-burned.md` –
@@ -132,19 +133,11 @@ category. 03 and 04 depend only on 01. 05 is last because it may extend `lib/uni
     - [ ] Finance and aviation calculators behave exactly as before.
 - [ ] The epic is merged into `master`.
 
-## Open questions
+## Decided questions
 
-Each is open; the recommendation is marked.
-
-1. **Fitness disclaimer text** (`calculatorDisclaimers.fitness`):
-    - (a) "For informational and educational purposes only. Not medical advice." **(recommended)**:
-      same form as the finance text.
-    - (b) (a) plus "Consult a healthcare professional before starting a new exercise program."
-2. **Category icon** (lucide, all exist in the installed `lucide-react`): `Dumbbell`
-   **(recommended)**, `HeartPulse`, `Activity`, `Footprints`.
+1. **Fitness disclaimer text:** "For informational and educational purposes only. Not medical
+   advice." (same form as the finance text).
+2. **Category icon:** `Dumbbell` (lucide).
 3. **Number formatting** of non-unit values (bpm, kcal, reps, percentages): fixed `en-US` like the
-   aviation values **(recommended)**, so they match `formatBaseValue`; or `formatNumber` with the
-   browser locale like the finance calculators.
-4. **Units modal:** fitness users see all unit preferences (speed, altitude, …) in one modal.
-   Keep it as is **(recommended)**, no new UI; or group quantities by category (new UI, out of
-   scope).
+   aviation values, not `formatNumber`.
+4. **Units modal:** unchanged (all unit preferences in one modal; no new UI).

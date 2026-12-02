@@ -19,9 +19,8 @@ need no change.
 
 - **Category:** `{ value: 'fitness', label: 'Fitness' }`, appended after aviation (section order on
   the landing page and in the filter).
-- **Icon:** the lucide icon decided in `00-epic.md` (recommended `Dumbbell`).
-- **Disclaimer:** the text decided in `00-epic.md` (recommended "For informational and educational
-  purposes only. Not medical advice.").
+- **Icon:** `Dumbbell` (lucide).
+- **Disclaimer:** "For informational and educational purposes only. Not medical advice."
 - **Units:** no new unit preference. Fitness calculators reuse `weight` (kg, lb); the units modal
   is unchanged.
 
@@ -44,11 +43,12 @@ need no change.
 3. `app/page.tsx`: import the icon from `lucide-react` and add `fitness: <Icon>` to
    `categoryIcons` (also a type error if missing). The sr-only label ("Fitness calculator") comes
    from the category label.
-4. `lib/filterCalculators.test.ts`: add a fitness calculator to the test `list` (e.g.
-   `{ name: 'One-Rep Max Calculator', category: 'fitness', description: 'Maximum lift.' }`), a
-   "returns only the fitness calculators" case, and a query that matches only within fitness. The
-   existing "works with the real calculator list" loop covers fitness once 02 is in
-   `calculators` (it fails before; that is why 01 and 02 share a branch).
+4. `lib/filterCalculators.test.ts`: added
+   `{ name: 'One-Rep Max Calculator', category: 'fitness', description: 'Maximum lift.' }` to the
+   test `list`, a "returns only the fitness calculators" case, and query + category cases (`'max'`
+   in `fitness` finds it, in `aviation` nothing). The existing "works with the real calculator
+   list" loop covers fitness once 02 is in `calculators` (it fails on the 01 commit alone; that is
+   why 01 and 02 share a branch).
 5. `app/layout.tsx` (`description`) and `app/manifest.ts` (`description`): "finance, aviation and
    fitness calculators".
 6. `README.md`:
@@ -71,8 +71,8 @@ need no change.
       `unitNumberFieldSchema`, module-level `unitFields`, `formatBaseValue`); reports end with
       `<CalculatorDisclaimer category="fitness" />`, `Info.tsx` has
       `<p>{calculatorDisclaimers.fitness}</p>`; sources and "to verify" rules as in the aviation
-      pitfalls.
-8. `00-epic.md`: check off 01 (in 02's PR).
+      pitfalls. Also notes that non-unit values (reps, percentages) use fixed `en-US`.
+8. `00-epic.md`: 01 checked off (in 02's PR).
 
 ## Test cases
 
@@ -92,4 +92,4 @@ need no change.
 
 ## Open questions
 
-- Icon and disclaimer text: see `00-epic.md` (decide before implementing).
+None. Icon and disclaimer text were decided (see Decisions).

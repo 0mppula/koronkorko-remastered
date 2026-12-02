@@ -13,6 +13,7 @@ const list = [
 	{ name: 'Crosswind Calculator', category: 'aviation', description: 'Wind components.' },
 	{ name: 'Wind Triangle Calculator', category: 'aviation', description: 'Heading and speed.' },
 	{ name: 'Dividend Yield Calculator', category: 'finance', description: 'Yield of a stock.' },
+	{ name: 'One-Rep Max Calculator', category: 'fitness', description: 'Maximum lift.' },
 ] as const;
 
 const names = (result: readonly { name: string }[]) => result.map((c) => c.name);
@@ -52,6 +53,10 @@ describe('filterCalculators', () => {
 		]);
 	});
 
+	it('returns only the fitness calculators', () => {
+		expect(names(filterCalculators(list, '', 'fitness'))).toEqual(['One-Rep Max Calculator']);
+	});
+
 	it('matches the query in the name or description, ignoring case', () => {
 		expect(names(filterCalculators(list, 'WIND', 'all'))).toEqual([
 			'Crosswind Calculator',
@@ -68,6 +73,10 @@ describe('filterCalculators', () => {
 		expect(names(filterCalculators(list, 'heading', 'aviation'))).toEqual([
 			'Wind Triangle Calculator',
 		]);
+		expect(names(filterCalculators(list, 'max', 'fitness'))).toEqual([
+			'One-Rep Max Calculator',
+		]);
+		expect(filterCalculators(list, 'max', 'aviation')).toEqual([]);
 	});
 
 	it('treats an unknown category as all', () => {

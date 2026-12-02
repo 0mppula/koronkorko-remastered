@@ -20,6 +20,7 @@ import {
 	calculateLiquidationPrice,
 	calculateMach,
 	calculateMarkup,
+	calculateOneRepMax,
 	calculatePresentValue,
 	calculateTimeSpeedDistance,
 	calculateTrueAirspeed,
@@ -2683,5 +2684,98 @@ describe('calculateWeightAndBalance', () => {
 			// The 450 lb entered now reads as Jet A: 450 / 6.68 US gal.
 			expect(base.stations[1].fuel).toBeCloseTo((450 / 6.68) * US_GALLON_IN_LITRES, 9);
 		});
+	});
+});
+
+// Expected values: exact derivations of Epley w(1 + r/30) and Brzycki w·36/(37 − r), computed with
+// Python decimal (/tmp/one_rep_max.py), and the Wikipedia "One-repetition maximum" example.
+describe('calculateOneRepMax', () => {
+	it.each([
+		[100, 1, 100, 100],
+		[100, 5, 116.666667, 112.5],
+		[60, 8, 76, 74.482759],
+		[100, 10, 133.333333, 133.333333],
+		[100, 20, 166.666667, 211.764706],
+	])('%d kg for %d reps gives Epley %d and Brzycki %d', (weight, reps, epley, brzycki) => {
+		const result = calculateOneRepMax({ weight, reps });
+
+		expect(result.epley).toBeCloseTo(epley, 6);
+		expect(result.brzycki).toBeCloseTo(brzycki, 6);
+	});
+
+	// Wikipedia rounds to whole pounds: "approximately 120" and "approximately 116" for 100 lb × 6,
+	// "133 pounds for both" for 100 lb × 10. Exact: 120 and 116.129032.
+	it('matches the Wikipedia examples', () => {
+		const sixReps = calculateOneRepMax({ weight: 100, reps: 6 });
+		const tenReps = calculateOneRepMax({ weight: 100, reps: 10 });
+
+		expect(sixReps.epley).toBeCloseTo(120, 9);
+		expect(sixReps.brzycki).toBeCloseTo(116.129032, 6);
+		expect(Math.abs(sixReps.brzycki - 116)).toBeLessThan(0.5);
+		expect(Math.abs(tenReps.epley - 133)).toBeLessThan(0.5);
+		expect(Math.abs(tenReps.brzycki - 133)).toBeLessThan(0.5);
+	});
+
+	// Independent check: the inverse formulas give back the weight lifted.
+	it.each([2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20])('inverts both formulas at %d reps', (reps) => {
+		const weight = 87.5;
+		const { epley, brzycki } = calculateOneRepMax({ weight, reps });
+
+		expect(epley / (1 + reps / 30)).toBeCloseTo(weight, 9);
+		expect((brzycki * (37 - reps)) / 36).toBeCloseTo(weight, 9);
+	});
+
+	it('gives the loads from 95% down to 50% of the Epley 1RM', () => {
+		const { percentageRows } = calculateOneRepMax({ weight: 100, reps: 5 });
+		const expected = [
+			[95, 110.833333],
+			[90, 105],
+			[85, 99.166667],
+			[80, 93.333333],
+			[75, 87.5],
+			[70, 81.666667],
+			[65, 75.833333],
+			[60, 70],
+			[55, 64.166667],
+			[50, 58.333333],
+		];
+
+		expect(percentageRows.map(({ percentage }) => percentage)).toEqual(
+			expected.map(([percentage]) => percentage)
+		);
+		percentageRows.forEach(({ load }, index) => {
+			expect(load).toBeCloseTo(expected[index][1], 6);
+		});
+	});
+
+	it('bases the table on the weight lifted for a single rep', () => {
+		const { percentageRows } = calculateOneRepMax({ weight: 140, reps: 1 });
+
+		expect(percentageRows[0].load).toBeCloseTo(133, 9);
+		expect(percentageRows[9].load).toBeCloseTo(70, 9);
+	});
+
+	it('returns the inputs unchanged', () => {
+		const formData = { weight: 123.4, reps: 7 };
+
+		expect(calculateOneRepMax(formData)).toMatchObject(formData);
+	});
+
+	// 225 lb × 7/6 = 262.5 lb; 225 lb × 36/32 = 253.125 lb.
+	it('works with a weight entered and shown in lb', () => {
+		const formData = formDataToBaseUnits(
+			{ weight: 225, reps: 5 },
+			{ weight: 'weight' },
+			{
+				...BASE_UNITS,
+				weight: 'lb',
+			}
+		);
+		const result = calculateOneRepMax(formData);
+
+		expect(result.weight).toBeCloseTo(102.05828325, 9);
+		expect(fromBaseUnit(result.epley, 'weight', 'lb')).toBeCloseTo(262.5, 9);
+		expect(fromBaseUnit(result.brzycki, 'weight', 'lb')).toBeCloseTo(253.125, 9);
+		expect(formatBaseValue(result.epley, 'weight', 'lb')).toBe('262.50 lb');
 	});
 });

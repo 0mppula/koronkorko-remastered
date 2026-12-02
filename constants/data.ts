@@ -17,6 +17,7 @@ export const themes = ['light', 'dark', 'system'] as const;
 export const calculatorDisclaimers: Record<CalculatorCategory, string> = {
 	finance: 'For informational and educational purposes only. Not financial advice.',
 	aviation: 'For training and educational use only. Not for flight planning or navigation.',
+	fitness: 'For informational and educational purposes only. Not medical advice.',
 };
 
 export const featuredApps = [
