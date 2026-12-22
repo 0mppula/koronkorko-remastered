@@ -35,28 +35,24 @@ export const calculatorDisclaimers: Record<CalculatorCategory, string> = {
 
 export const featuredApps = [
 	{
+		id: 'moneyMapper',
 		name: 'Money Mapper',
 		url: 'https://moneymapper.vercel.app/',
-		description:
-			'An all-in-one personal finance tracker. Users can track and visualize their money, income, net worth, debts, and everything in between.',
 	},
 	{
+		id: 'coinCaps',
 		name: 'CoinCaps',
 		url: 'https://coincaps.netlify.app/',
-		description:
-			'A web-application allowing the user to view the 250 most valuable cryptocurrencies by market capitalization.',
 	},
 	{
+		id: 'koronKorkoMern',
 		name: 'KoronKorko (MERN)',
 		url: 'https://github.com/0mppula/KoronKorko',
-		description:
-			'An earlier version of KoronKorko built with the MERN stack. It mirrors the current functionality, enabling users to utilize various financial calculators and save their results. However, the current version boasts slight improvements.',
 	},
 	{
+		id: 'wsbTickers',
 		name: 'WSB-Tickers',
 		url: 'https://wsb-tickers.netlify.app/',
-		description:
-			'View the sentiment of the top 50 stocks mentioned on reddit.com/r/wallstreetbets before the closing of its API on October 14, 2023.',
 	},
 ] as const;
 

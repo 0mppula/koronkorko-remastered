@@ -1,0 +1,25 @@
+{
+	"title": "Choose a Calculator",
+	"searchLabel": "Search calculators",
+	"searchPlaceholder": "Search calculators...",
+	"filterLabel": "Filter by category",
+	"allCategories": "All",
+	"calculatorCount": "{count, plural, one {# calculator} other {# calculators}}",
+	"categoryCalculator": {
+		"finance": "Finance calculator",
+		"aviation": "Aviation calculator",
+		"fitness": "Fitness calculator"
+	},
+	"featuredApps": "Featured Apps",
+	"appDescriptions": {
+		"moneyMapper": "An all-in-one personal finance tracker. Users can track and visualize their money, income, net worth, debts, and everything in between.",
+		"coinCaps": "A web-application allowing the user to view the 250 most valuable cryptocurrencies by market capitalization.",
+		"koronKorkoMern": "An earlier version of KoronKorko built with the MERN stack. It mirrors the current functionality, enabling users to utilize various financial calculators and save their results. However, the current version boasts slight improvements.",
+		"wsbTickers": "View the sentiment of the top 50 stocks mentioned on reddit.com/r/wallstreetbets before the closing of its API on October 14, 2023."
+	},
+	"homeTitle": "Home",
+	"description": "A web-application with easy to use finance, aviation and fitness calculators.",
+	"redirectingTitle": "Redirecting",
+	"thankYouTitle": "Thank You",
+	"thankYouMessage": "Congratulations! You're now a premium KoronKorko member! 🎉"
+}
