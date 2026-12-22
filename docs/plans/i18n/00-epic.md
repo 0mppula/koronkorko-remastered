@@ -92,8 +92,9 @@ route, and the `auth.test.ts` fixture.
 - **Server:** `app/layout.tsx` (`<html lang="en">` hardcoded, metadata), `app/page.tsx`,
   `components/Nav/index.tsx` (async; calls `getAuthSession()`, so pages are already rendered per
   request), `components/Footer.tsx/index.tsx`, every calculator `page.tsx` (static `metadata` from
-  `getCalculatorWithPathname`) and `Info.tsx`, `app/thank-you/page.tsx`, API routes.
-- **Client:** `CalculatorSearch.tsx`, every `Calculator.tsx` and `Report.tsx`, the rest of
+  `getCalculatorWithPathname`), `app/thank-you/page.tsx`, API routes.
+- **Client:** `CalculatorSearch.tsx`, every `Calculator.tsx` and `Report.tsx`, every `Info.tsx`
+  (no `'use client'`, but imported by its `Calculator.tsx`; found in 03), the rest of
   `components/Nav/*`, `components/Modals/*`, `components/Form/*`, toasts.
 - **Validation messages** come from the shared zod schemas in `schemas/index.ts`. The client uses
   `create<X>FormDataSchema(units)`; API routes parse bodies with `<x>FormDataSchema` (built with
@@ -123,7 +124,7 @@ Each feature has its own plan file. Update this checklist in the feature's PR.
 
 - [x] **01 Infrastructure** – `01-infrastructure.md` – `feature/i18n-infrastructure`
 - [x] **02 Preferences modal** – `02-preferences-modal.md` – `feature/preferences-modal`
-- [ ] **03 Shared UI and nav** – `03-shared-ui-and-nav.md` – `feature/i18n-shared-ui`
+- [x] **03 Shared UI and nav** – `03-shared-ui-and-nav.md` – `feature/i18n-shared-ui`
 - [ ] **04 Landing page and metadata** – `04-landing-and-metadata.md` –
       `feature/i18n-landing-and-metadata`
 - [ ] **05 Finance calculators** – `05-finance.md` – `feature/i18n-finance`
