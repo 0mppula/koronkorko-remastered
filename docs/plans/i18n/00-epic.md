@@ -127,7 +127,7 @@ Each feature has its own plan file. Update this checklist in the feature's PR.
 - [x] **03 Shared UI and nav** – `03-shared-ui-and-nav.md` – `feature/i18n-shared-ui`
 - [x] **04 Landing page and metadata** – `04-landing-and-metadata.md` –
       `feature/i18n-landing-metadata`
-- [ ] **05 Finance calculators** – `05-finance.md` – `feature/i18n-finance`
+- [x] **05 Finance calculators** – `05-finance.md` – `feature/i18n-finance`
 - [ ] **06 Aviation calculators** – `06-aviation.md` – `feature/i18n-aviation`
 - [ ] **07 Fitness calculators** – `07-fitness.md` – `feature/i18n-fitness`
 - [ ] **08 Info pages** – `08-info-pages.md` – three PRs: `feature/i18n-info-finance`,
