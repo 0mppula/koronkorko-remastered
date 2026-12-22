@@ -87,7 +87,7 @@ fields>}` below the tab list.
   tab label fits two tabs at 320 px (`TabsTrigger` is `whitespace-nowrap`).
 - **General tab:**
     - Language: `Select` like the unit fields, options from `locales`, each shown in its own
-      language (01).
+      language (`localeNames`, 01).
     - Currency: `Select`, options from `currencies` showing `CurrencyIcon` and the code (as in the
       removed dropdown) plus the name.
     - The two fields share a `FormGroup` (side by side from `xs:`), like the unit pairs.
@@ -101,9 +101,10 @@ fields>}` below the tab list.
 userPreferencesSchema.omit({ theme: true })` in `schemas/index.ts` (+ test). Unit fields use
   nested names (`units.speed`).
 - `onSubmit(values)`: close the modal; if nothing changed, return. Otherwise apply each changed
-  value (`setCurrency`, `setUnits`, `setLocale`), then, when signed in, one
+  value (`setCurrency`, `setUnits`, and `setLocale` from `useLanguage`, which writes the cookie and
+  calls `router.refresh()`), then, when signed in, one
   `updateUserPreferences({ sessionStatus, theme: resolvedTheme || 'system', locale, currency,
-units })`. If the locale changed, `router.refresh()` after `setLocale`.
+units })`.
 - One error toast for the whole save (English source: "Something went wrong while saving your
   preferences. Please try again"; replaces the separate unit and currency messages).
 
@@ -126,7 +127,7 @@ content unless `forceMount` is set). Checked behaviour:
 - **Precedent for the invalid callback:** `hooks/useCalculator.ts` line 210,
   `form.handleSubmit(startIfFormIsValid, () => toast.error('Invalid field values'))`.
 
-Switching to the tab with the first error has no precedent; see Open questions.
+Switching to the tab with the first error has no precedent; it is decided (see Decided below).
 
 ## Files to create or change
 
@@ -134,8 +135,8 @@ Switching to the tab with the first error has no precedent; see Open questions.
 2. `components/Nav/index.tsx`; delete `components/Nav/PreferredCurrencyToggler.tsx`.
 3. `schemas/index.ts` + test: `preferencesFormSchema`.
 4. `messages/{en,fi,sv}/preferences.json`, `messages/{en,fi,sv}/nav.json` (keys above). The
-   completeness test requires `fi` and `sv` values; they are produced as decided in open question
-   5 of `00-epic.md`.
+   completeness test requires `fi` and `sv` values; they are produced and reviewed as in Decided 5
+   of `00-epic.md`.
 5. `AGENTS.md`: replace `Nav/UnitPreferencesModal.tsx` (units button + modal) with
    `Nav/PreferencesModal.tsx`; mention that the currency is set there.
 6. `docs/plans/i18n/00-epic.md` checklist.
@@ -144,8 +145,8 @@ Switching to the tab with the first error has no precedent; see Open questions.
 
 - `schemas/index.test.ts`: `preferencesFormSchema` accepts valid values, rejects an invalid
   locale, currency and unit with their messages, and doesn't require `theme`.
-- If the tab-switch logic (open question) is added, put the mapping from error paths to tabs in a
-  pure function (e.g. `getPreferencesTab(errors)` in `lib/`) with tests; no component tests.
+- The tab-switch logic (Decided) maps error paths to tabs in a pure function (e.g.
+  `getPreferencesTab(errors)` in `lib/`) with tests; no component tests.
 
 ## Acceptance criteria
 
@@ -156,13 +157,8 @@ Switching to the tab with the first error has no precedent; see Open questions.
 - Switching tabs keeps unsaved changes in the other tab; closing without Save discards them.
 - Lint, typecheck, format check and tests pass.
 
-## Open questions
+## Decided
 
-1. **Errors in the hidden tab** (no precedent for switching tabs or forcing content to stay
-   mounted):
-    - (a) In the `handleSubmit` invalid callback, switch to the tab of the first error
-      (`units.*` → Units, else General); the error message then renders **(recommended)**.
-    - (b) Show an error marker on the `TabsTrigger` of a tab with errors.
-    - (c) Render both tabs and hide the inactive one (`TabsContent forceMount` + `hidden`), so
-      messages exist but are still not visible.
-    - (d) Do nothing: invalid values can only come from tampered storage.
+1. **Errors in the hidden tab** (Decided 7 in `00-epic.md`): in the `handleSubmit` invalid
+   callback, switch to the tab of the first error (`units.*` → Units, else General); the error
+   message then renders.

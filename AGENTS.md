@@ -12,6 +12,7 @@ calculations. Free-plan users are limited to `FREE_PLAN_CALCULATION_LIMIT` saves
 premium is bought via Stripe. Currency and unit preferences (speed, altitude, temperature,
 pressure, fuel, distance, vertical speed, weight, arm, running distance, pace; `unitQuantities` in `lib/units.ts`) are kept
 in persisted Zustand stores (localStorage) and synced to `User.preferences` for signed-in users.
+The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced the same way.
 
 ## Stack
 
@@ -20,6 +21,7 @@ in persisted Zustand stores (localStorage) and synced to `User.preferences` for 
 - Tailwind CSS + shadcn/ui (Radix, `components.json`), lucide-react / react-icons, next-themes
 - TanStack Query v5 + axios (server state), Zustand (client state)
 - react-hook-form + zod; sonner (toasts)
+- next-intl 4 without i18n routing (locale from a cookie, no locale in URLs, no middleware)
 - Stripe (payment links + `app/api/webhooks/stripe` webhook); `@vercel/analytics`
 - recharts, json-as-xlsx and date-fns (only in the compound interest breakdown)
 
@@ -42,13 +44,15 @@ in persisted Zustand stores (localStorage) and synced to `User.preferences` for 
 - `constants/` – `api.ts` (API URLs, query keys), `calculators.ts` (list + categories), `data.ts`
   (currencies, limits, `calculatorDisclaimers` per category, option lists for selects and radio
   groups such as `windTypes`, `descentSolveForOptions`)
-- `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), misc hooks
+- `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
-  page search and category filter), `db.ts`, `stripe.ts`, `queryFns/`
+  page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `db.ts`, `stripe.ts`, `queryFns/`
+- `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `messages.ts`
+  (`loadMessages`, `Messages` type) · `messages/<locale>/<namespace>.json` – translations
 - `schemas/index.ts` – all zod schemas · `types/calculations.ts` – form/report/calculation types
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; aviation in
-  `docs/plans/aviation/`, fitness in `docs/plans/fitness/`, `00-epic.md` tracks status)
+  `docs/plans/aviation/`, fitness in `docs/plans/fitness/`, i18n in `docs/plans/i18n/`, `00-epic.md` tracks status)
 
 ## Environment (names only)
 
@@ -182,12 +186,31 @@ calculator to README's fitness section.
   Adding a category to `calculatorCategories` requires adding its text to `calculatorDisclaimers`
   in `constants/data.ts` (a missing category is a type error).
 - `PUT /api/auth/preferences` replaces the whole preferences object: every
-  `updateUserPreferences` call sends `theme`, `currency` and `units`.
+  `updateUserPreferences` call sends `theme`, `currency`, `locale` and `units`.
 - Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`) and
   server-side in every `POST` route.
 - Use the `@/` import alias.
 - Route handlers must `return` their error responses in `catch` blocks: `400` with the first zod
   issue message for a `ZodError`, `500` with `"Something went wrong"` for other errors.
+
+## Translations
+
+- Locales: `locales`, `Locale`, `defaultLocale` (`en`) in `constants/data.ts`. The server reads the
+  `NEXT_LOCALE` cookie in `i18n/request.ts` through `parseLocale` (anything invalid is `en`); the
+  cookie is never trusted as is. First visits are English (no `Accept-Language` detection).
+- Server components: `getTranslations('<namespace>')` / `getLocale()` from `next-intl/server`.
+  Client components: `useTranslations('<namespace>')`; the locale and `setLocale` (writes the
+  cookie, then `router.refresh()`) come from `useLanguage()`. Don't read or write the cookie elsewhere.
+- Messages live in `messages/<locale>/<namespace>.json` (camelCase keys, ICU syntax). Add every key
+  to `en`, `fi` and `sv` in the same change; `messages/messages.test.ts` checks keys, non-empty
+  values, ICU arguments and rich-text tags. A new namespace file also goes into `loadMessages` and
+  `Messages` in `i18n/messages.ts` (checked by `i18n/messages.test.ts`).
+- `lib/` code doesn't call next-intl; components pass translated labels in.
+- Number formatting doesn't change with the language (aviation/fitness fixed `en-US`, money by currency).
+- `NextIntlClientProvider` in `app/layout.tsx` sends all messages to the client; keep server-only
+  namespaces (`info*`) out of it once they exist.
+- `User.preferences.locale` is optional in Prisma (older users have none) but required by
+  `userPreferencesSchema`. A missing stored locale must not trigger a preferences write.
 
 ## Testing
 

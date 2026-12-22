@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { USER_QUERY_KEY } from '@/constants/api';
 import useCurrencyStore from '@/hooks/useCurrency';
+import useLanguage from '@/hooks/useLanguage';
 import useLoadingStore from '@/hooks/useLoadingStore';
 import useUnitsStore from '@/hooks/useUnits';
 import { updateUserPreferences } from '@/lib/queryFns/auth';
@@ -21,6 +22,7 @@ import { toast } from 'sonner';
 const ThemeToggler = () => {
 	const { currency } = useCurrencyStore();
 	const { units } = useUnitsStore();
+	const { locale } = useLanguage();
 	const queryClient = useQueryClient();
 	const { status: sessionStatus } = useSession();
 	const { theme, setTheme } = useTheme();
@@ -50,7 +52,7 @@ const ThemeToggler = () => {
 		setTheme(themeParam);
 
 		if (sessionStatus === 'authenticated') {
-			mutate({ sessionStatus, theme: themeParam, currency, units });
+			mutate({ sessionStatus, theme: themeParam, currency, locale, units });
 		}
 	};
 

@@ -12,14 +12,12 @@ toasts, modals, auth and premium texts, and metadata.
 ## Decisions
 
 1. **Languages:** `en` (default), `fi`, `sv`.
-2. **Locale preference:** stored like currency: in a client store, in `User.preferences` for
-   signed-in users (synced by `updateUserPreferences`), and for guests in the browser. Because
-   server components render text (see Inventory), guests need a **cookie**, not only localStorage
-   (01).
+2. **Locale preference:** in the `NEXT_LOCALE` cookie, which server components read, and in
+   `User.preferences.locale` for signed-in users (synced by `updateUserPreferences`). Client
+   components get the locale from next-intl through `useLanguage`, not from a Zustand store (01).
 3. **Nav:** must not get more crowded and must work at 320 px. Language goes into a tabbed
    "Preferences" modal that replaces the units modal; the currency button moves into it too (02).
-4. **UI:** only existing components and patterns. A new i18n dependency is allowed only after
-   approval of the recommendation in 01.
+4. **UI:** only existing components and patterns. The only new dependency is next-intl (Decided 8).
 
 ## Inventory (verified against the code)
 
@@ -84,7 +82,7 @@ currency, units }`. Callers that send the whole object: `ThemeToggler`,
   missing; effect 2 applies valid stored values to the stores and `next-themes`.
 - **Tests:** `lib/queryFns/auth.test.ts` (fixture with all preferences).
 
-A locale preference must touch: a new store (`hooks/useLocale.ts`), a guest cookie, the Prisma
+A locale preference must touch: a locale hook (`hooks/useLanguage.ts`), a guest cookie, the Prisma
 `preferences` type, `userPreferencesSchema`, `updateUserPreferences` and its four callers (three
 after 02 removes the currency button), both `UserPreferencesProvider` effects, the preferences
 route, and the `auth.test.ts` fixture.
@@ -123,7 +121,7 @@ route, and the `auth.test.ts` fixture.
 
 Each feature has its own plan file. Update this checklist in the feature's PR.
 
-- [ ] **01 Infrastructure** – `01-infrastructure.md` – `feature/i18n-infrastructure`
+- [x] **01 Infrastructure** – `01-infrastructure.md` – `feature/i18n-infrastructure`
 - [ ] **02 Preferences modal** – `02-preferences-modal.md` – `feature/i18n-preferences-modal`
 - [ ] **03 Shared UI and nav** – `03-shared-ui-and-nav.md` – `feature/i18n-shared-ui`
 - [ ] **04 Landing page and metadata** – `04-landing-and-metadata.md` –
@@ -137,9 +135,9 @@ Each feature has its own plan file. Update this checklist in the feature's PR.
       `feature/i18n-validation-and-toasts`
 
 Order: 01 → 02 → 03 → 04 → 05, 06, 07 (any order, independent) → 08 → 09. 01 must be first
-(library, message files, locale preference). 02 needs the locale store. 03 translates the shared
-components the calculator PRs use. 09 is last because it depends on open question 6 and changes
-the schemas every calculator uses.
+(library, message files, locale preference). 02 needs the locale preference (`useLanguage`). 03
+translates the shared components the calculator PRs use. 09 is last because it changes the schemas
+every calculator uses (Decided 6).
 
 ## Branching
 
@@ -164,50 +162,34 @@ the schemas every calculator uses.
     - [ ] Landing page, search and category filter; every calculator form, report and Info page;
           validation messages; toasts; save, rename, import, delete; login and premium modals;
           thank-you page; page titles and descriptions.
-    - [ ] No English left in `fi`/`sv` except proper names agreed in open question 4.
+    - [ ] No English left in `fi`/`sv` except the proper names in Decided 4.
     - [ ] `en` looks exactly as before.
-- [ ] The Swedish and Finnish translations are reviewed (open question 5).
+- [ ] Finnish is reviewed by the owner and Swedish by a native speaker (Decided 5).
 - [ ] The epic is merged into `master`.
 
-## Open questions
+## Decided
 
-Not decided. Each lists options; **(recommended)** marks the plan's recommendation.
+The former open questions, decided before 01. Items 1–6 keep their old numbers; other plans refer
+to them as "Decided N".
 
-1. **Locale in URLs or cookie/preference only**
-    - (a) Locale prefix (`/fi/...`, `/sv/...`): search engines can index each language and links
-      share a language; every route moves under `app/[locale]/`, needs middleware and `hreflang`,
-      and existing URLs change or redirect.
-    - (b) Cookie and preference only, URLs unchanged **(recommended for the first version)**:
-      simpler, no route move; only English is indexed and a shared link opens in the reader's own
-      language.
-2. **Number formatting per locale**
-    - (a) Numbers stay as today in the first version (aviation/fitness `en-US`, finance by
-      currency and browser locale) **(recommended)**: no formatter or test changes; unit inputs
-      already accept a comma.
-    - (b) `fi`/`sv` use decimal comma and space grouping everywhere: every `en-US` formatter takes
-      the locale, ~170 formatter test values get locale variants, `type="number"` inputs behave as
-      today, and validation messages show limits with a comma.
-3. **Language on the first visit**
-    - (a) Always English until the user picks a language **(recommended)**: no middleware.
-    - (b) Detect from `Accept-Language` on the first request and set the cookie: needs a new
-      `middleware.ts`; search engine crawlers still get English.
-4. **Proper names and sources**
-    - (a) Keep source titles (FAA/ICAO handbooks, Investopedia, Compendium) and formula names in
-      English; translate the surrounding text and the activity labels in `fitnessActivities`,
-      keeping Compendium codes **(recommended)**.
-    - (b) Translate formula names and activity labels, keep only source titles in English.
-    - (c) Keep everything named after a source in English, including activity labels.
-5. **How translations are produced and reviewed**
-    - (a) Drafts (machine or AI), reviewed by a native speaker per language before the epic merges;
-      Swedish reviewer to be found **(recommended)**.
-    - (b) A professional translator for Swedish, the owner for Finnish.
-    - (c) Drafts only, fixed from user feedback.
-    - Also: whether aviation terms follow official Finnish/Swedish aviation terminology (e.g.
-      Traficom/Transportstyrelsen usage) and who checks it.
-6. **Validation messages and API errors** (shared zod schemas)
-    - (a) Schema factories take a translate function, like they take `units`
-      (`create<X>FormDataSchema(units, t)`); the client passes its `t`, API routes build a `t` from
-      the locale cookie **(recommended)**.
-    - (b) Schemas emit message keys with parameters (e.g. `{ key, values }` encoded in the message);
-      the client translates form errors and API errors in the toast.
-    - (c) Translate on the client only; API errors stay English.
+1. **No locale in URLs:** cookie (`NEXT_LOCALE`) for guests + `User.preferences.locale` for
+   signed-in users. Routes stay as they are; only English is indexed and a shared link opens in the
+   reader's own language.
+2. **Numbers stay `en-US` in the first version:** formatting stays as today (aviation/fitness fixed
+   `en-US`, money by currency); no formatter or test changes. Unit inputs already accept a comma.
+3. **First visit is always English:** no `Accept-Language` detection and no `middleware.ts`
+   (next-intl without i18n routing doesn't need one).
+4. **Proper names:** translate the activity labels in `fitnessActivities` (keep Compendium codes);
+   source titles (FAA/ICAO handbooks, Investopedia, Compendium) and formula names (Epley, Brzycki,
+   Tanaka, Karvonen) stay as they are.
+5. **Review:** Finnish is reviewed by the owner; Swedish needs a native review before the epic
+   merges into `master`. Whether aviation terms follow official Finnish/Swedish terminology
+   (Traficom/Transportstyrelsen) stays open in `06-aviation.md`.
+6. **Validation messages:** schemas take a translate function (`create<X>FormDataSchema(units, t)`);
+   the client passes its `t`, the API builds one from the locale cookie.
+7. **Preferences modal (02):** an error in the hidden tab switches to that tab.
+8. **Library:** next-intl **4.17.4**, used without i18n routing. Peer dependencies (`npm view
+next-intl@4.17.4 peerDependencies`): `next ^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0`,
+   `react ^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc <19.0.0 || ^19.0.0`, so Next 14.1.4 stays.
+   It also installs `@swc/core`, `@parcel/watcher` and `@eloqnt/*` for its message extractor, which
+   this app doesn't use.

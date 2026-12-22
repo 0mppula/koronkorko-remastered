@@ -14,6 +14,19 @@ export const FREE_PLAN_CALCULATION_LIMIT = 3;
 
 export const themes = ['light', 'dark', 'system'] as const;
 
+export const locales = ['en', 'fi', 'sv'] as const;
+
+export type Locale = (typeof locales)[number];
+
+export const defaultLocale: Locale = 'en';
+
+// Shown in their own language, not translated.
+export const localeNames: Record<Locale, string> = {
+	en: 'English',
+	fi: 'Suomi',
+	sv: 'Svenska',
+};
+
 export const calculatorDisclaimers: Record<CalculatorCategory, string> = {
 	finance: 'For informational and educational purposes only. Not financial advice.',
 	aviation: 'For training and educational use only. Not for flight planning or navigation.',

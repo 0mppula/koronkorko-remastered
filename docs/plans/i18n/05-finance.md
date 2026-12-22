@@ -46,7 +46,7 @@ If the PR gets too large, split it into compound interest (with its breakdown) a
   (`finance.options.contributionFrequencies.<value>`). Short labels (`y`, `m`, ...) get their own
   keys.
 - Conditional labels (deposits/withdrawals) are separate keys, never concatenated words.
-- Numbers stay formatted as today (open question 2 in `00-epic.md`).
+- Numbers stay formatted as today (Decided 2 in `00-epic.md`).
 
 ## Files to create or change
 
