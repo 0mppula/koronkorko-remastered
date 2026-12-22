@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { IHasFormDataAndName } from '@/types/calculations';
 import { FileDown, Trash } from 'lucide-react';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { Fragment } from 'react';
 import { FieldValues } from 'react-hook-form';
 import { Button } from '../ui/button';
@@ -43,6 +44,7 @@ const ImportCalculationModal = <
 	closeImportModal,
 }: ImportCalculationModalProps<TCalculation>) => {
 	const session = useSession();
+	const t = useTranslations('common');
 
 	const handleDeleteCalculation = (id: string) => {
 		handleDelete(id);
@@ -70,19 +72,19 @@ const ImportCalculationModal = <
 						>
 							<FileDown className="h-4 w-4" aria-hidden />
 
-							<span className="sr-only">Import calculation</span>
+							<span className="sr-only">{t('importCalculation')}</span>
 						</Button>
 					</DialogTrigger>
 				</TooltipTrigger>
 
 				<TooltipContent>
-					<p>Import calculation</p>
+					<p>{t('importCalculation')}</p>
 				</TooltipContent>
 			</Tooltip>
 
 			<DialogContent className="p-0">
 				<DialogHeader className="p-6 pb-0">
-					<DialogTitle>Import Calculation</DialogTitle>
+					<DialogTitle>{t('importCalculationTitle')}</DialogTitle>
 				</DialogHeader>
 
 				<ScrollArea className="min-h-[min(calc(90svh-100px),272px)] max-h-[min(50svh,512px)] p-6 pt-0 rounded-md">
@@ -95,7 +97,7 @@ const ImportCalculationModal = <
 								'text-destructive'
 						)}
 					>
-						<p>Calculations {calculationCount}</p>
+						<p>{t('calculationCount', { count: calculationCount })}</p>
 					</div>
 
 					{isLoading ? (
@@ -125,13 +127,15 @@ const ImportCalculationModal = <
 														<FileDown className="h-4 w-4" aria-hidden />
 
 														<span className="sr-only">
-															{`Import ${calculation.name}`}
+															{t('importNamed', {
+																name: calculation.name,
+															})}
 														</span>
 													</Button>
 												</TooltipTrigger>
 
 												<TooltipContent>
-													<p>Import calculation</p>
+													<p>{t('importCalculation')}</p>
 												</TooltipContent>
 											</Tooltip>
 
@@ -148,13 +152,15 @@ const ImportCalculationModal = <
 														<Trash className="h-4 w-4" aria-hidden />
 
 														<span className="sr-only">
-															{`Delete ${calculation.name}`}
+															{t('deleteNamed', {
+																name: calculation.name,
+															})}
 														</span>
 													</Button>
 												</TooltipTrigger>
 
 												<TooltipContent>
-													<p>Delete Calculation</p>
+													<p>{t('deleteCalculation')}</p>
 												</TooltipContent>
 											</Tooltip>
 										</div>
@@ -165,7 +171,7 @@ const ImportCalculationModal = <
 							))}
 						</ul>
 					) : (
-						<p>You dont have any saved calculations yet.</p>
+						<p>{t('noSavedCalculations')}</p>
 					)}
 				</ScrollArea>
 			</DialogContent>

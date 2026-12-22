@@ -1,0 +1,19 @@
+{
+	"pricingTitle": "Premium-hinnoittelu",
+	"upgradeTitle": "Päivitä Premiumiin",
+	"currentPlan": "Nykyinen tilaus",
+	"switchPlan": "Vaihda tähän tilaukseen",
+	"getStarted": "Aloita",
+	"plans": {
+		"weekly": { "title": "Viikkotilaus", "interval": "viikko" },
+		"monthly": { "title": "Kuukausitilaus", "interval": "kuukausi" },
+		"yearly": { "title": "Vuositilaus", "interval": "vuosi" }
+	},
+	"features": {
+		"unlimitedCalculations": "Rajattomasti laskelmia",
+		"prioritySupport": "Ensisijainen tuki",
+		"save50": "Säästä 50%",
+		"save65": "Säästä 65%",
+		"cancelAnytime": "Peru milloin tahansa"
+	}
+}

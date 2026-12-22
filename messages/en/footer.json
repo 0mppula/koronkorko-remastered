@@ -1,0 +1,26 @@
+{
+	"sections": {
+		"technologies": "Technologies",
+		"resources": "Resources",
+		"developer": "Developer",
+		"other": "Other"
+	},
+	"links": {
+		"portfolio": "Omar Kraidié Portfolio",
+		"github": "Omar Kraidié GitHub",
+		"moneyMapper": "Project: Money Mapper",
+		"coinCaps": "Project: CoinCaps",
+		"koronKorkoMern": "Project: KoronKorko (MERN)",
+		"technologyBooks": "Technology Books",
+		"compoundInterestWikipedia": "Compound Interest (Wikipedia)"
+	},
+	"social": {
+		"github": "GitHub",
+		"linkedin": "LinkedIn",
+		"email": "Email",
+		"sourceCode": "Source Code"
+	},
+	"developedBy": "Developed by",
+	"madeInFinland": "Made in Finland",
+	"allRightsReserved": "All rights reserved."
+}

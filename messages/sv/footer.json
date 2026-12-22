@@ -1,0 +1,26 @@
+{
+	"sections": {
+		"technologies": "Tekniker",
+		"resources": "Resurser",
+		"developer": "Utvecklare",
+		"other": "Övrigt"
+	},
+	"links": {
+		"portfolio": "Omar Kraidiés portfolio",
+		"github": "Omar Kraidiés GitHub",
+		"moneyMapper": "Projekt: Money Mapper",
+		"coinCaps": "Projekt: CoinCaps",
+		"koronKorkoMern": "Projekt: KoronKorko (MERN)",
+		"technologyBooks": "Teknikböcker",
+		"compoundInterestWikipedia": "Ränta på ränta (Wikipedia)"
+	},
+	"social": {
+		"github": "GitHub",
+		"linkedin": "LinkedIn",
+		"email": "E-post",
+		"sourceCode": "Källkod"
+	},
+	"developedBy": "Utvecklad av",
+	"madeInFinland": "Tillverkad i Finland",
+	"allRightsReserved": "Alla rättigheter förbehållna."
+}

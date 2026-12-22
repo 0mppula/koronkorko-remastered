@@ -1,0 +1,26 @@
+{
+	"sections": {
+		"technologies": "Teknologiat",
+		"resources": "Resurssit",
+		"developer": "Kehittäjä",
+		"other": "Muut"
+	},
+	"links": {
+		"portfolio": "Omar Kraidién portfolio",
+		"github": "Omar Kraidién GitHub",
+		"moneyMapper": "Projekti: Money Mapper",
+		"coinCaps": "Projekti: CoinCaps",
+		"koronKorkoMern": "Projekti: KoronKorko (MERN)",
+		"technologyBooks": "Teknologiakirjat",
+		"compoundInterestWikipedia": "Korkoa korolle (Wikipedia)"
+	},
+	"social": {
+		"github": "GitHub",
+		"linkedin": "LinkedIn",
+		"email": "Sähköposti",
+		"sourceCode": "Lähdekoodi"
+	},
+	"developedBy": "Kehittänyt",
+	"madeInFinland": "Tehty Suomessa",
+	"allRightsReserved": "Kaikki oikeudet pidätetään."
+}

@@ -1,0 +1,68 @@
+{
+	"quantities": {
+		"speed": "Speed",
+		"altitude": "Altitude",
+		"temperature": "Temperature",
+		"pressure": "Pressure",
+		"fuel": "Fuel",
+		"distance": "Distance",
+		"verticalSpeed": "Vertical speed",
+		"weight": "Weight",
+		"arm": "Arm",
+		"runningDistance": "Running distance",
+		"pace": "Pace"
+	},
+	"options": {
+		"speed": {
+			"kt": "Knots ({symbol})",
+			"kmh": "Kilometres per hour ({symbol})",
+			"mph": "Miles per hour ({symbol})",
+			"ms": "Metres per second ({symbol})"
+		},
+		"altitude": {
+			"ft": "Feet ({symbol})",
+			"m": "Metres ({symbol})"
+		},
+		"temperature": {
+			"c": "Celsius ({symbol})",
+			"f": "Fahrenheit ({symbol})"
+		},
+		"pressure": {
+			"hpa": "Hectopascals ({symbol})",
+			"inhg": "Inches of mercury ({symbol})"
+		},
+		"fuel": {
+			"l": "Litres ({symbol})",
+			"usgal": "US gallons ({symbol})",
+			"kg": "Kilograms ({symbol})",
+			"lb": "Pounds ({symbol})"
+		},
+		"distance": {
+			"nm": "Nautical miles ({symbol})",
+			"km": "Kilometres ({symbol})",
+			"sm": "Statute miles ({symbol})"
+		},
+		"verticalSpeed": {
+			"fpm": "Feet per minute ({symbol})",
+			"ms": "Metres per second ({symbol})"
+		},
+		"weight": {
+			"kg": "Kilograms ({symbol})",
+			"lb": "Pounds ({symbol})"
+		},
+		"arm": {
+			"mm": "Millimetres ({symbol})",
+			"cm": "Centimetres ({symbol})",
+			"m": "Metres ({symbol})",
+			"in": "Inches ({symbol})"
+		},
+		"runningDistance": {
+			"km": "Kilometres ({symbol})",
+			"mi": "Miles ({symbol})"
+		},
+		"pace": {
+			"minkm": "Minutes per kilometre ({symbol})",
+			"minmi": "Minutes per mile ({symbol})"
+		}
+	}
+}

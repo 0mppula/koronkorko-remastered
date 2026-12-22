@@ -56,6 +56,8 @@ const PreferencesModal = () => {
 	const t = useTranslations('preferences');
 	const tNav = useTranslations('nav');
 	const tCommon = useTranslations('common');
+	const tUnits = useTranslations('units');
+	type UnitOptionKey = Parameters<typeof tUnits>[0];
 	const queryClient = useQueryClient();
 	const { status: sessionStatus } = useSession();
 	const { resolvedTheme } = useTheme();
@@ -75,7 +77,7 @@ const PreferencesModal = () => {
 			queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY] });
 		},
 		onError: () => {
-			toast.error('Something went wrong while saving your preferences. Please try again');
+			toast.error(t('saveError'));
 		},
 		onSettled: () => {
 			setIsGlobalLoading(false);
@@ -175,7 +177,9 @@ const PreferencesModal = () => {
 												<FormControl>
 													{/* Buttons center text; a truncated value would sit centered. */}
 													<SelectTrigger className="text-left">
-														<SelectValue placeholder="Select a language" />
+														<SelectValue
+															placeholder={t('selectLanguage')}
+														/>
 													</SelectTrigger>
 												</FormControl>
 
@@ -207,7 +211,9 @@ const PreferencesModal = () => {
 												<FormControl>
 													{/* Buttons center text; a truncated value would sit centered. */}
 													<SelectTrigger className="text-left">
-														<SelectValue placeholder="Select a currency" />
+														<SelectValue
+															placeholder={t('selectCurrency')}
+														/>
 													</SelectTrigger>
 												</FormControl>
 
@@ -247,7 +253,11 @@ const PreferencesModal = () => {
 													name={`units.${quantity.value}`}
 													render={({ field }) => (
 														<FormItem className="w-full">
-															<FormLabel>{quantity.label}</FormLabel>
+															<FormLabel>
+																{tUnits(
+																	`quantities.${quantity.value}`
+																)}
+															</FormLabel>
 
 															<Select
 																onValueChange={field.onChange}
@@ -257,7 +267,9 @@ const PreferencesModal = () => {
 																	{/* Buttons center text; a truncated value would sit centered. */}
 																	<SelectTrigger className="text-left">
 																		<SelectValue
-																			placeholder={`Select a ${quantity.value} unit`}
+																			placeholder={t(
+																				'selectUnit'
+																			)}
 																		/>
 																	</SelectTrigger>
 																</FormControl>
@@ -270,7 +282,13 @@ const PreferencesModal = () => {
 																			key={`${quantity.value}-${option.value}`}
 																			value={option.value}
 																		>
-																			{option.label}
+																			{tUnits(
+																				// Every option has a message; checked in lib/units.test.ts.
+																				`options.${quantity.value}.${option.value}` as UnitOptionKey,
+																				{
+																					symbol: option.symbol,
+																				}
+																			)}
 																		</SelectItem>
 																	))}
 																</SelectContent>

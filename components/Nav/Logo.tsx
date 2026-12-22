@@ -5,6 +5,7 @@ import { getUser } from '@/lib/queryFns/auth';
 import { User } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import Image, { StaticImageData } from 'next/image';
 import Link from 'next/link';
@@ -18,6 +19,8 @@ const Logo = () => {
 
 	const { status: sessionStatus } = useSession();
 	const { resolvedTheme } = useTheme();
+	const t = useTranslations('common');
+	const tNav = useTranslations('nav');
 
 	useEffect(() => {
 		setSrc(resolvedTheme === 'dark' ? logo_dark : logo_light);
@@ -39,7 +42,7 @@ const Logo = () => {
 				{src ? (
 					<Image
 						src={src}
-						alt="KoronKorko Logo"
+						alt={t('logoAlt')}
 						className="h-[34px] w-[34px] cursor-pointer select-none min-h-[34px] min-w-[34px]"
 					/>
 				) : (
@@ -47,7 +50,7 @@ const Logo = () => {
 				)}
 
 				<p aria-hidden className="font-bold text-2xl hidden xs:block">
-					{userData?.plan === 'premium' ? 'Premium' : 'KoronKorko'}
+					{userData?.plan === 'premium' ? tNav('premium') : 'KoronKorko'}
 				</p>
 			</Link>
 		</div>

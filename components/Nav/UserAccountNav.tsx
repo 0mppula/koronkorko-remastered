@@ -13,6 +13,7 @@ import usePremiumModal from '@/hooks/usePremiumModal';
 import { LogOut } from 'lucide-react';
 import type { User } from 'next-auth';
 import { signOut } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { Button } from '../ui/button';
@@ -23,6 +24,7 @@ interface UserAccountNavProps {
 
 const UserAccountNav = ({ user }: UserAccountNavProps) => {
 	const { setIsOpen } = usePremiumModal();
+	const t = useTranslations('nav');
 
 	const initials = useMemo(() => {
 		return user?.name
@@ -40,7 +42,7 @@ const UserAccountNav = ({ user }: UserAccountNavProps) => {
 					variant="ghost"
 					size="icon"
 					suppressHydrationWarning
-					aria-label="Open user menu"
+					aria-label={t('openUserMenu')}
 				>
 					<Avatar className="h-[1.625rem] w-[1.625rem]">
 						<AvatarImage src={user?.image ? user.image : ''} />
@@ -68,11 +70,11 @@ const UserAccountNav = ({ user }: UserAccountNavProps) => {
 				<DropdownMenuSeparator className="md:hidden" />
 
 				<DropdownMenuItem className="md:hidden" asChild>
-					<Link href="/">Calculators</Link>
+					<Link href="/">{t('calculators')}</Link>
 				</DropdownMenuItem>
 
 				<DropdownMenuItem className="md:hidden" onClick={() => setIsOpen(true)}>
-					Pricing
+					{t('pricing')}
 				</DropdownMenuItem>
 
 				<DropdownMenuItem className="md:hidden" asChild>
@@ -81,14 +83,14 @@ const UserAccountNav = ({ user }: UserAccountNavProps) => {
 						target="_blank"
 						href={process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL! || '#'}
 					>
-						Billing Portal
+						{t('billingPortal')}
 					</Link>
 				</DropdownMenuItem>
 
 				<DropdownMenuSeparator />
 
 				<DropdownMenuItem className="focus:bg-destructive/25" onClick={() => signOut()}>
-					<LogOut aria-hidden className="mr-2 h-4 w-4" /> Sign out
+					<LogOut aria-hidden className="mr-2 h-4 w-4" /> {t('signOut')}
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>

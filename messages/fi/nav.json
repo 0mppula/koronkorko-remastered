@@ -1,3 +1,20 @@
 {
-	"setPreferences": "Muuta asetuksia"
+	"setPreferences": "Muuta asetuksia",
+	"calculators": "Laskurit",
+	"pricing": "Hinnoittelu",
+	"billingPortal": "Laskutusportaali",
+	"openUserMenu": "Avaa käyttäjävalikko",
+	"signOut": "Kirjaudu ulos",
+	"openMenu": "Avaa valikko",
+	"premium": "Premium",
+	"login": "Kirjaudu",
+	"loginTitle": "Kirjaudu KoronKorkoon",
+	"continueWithGoogle": "Jatka Googlella",
+	"continueWithGithub": "Jatka Githubilla",
+	"loginError": "Kirjautumisessa tapahtui virhe. Yritä uudelleen.",
+	"toggleTheme": "Vaihda teema",
+	"themeLight": "Vaalea",
+	"themeDark": "Tumma",
+	"themeSystem": "Järjestelmä",
+	"themeSaveError": "Teema-asetuksen tallentamisessa tapahtui virhe. Yritä uudelleen"
 }

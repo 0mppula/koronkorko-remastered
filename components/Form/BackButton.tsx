@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { ArrowLeft } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { buttonVariants } from '../ui/button';
 
@@ -7,7 +8,9 @@ interface BackButtonProps {
 	href?: string;
 }
 
-const BackButton = ({ href = '/' }: BackButtonProps) => {
+const BackButton = async ({ href = '/' }: BackButtonProps) => {
+	const t = await getTranslations('common');
+
 	return (
 		<div className="w-full mb-1">
 			<Link
@@ -21,8 +24,8 @@ const BackButton = ({ href = '/' }: BackButtonProps) => {
 				)}
 			>
 				<ArrowLeft className="mr-2 h-4 w-4" aria-hidden />
-				<span aria-hidden>Calculators</span>
-				<span className="sr-only">Back to calculators</span>
+				<span aria-hidden>{t('calculators')}</span>
+				<span className="sr-only">{t('backToCalculators')}</span>
 			</Link>
 		</div>
 	);

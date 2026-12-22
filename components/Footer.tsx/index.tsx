@@ -1,4 +1,5 @@
 import { footerLinks, footerSocialMedia } from '@/constants/data';
+import { getTranslations } from 'next-intl/server';
 import { Separator } from '../ui/separator';
 import Link from './Link';
 import Logo from './Logo';
@@ -18,7 +19,9 @@ const FinnishFlag = ({ className }: { className?: string }) => (
 	</svg>
 );
 
-const Footer = () => {
+const Footer = async () => {
+	const t = await getTranslations('footer');
+
 	return (
 		<footer className="bg-card pt-11 pb-6 border-t-2 overflow-hidden">
 			<div className="max-w-6xl mx-auto px-6 md:px-8">
@@ -38,10 +41,10 @@ const Footer = () => {
 
 					<div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4 col-span-12 xl:col-span-8">
 						{footerLinks.map((section) => (
-							<div key={`section-${section.title}`}>
+							<div key={`section-${section.id}`}>
 								<div className="mb-4 xl:h-12 flex items-end">
 									<h4 className="scroll-m-20 text-2xl font-bold tracking-tight transition-colors first:mt-0">
-										{section.title}
+										{t(`sections.${section.id}`)}
 									</h4>
 								</div>
 
@@ -50,7 +53,7 @@ const Footer = () => {
 										<Link
 											key={`link-${link.url}`}
 											url={link.url}
-											text={link.text}
+											text={'id' in link ? t(`links.${link.id}`) : link.text}
 										/>
 									))}
 								</ul>
@@ -66,8 +69,8 @@ const Footer = () => {
 					<div className="flex justify-between mb-7 w-[min(300px,80vw)]">
 						{footerSocialMedia.map((social) => (
 							<a
-								aria-label={social.name}
-								key={social.name}
+								aria-label={t(`social.${social.id}`)}
+								key={social.id}
 								href={social.url}
 								target="_blank"
 								rel="noopener noreferrer"
@@ -81,7 +84,7 @@ const Footer = () => {
 					<div className="flex flex-col items-center gap-2 text-sm text-neutral-700 dark:text-neutral-300">
 						<div className="flex flex-col items-center gap-2 md:flex-row">
 							<p>
-								Developed by{' '}
+								{t('developedBy')}{' '}
 								<a
 									className="hover:underline hover:text-primary dark:hover:text-primary"
 									href="https://www.omarkraidie.com/"
@@ -97,14 +100,14 @@ const Footer = () => {
 							</span>
 
 							<p className="flex items-center gap-1.5">
-								Made in Finland
+								{t('madeInFinland')}
 								<FinnishFlag className="h-3 w-auto rounded-[1px] outline outline-1 outline-neutral-300 dark:outline-neutral-600" />
 							</p>
 						</div>
 
 						<p>
 							<span className="text-primary">&copy; {year}</span>{' '}
-							Kraidie&nbsp;Consulting&nbsp;Oy. All rights reserved.
+							Kraidie&nbsp;Consulting&nbsp;Oy. {t('allRightsReserved')}
 						</p>
 					</div>
 				</div>

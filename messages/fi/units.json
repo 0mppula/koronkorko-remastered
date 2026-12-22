@@ -1,0 +1,68 @@
+{
+	"quantities": {
+		"speed": "Nopeus",
+		"altitude": "Korkeus",
+		"temperature": "Lämpötila",
+		"pressure": "Paine",
+		"fuel": "Polttoaine",
+		"distance": "Etäisyys",
+		"verticalSpeed": "Pystynopeus",
+		"weight": "Paino",
+		"arm": "Momenttivarsi",
+		"runningDistance": "Juoksumatka",
+		"pace": "Vauhti"
+	},
+	"options": {
+		"speed": {
+			"kt": "Solmut ({symbol})",
+			"kmh": "Kilometriä tunnissa ({symbol})",
+			"mph": "Mailia tunnissa ({symbol})",
+			"ms": "Metriä sekunnissa ({symbol})"
+		},
+		"altitude": {
+			"ft": "Jalat ({symbol})",
+			"m": "Metrit ({symbol})"
+		},
+		"temperature": {
+			"c": "Celsius ({symbol})",
+			"f": "Fahrenheit ({symbol})"
+		},
+		"pressure": {
+			"hpa": "Hehtopascalit ({symbol})",
+			"inhg": "Elohopeatuumat ({symbol})"
+		},
+		"fuel": {
+			"l": "Litrat ({symbol})",
+			"usgal": "US-gallonat ({symbol})",
+			"kg": "Kilogrammat ({symbol})",
+			"lb": "Paunat ({symbol})"
+		},
+		"distance": {
+			"nm": "Meripeninkulmat ({symbol})",
+			"km": "Kilometrit ({symbol})",
+			"sm": "Maamailit ({symbol})"
+		},
+		"verticalSpeed": {
+			"fpm": "Jalkaa minuutissa ({symbol})",
+			"ms": "Metriä sekunnissa ({symbol})"
+		},
+		"weight": {
+			"kg": "Kilogrammat ({symbol})",
+			"lb": "Paunat ({symbol})"
+		},
+		"arm": {
+			"mm": "Millimetrit ({symbol})",
+			"cm": "Senttimetrit ({symbol})",
+			"m": "Metrit ({symbol})",
+			"in": "Tuumat ({symbol})"
+		},
+		"runningDistance": {
+			"km": "Kilometrit ({symbol})",
+			"mi": "Mailit ({symbol})"
+		},
+		"pace": {
+			"minkm": "Minuuttia kilometrillä ({symbol})",
+			"minmi": "Minuuttia maililla ({symbol})"
+		}
+	}
+}

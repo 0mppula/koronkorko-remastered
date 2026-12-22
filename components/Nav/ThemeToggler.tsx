@@ -16,6 +16,7 @@ import { updateUserPreferences } from '@/lib/queryFns/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Laptop, Moon, Sun } from 'lucide-react';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { toast } from 'sonner';
 
@@ -27,6 +28,7 @@ const ThemeToggler = () => {
 	const { status: sessionStatus } = useSession();
 	const { theme, setTheme } = useTheme();
 	const { setIsGlobalLoading } = useLoadingStore();
+	const t = useTranslations('nav');
 
 	const { mutate } = useMutation({
 		mutationFn: updateUserPreferences,
@@ -37,9 +39,7 @@ const ThemeToggler = () => {
 			queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY] });
 		},
 		onError: () => {
-			toast.error(
-				'Something went wrong while saving your theme preferences. Please try again'
-			);
+			toast.error(t('themeSaveError'));
 		},
 		onSettled: () => {
 			setIsGlobalLoading(false);
@@ -68,19 +68,19 @@ const ThemeToggler = () => {
 						aria-hidden
 						className="absolute h-[1.25rem] w-[1.25rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100"
 					/>
-					<span className="sr-only">Toggle theme</span>
+					<span className="sr-only">{t('toggleTheme')}</span>
 				</Button>
 			</DropdownMenuTrigger>
 
 			<DropdownMenuContent align="end">
 				<DropdownMenuItem onClick={() => handleThemeChange('light')}>
-					<Sun aria-hidden className="mr-2 h-4 w-4" /> Light
+					<Sun aria-hidden className="mr-2 h-4 w-4" /> {t('themeLight')}
 				</DropdownMenuItem>
 				<DropdownMenuItem onClick={() => handleThemeChange('dark')}>
-					<Moon aria-hidden className="mr-2 h-4 w-4" /> Dark
+					<Moon aria-hidden className="mr-2 h-4 w-4" /> {t('themeDark')}
 				</DropdownMenuItem>
 				<DropdownMenuItem onClick={() => handleThemeChange('system')}>
-					<Laptop aria-hidden className="mr-2 h-4 w-4" /> System
+					<Laptop aria-hidden className="mr-2 h-4 w-4" /> {t('themeSystem')}
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>

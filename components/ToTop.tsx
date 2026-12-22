@@ -2,6 +2,7 @@
 
 import { cn } from '@/lib/utils';
 import { ChevronUp } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from './ui/button';
 
@@ -9,6 +10,7 @@ const SCROLL_LIMIT = 200;
 
 const ToTop = () => {
 	const [active, setActive] = useState(false);
+	const t = useTranslations('common');
 
 	useEffect(() => {
 		const handler = () => {
@@ -44,7 +46,7 @@ const ToTop = () => {
 		>
 			<ChevronUp aria-hidden className="h-7 w-7" />
 
-			<span className="sr-only">Scroll to the top of the page</span>
+			<span className="sr-only">{t('scrollToTop')}</span>
 		</Button>
 	);
 };
