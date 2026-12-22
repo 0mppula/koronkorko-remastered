@@ -77,11 +77,13 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
 6. `schemas/index.test.ts`: add a `describe` block for `<x>FormDataSchema` (valid input, missing,
    negative and out-of-range values, coercion, and `BUG:` cases for inputs with no valid result).
 7. `constants/api.ts`: `<X>_CALCULATIONS_API_URL` + `_QUERY_KEY`, added to `API_URLS` / `QUERY_KEYS`.
-8. `constants/calculators.ts`: `{ name, url, category, description }` (drives home page sections,
-   search, metadata).
+8. `constants/calculators.ts`: `{ id, url, category }` (drives home page sections, search,
+   metadata); `id` is the url without `-calculator` in camelCase. The name and description go in
+   `messages/<locale>/calculators.json` under `<id>` (`name`, `description`) in `en`, `fi` and `sv`.
 9. `app/api/<x>-calculations/route.ts` (`POST` with session + free-plan limit check, `GET`) and
    `[id]/route.ts` (`PUT`, `DELETE`, scoped by `userId`). Parse bodies with the zod schemas.
-10. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (metadata via `getCalculatorWithPathname`),
+10. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata` and an async
+    page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`),
     `Calculator.tsx` (form + `useCalculator` + `useQuery(getCalculations)` + `FormControlsTop`),
     `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
     `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (static explanation, then
@@ -212,7 +214,8 @@ calculator to README's fitness section.
 - `lib/` code doesn't call next-intl; components pass translated labels in. Constants and `lib/`
   keep values; labels come from messages by value (unit labels in `units.json`, currency names in
   `common.currencies`). Constants without a `value` get a camelCase `id` for the lookup
-  (`footerLinks`, `footerSocialMedia`, `plans[].features`); remove English fields no longer read.
+  (`calculators`, `featuredApps`, `footerLinks`, `footerSocialMedia`, `plans[].features`); remove
+  English fields no longer read.
 - A message key built from several values (`options.${quantity}.${unit}`) needs a cast to the
   key type (`Parameters<typeof t>[0]`) and a test that every combination has an `en` message.
 - Components without `'use client'` that are rendered from client components (e.g. `Info.tsx`
@@ -220,6 +223,10 @@ calculator to README's fitness section.
   rendered by server components may be async with `getTranslations` (`Nav`, `Footer`,
   `BackButton`).
 - Number formatting doesn't change with the language (aviation/fitness fixed `en-US`, money by currency).
+- Landing page search (`filterCalculators`) matches the shown name and description and the English
+  name (from `loadMessages('en')`), case- and accent-insensitively (`paa` finds `pää`).
+- Page metadata uses `generateMetadata` with `getTranslations`. `app/manifest.ts` stays English:
+  browsers fetch it without cookies.
 - `NextIntlClientProvider` in `app/layout.tsx` sends all messages to the client. The Info pages
   render on the client (see Code style), so their namespaces can't be left out of it as things are.
 - `User.preferences.locale` is optional in Prisma (older users have none) but required by
