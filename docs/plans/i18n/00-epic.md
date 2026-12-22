@@ -128,7 +128,7 @@ Each feature has its own plan file. Update this checklist in the feature's PR.
 - [x] **04 Landing page and metadata** – `04-landing-and-metadata.md` –
       `feature/i18n-landing-metadata`
 - [x] **05 Finance calculators** – `05-finance.md` – `feature/i18n-finance`
-- [ ] **06 Aviation calculators** – `06-aviation.md` – `feature/i18n-aviation`
+- [x] **06 Aviation calculators** – `06-aviation.md` – `feature/i18n-aviation`
 - [ ] **07 Fitness calculators** – `07-fitness.md` – `feature/i18n-fitness`
 - [ ] **08 Info pages** – `08-info-pages.md` – three PRs: `feature/i18n-info-finance`,
       `feature/i18n-info-aviation`, `feature/i18n-info-fitness`
@@ -184,8 +184,8 @@ to them as "Decided N".
    source titles (FAA/ICAO handbooks, Investopedia, Compendium) and formula names (Epley, Brzycki,
    Tanaka, Karvonen) stay as they are.
 5. **Review:** Finnish is reviewed by the owner; Swedish needs a native review before the epic
-   merges into `master`. Whether aviation terms follow official Finnish/Swedish terminology
-   (Traficom/Transportstyrelsen) stays open in `06-aviation.md`.
+   merges into `master`. Aviation terminology (abbreviations untranslated, official
+   Traficom/Transportstyrelsen terms preferred) was decided in `06-aviation.md`.
 6. **Validation messages:** schemas take a translate function (`create<X>FormDataSchema(units, t)`);
    the client passes its `t`, the API builds one from the locale cookie.
 7. **Preferences modal (02):** an error in the hidden tab switches to that tab.

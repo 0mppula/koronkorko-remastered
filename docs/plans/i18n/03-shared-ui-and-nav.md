@@ -71,7 +71,7 @@ id).`plans[].features` are keys (`premium.features.<key>`); titles and intervals
 The `en`/`fi`/`sv` texts are in `messages/<locale>/{common,nav,preferences,premium,footer,units}.json`
 (reviewed by the owner before implementing; Swedish still needs the native review in Decided 5).
 Aviation unit terms (Momenttivarsi/Hävarm, Maamailit/Engelska mil, Pystynopeus/Vertikalhastighet)
-stay open for 06 (official terminology).
+were reviewed in 06 and kept.
 
 ## Findings
 

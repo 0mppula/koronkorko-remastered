@@ -87,8 +87,9 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
     `Calculator.tsx` (form + `useCalculator` + `useQuery(getCalculations)` + `FormControlsTop`),
     `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
     `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (static explanation, then
-    `<p>{calculatorDisclaimers.<category>}</p>`, then `ReportSource`). Finance form and report
-    texts go in `messages/<locale>/finance.json` under `<id>` (`useTranslations('finance')`).
+    `<p>{calculatorDisclaimers.<category>}</p>`, then `ReportSource`). Finance and aviation form and
+    report texts go in `messages/<locale>/<category>.json` under `<id>`
+    (`useTranslations('finance')`, `useTranslations('aviation')`).
 
 ## Adding an aviation calculator
 
@@ -214,10 +215,19 @@ calculator to README's fitness section.
   `Messages` in `i18n/messages.ts` (checked by `i18n/messages.test.ts`).
 - `lib/` code doesn't call next-intl; components pass translated labels in. Constants and `lib/`
   keep values; labels come from messages by value (unit labels in `units.json`, currency names in
-  `common.currencies`). Constants without a `value`, or whose values can't be keys (decimals such
-  as `depositFrequencies` 91.25), get a camelCase `id` for the lookup (`calculators`,
-  `featuredApps`, `footerLinks`, `footerSocialMedia`, `plans[].features`, the four finance option
-  lists in `finance.options`); remove English fields no longer read.
+  `common.currencies`, aviation option lists in `aviation.options.<list>.<value>`). Constants
+  without a `value`, or whose values can't be keys (decimals such as `depositFrequencies` 91.25),
+  get a camelCase `id` for the lookup (`calculators`, `featuredApps`, `footerLinks`,
+  `footerSocialMedia`, `plans[].features`, the four finance option lists in `finance.options`);
+  remove English fields no longer read.
+- A word that depends on a value (side, direction, "remaining") is a whole-phrase key with the
+  value as an argument (`{speed} from the right`, `{angle} left`); never concatenate translated
+  fragments. Conditional headers (headwind/tailwind) are separate keys.
+- International aviation abbreviations (TAS, CAS, IAS, QNH, QFE, ISA, AGL, MSL, METAR, CG) and E/W
+  in `formatVariation` stay untranslated; an abbreviation used alone is still a key
+  (`aviation.densityAltitude.qnh`). Product names (`fuelTypes`: AVGAS, Jet A) keep their `label`.
+- Text default values (weight and balance station names) are built in the component from messages
+  (`useMemo` on `t`). Saved values are never translated, and no logic may identify a row by its text.
 - Values inside a label are ICU arguments passed as already formatted strings (`{amount}/m`,
   `{duration} Years`, `Total Return {symbol}`), so number formatting stays as today. Reports
   look options up with `getDurationMultiplier`, `getContributionFrequency`, `getDepositFrequency`
