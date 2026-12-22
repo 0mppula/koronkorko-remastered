@@ -87,9 +87,9 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
     `Calculator.tsx` (form + `useCalculator` + `useQuery(getCalculations)` + `FormControlsTop`),
     `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
     `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (static explanation, then
-    `<p>{calculatorDisclaimers.<category>}</p>`, then `ReportSource`). Finance and aviation form and
-    report texts go in `messages/<locale>/<category>.json` under `<id>`
-    (`useTranslations('finance')`, `useTranslations('aviation')`).
+    `<p>{calculatorDisclaimers.<category>}</p>`, then `ReportSource`). Form and report texts go in
+    `messages/<locale>/<category>.json` under `<id>` (`useTranslations('finance')`,
+    `useTranslations('aviation')`, `useTranslations('fitness')`).
 
 ## Adding an aviation calculator
 
@@ -215,7 +215,8 @@ calculator to README's fitness section.
   `Messages` in `i18n/messages.ts` (checked by `i18n/messages.test.ts`).
 - `lib/` code doesn't call next-intl; components pass translated labels in. Constants and `lib/`
   keep values; labels come from messages by value (unit labels in `units.json`, currency names in
-  `common.currencies`, aviation option lists in `aviation.options.<list>.<value>`). Constants
+  `common.currencies`, aviation and fitness option lists in `aviation.options.<list>.<value>` and
+  `fitness.options.<list>.<value>`). Constants
   without a `value`, or whose values can't be keys (decimals such as `depositFrequencies` 91.25),
   get a camelCase `id` for the lookup (`calculators`, `featuredApps`, `footerLinks`,
   `footerSocialMedia`, `plans[].features`, the four finance option lists in `finance.options`);
@@ -226,6 +227,9 @@ calculator to README's fitness section.
 - International aviation abbreviations (TAS, CAS, IAS, QNH, QFE, ISA, AGL, MSL, METAR, CG) and E/W
   in `formatVariation` stay untranslated; an abbreviation used alone is still a key
   (`aviation.densityAltitude.qnh`). Product names (`fuelTypes`: AVGAS, Jet A) keep their `label`.
+- Fitness abbreviations (1RM, MET, bpm, kcal) and formula names (Epley, Brzycki, Tanaka, Karvonen)
+  stay untranslated. Compendium activity names are translated; their numbers and units stay as in
+  English (checked in `lib/utils.test.ts`).
 - Text default values (weight and balance station names) are built in the component from messages
   (`useMemo` on `t`). Saved values are never translated, and no logic may identify a row by its text.
 - Values inside a label are ICU arguments passed as already formatted strings (`{amount}/m`,
