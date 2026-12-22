@@ -1,0 +1,208 @@
+{
+	"options": {
+		"timeSpeedDistanceSolveForOptions": {
+			"distance": "Matka",
+			"groundspeed": "Maanopeus",
+			"time": "Aika"
+		},
+		"variationDirections": {
+			"east": "Itä",
+			"west": "Länsi"
+		},
+		"windTypes": {
+			"headwind": "Vastatuuli",
+			"tailwind": "Myötätuuli"
+		},
+		"descentSolveForOptions": {
+			"topOfDescent": "Laskeutumisen aloituspiste",
+			"verticalSpeed": "Tarvittava pystynopeus"
+		},
+		"descentInputOptions": {
+			"verticalSpeed": "Pystynopeus",
+			"angle": "Laskeutumiskulma"
+		},
+		"stationTypes": {
+			"weight": "Massa",
+			"fuel": "Polttoaine"
+		}
+	},
+	"crosswind": {
+		"runwayHeadingMagnetic": "Kiitotien suunta (magneettinen)",
+		"runway": "Kiitotie",
+		"windDirectionMagneticFrom": "Tuulen suunta (magneettinen, tulosuunta)",
+		"windDirection": "Tuulen suunta",
+		"windSpeed": "Tuulen nopeus",
+		"gustSpeedOptional": "Puuskanopeus (valinnainen)",
+		"runwayHeading": "Kiitotien suunta",
+		"wind": "Tuuli",
+		"windValue": "{direction}, {speed}",
+		"windGustValue": "{direction}, {speed}, puuskissa {gust}",
+		"crosswind": "Sivutuuli",
+		"crosswindFromRight": "{speed} oikealta",
+		"crosswindFromLeft": "{speed} vasemmalta",
+		"headwind": "Vastatuuli",
+		"tailwind": "Myötätuuli",
+		"gustCrosswind": "Sivutuuli puuskissa",
+		"gustHeadwind": "Vastatuuli puuskissa",
+		"gustTailwind": "Myötätuuli puuskissa"
+	},
+	"windTriangle": {
+		"trueCourse": "Tosi suunta",
+		"trueAirspeed": "Tosi ilmanopeus",
+		"windDirectionTrueFrom": "Tuulen suunta (tosi, tulosuunta)",
+		"windDirection": "Tuulen suunta",
+		"windSpeed": "Tuulen nopeus",
+		"wind": "Tuuli",
+		"windValue": "{direction}, {speed}",
+		"windCorrectionAngle": "Tuulikorjauskulma",
+		"correctionRight": "{angle} oikealle",
+		"correctionLeft": "{angle} vasemmalle",
+		"trueHeading": "Tosi ohjaussuunta",
+		"groundspeed": "Maanopeus"
+	},
+	"densityAltitude": {
+		"fieldElevation": "Kentän korkeus",
+		"qnhAltimeterSetting": "QNH / korkeusmittarin asetus",
+		"qnh": "QNH",
+		"outsideAirTemperature": "Ulkoilman lämpötila",
+		"pressureAltitude": "Painekorkeus",
+		"isaTemperature": "ISA-lämpötila",
+		"isaDeviation": "ISA-poikkeama",
+		"densityAltitude": "Tiheyskorkeus"
+	},
+	"fuelPlanning": {
+		"fuelType": "Polttoainetyyppi",
+		"selectFuelType": "Valitse polttoainetyyppi",
+		"fuelBurnRate": "Polttoaineenkulutus",
+		"burnRate": "Kulutus",
+		"flightTime": "Lentoaika",
+		"reserveTime": "Varalentoaika",
+		"taxiFuelOptional": "Rullauspolttoaine (valinnainen)",
+		"extraFuelOptional": "Lisäpolttoaine (valinnainen)",
+		"tripFuel": "Matkapolttoaine",
+		"reserveFuel": "Varapolttoaine",
+		"taxiFuel": "Rullauspolttoaine",
+		"extraFuel": "Lisäpolttoaine",
+		"totalFuel": "Kokonaispolttoaine",
+		"totalFuelMass": "Kokonaispolttoaine (massa)",
+		"totalFuelVolume": "Kokonaispolttoaine (tilavuus)"
+	},
+	"trueAirspeed": {
+		"calibratedAirspeedCas": "Kalibroitu ilmanopeus (CAS)",
+		"cas": "CAS",
+		"pressureAltitude": "Painekorkeus",
+		"outsideAirTemperature": "Ulkoilman lämpötila",
+		"calibratedAirspeed": "Kalibroitu ilmanopeus",
+		"trueAirspeed": "Tosi ilmanopeus",
+		"machNumber": "Mach-luku",
+		"densityAltitude": "Tiheyskorkeus",
+		"aboveNotCalculated": "Yli {altitude} (ei laskettu)"
+	},
+	"timeSpeedDistance": {
+		"solveFor": "Laskettava",
+		"distance": "Matka",
+		"groundspeed": "Maanopeus",
+		"time": "Aika"
+	},
+	"heading": {
+		"trueHeading": "Tosi ohjaussuunta",
+		"variation": "Eranto",
+		"variationDirection": "Erannon suunta",
+		"direction": "Suunta",
+		"selectEastOrWest": "Valitse itä tai länsi",
+		"deviationCorrectionFromCompassCard": "Eksymäkorjaus eksymätaulukosta",
+		"deviationCorrection": "Eksymäkorjaus",
+		"optional": "Valinnainen",
+		"magneticHeading": "Magneettinen ohjaussuunta",
+		"compassHeading": "Kompassiohjaussuunta",
+		"notCalculatedNoDeviation": "Ei laskettu (ei eksymäkorjausta)"
+	},
+	"cloudBase": {
+		"temperature": "Lämpötila",
+		"dewPoint": "Kastepiste",
+		"fieldElevation": "Kentän korkeus",
+		"optional": "Valinnainen",
+		"spread": "Lämpötilan ja kastepisteen ero",
+		"cloudBaseAgl": "Pilvikorkeus (AGL)",
+		"cloudBaseMsl": "Pilvikorkeus (MSL)"
+	},
+	"glideDistance": {
+		"altitude": "Korkeus",
+		"terrainElevation": "Maaston korkeus",
+		"glideRatio": "Liitosuhde",
+		"glideTrueAirspeedOptional": "Tosi ilmanopeus liidossa (valinnainen)",
+		"windSpeedOptional": "Tuulen nopeus (valinnainen)",
+		"windType": "Tuulen tyyppi",
+		"type": "Tyyppi",
+		"headwindOrTailwind": "Vasta- tai myötätuuli",
+		"glideTrueAirspeed": "Tosi ilmanopeus liidossa",
+		"heightAboveTerrain": "Korkeus maaston yläpuolella",
+		"glideDistance": "Liitomatka",
+		"groundspeed": "Maanopeus",
+		"glideTime": "Liitoaika",
+		"descentRate": "Vajoamisnopeus"
+	},
+	"turnPerformance": {
+		"trueAirspeedTas": "Tosi ilmanopeus (TAS)",
+		"tas": "TAS",
+		"bankAngle": "Kallistuskulma",
+		"stallSpeedOptional": "Sakkausnopeus (valinnainen)",
+		"trueAirspeed": "Tosi ilmanopeus",
+		"stallSpeed": "Sakkausnopeus",
+		"rateOfTurn": "Kääntymisnopeus",
+		"turnRadius": "Kaartosäde",
+		"loadFactor": "Kuormitusmonikerta",
+		"timeFor360": "360°:n kaarron aika",
+		"standardRateBankAngle": "Vakiokaarron kallistuskulma",
+		"stallSpeedInTurn": "Sakkausnopeus kaarrossa"
+	},
+	"descentPlanning": {
+		"solveFor": "Laskettava",
+		"descentBy": "Laskeutumistapa",
+		"currentAltitude": "Nykyinen korkeus",
+		"targetAltitude": "Tavoitekorkeus",
+		"groundspeed": "Maanopeus",
+		"verticalSpeed": "Pystynopeus",
+		"descentAngle": "Laskeutumiskulma",
+		"distance": "Etäisyys",
+		"topOfDescent": "Laskeutumisen aloituspiste",
+		"startDescentBefore": "Aloita laskeutuminen {distance} ennen kohdetta",
+		"requiredVerticalSpeed": "Tarvittava pystynopeus",
+		"timeToDescend": "Laskeutumisaika",
+		"descentGradient": "Laskeutumisgradientti"
+	},
+	"weightAndBalance": {
+		"stationNumber": "Kuormauspaikka {number}",
+		"removeStationNumber": "Poista kuormauspaikka {number}",
+		"remove": "Poista",
+		"name": "Nimi",
+		"type": "Tyyppi",
+		"selectType": "Valitse tyyppi",
+		"fuel": "Polttoaine",
+		"weight": "Massa",
+		"arm": "Momenttivarsi",
+		"addStation": "Lisää kuormauspaikka",
+		"fuelType": "Polttoainetyyppi",
+		"selectFuelType": "Valitse polttoainetyyppi",
+		"maxTakeoffWeightOptional": "Suurin sallittu lentoonlähtömassa (valinnainen)",
+		"station": "Kuormauspaikka",
+		"moment": "Momentti",
+		"totalWeight": "Kokonaismassa",
+		"centerOfGravity": "Painopiste",
+		"notAvailable": "Ei saatavilla",
+		"totalMoment": "Kokonaismomentti",
+		"momentPer1000": "Momentti/1000",
+		"maxTakeoffWeight": "Suurin sallittu lentoonlähtömassa",
+		"weightCheck": "Massan tarkistus",
+		"exceedsMaxTakeoffWeight": "{amount} yli suurimman sallitun lentoonlähtömassan",
+		"withinMaxTakeoffWeight": "Suurimman sallitun lentoonlähtömassan rajoissa ({amount} jäljellä)",
+		"defaultStations": {
+			"emptyAircraft": "Tyhjä ilma-alus",
+			"pilot": "Ohjaaja",
+			"frontPassenger": "Etumatkustaja",
+			"rearPassengers": "Takamatkustajat",
+			"baggage": "Matkatavarat",
+			"fuel": "Polttoaine"
+		}
+	}
+}

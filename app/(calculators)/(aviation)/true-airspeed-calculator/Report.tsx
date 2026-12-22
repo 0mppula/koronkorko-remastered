@@ -8,12 +8,14 @@ import useUnitsStore from '@/hooks/useUnits';
 import { ISA_TROPOPAUSE_ALTITUDE_M } from '@/lib/calculatorFns';
 import { formatBaseValue, toBaseUnit } from '@/lib/units';
 import { TrueAirspeedReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: TrueAirspeedReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const {
@@ -33,26 +35,37 @@ const Report = ({ report }: ReportProps) => {
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Calibrated Airspeed" value={formatSpeed(calibratedAirspeed)} />
-
-			<ReportGroup header="Pressure Altitude" value={formatAltitude(pressureAltitude)} />
+			<ReportGroup
+				header={t('trueAirspeed.calibratedAirspeed')}
+				value={formatSpeed(calibratedAirspeed)}
+			/>
 
 			<ReportGroup
-				header="Outside Air Temperature"
+				header={t('trueAirspeed.pressureAltitude')}
+				value={formatAltitude(pressureAltitude)}
+			/>
+
+			<ReportGroup
+				header={t('trueAirspeed.outsideAirTemperature')}
 				value={formatBaseValue(outsideAirTemperature, 'temperature', units.temperature)}
 			/>
 
 			<ReportDivider />
 
-			<ReportGroup header="True Airspeed" value={formatSpeed(trueAirspeed)} />
+			<ReportGroup
+				header={t('trueAirspeed.trueAirspeed')}
+				value={formatSpeed(trueAirspeed)}
+			/>
 
-			<ReportGroup header="Mach Number" value={mach.toFixed(3)} />
+			<ReportGroup header={t('trueAirspeed.machNumber')} value={mach.toFixed(3)} />
 
 			<ReportGroup
-				header="Density Altitude"
+				header={t('trueAirspeed.densityAltitude')}
 				value={
 					densityAltitude === null
-						? `Above ${formatAltitude(tropopause)} (not calculated)`
+						? t('trueAirspeed.aboveNotCalculated', {
+								altitude: formatAltitude(tropopause),
+							})
 						: formatAltitude(densityAltitude)
 				}
 			/>

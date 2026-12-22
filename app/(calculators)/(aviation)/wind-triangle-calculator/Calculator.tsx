@@ -29,6 +29,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { WindTriangleCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
@@ -48,6 +49,7 @@ const defaultValues: IWindTriangleFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createWindTriangleFormDataSchema(units), [units]);
@@ -133,7 +135,7 @@ const Calculator = () => {
 								name="trueCourse"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>True Course</FormLabel>
+										<FormLabel>{t('windTriangle.trueCourse')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -153,7 +155,7 @@ const Calculator = () => {
 								name="trueAirspeed"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>True Airspeed</FormLabel>
+										<FormLabel>{t('windTriangle.trueAirspeed')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -176,8 +178,8 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="Wind Direction (true, from)"
-											shortLabel="Wind Direction"
+											label={t('windTriangle.windDirectionTrueFrom')}
+											shortLabel={t('windTriangle.windDirection')}
 										/>
 										<FormControl>
 											<NumberInputWithIcon
@@ -198,7 +200,7 @@ const Calculator = () => {
 								name="windSpeed"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Wind Speed</FormLabel>
+										<FormLabel>{t('windTriangle.windSpeed')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}

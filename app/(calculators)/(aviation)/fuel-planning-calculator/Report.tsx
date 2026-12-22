@@ -8,12 +8,14 @@ import useUnitsStore from '@/hooks/useUnits';
 import { formatBaseValue, getPairedFuelUnit, getUnitOptions } from '@/lib/units';
 import { formatHoursMinutes, formatMinutes, getFuelTypeLabel } from '@/lib/utils';
 import { FuelPlanningReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: FuelPlanningReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const {
@@ -40,30 +42,47 @@ const Report = ({ report }: ReportProps) => {
 	return (
 		<ReportSection>
 			<ReportGroup
-				header="Fuel Type"
+				header={t('fuelPlanning.fuelType')}
 				value={`${getFuelTypeLabel(fuelType)} (${fuelDensity.toFixed(3)} kg/L)`}
 			/>
 
-			<ReportGroup header="Fuel Burn Rate" value={`${formatFuel(fuelBurnRate)}/h`} />
+			<ReportGroup
+				header={t('fuelPlanning.fuelBurnRate')}
+				value={`${formatFuel(fuelBurnRate)}/h`}
+			/>
 
-			<ReportGroup header="Flight Time" value={formatHoursMinutes(flightTime)} />
+			<ReportGroup
+				header={t('fuelPlanning.flightTime')}
+				value={formatHoursMinutes(flightTime)}
+			/>
 
-			<ReportGroup header="Reserve Time" value={formatMinutes(reserveTime)} />
+			<ReportGroup
+				header={t('fuelPlanning.reserveTime')}
+				value={formatMinutes(reserveTime)}
+			/>
 
 			<ReportDivider />
 
-			<ReportGroup header="Trip Fuel" value={formatFuel(tripFuel)} />
+			<ReportGroup header={t('fuelPlanning.tripFuel')} value={formatFuel(tripFuel)} />
 
-			<ReportGroup header="Reserve Fuel" value={formatFuel(reserveFuel)} />
+			<ReportGroup header={t('fuelPlanning.reserveFuel')} value={formatFuel(reserveFuel)} />
 
-			{taxiFuel != null && <ReportGroup header="Taxi Fuel" value={formatFuel(taxiFuel)} />}
+			{taxiFuel != null && (
+				<ReportGroup header={t('fuelPlanning.taxiFuel')} value={formatFuel(taxiFuel)} />
+			)}
 
-			{extraFuel != null && <ReportGroup header="Extra Fuel" value={formatFuel(extraFuel)} />}
+			{extraFuel != null && (
+				<ReportGroup header={t('fuelPlanning.extraFuel')} value={formatFuel(extraFuel)} />
+			)}
 
-			<ReportGroup header="Total Fuel" value={formatFuel(totalFuel)} />
+			<ReportGroup header={t('fuelPlanning.totalFuel')} value={formatFuel(totalFuel)} />
 
 			<ReportGroup
-				header={pairedIsMass ? 'Total Fuel (mass)' : 'Total Fuel (volume)'}
+				header={
+					pairedIsMass
+						? t('fuelPlanning.totalFuelMass')
+						: t('fuelPlanning.totalFuelVolume')
+				}
 				value={formatFuel(totalFuel, pairedUnit)}
 			/>
 

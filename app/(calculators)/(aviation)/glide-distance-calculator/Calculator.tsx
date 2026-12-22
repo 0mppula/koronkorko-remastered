@@ -37,6 +37,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { GlideDistanceCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
@@ -60,6 +61,7 @@ const defaultValues: IGlideDistanceFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createGlideDistanceFormDataSchema(units), [units]);
@@ -145,7 +147,7 @@ const Calculator = () => {
 								name="altitude"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Altitude</FormLabel>
+										<FormLabel>{t('glideDistance.altitude')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -166,7 +168,7 @@ const Calculator = () => {
 								name="terrainElevation"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Terrain Elevation</FormLabel>
+										<FormLabel>{t('glideDistance.terrainElevation')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -189,7 +191,7 @@ const Calculator = () => {
 								name="glideRatio"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Glide Ratio</FormLabel>
+										<FormLabel>{t('glideDistance.glideRatio')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -209,7 +211,9 @@ const Calculator = () => {
 								name="glideTrueAirspeed"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Glide True Airspeed (optional)</FormLabel>
+										<FormLabel>
+											{t('glideDistance.glideTrueAirspeedOptional')}
+										</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -233,7 +237,9 @@ const Calculator = () => {
 								name="windSpeed"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Wind Speed (optional)</FormLabel>
+										<FormLabel>
+											{t('glideDistance.windSpeedOptional')}
+										</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -255,7 +261,10 @@ const Calculator = () => {
 								name="windType"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<DynamicFormLabel label="Wind Type" shortLabel="Type" />
+										<DynamicFormLabel
+											label={t('glideDistance.windType')}
+											shortLabel={t('glideDistance.type')}
+										/>
 
 										<Select
 											onValueChange={field.onChange}
@@ -263,7 +272,11 @@ const Calculator = () => {
 										>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Headwind or tailwind" />
+													<SelectValue
+														placeholder={t(
+															'glideDistance.headwindOrTailwind'
+														)}
+													/>
 												</SelectTrigger>
 											</FormControl>
 
@@ -273,7 +286,7 @@ const Calculator = () => {
 														key={`windType-${type.value}`}
 														value={type.value}
 													>
-														{type.label}
+														{t(`options.windTypes.${type.value}`)}
 													</SelectItem>
 												))}
 											</SelectContent>

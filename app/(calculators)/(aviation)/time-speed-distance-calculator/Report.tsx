@@ -8,12 +8,14 @@ import useUnitsStore from '@/hooks/useUnits';
 import { formatBaseValue } from '@/lib/units';
 import { formatHoursMinutes } from '@/lib/utils';
 import { TimeSpeedDistanceReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: TimeSpeedDistanceReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const { solveFor, distance, groundspeed, time } = report;
@@ -21,15 +23,15 @@ const Report = ({ report }: ReportProps) => {
 	const groups = [
 		{
 			field: 'distance',
-			header: 'Distance',
+			header: t('timeSpeedDistance.distance'),
 			value: formatBaseValue(distance, 'distance', units.distance),
 		},
 		{
 			field: 'groundspeed',
-			header: 'Groundspeed',
+			header: t('timeSpeedDistance.groundspeed'),
 			value: formatBaseValue(groundspeed, 'speed', units.speed),
 		},
-		{ field: 'time', header: 'Time', value: formatHoursMinutes(time) },
+		{ field: 'time', header: t('timeSpeedDistance.time'), value: formatHoursMinutes(time) },
 	];
 
 	const solved = groups.find((group) => group.field === solveFor);

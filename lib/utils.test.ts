@@ -21,9 +21,16 @@ import {
 	compoundFrequencies,
 	contributionFrequencies,
 	depositFrequencies,
+	descentInputOptions,
+	descentSolveForOptions,
 	durationMultipliers,
 	fitnessActivities,
+	stationTypes,
+	timeSpeedDistanceSolveForOptions,
+	variationDirections,
+	windTypes,
 } from '@/constants/data';
+import enAviation from '@/messages/en/aviation.json';
 import enFinance from '@/messages/en/finance.json';
 
 // Intl uses non-breaking spaces (e.g. fi-FI), so compare with plain spaces.
@@ -174,6 +181,22 @@ describe('finance option messages', () => {
 		for (const message of Object.values(messages)) {
 			expect(message).toContain(argument);
 		}
+	});
+});
+
+// Aviation selects and radio groups look labels up by value.
+describe('aviation option messages', () => {
+	it.each([
+		['timeSpeedDistanceSolveForOptions', timeSpeedDistanceSolveForOptions],
+		['variationDirections', variationDirections],
+		['windTypes', windTypes],
+		['descentSolveForOptions', descentSolveForOptions],
+		['descentInputOptions', descentInputOptions],
+		['stationTypes', stationTypes],
+	] as const)('has an English label for every %s value and no other', (list, options) => {
+		expect(Object.keys(enAviation.options[list]).sort()).toEqual(
+			options.map(({ value }) => value).sort()
+		);
 	});
 });
 

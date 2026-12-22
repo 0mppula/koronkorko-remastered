@@ -8,12 +8,14 @@ import useUnitsStore from '@/hooks/useUnits';
 import { formatBaseValue } from '@/lib/units';
 import { formatHoursMinutes } from '@/lib/utils';
 import { DescentPlanningReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: DescentPlanningReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const {
@@ -45,44 +47,67 @@ const Report = ({ report }: ReportProps) => {
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Current Altitude" value={formatAltitude(currentAltitude)} />
-
-			<ReportGroup header="Target Altitude" value={formatAltitude(targetAltitude)} />
+			<ReportGroup
+				header={t('descentPlanning.currentAltitude')}
+				value={formatAltitude(currentAltitude)}
+			/>
 
 			<ReportGroup
-				header="Groundspeed"
+				header={t('descentPlanning.targetAltitude')}
+				value={formatAltitude(targetAltitude)}
+			/>
+
+			<ReportGroup
+				header={t('descentPlanning.groundspeed')}
 				value={formatBaseValue(groundspeed, 'speed', units.speed)}
 			/>
 
 			{isTopOfDescent && descentInput === 'verticalSpeed' && (
-				<ReportGroup header="Vertical Speed" value={formattedVerticalSpeed} />
+				<ReportGroup
+					header={t('descentPlanning.verticalSpeed')}
+					value={formattedVerticalSpeed}
+				/>
 			)}
 
 			{isTopOfDescent && descentInput === 'angle' && (
-				<ReportGroup header="Descent Angle" value={`${Number(descentAngle.toFixed(2))}°`} />
+				<ReportGroup
+					header={t('descentPlanning.descentAngle')}
+					value={`${Number(descentAngle.toFixed(2))}°`}
+				/>
 			)}
 
-			{!isTopOfDescent && <ReportGroup header="Distance" value={formattedDistance} />}
+			{!isTopOfDescent && (
+				<ReportGroup header={t('descentPlanning.distance')} value={formattedDistance} />
+			)}
 
 			<ReportDivider />
 
 			{isTopOfDescent ? (
 				<ReportGroup
-					header="Top of Descent"
-					value={`Start descent ${formattedDistance} before the target`}
+					header={t('descentPlanning.topOfDescent')}
+					value={t('descentPlanning.startDescentBefore', { distance: formattedDistance })}
 				/>
 			) : (
-				<ReportGroup header="Required Vertical Speed" value={formattedVerticalSpeed} />
+				<ReportGroup
+					header={t('descentPlanning.requiredVerticalSpeed')}
+					value={formattedVerticalSpeed}
+				/>
 			)}
 
 			{isTopOfDescent && descentInput === 'angle' && (
-				<ReportGroup header="Vertical Speed" value={formattedVerticalSpeed} />
+				<ReportGroup
+					header={t('descentPlanning.verticalSpeed')}
+					value={formattedVerticalSpeed}
+				/>
 			)}
 
-			<ReportGroup header="Time to Descend" value={formatHoursMinutes(descentTime)} />
+			<ReportGroup
+				header={t('descentPlanning.timeToDescend')}
+				value={formatHoursMinutes(descentTime)}
+			/>
 
 			<ReportGroup
-				header="Descent Gradient"
+				header={t('descentPlanning.descentGradient')}
 				value={`${gradientPercent.toFixed(2)} % (${formattedGradientFeetPerNm} ft/NM, ${descentAngle.toFixed(2)}°)`}
 			/>
 

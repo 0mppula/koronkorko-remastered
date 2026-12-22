@@ -32,6 +32,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { HeadingCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
 import Report from './Report';
@@ -45,6 +46,8 @@ const defaultValues: IHeadingFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('aviation');
+
 	const form = useForm<IHeadingFormData>({
 		resolver: zodResolver(headingFormDataSchema),
 		defaultValues,
@@ -122,7 +125,7 @@ const Calculator = () => {
 							name="trueHeading"
 							render={({ field }) => (
 								<FormItem className="w-full">
-									<FormLabel>True Heading</FormLabel>
+									<FormLabel>{t('heading.trueHeading')}</FormLabel>
 									<FormControl>
 										<NumberInputWithIcon
 											{...field}
@@ -144,7 +147,7 @@ const Calculator = () => {
 								name="variation"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Variation</FormLabel>
+										<FormLabel>{t('heading.variation')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -169,14 +172,16 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="Variation Direction"
-											shortLabel="Direction"
+											label={t('heading.variationDirection')}
+											shortLabel={t('heading.direction')}
 										/>
 
 										<Select onValueChange={field.onChange} value={field.value}>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select East or West" />
+													<SelectValue
+														placeholder={t('heading.selectEastOrWest')}
+													/>
 												</SelectTrigger>
 											</FormControl>
 
@@ -186,7 +191,9 @@ const Calculator = () => {
 														key={`variationDirection-${direction.value}`}
 														value={direction.value}
 													>
-														{direction.label}
+														{t(
+															`options.variationDirections.${direction.value}`
+														)}
 													</SelectItem>
 												))}
 											</SelectContent>
@@ -204,8 +211,8 @@ const Calculator = () => {
 							render={({ field }) => (
 								<FormItem className="w-full">
 									<DynamicFormLabel
-										label="Deviation Correction from the Compass Card"
-										shortLabel="Deviation Correction"
+										label={t('heading.deviationCorrectionFromCompassCard')}
+										shortLabel={t('heading.deviationCorrection')}
 									/>
 									<FormControl>
 										<NumberInputWithIcon
@@ -215,7 +222,7 @@ const Calculator = () => {
 											iconType="unit"
 											unitSymbol="°"
 											min0={false}
-											placeholder="Optional"
+											placeholder={t('heading.optional')}
 										/>
 									</FormControl>
 

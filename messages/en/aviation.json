@@ -1,0 +1,208 @@
+{
+	"options": {
+		"timeSpeedDistanceSolveForOptions": {
+			"distance": "Distance",
+			"groundspeed": "Groundspeed",
+			"time": "Time"
+		},
+		"variationDirections": {
+			"east": "East",
+			"west": "West"
+		},
+		"windTypes": {
+			"headwind": "Headwind",
+			"tailwind": "Tailwind"
+		},
+		"descentSolveForOptions": {
+			"topOfDescent": "Top of descent",
+			"verticalSpeed": "Required vertical speed"
+		},
+		"descentInputOptions": {
+			"verticalSpeed": "Vertical speed",
+			"angle": "Descent angle"
+		},
+		"stationTypes": {
+			"weight": "Weight",
+			"fuel": "Fuel"
+		}
+	},
+	"crosswind": {
+		"runwayHeadingMagnetic": "Runway Heading (magnetic)",
+		"runway": "Runway",
+		"windDirectionMagneticFrom": "Wind Direction (magnetic, from)",
+		"windDirection": "Wind Direction",
+		"windSpeed": "Wind Speed",
+		"gustSpeedOptional": "Gust Speed (optional)",
+		"runwayHeading": "Runway Heading",
+		"wind": "Wind",
+		"windValue": "{direction} at {speed}",
+		"windGustValue": "{direction} at {speed} gusting {gust}",
+		"crosswind": "Crosswind",
+		"crosswindFromRight": "{speed} from the right",
+		"crosswindFromLeft": "{speed} from the left",
+		"headwind": "Headwind",
+		"tailwind": "Tailwind",
+		"gustCrosswind": "Gust Crosswind",
+		"gustHeadwind": "Gust Headwind",
+		"gustTailwind": "Gust Tailwind"
+	},
+	"windTriangle": {
+		"trueCourse": "True Course",
+		"trueAirspeed": "True Airspeed",
+		"windDirectionTrueFrom": "Wind Direction (true, from)",
+		"windDirection": "Wind Direction",
+		"windSpeed": "Wind Speed",
+		"wind": "Wind",
+		"windValue": "{direction} at {speed}",
+		"windCorrectionAngle": "Wind Correction Angle",
+		"correctionRight": "{angle} right",
+		"correctionLeft": "{angle} left",
+		"trueHeading": "True Heading",
+		"groundspeed": "Groundspeed"
+	},
+	"densityAltitude": {
+		"fieldElevation": "Field Elevation",
+		"qnhAltimeterSetting": "QNH / Altimeter Setting",
+		"qnh": "QNH",
+		"outsideAirTemperature": "Outside Air Temperature",
+		"pressureAltitude": "Pressure Altitude",
+		"isaTemperature": "ISA Temperature",
+		"isaDeviation": "ISA Deviation",
+		"densityAltitude": "Density Altitude"
+	},
+	"fuelPlanning": {
+		"fuelType": "Fuel Type",
+		"selectFuelType": "Select a fuel type",
+		"fuelBurnRate": "Fuel Burn Rate",
+		"burnRate": "Burn Rate",
+		"flightTime": "Flight Time",
+		"reserveTime": "Reserve Time",
+		"taxiFuelOptional": "Taxi Fuel (optional)",
+		"extraFuelOptional": "Extra Fuel (optional)",
+		"tripFuel": "Trip Fuel",
+		"reserveFuel": "Reserve Fuel",
+		"taxiFuel": "Taxi Fuel",
+		"extraFuel": "Extra Fuel",
+		"totalFuel": "Total Fuel",
+		"totalFuelMass": "Total Fuel (mass)",
+		"totalFuelVolume": "Total Fuel (volume)"
+	},
+	"trueAirspeed": {
+		"calibratedAirspeedCas": "Calibrated Airspeed (CAS)",
+		"cas": "CAS",
+		"pressureAltitude": "Pressure Altitude",
+		"outsideAirTemperature": "Outside Air Temperature",
+		"calibratedAirspeed": "Calibrated Airspeed",
+		"trueAirspeed": "True Airspeed",
+		"machNumber": "Mach Number",
+		"densityAltitude": "Density Altitude",
+		"aboveNotCalculated": "Above {altitude} (not calculated)"
+	},
+	"timeSpeedDistance": {
+		"solveFor": "Solve For",
+		"distance": "Distance",
+		"groundspeed": "Groundspeed",
+		"time": "Time"
+	},
+	"heading": {
+		"trueHeading": "True Heading",
+		"variation": "Variation",
+		"variationDirection": "Variation Direction",
+		"direction": "Direction",
+		"selectEastOrWest": "Select East or West",
+		"deviationCorrectionFromCompassCard": "Deviation Correction from the Compass Card",
+		"deviationCorrection": "Deviation Correction",
+		"optional": "Optional",
+		"magneticHeading": "Magnetic Heading",
+		"compassHeading": "Compass Heading",
+		"notCalculatedNoDeviation": "Not calculated (no deviation correction)"
+	},
+	"cloudBase": {
+		"temperature": "Temperature",
+		"dewPoint": "Dew Point",
+		"fieldElevation": "Field Elevation",
+		"optional": "Optional",
+		"spread": "Temperature/Dew Point Spread",
+		"cloudBaseAgl": "Cloud Base (AGL)",
+		"cloudBaseMsl": "Cloud Base (MSL)"
+	},
+	"glideDistance": {
+		"altitude": "Altitude",
+		"terrainElevation": "Terrain Elevation",
+		"glideRatio": "Glide Ratio",
+		"glideTrueAirspeedOptional": "Glide True Airspeed (optional)",
+		"windSpeedOptional": "Wind Speed (optional)",
+		"windType": "Wind Type",
+		"type": "Type",
+		"headwindOrTailwind": "Headwind or tailwind",
+		"glideTrueAirspeed": "Glide True Airspeed",
+		"heightAboveTerrain": "Height Above Terrain",
+		"glideDistance": "Glide Distance",
+		"groundspeed": "Groundspeed",
+		"glideTime": "Glide Time",
+		"descentRate": "Descent Rate"
+	},
+	"turnPerformance": {
+		"trueAirspeedTas": "True Airspeed (TAS)",
+		"tas": "TAS",
+		"bankAngle": "Bank Angle",
+		"stallSpeedOptional": "Stall Speed (optional)",
+		"trueAirspeed": "True Airspeed",
+		"stallSpeed": "Stall Speed",
+		"rateOfTurn": "Rate of Turn",
+		"turnRadius": "Turn Radius",
+		"loadFactor": "Load Factor",
+		"timeFor360": "Time for 360°",
+		"standardRateBankAngle": "Standard-Rate Bank Angle",
+		"stallSpeedInTurn": "Stall Speed in the Turn"
+	},
+	"descentPlanning": {
+		"solveFor": "Solve For",
+		"descentBy": "Descent By",
+		"currentAltitude": "Current Altitude",
+		"targetAltitude": "Target Altitude",
+		"groundspeed": "Groundspeed",
+		"verticalSpeed": "Vertical Speed",
+		"descentAngle": "Descent Angle",
+		"distance": "Distance",
+		"topOfDescent": "Top of Descent",
+		"startDescentBefore": "Start descent {distance} before the target",
+		"requiredVerticalSpeed": "Required Vertical Speed",
+		"timeToDescend": "Time to Descend",
+		"descentGradient": "Descent Gradient"
+	},
+	"weightAndBalance": {
+		"stationNumber": "Station {number}",
+		"removeStationNumber": "Remove station {number}",
+		"remove": "Remove",
+		"name": "Name",
+		"type": "Type",
+		"selectType": "Select a type",
+		"fuel": "Fuel",
+		"weight": "Weight",
+		"arm": "Arm",
+		"addStation": "Add station",
+		"fuelType": "Fuel Type",
+		"selectFuelType": "Select a fuel type",
+		"maxTakeoffWeightOptional": "Maximum Takeoff Weight (optional)",
+		"station": "Station",
+		"moment": "Moment",
+		"totalWeight": "Total Weight",
+		"centerOfGravity": "Center of Gravity",
+		"notAvailable": "Not available",
+		"totalMoment": "Total Moment",
+		"momentPer1000": "Moment/1000",
+		"maxTakeoffWeight": "Maximum Takeoff Weight",
+		"weightCheck": "Weight Check",
+		"exceedsMaxTakeoffWeight": "Exceeds the maximum takeoff weight by {amount}",
+		"withinMaxTakeoffWeight": "Within the maximum takeoff weight ({amount} remaining)",
+		"defaultStations": {
+			"emptyAircraft": "Empty aircraft",
+			"pilot": "Pilot",
+			"frontPassenger": "Front passenger",
+			"rearPassengers": "Rear passengers",
+			"baggage": "Baggage",
+			"fuel": "Fuel"
+		}
+	}
+}

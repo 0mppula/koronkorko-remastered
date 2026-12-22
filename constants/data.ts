@@ -202,36 +202,25 @@ export const fuelTypes = [
 	{ value: 'jetA', label: 'Jet A', densityKgPerL: (6.68 * 0.45359237) / 3.785411784 },
 ] as const;
 
+// Labels of the aviation option lists are in messages/<locale>/aviation.json (options), by value.
 export const timeSpeedDistanceSolveForOptions = [
-	{ value: 'distance', label: 'Distance' },
-	{ value: 'groundspeed', label: 'Groundspeed' },
-	{ value: 'time', label: 'Time' },
+	{ value: 'distance' },
+	{ value: 'groundspeed' },
+	{ value: 'time' },
 ] as const;
 
-export const variationDirections = [
-	{ value: 'east', label: 'East' },
-	{ value: 'west', label: 'West' },
-] as const;
+export const variationDirections = [{ value: 'east' }, { value: 'west' }] as const;
 
-export const windTypes = [
-	{ value: 'headwind', label: 'Headwind' },
-	{ value: 'tailwind', label: 'Tailwind' },
-] as const;
+export const windTypes = [{ value: 'headwind' }, { value: 'tailwind' }] as const;
 
 export const descentSolveForOptions = [
-	{ value: 'topOfDescent', label: 'Top of descent' },
-	{ value: 'verticalSpeed', label: 'Required vertical speed' },
+	{ value: 'topOfDescent' },
+	{ value: 'verticalSpeed' },
 ] as const;
 
-export const descentInputOptions = [
-	{ value: 'verticalSpeed', label: 'Vertical speed' },
-	{ value: 'angle', label: 'Descent angle' },
-] as const;
+export const descentInputOptions = [{ value: 'verticalSpeed' }, { value: 'angle' }] as const;
 
-export const stationTypes = [
-	{ value: 'weight', label: 'Weight' },
-	{ value: 'fuel', label: 'Fuel' },
-] as const;
+export const stationTypes = [{ value: 'weight' }, { value: 'fuel' }] as const;
 
 export const runningPaceSolveForOptions = [
 	{ value: 'pace', label: 'Pace' },

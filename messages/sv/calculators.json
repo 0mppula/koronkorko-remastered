@@ -77,8 +77,8 @@
 		"description": "Beräkna sträcka, markfart eller flygtid när de två andra är kända. Inloggade användare kan dessutom spara sina beräkningar."
 	},
 	"heading": {
-		"name": "Kurskalkylator",
-		"description": "Beräkna missvisande kurs och kompasskurs utifrån rättvisande kurs, missvisning och kompassens deviationskorrektion. Inloggade användare kan dessutom spara sina beräkningar."
+		"name": "Kalkylator för styrd kurs",
+		"description": "Beräkna missvisande styrd kurs och kompasstyrd kurs utifrån rättvisande styrd kurs, missvisning och kompassens deviationskorrektion. Inloggade användare kan dessutom spara sina beräkningar."
 	},
 	"cloudBase": {
 		"name": "Molnbaskalkylator",

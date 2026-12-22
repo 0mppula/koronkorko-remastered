@@ -29,6 +29,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { TurnPerformanceCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
@@ -47,6 +48,7 @@ const defaultValues: ITurnPerformanceFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createTurnPerformanceFormDataSchema(units), [units]);
@@ -136,8 +138,8 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="True Airspeed (TAS)"
-											shortLabel="TAS"
+											label={t('turnPerformance.trueAirspeedTas')}
+											shortLabel={t('turnPerformance.tas')}
 										/>
 										<FormControl>
 											<NumberInputWithIcon
@@ -158,7 +160,7 @@ const Calculator = () => {
 								name="bankAngle"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Bank Angle</FormLabel>
+										<FormLabel>{t('turnPerformance.bankAngle')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -179,7 +181,7 @@ const Calculator = () => {
 							name="stallSpeed"
 							render={({ field }) => (
 								<FormItem className="w-full">
-									<FormLabel>Stall Speed (optional)</FormLabel>
+									<FormLabel>{t('turnPerformance.stallSpeedOptional')}</FormLabel>
 									<FormControl>
 										<NumberInputWithIcon
 											{...field}

@@ -30,6 +30,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { DescentPlanningCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
@@ -56,6 +57,7 @@ const defaultValues: IDescentPlanningFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createDescentPlanningFormDataSchema(units), [units]);
@@ -146,7 +148,7 @@ const Calculator = () => {
 								name="solveFor"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Solve For</FormLabel>
+										<FormLabel>{t('descentPlanning.solveFor')}</FormLabel>
 										<FormControl>
 											<RadioGroup
 												ref={field.ref}
@@ -168,7 +170,9 @@ const Calculator = () => {
 															<RadioGroupItem value={option.value} />
 														</FormControl>
 														<FormLabel className="font-normal">
-															{option.label}
+															{t(
+																`options.descentSolveForOptions.${option.value}`
+															)}
 														</FormLabel>
 													</FormItem>
 												))}
@@ -186,7 +190,7 @@ const Calculator = () => {
 									name="descentInput"
 									render={({ field }) => (
 										<FormItem className="w-full">
-											<FormLabel>Descent By</FormLabel>
+											<FormLabel>{t('descentPlanning.descentBy')}</FormLabel>
 											<FormControl>
 												<RadioGroup
 													ref={field.ref}
@@ -209,7 +213,9 @@ const Calculator = () => {
 																/>
 															</FormControl>
 															<FormLabel className="font-normal">
-																{option.label}
+																{t(
+																	`options.descentInputOptions.${option.value}`
+																)}
 															</FormLabel>
 														</FormItem>
 													))}
@@ -229,7 +235,9 @@ const Calculator = () => {
 								name="currentAltitude"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Current Altitude</FormLabel>
+										<FormLabel>
+											{t('descentPlanning.currentAltitude')}
+										</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -250,7 +258,7 @@ const Calculator = () => {
 								name="targetAltitude"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Target Altitude</FormLabel>
+										<FormLabel>{t('descentPlanning.targetAltitude')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -273,7 +281,7 @@ const Calculator = () => {
 								name="groundspeed"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Groundspeed</FormLabel>
+										<FormLabel>{t('descentPlanning.groundspeed')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -294,7 +302,9 @@ const Calculator = () => {
 									name="verticalSpeed"
 									render={({ field }) => (
 										<FormItem className="w-full">
-											<FormLabel>Vertical Speed</FormLabel>
+											<FormLabel>
+												{t('descentPlanning.verticalSpeed')}
+											</FormLabel>
 											<FormControl>
 												<NumberInputWithIcon
 													{...field}
@@ -321,7 +331,9 @@ const Calculator = () => {
 									name="descentAngle"
 									render={({ field }) => (
 										<FormItem className="w-full">
-											<FormLabel>Descent Angle</FormLabel>
+											<FormLabel>
+												{t('descentPlanning.descentAngle')}
+											</FormLabel>
 											<FormControl>
 												<NumberInputWithIcon
 													{...field}
@@ -345,7 +357,7 @@ const Calculator = () => {
 									name="distance"
 									render={({ field }) => (
 										<FormItem className="w-full">
-											<FormLabel>Distance</FormLabel>
+											<FormLabel>{t('descentPlanning.distance')}</FormLabel>
 											<FormControl>
 												<NumberInputWithIcon
 													{...field}

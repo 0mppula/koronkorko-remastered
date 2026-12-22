@@ -29,6 +29,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { DensityAltitudeCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
@@ -48,6 +49,7 @@ const defaultValues: IDensityAltitudeFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createDensityAltitudeFormDataSchema(units), [units]);
@@ -134,7 +136,7 @@ const Calculator = () => {
 								name="fieldElevation"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Field Elevation</FormLabel>
+										<FormLabel>{t('densityAltitude.fieldElevation')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -159,8 +161,8 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="QNH / Altimeter Setting"
-											shortLabel="QNH"
+											label={t('densityAltitude.qnhAltimeterSetting')}
+											shortLabel={t('densityAltitude.qnh')}
 										/>
 										<FormControl>
 											<NumberInputWithIcon
@@ -186,7 +188,9 @@ const Calculator = () => {
 								name="outsideAirTemperature"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Outside Air Temperature</FormLabel>
+										<FormLabel>
+											{t('densityAltitude.outsideAirTemperature')}
+										</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
