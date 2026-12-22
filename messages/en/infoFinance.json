@@ -1,0 +1,111 @@
+{
+	"keyTakeaways": "Key Takeaways",
+	"compoundInterest": {
+		"title": "What Is Compound Interest?",
+		"p1": "Compound interest is interest that applies not only to the initial principal of an investment or a loan, but also to the accumulated interest from previous periods. In other words, compound interest involves earning, or owing, interest on your interest.",
+		"p2": "The power of compounding helps a sum of money grow faster than if just simple interest were calculated on the principal alone. And the greater the number of compounding periods, the greater the compound interest growth will be. For savings and investments, compound interest is your friend, as it multiplies your money at an accelerated rate. But if you have debt, compounding of the interest you owe can make it increasingly difficult to pay off.",
+		"takeaway1": "Compounding multiplies savings or debt at an accelerated rate.",
+		"takeaway2": "Compound interest is interest calculated on both the initial principal and all of the previously accumulated interest.",
+		"takeaway3": "Generating \"interest on interest\" (koronkorko in Finnish) is known as the power of compound interest.",
+		"takeaway4": "Interest can be compounded on a variety of frequencies, such as daily, monthly, quarterly, or annually.",
+		"takeaway5": "The higher the number of compounding periods, the larger the effect of compounding."
+	},
+	"annualizedReturn": {
+		"title": "What Is Annualized Return?",
+		"p1": "An annualized total return is the geometric average amount of money an investment earns each year over a given period. The annualized return formula is calculated as a geometric average to show what an investor would earn over some time if the annual return were compounded.",
+		"p2": "An annualized total return provides only a snapshot of an investment's performance and does not give investors any indication of its volatility or price fluctuations.",
+		"takeaway1": "An annualized total return is the geometric average amount of money an investment earns each year over a given period.",
+		"takeaway2": "The annualized return formula shows what an investor would earn over a period of time if the annual return were compounded.",
+		"takeaway3": "Calculating the annualized rate of return needs only two variables: the returns (Ending Value - Initial Value) for a given period and the time the investment was held."
+	},
+	"presentValue": {
+		"title": "What Is Present Value?",
+		"p1": "Present value (PV) is the current value of a future sum of money or stream of cash flows. It is determined by discounting the future value by the estimated rate of return that the money could earn if invested. Present value calculations can be useful in investing and in strategic planning for businesses.",
+		"takeaway1": "Present value (PV) is based on the concept that a particular sum of money today is likely to be worth more than the same sum in the future because it can be invested and earn a return in the meantime.",
+		"takeaway2": "Present value calculations require an estimate of that potential rate of return, known as the discount rate.",
+		"takeaway3": "Because the discount rate can only be estimated, if it is inaccurate, the present value calculation will be off as well.",
+		"takeaway4": "Investors can also calculate future value (FV) by applying an estimated rate of return to a sum of money's value today."
+	},
+	"investmentTime": {
+		"title": "What Is an Investment Time Horizon?",
+		"p1": "An investment time horizon, or just time horizon, is the period of time one expects to hold an investment until they need the money back or want to reach a certain financial goal. Time horizons are largely dictated by investment goals and strategies. For example, saving for a down payment on a house, for maybe two years, would be considered a short-term time horizon while saving for college would be a medium-term time horizon, and investing for retirement, a long-term time horizon.",
+		"takeaway1": "Time horizons are periods where investments are held until they are needed.",
+		"takeaway2": "Time horizons vary according to the investment goal, short or long.",
+		"takeaway3": "Time horizons also vary according to the time by which you begin investing.",
+		"takeaway4": "The longer the time horizon, the longer the power of compounding has to work.",
+		"takeaway5": "Generally speaking, the longer the time horizon, the more aggressive an investor can be in their portfolio, and vice versa."
+	},
+	"breakEvenPoint": {
+		"title": "What Is the Breakeven Point?",
+		"p1": "In corporate accounting, the breakeven point (BEP) is the moment a company's operations stop being unprofitable and start to earn a profit. The breakeven point is the production level at which total revenues for a product equal total expenses. The breakeven point can also be used in other ways across finance such as in trading.",
+		"takeaway1": "In accounting, the breakeven point is calculated by dividing the fixed costs of production by the price per unit minus the variable costs of production.",
+		"takeaway2": "The breakeven point is the level of production at which the costs of production equal the revenues for a product.",
+		"takeaway3": "In investing, the breakeven point is said to be achieved when the market price of an asset is the same as its original cost.",
+		"takeaway4": "A breakeven analysis can help with finding missing expenses, limiting decisions based on emotions, establishing goals, securing funding, and setting appropriate prices."
+	},
+	"markup": {
+		"title": "What Is a Markup?",
+		"p1": "In finance, markup refers to the difference between the cost of a product or service and its selling price. It's essentially the amount added to the cost price of goods or services to cover expenses and generate profit.",
+		"p2": "Markup can also be used to define the difference between an investment's lowest current offering price among broker-dealers and the price charged to the customer for said investment. Markups occur when brokers act as principals, buying and selling securities from their own accounts at their own risk rather than receiving a fee for facilitating a transaction. Most dealers are brokers, and vice versa, and so the term broker-dealer is common.",
+		"takeaway1": "Markup is the difference between the cost of a product or service and its selling price.",
+		"takeaway2": "The markup is usually expressed as a percentage of the cost price.",
+		"takeaway3": "In retail settings, markups occur when retailers increase the selling price of merchandise by a certain amount or percentage in order to earn a profit.",
+		"takeaway4": "A markup is the difference between the market price of a security personally held by a broker-dealer and the price paid by a customer.",
+		"takeaway5": "Markups are a legitimate way for broker-dealers to make a profit on the sale of securities.",
+		"takeaway6": "Dealers, however, are not always required to disclose the markup to customers."
+	},
+	"eventProbability": {
+		"title": "What is Probability?",
+		"p1": "Probability measures the likelihood that a possible, but not guaranteed event, will happen.",
+		"p2": "The probability theory is a branch of mathematics that focuses on the analysis of random events. According to Britannica, the outcome of a random occurrence cannot be predicted before it occurs. However, it may be any one of possible outcomes. The actual outcome is deemed to be determined by chance.",
+		"takeaway1": "Probability is the likelihood of an event occurring.",
+		"takeaway2": "The probability of an event can be expressed in a percentage or a fraction.",
+		"takeaway3": "The outcome of a random occurrence cannot be predicted before it occurs."
+	},
+	"priceToEarningsRatio": {
+		"title": "What Is the Price to Earnings Ratio?",
+		"p1": "The price-to-earnings (P/E) ratio measures a company's share price relative to its earnings per share (EPS). Often called the price or earnings multiple, the P/E ratio helps assess the relative value of a company's stock. It's handy for comparing a company's valuation against its historical performance, against other firms within its industry, or the overall market.",
+		"takeaway1": "The price-to-earnings (P/E) ratio is the proportion of a company's share price to its earnings per share.",
+		"takeaway2": "A high P/E ratio could mean that a company's stock is overvalued or that investors expect high growth rates.",
+		"takeaway3": "Companies with no earnings or that are losing money don't have a P/E ratio because there's nothing to put in the denominator.",
+		"takeaway4": "The two most used P/E ratios are forward and trailing P/E.",
+		"takeaway5": "P/E ratios are most valuable when comparing similar companies in the same industry or for a single company over time."
+	},
+	"dollarCostAverage": {
+		"title": "What Is Dollar-Cost Averaging?",
+		"p1": "Investing can be challenging. Even experienced investors who try to time the market to buy at the most opportune moments can come up short.",
+		"p2": "Dollar-cost averaging is a strategy that can make it easier to deal with uncertain markets by making purchases automatic. It also supports an investor's effort to invest regularly.",
+		"p3": "Dollar-cost averaging involves investing the same amount of money in a target security at regular intervals over a certain period of time, regardless of price. By using dollar-cost averaging, investors may lower their average cost per share and reduce the impact of volatility on their portfolios.",
+		"p4": "In effect, this strategy eliminates the effort required to attempt to time the market to buy at the best prices.",
+		"p5": "Dollar-cost averaging is also known as the constant dollar plan.",
+		"takeaway1": "Dollar-cost averaging is the practice of systematically investing equal amounts of money at regular intervals, regardless of the price of a security.",
+		"takeaway2": "Dollar-cost averaging can reduce the overall impact of price volatility and lower the average cost per share.",
+		"takeaway3": "By buying regularly in up and down markets, investors buy more shares at lower prices and fewer shares at higher prices.",
+		"takeaway4": "Dollar-cost averaging aims to prevent a poorly timed lump sum investment at a potentially higher price.",
+		"takeaway5": "Beginning and long-time investors can both benefit from dollar-cost averaging."
+	},
+	"enterpriseValue": {
+		"title": "What Is Enterprise Value?",
+		"p1": "Enterprise value (EV) measures a company’s total value, often used as a more comprehensive alternative to market capitalization. EV includes in its calculation not only the market capitalization of a company but also short-term and long-term debt and any cash or cash equivalents on the company’s balance sheet.",
+		"takeaway1": "Enterprise value (EV) measures a company’s total value, often used as a more comprehensive alternative to equity market capitalization.",
+		"takeaway2": "Enterprise value includes in its calculation not only the market capitalization of a company but also short-term and long-term debt and any cash on the company’s balance sheet.",
+		"takeaway3": "Enterprise value is used as the basis for many financial ratios that measure a company’s performance."
+	},
+	"liquidationPrice": {
+		"title": "What Is the Liquidation Price?",
+		"p1": "The liquidation price is the price at which the broker forcibly closes out a trader's position to prevent further losses. First, there's usually a warning in the form of a margin call to deposit more funds that haven't been met. The broker determines the threshold before a client begins trading in a margin account.",
+		"takeaway1": "The liquidation level, normally expressed as a percentage, is the point that, once reached, will start the automatic closure of positions.",
+		"takeaway2": "The liquidation level is usually predetermined by the brokerage firm.",
+		"takeaway3": "Liquidation levels are typically associated with margin accounts for foreign exchange (forex) and cryptocurrency trading, but they apply to any securities traded on margin, including stocks and other securities.",
+		"takeaway4": "The liquidation level is a fail-safe or risk management feature that protects traders and dealers from taking on significant losses beyond a specific point."
+	},
+	"dividendYield": {
+		"title": "What Is the Dividend Yield?",
+		"p1": "A stock's dividend yield is a ratio showing how much a company pays out in dividends each year relative to its stock price. The reciprocal of the dividend yield is the price-to-dividend ratio.",
+		"takeaway1": "The dividend yield is the amount of money a company pays shareholders for owning a share of its stock divided by its current stock price.",
+		"takeaway2": "Mature companies are the most likely to pay dividends.",
+		"takeaway3": "Companies in the utility and consumer staple industries often have relatively higher dividend yields.",
+		"takeaway4": "Real estate investment trusts, master limited partnerships, and business development companies pay higher-than-average dividends; however, the dividends from these companies are taxed at a higher rate.",
+		"takeaway5": "Higher dividend yields don't always indicate attractive investment opportunities because the dividend yield of a stock may be elevated as a result of a declining stock price."
+	}
+}
