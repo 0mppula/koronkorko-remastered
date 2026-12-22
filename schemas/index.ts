@@ -1566,3 +1566,5 @@ export const userPreferencesSchema = z.object({
 	locale: z.enum(locales, { errorMap: () => ({ message: 'Invalid language' }) }),
 	units: unitPreferencesSchema,
 });
+
+export const preferencesFormSchema = userPreferencesSchema.omit({ theme: true });

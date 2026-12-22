@@ -22,6 +22,7 @@ import {
 	markupFormDataSchema,
 	oneRepMaxFormDataSchema,
 	presentValueFormDataSchema,
+	preferencesFormSchema,
 	priceToEarningsRatioFormDataSchema,
 	runningPaceFormDataSchema,
 	timeSpeedDistanceFormDataSchema,
@@ -79,6 +80,8 @@ export interface IHasFormDataAndName<TFormData> extends IHasFormData<TFormData>,
 export type ICalculationNameString = z.infer<typeof calculationNameStringSchema>;
 
 export type ICalculationNameFormData = z.infer<typeof calculationNameFormDataSchema>;
+
+export type IPreferencesFormData = z.infer<typeof preferencesFormSchema>;
 
 // Break Even Point Calculator
 export type IBreakEvenPointFormData = z.infer<typeof breakEvenPointFormDataSchema>;
