@@ -27,6 +27,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { LiquidationPriceCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
 import Report from './Report';
@@ -37,6 +38,8 @@ const defaultValues: ILiquidationPriceFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<ILiquidationPriceFormData>({
 		resolver: zodResolver(liquidationPriceFormDataSchema),
 		defaultValues,
@@ -119,7 +122,7 @@ const Calculator = () => {
 								name="entryPrice"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Entry Price</FormLabel>
+										<FormLabel>{t('liquidationPrice.entryPrice')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -141,7 +144,7 @@ const Calculator = () => {
 								name="leverageRatio"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Leverage Ratio</FormLabel>
+										<FormLabel>{t('liquidationPrice.leverageRatio')}</FormLabel>
 										<FormControl>
 											<Input
 												{...field}

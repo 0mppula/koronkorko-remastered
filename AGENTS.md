@@ -87,7 +87,8 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
     `Calculator.tsx` (form + `useCalculator` + `useQuery(getCalculations)` + `FormControlsTop`),
     `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
     `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (static explanation, then
-    `<p>{calculatorDisclaimers.<category>}</p>`, then `ReportSource`).
+    `<p>{calculatorDisclaimers.<category>}</p>`, then `ReportSource`). Finance form and report
+    texts go in `messages/<locale>/finance.json` under `<id>` (`useTranslations('finance')`).
 
 ## Adding an aviation calculator
 
@@ -213,9 +214,14 @@ calculator to README's fitness section.
   `Messages` in `i18n/messages.ts` (checked by `i18n/messages.test.ts`).
 - `lib/` code doesn't call next-intl; components pass translated labels in. Constants and `lib/`
   keep values; labels come from messages by value (unit labels in `units.json`, currency names in
-  `common.currencies`). Constants without a `value` get a camelCase `id` for the lookup
-  (`calculators`, `featuredApps`, `footerLinks`, `footerSocialMedia`, `plans[].features`); remove
-  English fields no longer read.
+  `common.currencies`). Constants without a `value`, or whose values can't be keys (decimals such
+  as `depositFrequencies` 91.25), get a camelCase `id` for the lookup (`calculators`,
+  `featuredApps`, `footerLinks`, `footerSocialMedia`, `plans[].features`, the four finance option
+  lists in `finance.options`); remove English fields no longer read.
+- Values inside a label are ICU arguments passed as already formatted strings (`{amount}/m`,
+  `{duration} Years`, `Total Return {symbol}`), so number formatting stays as today. Reports
+  look options up with `getDurationMultiplier`, `getContributionFrequency`, `getDepositFrequency`
+  (`lib/utils`), which fall back for values outside the lists.
 - A message key built from several values (`options.${quantity}.${unit}`) needs a cast to the
   key type (`Parameters<typeof t>[0]`) and a test that every combination has an `en` message.
 - Components without `'use client'` that are rendered from client components (e.g. `Info.tsx`

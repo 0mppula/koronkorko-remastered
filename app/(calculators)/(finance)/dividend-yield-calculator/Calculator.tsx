@@ -35,6 +35,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { DividendYieldCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Report from './Report';
 import Info from './Info';
@@ -46,6 +47,8 @@ const defaultValues: IDividendYieldFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<IDividendYieldFormData>({
 		resolver: zodResolver(dividendYieldFormDataSchema),
 		defaultValues,
@@ -124,7 +127,7 @@ const Calculator = () => {
 								name="dividendAmount"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Dividend Amount</FormLabel>
+										<FormLabel>{t('dividendYield.dividendAmount')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -147,8 +150,8 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="Distribution Frequency"
-											shortLabel="Frequency"
+											label={t('dividendYield.distributionFrequency')}
+											shortLabel={t('dividendYield.frequency')}
 										/>
 
 										<Select
@@ -157,7 +160,11 @@ const Calculator = () => {
 										>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a distribution type" />
+													<SelectValue
+														placeholder={t(
+															'dividendYield.selectDistributionType'
+														)}
+													/>
 												</SelectTrigger>
 											</FormControl>
 
@@ -167,7 +174,9 @@ const Calculator = () => {
 														key={`distributionFrequency-${multiplier.value}`}
 														value={String(multiplier.value)}
 													>
-														{multiplier.label}
+														{t(
+															`options.contributionFrequencies.${multiplier.id}`
+														)}
 													</SelectItem>
 												))}
 											</SelectContent>
@@ -184,7 +193,7 @@ const Calculator = () => {
 								name="sharePrice"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Share Price</FormLabel>
+										<FormLabel>{t('dividendYield.sharePrice')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}

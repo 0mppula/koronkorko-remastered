@@ -1,0 +1,189 @@
+{
+	"notAvailable": "Kan inte beräknas",
+	"options": {
+		"durationMultipliers": {
+			"years": "År",
+			"quarters": "Kvartal",
+			"months": "Månader"
+		},
+		"durationValues": {
+			"years": "{duration} år",
+			"quarters": "{duration} kvartal",
+			"months": "{duration} månader"
+		},
+		"contributionFrequencies": {
+			"annually": "Årligen",
+			"semiAnnually": "Halvårsvis",
+			"quarterly": "Kvartalsvis",
+			"monthly": "Månadsvis"
+		},
+		"contributionAmounts": {
+			"annually": "{amount}/år",
+			"semiAnnually": "{amount}/halvår",
+			"quarterly": "{amount}/kvartal",
+			"monthly": "{amount}/mån"
+		},
+		"depositFrequencies": {
+			"weekly": "Veckovis",
+			"monthly": "Månadsvis",
+			"quarterly": "Kvartalsvis",
+			"yearly": "Årligen"
+		},
+		"depositAmounts": {
+			"weekly": "{amount}/vecka",
+			"monthly": "{amount}/mån",
+			"quarterly": "{amount}/kvartal",
+			"yearly": "{amount}/år"
+		},
+		"compoundFrequencies": {
+			"annually": "Årligen",
+			"monthly": "Månadsvis"
+		}
+	},
+	"compoundInterest": {
+		"initialValue": "Startkapital",
+		"contributions": "Insättningar",
+		"contributionFrequency": "Insättningsfrekvens",
+		"frequency": "Frekvens",
+		"annualInterestRate": "Årsränta",
+		"interestRate": "Ränta",
+		"compoundInterval": "Kapitaliseringsintervall",
+		"interval": "Intervall",
+		"duration": "Placeringstid",
+		"durationType": "Tidsenhet",
+		"type": "Enhet",
+		"selectDurationType": "Välj tidsenhet",
+		"totalDeposits": "Totala insättningar",
+		"totalWithdrawals": "Totala uttag",
+		"netContributions": "Nettoinsättningar",
+		"totalInterest": "Total ränta",
+		"endingValue": "Slutkapital",
+		"totalReturnPercent": "Total avkastning %",
+		"totalReturnApy": "Effektiv årsavkastning (APY)",
+		"breakdown": "Uppdelning",
+		"yearly": "Årsvis",
+		"monthly": "Månadsvis",
+		"chart": "Diagram",
+		"table": "Tabell",
+		"downloadXlsx": "Ladda ner uppdelningen som .xlsx",
+		"exportSuccess": "Data exporterad i Excel-format",
+		"signInToDownload": "Logga in för att ladda ner dina data.",
+		"exportError": "Det gick inte att exportera data till Excel. Försök igen.",
+		"sheetName": "Ränta på ränta-uppdelning",
+		"year": "År",
+		"month": "Månad",
+		"withdrawal": "Uttag",
+		"interest": "Ränta",
+		"balance": "Saldo",
+		"totalPrincipal": "Investerat kapital",
+		"yearNumber": "År {year}",
+		"monthNumber": "Månad {month}",
+		"chartTooltipValue": "{name}: {value}"
+	},
+	"annualizedReturn": {
+		"initialValue": "Startvärde",
+		"endingValue": "Slutvärde",
+		"duration": "Placeringstid",
+		"durationType": "Tidsenhet",
+		"type": "Enhet",
+		"selectDurationType": "Välj tidsenhet",
+		"totalReturnAmount": "Total avkastning {symbol}",
+		"totalReturnPercent": "Total avkastning %",
+		"annualizedReturn": "Årlig avkastning"
+	},
+	"presentValue": {
+		"futureValue": "Framtida värde",
+		"discountRate": "Diskonteringsränta",
+		"duration": "Tid",
+		"durationType": "Tidsenhet",
+		"type": "Enhet",
+		"selectDurationType": "Välj tidsenhet",
+		"presentValue": "Nuvärde",
+		"totalInterest": "Total ränta"
+	},
+	"investmentTime": {
+		"initialValue": "Startkapital",
+		"endingValue": "Slutkapital",
+		"annualInterestRate": "Årsränta",
+		"totalInterest": "Total ränta",
+		"yearsRequired": "Tid i år",
+		"monthsRequired": "Tid i månader",
+		"daysRequired": "Tid i dagar"
+	},
+	"breakEvenPoint": {
+		"fixedCosts": "Fasta kostnader",
+		"variableCostPerUnit": "Rörlig kostnad per enhet",
+		"pricePerUnit": "Pris per enhet",
+		"contributionMarginPercent": "Täckningsgrad",
+		"contributionMarginAmount": "Täckningsbidrag {symbol}",
+		"breakEvenPointUnits": "Nollpunkt (enheter)",
+		"breakEvenPointRevenue": "Nollpunktsomsättning"
+	},
+	"markup": {
+		"cost": "Kostnad",
+		"salesPrice": "Försäljningspris",
+		"markup": "Påslag",
+		"profit": "Vinst"
+	},
+	"eventProbability": {
+		"eventProbability": "Händelsens sannolikhet",
+		"totalAttempts": "Antal försök",
+		"atLeastOnce": "Sannolikhet minst en gång",
+		"neverOccurs": "Sannolikhet ingen gång",
+		"moreThanOnce": "Sannolikhet mer än en gång",
+		"exactlyOnce": "Sannolikhet exakt en gång"
+	},
+	"priceToEarningsRatio": {
+		"sharePrice": "Aktiekurs",
+		"earningsPerShare": "Vinst per aktie",
+		"eps": "EPS",
+		"peRatio": "P/E-tal"
+	},
+	"dollarCostAverage": {
+		"initialInvestment": "Startbelopp",
+		"sharePrice": "Aktiekurs",
+		"depositFrequency": "Insättningsfrekvens",
+		"frequency": "Frekvens",
+		"annualInterestRate": "Årsränta",
+		"interestRate": "Ränta",
+		"compoundInterval": "Kapitaliseringsintervall",
+		"interval": "Intervall",
+		"duration": "Placeringstid",
+		"durationType": "Tidsenhet",
+		"type": "Enhet",
+		"selectDurationType": "Välj tidsenhet",
+		"initialSharePrice": "Aktiekurs vid start",
+		"deposits": "Insättningar",
+		"totalInvested": "Totalt investerat",
+		"endingValue": "Slutvärde",
+		"totalReturnAmount": "Total avkastning {symbol}",
+		"totalReturnPercent": "Total avkastning %",
+		"dollarCostAverage": "Genomsnittskostnad",
+		"totalShares": "Totalt antal aktier",
+		"endingSharePrice": "Aktiekurs vid slut",
+		"priceChangePercent": "Kursförändring %"
+	},
+	"enterpriseValue": {
+		"sharePrice": "Aktiekurs",
+		"sharesOutstanding": "Utestående aktier",
+		"totalCash": "Total kassa",
+		"totalDebt": "Totala skulder",
+		"marketCapitalization": "Börsvärde",
+		"enterpriseValue": "Företagsvärde"
+	},
+	"liquidationPrice": {
+		"entryPrice": "Ingångspris",
+		"leverageRatio": "Hävstång",
+		"liquidationPrice": "Likvidationspris",
+		"priceChangePercent": "Prisförändring %"
+	},
+	"dividendYield": {
+		"dividendAmount": "Utdelningsbelopp",
+		"distributionFrequency": "Utdelningsfrekvens",
+		"frequency": "Frekvens",
+		"selectDistributionType": "Välj utdelningsfrekvens",
+		"sharePrice": "Aktiekurs",
+		"annualizedDividend": "Årlig utdelning",
+		"dividendYieldPercent": "Direktavkastning %"
+	}
+}

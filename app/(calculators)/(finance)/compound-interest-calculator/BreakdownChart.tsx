@@ -4,6 +4,7 @@ import useCurrencyStore from '@/hooks/useCurrency';
 import { ICompoundInterestChartData } from '@/lib/createCounpoundInterestChartData';
 import { getCssVarVal } from '@/lib/getCssVarVal';
 import { formatCurrency, formatCurrencyK } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import {
@@ -26,6 +27,7 @@ interface BreakdownChartProps extends ReportProps {
 const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps) => {
 	const [longestTick, setLongestTick] = useState('');
 
+	const t = useTranslations('finance');
 	const { currency } = useCurrencyStore();
 
 	// Suppress the warning about defaultProps
@@ -83,8 +85,10 @@ const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps
 		return (
 			<span className="text-neutral-700 dark:text-neutral-300 font-semibold">
 				{breakdownInterval === 'yearly'
-					? `Year ${(label + 1) % 12 === 0 ? label / 12 : label}`
-					: `Month ${label}`}
+					? t('compoundInterest.yearNumber', {
+							year: String((label + 1) % 12 === 0 ? label / 12 : label),
+						})
+					: t('compoundInterest.monthNumber', { month: String(label) })}
 			</span>
 		);
 	};
@@ -105,7 +109,12 @@ const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps
 						background: props.color,
 					}}
 				/>
-				<span className="text-foreground">{`${props?.name}: ${formattedValue}`}</span>
+				<span className="text-foreground">
+					{t('compoundInterest.chartTooltipValue', {
+						name: props?.name,
+						value: formattedValue,
+					})}
+				</span>
 			</div>,
 		];
 	};
@@ -118,14 +127,18 @@ const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps
 	const totalContributionsTotalInterestBars = [
 		<Bar
 			key="totalContributions"
-			name={`${isDepositting ? 'Total Deposits' : 'Total Withdrawals'}`}
+			name={
+				isDepositting
+					? t('compoundInterest.totalDeposits')
+					: t('compoundInterest.totalWithdrawals')
+			}
 			dataKey="totalContributions"
 			stackId="a"
 			fill={totalContributionsColor}
 		/>,
 		<Bar
 			key="totalInterest"
-			name="Total Interest"
+			name={t('compoundInterest.totalInterest')}
 			dataKey="totalInterest"
 			stackId="a"
 			fill={totalInterestColor}
@@ -166,7 +179,10 @@ const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps
 						axisLine={{ stroke: chartLinesColor }}
 						interval="preserveStartEnd"
 						label={{
-							value: breakdownInterval === 'yearly' ? 'Year' : 'Month',
+							value:
+								breakdownInterval === 'yearly'
+									? t('compoundInterest.year')
+									: t('compoundInterest.month'),
 							position: 'insideBottom',
 							fill: foregroundColor,
 							fontSize: 13,
@@ -203,7 +219,7 @@ const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps
 						dataKey="totalPrincipal"
 						stackId="a"
 						fill={totalPrincipalColor}
-						name="Total Principal"
+						name={t('compoundInterest.totalPrincipal')}
 					/>
 
 					{isDepositting

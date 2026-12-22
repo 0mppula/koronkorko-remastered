@@ -4,12 +4,15 @@ import ReportGroup from '@/components/Report/ReportGroup';
 import ReportSection from '@/components/Report/ReportSection';
 import { formatNumber, formatPercentage } from '@/lib/utils';
 import { EventProbabilityReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: EventProbabilityReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('finance');
+
 	const {
 		eventProbabilityPercent,
 		eventTries,
@@ -22,51 +25,54 @@ const Report = ({ report }: ReportProps) => {
 	return (
 		<ReportSection>
 			<ReportGroup
-				header="Event Probability"
+				header={t('eventProbability.eventProbability')}
 				value={
 					isFinite(eventProbabilityPercent)
 						? formatPercentage(eventProbabilityPercent, 8)
-						: 'N/A'
+						: t('notAvailable')
 				}
 			/>
 
-			<ReportGroup header="Total Attempts" value={formatNumber(eventTries)} />
+			<ReportGroup
+				header={t('eventProbability.totalAttempts')}
+				value={formatNumber(eventTries)}
+			/>
 
 			<ReportDivider />
 
 			<ReportGroup
-				header="At Least Once Probability"
+				header={t('eventProbability.atLeastOnce')}
 				value={
 					isFinite(atLeastOnceProbabilityPercent)
 						? formatPercentage(atLeastOnceProbabilityPercent, 8)
-						: 'N/A'
+						: t('notAvailable')
 				}
 			/>
 
 			<ReportGroup
-				header="Never Occurs Probability"
+				header={t('eventProbability.neverOccurs')}
 				value={
 					isFinite(neverOccuresProbabilityPercent)
 						? formatPercentage(neverOccuresProbabilityPercent, 8)
-						: 'N/A'
+						: t('notAvailable')
 				}
 			/>
 
 			<ReportGroup
-				header="More Than Once Probability"
+				header={t('eventProbability.moreThanOnce')}
 				value={
 					isFinite(moreThanOnceProbabilityPercent)
 						? formatPercentage(moreThanOnceProbabilityPercent, 8)
-						: 'N/A'
+						: t('notAvailable')
 				}
 			/>
 
 			<ReportGroup
-				header="Exactly Once Probability"
+				header={t('eventProbability.exactlyOnce')}
 				value={
 					isFinite(exactlyOnceProbabilityPercent)
 						? formatPercentage(exactlyOnceProbabilityPercent, 8)
-						: 'N/A'
+						: t('notAvailable')
 				}
 			/>
 

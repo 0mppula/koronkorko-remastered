@@ -27,6 +27,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { EventProbabilityCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
 import Report from './Report';
@@ -41,6 +42,8 @@ const defaultValues: IEventProbabilityFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<IEventProbabilityFormData>({
 		resolver: zodResolver(eventProbabilityFormDataSchema),
 		defaultValues,
@@ -123,7 +126,9 @@ const Calculator = () => {
 								name="eventProbabilityPercent"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Event Probability</FormLabel>
+										<FormLabel>
+											{t('eventProbability.eventProbability')}
+										</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -148,7 +153,7 @@ const Calculator = () => {
 								name="eventTries"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Total Attempts</FormLabel>
+										<FormLabel>{t('eventProbability.totalAttempts')}</FormLabel>
 
 										<FormControl>
 											<Input

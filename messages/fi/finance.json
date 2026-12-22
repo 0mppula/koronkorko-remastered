@@ -1,0 +1,189 @@
+{
+	"notAvailable": "Ei laskettavissa",
+	"options": {
+		"durationMultipliers": {
+			"years": "Vuodet",
+			"quarters": "Vuosineljännekset",
+			"months": "Kuukaudet"
+		},
+		"durationValues": {
+			"years": "{duration} vuotta",
+			"quarters": "{duration} vuosineljännestä",
+			"months": "{duration} kuukautta"
+		},
+		"contributionFrequencies": {
+			"annually": "Vuosittain",
+			"semiAnnually": "Puolivuosittain",
+			"quarterly": "Neljännesvuosittain",
+			"monthly": "Kuukausittain"
+		},
+		"contributionAmounts": {
+			"annually": "{amount}/v",
+			"semiAnnually": "{amount}/6 kk",
+			"quarterly": "{amount}/3 kk",
+			"monthly": "{amount}/kk"
+		},
+		"depositFrequencies": {
+			"weekly": "Viikoittain",
+			"monthly": "Kuukausittain",
+			"quarterly": "Neljännesvuosittain",
+			"yearly": "Vuosittain"
+		},
+		"depositAmounts": {
+			"weekly": "{amount}/vk",
+			"monthly": "{amount}/kk",
+			"quarterly": "{amount}/3 kk",
+			"yearly": "{amount}/v"
+		},
+		"compoundFrequencies": {
+			"annually": "Vuosittain",
+			"monthly": "Kuukausittain"
+		}
+	},
+	"compoundInterest": {
+		"initialValue": "Alkupääoma",
+		"contributions": "Lisäsijoitukset",
+		"contributionFrequency": "Lisäsijoitusten tiheys",
+		"frequency": "Tiheys",
+		"annualInterestRate": "Vuosikorko",
+		"interestRate": "Korko",
+		"compoundInterval": "Pääomitusväli",
+		"interval": "Väli",
+		"duration": "Sijoitusaika",
+		"durationType": "Ajan yksikkö",
+		"type": "Yksikkö",
+		"selectDurationType": "Valitse ajan yksikkö",
+		"totalDeposits": "Talletukset yhteensä",
+		"totalWithdrawals": "Nostot yhteensä",
+		"netContributions": "Nettosijoitukset",
+		"totalInterest": "Korot yhteensä",
+		"endingValue": "Loppupääoma",
+		"totalReturnPercent": "Kokonaistuotto %",
+		"totalReturnApy": "Efektiivinen vuosituotto (APY)",
+		"breakdown": "Erittely",
+		"yearly": "Vuosittain",
+		"monthly": "Kuukausittain",
+		"chart": "Kaavio",
+		"table": "Taulukko",
+		"downloadXlsx": "Lataa erittely .xlsx-tiedostona",
+		"exportSuccess": "Tiedot viety Excel-muodossa",
+		"signInToDownload": "Kirjaudu sisään ladataksesi tietosi.",
+		"exportError": "Tietojen vienti Exceliin epäonnistui. Yritä uudelleen.",
+		"sheetName": "Korkoa korolle -erittely",
+		"year": "Vuosi",
+		"month": "Kuukausi",
+		"withdrawal": "Nosto",
+		"interest": "Korko",
+		"balance": "Saldo",
+		"totalPrincipal": "Sijoitettu pääoma",
+		"yearNumber": "Vuosi {year}",
+		"monthNumber": "Kuukausi {month}",
+		"chartTooltipValue": "{name}: {value}"
+	},
+	"annualizedReturn": {
+		"initialValue": "Alkuarvo",
+		"endingValue": "Loppuarvo",
+		"duration": "Sijoitusaika",
+		"durationType": "Ajan yksikkö",
+		"type": "Yksikkö",
+		"selectDurationType": "Valitse ajan yksikkö",
+		"totalReturnAmount": "Kokonaistuotto {symbol}",
+		"totalReturnPercent": "Kokonaistuotto %",
+		"annualizedReturn": "Vuotuinen tuotto"
+	},
+	"presentValue": {
+		"futureValue": "Tuleva arvo",
+		"discountRate": "Diskonttauskorko",
+		"duration": "Aika",
+		"durationType": "Ajan yksikkö",
+		"type": "Yksikkö",
+		"selectDurationType": "Valitse ajan yksikkö",
+		"presentValue": "Nykyarvo",
+		"totalInterest": "Korot yhteensä"
+	},
+	"investmentTime": {
+		"initialValue": "Alkupääoma",
+		"endingValue": "Loppupääoma",
+		"annualInterestRate": "Vuosikorko",
+		"totalInterest": "Korot yhteensä",
+		"yearsRequired": "Aika vuosina",
+		"monthsRequired": "Aika kuukausina",
+		"daysRequired": "Aika päivinä"
+	},
+	"breakEvenPoint": {
+		"fixedCosts": "Kiinteät kustannukset",
+		"variableCostPerUnit": "Muuttuva kustannus / kpl",
+		"pricePerUnit": "Myyntihinta / kpl",
+		"contributionMarginPercent": "Myyntikate %",
+		"contributionMarginAmount": "Myyntikate {symbol}",
+		"breakEvenPointUnits": "Kannattavuusraja (kpl)",
+		"breakEvenPointRevenue": "Kannattavuusrajan myynti"
+	},
+	"markup": {
+		"cost": "Hankintahinta",
+		"salesPrice": "Myyntihinta",
+		"markup": "Kate",
+		"profit": "Voitto"
+	},
+	"eventProbability": {
+		"eventProbability": "Tapahtuman todennäköisyys",
+		"totalAttempts": "Yritysten määrä",
+		"atLeastOnce": "Todennäköisyys vähintään kerran",
+		"neverOccurs": "Todennäköisyys ei kertaakaan",
+		"moreThanOnce": "Todennäköisyys useammin kuin kerran",
+		"exactlyOnce": "Todennäköisyys täsmälleen kerran"
+	},
+	"priceToEarningsRatio": {
+		"sharePrice": "Osakekurssi",
+		"earningsPerShare": "Osakekohtainen tulos",
+		"eps": "EPS",
+		"peRatio": "P/E-luku"
+	},
+	"dollarCostAverage": {
+		"initialInvestment": "Alkusijoitus",
+		"sharePrice": "Osakekurssi",
+		"depositFrequency": "Talletusten tiheys",
+		"frequency": "Tiheys",
+		"annualInterestRate": "Vuosikorko",
+		"interestRate": "Korko",
+		"compoundInterval": "Pääomitusväli",
+		"interval": "Väli",
+		"duration": "Sijoitusaika",
+		"durationType": "Ajan yksikkö",
+		"type": "Yksikkö",
+		"selectDurationType": "Valitse ajan yksikkö",
+		"initialSharePrice": "Osakekurssi alussa",
+		"deposits": "Talletukset",
+		"totalInvested": "Sijoitettu yhteensä",
+		"endingValue": "Loppuarvo",
+		"totalReturnAmount": "Kokonaistuotto {symbol}",
+		"totalReturnPercent": "Kokonaistuotto %",
+		"dollarCostAverage": "Keskihinta",
+		"totalShares": "Osakkeita yhteensä",
+		"endingSharePrice": "Osakekurssi lopussa",
+		"priceChangePercent": "Kurssimuutos %"
+	},
+	"enterpriseValue": {
+		"sharePrice": "Osakekurssi",
+		"sharesOutstanding": "Ulkona olevat osakkeet",
+		"totalCash": "Käteisvarat",
+		"totalDebt": "Kokonaisvelat",
+		"marketCapitalization": "Markkina-arvo",
+		"enterpriseValue": "Yritysarvo"
+	},
+	"liquidationPrice": {
+		"entryPrice": "Ostohinta",
+		"leverageRatio": "Vipukerroin",
+		"liquidationPrice": "Likvidaatiohinta",
+		"priceChangePercent": "Hinnanmuutos %"
+	},
+	"dividendYield": {
+		"dividendAmount": "Osingon määrä",
+		"distributionFrequency": "Maksutiheys",
+		"frequency": "Tiheys",
+		"selectDistributionType": "Valitse maksutiheys",
+		"sharePrice": "Osakekurssi",
+		"annualizedDividend": "Vuotuinen osinko",
+		"dividendYieldPercent": "Osinkotuotto %"
+	}
+}

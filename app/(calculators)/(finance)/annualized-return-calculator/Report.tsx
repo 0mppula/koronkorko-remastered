@@ -8,15 +8,17 @@ import {
 	formatNumber,
 	formatPercentage,
 	getCurrencySymbol,
-	getDurationLabel,
+	getDurationMultiplier,
 } from '@/lib/utils';
 import { AnnualizedReturnReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: AnnualizedReturnReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('finance');
 	const { currency } = useCurrencyStore();
 
 	const {
@@ -30,28 +32,45 @@ const Report = ({ report }: ReportProps) => {
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Initial Value" value={formatCurrency(startingBalance, currency)} />
+			<ReportGroup
+				header={t('annualizedReturn.initialValue')}
+				value={formatCurrency(startingBalance, currency)}
+			/>
 
-			<ReportGroup header="Ending Value" value={formatCurrency(endingBalance, currency)} />
+			<ReportGroup
+				header={t('annualizedReturn.endingValue')}
+				value={formatCurrency(endingBalance, currency)}
+			/>
 
 			<ReportGroup
 				fullWidth
-				header="Duration"
-				value={`${formatNumber(duration, 2)} ${getDurationLabel(durationMultiplier)}`}
+				header={t('annualizedReturn.duration')}
+				value={t(`options.durationValues.${getDurationMultiplier(durationMultiplier).id}`, {
+					duration: formatNumber(duration, 2),
+				})}
 			/>
 
 			<ReportDivider />
 
 			<ReportGroup
-				header={`Total Return ${getCurrencySymbol(currency)}`}
+				header={t('annualizedReturn.totalReturnAmount', {
+					symbol: getCurrencySymbol(currency),
+				})}
 				value={formatCurrency(endingBalance - startingBalance, currency)}
 			/>
 
-			<ReportGroup header="Total Return %" value={formatPercentage(percentReturn)} />
+			<ReportGroup
+				header={t('annualizedReturn.totalReturnPercent')}
+				value={formatPercentage(percentReturn)}
+			/>
 
 			<ReportGroup
-				header="Annualized Return"
-				value={isFinite(annualizedReturn) ? formatPercentage(annualizedReturn) : 'N/A'}
+				header={t('annualizedReturn.annualizedReturn')}
+				value={
+					isFinite(annualizedReturn)
+						? formatPercentage(annualizedReturn)
+						: t('notAvailable')
+				}
 			/>
 
 			<CalculatorDisclaimer category="finance" />

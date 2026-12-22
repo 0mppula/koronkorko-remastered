@@ -5,36 +5,49 @@ import ReportDivider from '@/components/Report/ReportDivider';
 import ReportGroup from '@/components/Report/ReportGroup';
 import ReportSection from '@/components/Report/ReportSection';
 import useCurrencyStore from '@/hooks/useCurrency';
-import { formatCurrency, formatNumber, formatPercentage, getDurationLabel } from '@/lib/utils';
+import { formatCurrency, formatNumber, formatPercentage, getDurationMultiplier } from '@/lib/utils';
 import { PresentValueReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: PresentValueReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('finance');
 	const { currency } = useCurrencyStore();
 
 	const { startingBalance, discountRate, duration, durationMultiplier, presentValue } = report;
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Future Value" value={formatCurrency(startingBalance, currency)} />
+			<ReportGroup
+				header={t('presentValue.futureValue')}
+				value={formatCurrency(startingBalance, currency)}
+			/>
 
-			<ReportGroup header="Discount Rate" value={formatPercentage(discountRate)} />
+			<ReportGroup
+				header={t('presentValue.discountRate')}
+				value={formatPercentage(discountRate)}
+			/>
 
 			<ReportGroup
 				fullWidth
-				header="Duration"
-				value={`${formatNumber(duration, 2)} ${getDurationLabel(durationMultiplier)}`}
+				header={t('presentValue.duration')}
+				value={t(`options.durationValues.${getDurationMultiplier(durationMultiplier).id}`, {
+					duration: formatNumber(duration, 2),
+				})}
 			/>
 
 			<ReportDivider />
 
-			<ReportGroup header="Present Value" value={formatCurrency(presentValue, currency)} />
+			<ReportGroup
+				header={t('presentValue.presentValue')}
+				value={formatCurrency(presentValue, currency)}
+			/>
 
 			<ReportGroup
-				header="Total Interest"
+				header={t('presentValue.totalInterest')}
 				value={formatCurrency(startingBalance - presentValue, currency)}
 			/>
 
