@@ -6,7 +6,15 @@ interface FilterableCalculator {
 	name: string;
 	description: string;
 	category: CalculatorCategory;
+	englishName?: string;
 }
+
+// Case- and accent-insensitive, so "paa" matches "pää".
+const foldText = (text: string) =>
+	text
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase();
 
 export const parseCategory = (value?: string | null): CalculatorCategoryFilter =>
 	calculatorCategories.find((c) => c.value === value)?.value ?? 'all';
@@ -16,26 +24,53 @@ export const filterCalculators = <T extends FilterableCalculator>(
 	query: string,
 	category: CalculatorCategoryFilter
 ): T[] => {
-	const lowerQuery = query.toLowerCase();
+	const foldedQuery = foldText(query);
 
 	return list.filter(
 		(c) =>
 			(category === 'all' || c.category === category) &&
-			(c.name.toLowerCase().includes(lowerQuery) ||
-				c.description.toLowerCase().includes(lowerQuery))
+			(foldText(c.name).includes(foldedQuery) ||
+				foldText(c.description).includes(foldedQuery) ||
+				(c.englishName !== undefined && foldText(c.englishName).includes(foldedQuery)))
 	);
 };
 
 export const splitHighlight = (content: string, query: string) => {
-	if (!query) return [{ text: content, match: false }];
+	const foldedQuery = foldText(query);
 
-	const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	if (!foldedQuery) return [{ text: content, match: false }];
 
-	// With a capturing group, split puts the matches at the odd indices.
-	return content
-		.split(new RegExp(`(${escapedQuery})`, 'gi'))
-		.map((text, index) => ({ text, match: index % 2 === 1 }))
-		.filter((part) => part.text);
+	const text = content.normalize('NFC');
+	let foldedText = '';
+	// Index in text of each folded character; a combining mark folds to nothing.
+	const textIndexes: number[] = [];
+
+	for (let i = 0; i < text.length; i++) {
+		const folded = foldText(text[i]);
+
+		foldedText += folded;
+		for (let j = 0; j < folded.length; j++) textIndexes.push(i);
+	}
+
+	const parts: { text: string; match: boolean }[] = [];
+	let start = 0;
+	let index = foldedText.indexOf(foldedQuery);
+
+	while (index !== -1) {
+		const matchStart = textIndexes[index];
+		const matchEnd = textIndexes[index + foldedQuery.length - 1] + 1;
+
+		parts.push(
+			{ text: text.slice(start, matchStart), match: false },
+			{ text: text.slice(matchStart, matchEnd), match: true }
+		);
+		start = matchEnd;
+		index = foldedText.indexOf(foldedQuery, index + foldedQuery.length);
+	}
+
+	parts.push({ text: text.slice(start), match: false });
+
+	return parts.filter((part) => part.text);
 };
 
 export const buildFilterSearchParams = (

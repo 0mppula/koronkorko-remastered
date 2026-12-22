@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { Analytics } from '@vercel/analytics/react';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Poppins } from 'next/font/google';
 import './globals.css';
 
@@ -18,10 +18,14 @@ const poppins = Poppins({
 	style: ['normal', 'italic'],
 });
 
-export const metadata: Metadata = {
-	title: `Home - ${appName}`,
-	description: 'A web-application with easy to use finance, aviation and fitness calculators.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+	const t = await getTranslations('landing');
+
+	return {
+		title: `${t('homeTitle')} - ${appName}`,
+		description: t('description'),
+	};
+}
 
 export default async function RootLayout({
 	children,

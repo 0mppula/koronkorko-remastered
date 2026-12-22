@@ -1,5 +1,6 @@
 import TypographyH1 from '@/components/TypographyH1';
 import { Button } from '@/components/ui/button';
+import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getAuthSession } from '../actions/auth';
@@ -11,16 +12,17 @@ const page = async () => {
 		return redirect('/');
 	}
 
+	const t = await getTranslations('landing');
+	const tCommon = await getTranslations('common');
+
 	return (
 		<>
-			<TypographyH1>Thank You</TypographyH1>
+			<TypographyH1>{t('thankYouTitle')}</TypographyH1>
 
-			<p className="mb-4 text-center">
-				Congratulations! You&apos;re now a premium KoronKorko member! 🎉
-			</p>
+			<p className="mb-4 text-center">{t('thankYouMessage')}</p>
 
 			<Button asChild>
-				<Link href="/">Calculators</Link>
+				<Link href="/">{tCommon('calculators')}</Link>
 			</Button>
 		</>
 	);

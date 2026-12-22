@@ -1,0 +1,119 @@
+{
+	"categories": {
+		"finance": "Talous",
+		"aviation": "Ilmailu",
+		"fitness": "Kuntoilu"
+	},
+	"compoundInterest": {
+		"name": "Korkoa korolle -laskuri",
+		"description": "Laske sijoituksen korkoa korolle -tuotto tai selvitä, kuinka pitkään sijoitetut rahasi riittävät. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"annualizedReturn": {
+		"name": "Vuosituottolaskuri",
+		"description": "Laske sijoituksen vuotuinen tuotto (CAGR), kokonaistuotto prosentteina ja kokonaisvoitto. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"presentValue": {
+		"name": "Nykyarvolaskuri",
+		"description": "Laske sijoituksen nykyarvo annetulla diskonttauskorolla. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"investmentTime": {
+		"name": "Sijoitusajan laskuri",
+		"description": "Laske, kuinka kauan sijoituksen kasvaminen tiettyyn tulevaan arvoon kestää annetulla vuosikorolla. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"breakEvenPoint": {
+		"name": "Kannattavuusrajalaskuri",
+		"description": "Laske piste, jossa kokonaiskustannukset ja kokonaistuotot ovat yhtä suuret, eli yrityksesi ei tee voittoa eikä tappiota. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"markup": {
+		"name": "Katelaskuri",
+		"description": "Laske tuotteesi hankintahinnan ja myyntihinnan välinen ero. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"eventProbability": {
+		"name": "Todennäköisyyslaskuri",
+		"description": "Laske todennäköisyys sille, että tapahtuma sattuu vähintään kerran, useammin kuin kerran tai täsmälleen kerran tietyllä yritysmäärällä. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"priceToEarningsRatio": {
+		"name": "P/E-luvun laskuri",
+		"description": "Laske yrityksen P/E-luku (hinta-voittosuhde) ja arvioi, onko sen osake yli- vai aliarvostettu. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"dollarCostAverage": {
+		"name": "Keskihintalaskuri",
+		"description": "Laske sijoituksen keskihinta tietyltä ajanjaksolta koron, alkusijoituksen ja säännöllisten lisäsijoitusten perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"enterpriseValue": {
+		"name": "Yritysarvolaskuri",
+		"description": "Laske yrityksen yritysarvo sen markkina-arvon, kokonaisvelkojen ja käteisvarojen perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"liquidationPrice": {
+		"name": "Likvidaatiohintalaskuri",
+		"description": "Laske omaisuuserän likvidaatiohinta sen ostohinnan ja sijoituksen vipukertoimen perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"dividendYield": {
+		"name": "Osinkotuottolaskuri",
+		"description": "Laske osakkeen osinkotuotto osingon määrän, maksutiheyden ja osakekurssin perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"crosswind": {
+		"name": "Sivutuulilaskuri",
+		"description": "Laske kiitotien sivutuulikomponentti sekä vasta- tai myötätuulikomponentti kiitotien suunnan sekä tuulen suunnan ja nopeuden perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"windTriangle": {
+		"name": "Tuulikolmiolaskuri",
+		"description": "Laske tosi ohjaussuunta, tuulikorjauskulma ja maanopeus tosi suunnan, tosi ilmanopeuden sekä tuulen suunnan ja nopeuden perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"densityAltitude": {
+		"name": "Tiheyskorkeuslaskuri",
+		"description": "Laske painekorkeus, ISA-lämpötilapoikkeama ja tiheyskorkeus kentän korkeuden, QNH:n ja ulkoilman lämpötilan perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"fuelPlanning": {
+		"name": "Polttoainelaskuri",
+		"description": "Laske matkapolttoaine, varapolttoaine ja kokonaispolttoaine tilavuutena tai massana kulutuksen, lentoajan, varalentoajan, valinnaisen rullaus- ja lisäpolttoaineen sekä polttoainetyypin perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"trueAirspeed": {
+		"name": "Tosi-ilmanopeuslaskuri",
+		"description": "Laske tosi ilmanopeus, Mach-luku ja tiheyskorkeus kalibroidun ilmanopeuden, painekorkeuden ja ulkoilman lämpötilan perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"timeSpeedDistance": {
+		"name": "Aika-, nopeus- ja matkalaskuri",
+		"description": "Laske matka, maanopeus tai lentoaika, kun kaksi muuta tunnetaan. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"heading": {
+		"name": "Ohjaussuuntalaskuri",
+		"description": "Laske magneettinen ohjaussuunta ja kompassiohjaussuunta tosi ohjaussuunnan, erannon ja kompassin eksymäkorjauksen perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"cloudBase": {
+		"name": "Pilvikorkeuslaskuri",
+		"description": "Arvioi pilvikorkeus maanpinnan ja keskimerenpinnan yläpuolella lämpötilan, kastepisteen ja kentän korkeuden perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"glideDistance": {
+		"name": "Liitomatkalaskuri",
+		"description": "Laske liitomatka, liitoaika ja vajoamisnopeus korkeuden, maaston korkeuden, liitosuhteen ja tuulen perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"turnPerformance": {
+		"name": "Kaartolaskuri",
+		"description": "Laske kaartonopeus, kaartosäde, kuormituskerroin ja vakiokaarron kallistuskulma tosi ilmanopeuden ja kallistuskulman perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"descentPlanning": {
+		"name": "Laskeutumislaskuri",
+		"description": "Laske, missä laskeutuminen aloitetaan tai mikä pystynopeus tarvitaan, sekä laskeutumisgradientti korkeuksien ja maanopeuden perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"weightAndBalance": {
+		"name": "Massa ja painopiste -laskuri",
+		"description": "Laske ilma-aluksen kokonaismassa, momentti ja painopiste kuormauspaikoittain, polttoaine tilavuutena tai massana. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"oneRepMax": {
+		"name": "Ykkösmaksimilaskuri",
+		"description": "Arvioi ykkösmaksimisi Epleyn ja Brzyckin kaavoilla ja katso harjoituskuormat sen prosenttiosuuksina nostetun painon ja toistomäärän perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"heartRateZones": {
+		"name": "Sykealuelaskuri",
+		"description": "Laske maksimisykkeesi ja viisi harjoitussykealuetta ikäsi sekä halutessasi leposykkeesi ja mitatun maksimisykkeesi perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"caloriesBurned": {
+		"name": "Kalorinkulutuslaskuri",
+		"description": "Arvioi liikunnan aikana kulutetut kalorit lajin, kehonpainosi ja keston perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"runningPace": {
+		"name": "Juoksuvauhtilaskuri",
+		"description": "Laske juoksuvauhtisi, aikasi tai matkasi, kun kaksi muuta tunnetaan. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	}
+}

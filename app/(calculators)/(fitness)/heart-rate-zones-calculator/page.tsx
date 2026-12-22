@@ -4,19 +4,26 @@ import TypographyH1 from '@/components/TypographyH1';
 import { appName } from '@/constants/data';
 import { getCalculatorWithPathname } from '@/lib/utils';
 import { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import Calculator from './Calculator';
 
 const calculator = getCalculatorWithPathname('heart-rate-zones-calculator');
 
-export const metadata: Metadata = {
-	title: `${calculator.name} - ${appName}`,
-	description: calculator.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+	const t = await getTranslations('calculators');
 
-const page = () => {
+	return {
+		title: `${t(`${calculator.id}.name`)} - ${appName}`,
+		description: t(`${calculator.id}.description`),
+	};
+}
+
+const page = async () => {
+	const t = await getTranslations('calculators');
+
 	return (
 		<>
-			<TypographyH1>{calculator.name}</TypographyH1>
+			<TypographyH1>{t(`${calculator.id}.name`)}</TypographyH1>
 
 			<CalculatorContainer>
 				<BackButton />

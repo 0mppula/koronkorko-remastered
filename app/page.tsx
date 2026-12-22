@@ -8,9 +8,11 @@ import {
 	calculators,
 } from '@/constants/calculators';
 import { featuredApps } from '@/constants/data';
+import { loadMessages } from '@/i18n/messages';
 import { filterCalculators, parseCategory, splitHighlight } from '@/lib/filterCalculators';
 import { cn } from '@/lib/utils';
 import { Coins, Dumbbell, ExternalLink, Plane, type LucideIcon } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import CalculatorSearch from './CalculatorSearch';
 
@@ -30,15 +32,26 @@ const SectionHeading = ({ children }: { children: React.ReactNode }) => {
 	);
 };
 
-export default function page({
+export default async function page({
 	searchParams,
 }: {
 	searchParams: { q?: string; category?: string };
 }) {
+	const t = await getTranslations('landing');
+	const tCalculators = await getTranslations('calculators');
+	const { calculators: englishCalculators } = await loadMessages('en');
+
 	const query = searchParams.q?.toLowerCase() || '';
 	const selectedCategory = parseCategory(searchParams.category);
 
-	const filteredCalculators = filterCalculators(calculators, query, selectedCategory);
+	const translatedCalculators = calculators.map((calculator) => ({
+		...calculator,
+		name: tCalculators(`${calculator.id}.name`),
+		description: tCalculators(`${calculator.id}.description`),
+		englishName: englishCalculators[calculator.id].name,
+	}));
+
+	const filteredCalculators = filterCalculators(translatedCalculators, query, selectedCategory);
 
 	const highlightText = (
 		content: string,
@@ -70,7 +83,7 @@ export default function page({
 
 	return (
 		<>
-			<TypographyH1 className="mb-6">Choose a Calculator</TypographyH1>
+			<TypographyH1 className="mb-6">{t('title')}</TypographyH1>
 
 			<CalculatorSearch filteredCound={filteredCalculators.length} />
 
@@ -83,7 +96,9 @@ export default function page({
 
 				return (
 					<section key={category.value} className="w-full">
-						<SectionHeading>{category.label}</SectionHeading>
+						<SectionHeading>
+							{tCalculators(`categories.${category.value}`)}
+						</SectionHeading>
 
 						<div className="grid w-full gap-4 grid-cols-1 sm:grid-cols-2">
 							{categoryCalculators.map((calculator) => {
@@ -109,7 +124,7 @@ export default function page({
 													aria-hidden="true"
 												/>
 												<span className="sr-only">
-													{category.label} calculator
+													{t(`categoryCalculator.${category.value}`)}
 												</span>
 											</div>
 
@@ -131,7 +146,7 @@ export default function page({
 				);
 			})}
 
-			<SectionHeading>Featured Apps</SectionHeading>
+			<SectionHeading>{t('featuredApps')}</SectionHeading>
 
 			<div className="grid w-full gap-4 grid-cols-1 sm:grid-cols-2">
 				{featuredApps.map((app, i) => (
@@ -151,7 +166,7 @@ export default function page({
 						<Separator className="h-[2px]" />
 
 						<p className="mt-4 text-neutral-700 dark:text-neutral-300">
-							{app.description}
+							{t(`appDescriptions.${app.id}`)}
 						</p>
 					</a>
 				))}
