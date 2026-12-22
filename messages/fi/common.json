@@ -1,4 +1,11 @@
 {
 	"save": "Tallenna",
-	"cancel": "Peruuta"
+	"cancel": "Peruuta",
+	"currencies": {
+		"usd": { "name": "Yhdysvaltain dollari", "pluralName": "Yhdysvaltain dollaria" },
+		"eur": { "name": "euro", "pluralName": "euroa" },
+		"gbp": { "name": "Englannin punta", "pluralName": "Englannin puntaa" },
+		"jpy": { "name": "Japanin jeni", "pluralName": "Japanin jeniä" },
+		"inr": { "name": "Intian rupia", "pluralName": "Intian rupiaa" }
+	}
 }

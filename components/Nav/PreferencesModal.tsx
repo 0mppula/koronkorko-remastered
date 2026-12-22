@@ -1,5 +1,6 @@
 'use client';
 
+import CurrencyIcon from '@/components/CurrencyIcon';
 import FormGroup from '@/components/Form/FormGroup';
 import { Button } from '@/components/ui/button';
 import {
@@ -129,7 +130,8 @@ const PreferencesModal = () => {
 				</Button>
 			</DialogTrigger>
 
-			<DialogContent className="max-h-[90vh] overflow-y-auto">
+			{/* Pinned to the top so switching tabs only grows or shrinks it downwards. */}
+			<DialogContent className="top-[5vh] translate-y-0 max-h-[90vh] overflow-y-auto data-[state=open]:!slide-in-from-top-0 data-[state=closed]:!slide-out-to-top-0">
 				<DialogHeader>
 					<DialogTitle>{t('title')}</DialogTitle>
 				</DialogHeader>
@@ -212,7 +214,15 @@ const PreferencesModal = () => {
 												<SelectContent>
 													{currencies.map((c) => (
 														<SelectItem key={c.value} value={c.value}>
-															{`${c.name} (${c.value.toUpperCase()})`}
+															{/* Tailwind makes SVGs blocks; keeps the icon and code on one line. */}
+															<span className="flex items-center">
+																<CurrencyIcon
+																	className="mr-2"
+																	currency={c.value}
+																/>
+
+																<span>{c.value.toUpperCase()}</span>
+															</span>
 														</SelectItem>
 													))}
 												</SelectContent>

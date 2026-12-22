@@ -1,4 +1,11 @@
 {
 	"save": "Save",
-	"cancel": "Cancel"
+	"cancel": "Cancel",
+	"currencies": {
+		"usd": { "name": "United States dollar", "pluralName": "United States dollars" },
+		"eur": { "name": "Euro", "pluralName": "Euros" },
+		"gbp": { "name": "British Pound Sterling", "pluralName": "British Pounds Sterling" },
+		"jpy": { "name": "Japanese Yen", "pluralName": "Japanese Yen" },
+		"inr": { "name": "Indian Rupee", "pluralName": "Indian Rupees" }
+	}
 }

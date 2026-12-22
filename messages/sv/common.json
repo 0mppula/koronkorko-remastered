@@ -1,4 +1,11 @@
 {
 	"save": "Spara",
-	"cancel": "Avbryt"
+	"cancel": "Avbryt",
+	"currencies": {
+		"usd": { "name": "amerikansk dollar", "pluralName": "amerikanska dollar" },
+		"eur": { "name": "euro", "pluralName": "euro" },
+		"gbp": { "name": "brittiskt pund", "pluralName": "brittiska pund" },
+		"jpy": { "name": "japansk yen", "pluralName": "japanska yen" },
+		"inr": { "name": "indisk rupie", "pluralName": "indiska rupier" }
+	}
 }
