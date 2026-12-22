@@ -1,8 +1,7 @@
 # 09 Validation Messages and Toasts
 
 Branch: `feature/i18n-validation-and-toasts` (from an up-to-date `epic/i18n`, after 05–08). Last,
-because it changes the schemas every calculator uses and depends on open question 6 in
-`00-epic.md`.
+because it changes the schemas every calculator uses (approach: Decided 6 in `00-epic.md`).
 
 ## Goal
 
@@ -27,23 +26,18 @@ and Finnish cases differ).
 
 ## Approach
 
-Depends on open question 6 in `00-epic.md`:
+Decided 6 in `00-epic.md`: **schema factories take a translate function**
+(`create<X>FormDataSchema(units, t)`, like `units` today; plain schemas get a factory too). Client
+forms pass `useTranslations('validation')` inside the existing `useMemo` (`[units, t]`). API routes
+build `t` with `getTranslations({ locale, namespace: 'validation' })` from the locale cookie (axios
+sends it on same-origin requests), so the 400 message is already translated and
+`useCalculationMutations` shows it unchanged. The fixed API strings (401, 403, 500) use the same
+`t`.
 
-- **(a) Schema factories take a translate function** (`create<X>FormDataSchema(units, t)`, like
-  `units` today; plain schemas get a factory too). Client forms pass `useTranslations('validation')`
-  inside the existing `useMemo` (`[units, t]`). API routes build `t` with `getTranslations({ locale,
-namespace: 'validation' })` from the locale cookie (axios sends it on same-origin requests), so the
-  400 message is already translated and `useCalculationMutations` shows it unchanged. The fixed API
-  strings (401, 403, 500) use the same `t`.
-- **(b) Message keys with parameters:** schemas keep one shape and put a key plus values in the
-  issue (e.g. `params` of a custom issue, or an encoded message); `FormMessage` and the toast
-  translate them. API returns `{ error, errorKey, errorValues }`.
-- **(c) Client only:** forms translate, API messages stay English.
-
-Common to all options:
+Also:
 
 - Limits in messages keep today's rounding (inwards, in the user's unit, `getUnitFractionDigits`);
-  only the sentence around them changes. Number format follows open question 2.
+  only the sentence around them changes. Number format stays as today (Decided 2).
 - `toast` strings move to `common` keys; `` `${name} imported` `` becomes an ICU argument (`{name}`,
   user text, not translated).
 - The `stable reference` rule for `unitFields`/`getUnitContext` (AGENTS.md) also applies to `t`
@@ -52,10 +46,10 @@ Common to all options:
 ## Tests
 
 - `schemas/index.test.ts` (~200 English message assertions) keeps passing in English: tests build
-  the English `t` from `messages/en/validation.json` (with (a)) or assert keys and values (with
-  (b)). Add per helper one `fi` case to show the limit and unit are inserted correctly (expected
+  the English `t` from `messages/en/validation.json`. Add per helper one `fi` case to show the
+  limit and unit are inserted correctly (expected
   text taken from the reviewed `fi` messages, not from running the code).
-- Route tests (`app/api/dividend-yield-calculations/route.test.ts` pattern): with (a), one test
+- Route tests (`app/api/dividend-yield-calculations/route.test.ts` pattern): one test
   that a `fi` cookie returns a Finnish 400 message and an invalid cookie returns English.
 - `lib/queryFns/calculations.test.ts`: limit message from messages.
 - `messages/messages.test.ts` covers the new namespace.
@@ -66,7 +60,7 @@ Common to all options:
 2. Every `Calculator.tsx` (schema `useMemo`), every `app/api/**/route.ts`, `lib/queryFns/calculations.ts`.
 3. `hooks/useCalculationMutations.ts`, `hooks/useCalculator.ts`.
 4. `messages/{en,fi,sv}/validation.json`, `common.json`.
-5. `AGENTS.md`: schema factories take `t` (or the chosen pattern); conventions for new messages.
+5. `AGENTS.md`: schema factories take `t`; conventions for new messages.
 6. `docs/plans/i18n/00-epic.md` checklist.
 
 ## Completeness check
@@ -82,10 +76,10 @@ Common to all options:
 
 ## Acceptance criteria
 
-- Every validation message and toast follows the selected language; API errors as decided in open
-  question 6; `en` messages unchanged.
+- Every validation message and toast follows the selected language, API errors included
+  (Decided 6); `en` messages unchanged.
 - Lint, typecheck, format check and tests pass.
 
 ## Open questions
 
-Open question 6 in `00-epic.md` must be decided before this PR starts.
+None (validation messages: Decided 6 in `00-epic.md`).

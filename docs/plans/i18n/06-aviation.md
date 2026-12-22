@@ -41,9 +41,9 @@ weight and balance).
 - Labels and side words derive from the **displayed** value as today (AGENTS.md "Derive labels
   from the displayed value"); only the text changes, not the logic.
 - Aviation abbreviations (TAS, CAS, GS, WCA, QNH, ISA, OAT, MSL, AGL, TOD) and unit symbols stay as
-  in the source language unless open question 5 in `00-epic.md` decides otherwise; full terms next
+  in the source language unless open question 2 below decides otherwise; full terms next
   to them are translated.
-- Numbers stay fixed `en-US` (open question 2 in `00-epic.md`).
+- Numbers stay fixed `en-US` (Decided 2 in `00-epic.md`).
 
 ## Files to create or change
 
@@ -72,5 +72,6 @@ weight and balance).
 
 1. **Cardinal letters in `formatVariation`** (`E`/`W`): keep the international letters
    (**recommended**, matches charts), or localize (example: Finnish "I"/"L", Swedish "O"/"V").
-2. **Aviation terminology:** see open question 5 in `00-epic.md` (who checks official Finnish and
-   Swedish terms).
+2. **Aviation terminology:** whether terms follow official Finnish and Swedish usage
+   (Traficom/Transportstyrelsen) and who checks them. Decided 5 in `00-epic.md` covers only the
+   general review (Finnish by the owner, Swedish by a native speaker).

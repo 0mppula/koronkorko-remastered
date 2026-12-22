@@ -30,6 +30,8 @@ used, search, and all page metadata.
 - Every `page.tsx` replaces `export const metadata` with `generateMetadata` using
   `getTranslations`; the H1 uses the same key. This touches all 28 `page.tsx` files (same small
   change each).
+- `app/layout.tsx` (async since 01, static English `metadata` left for this PR) gets
+  `generateMetadata` too, with `landing` keys for "Home - KoronKorko" and the site description.
 - **Search:** `filterCalculators(list, query, category)` already takes a list; the landing page
   passes the translated list, so search and highlighting (`splitHighlight`) work on the shown
   language. `lib/filterCalculators.test.ts` keeps its English cases and adds one with a translated

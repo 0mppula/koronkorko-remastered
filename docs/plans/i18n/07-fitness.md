@@ -20,7 +20,7 @@ Per calculator in `app/(calculators)/(fitness)/<x>-calculator/`: `Calculator.tsx
 | running pace     | "Solve For" radio group from `runningPaceSolveForOptions`; report headers built per solved field                                                                                                                                |
 
 Formatter words used here (`bpm`, `kcal`, `min`, `s`, `" /km"` after the pace) follow 03's
-decision. Reps, percentages and heart rates stay formatted in fixed `en-US` (open question 2 in
+decision. Reps, percentages and heart rates stay formatted in fixed `en-US` (Decided 2 in
 `00-epic.md`).
 
 Rough size: ~120 strings plus the 15 activity labels.
@@ -28,9 +28,9 @@ Rough size: ~120 strings plus the 15 activity labels.
 ## Approach
 
 - `fitnessActivities` keep `value`, `met` and `compendiumCode`; labels by value
-  (`fitness.activities.<value>`), as decided in open question 4 of `00-epic.md`.
-- Formula names (Epley, Brzycki) are proper names; whether the words around them are translated
-  follows the same open question.
+  (`fitness.activities.<value>`), as in Decided 4 of `00-epic.md`.
+- Formula names (Epley, Brzycki, Tanaka, Karvonen) are proper names and stay as they are; the
+  words around them are translated (Decided 4).
 
 ## Files to create or change
 
@@ -57,4 +57,4 @@ Rough size: ~120 strings plus the 15 activity labels.
 
 ## Open questions
 
-None beyond the epic's (activity names: open question 4 in `00-epic.md`).
+None (activity names: Decided 4 in `00-epic.md`).
