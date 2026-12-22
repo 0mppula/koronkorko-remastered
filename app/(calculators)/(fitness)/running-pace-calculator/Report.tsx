@@ -8,6 +8,7 @@ import useUnitsStore from '@/hooks/useUnits';
 import { formatBaseValue, fromBaseUnit, UnitValue } from '@/lib/units';
 import { formatHoursMinutesSeconds, formatMinutesSeconds } from '@/lib/utils';
 import { RunningPaceReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: RunningPaceReportProps;
@@ -16,6 +17,7 @@ interface ReportProps {
 const paceDistanceSymbols: Record<UnitValue<'pace'>, string> = { minkm: 'km', minmi: 'mi' };
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('fitness');
 	const { units } = useUnitsStore();
 
 	const { solveFor, distance, time, pace } = report;
@@ -25,13 +27,13 @@ const Report = ({ report }: ReportProps) => {
 	const groups = [
 		{
 			field: 'distance',
-			header: 'Distance',
+			header: t('runningPace.distance'),
 			value: formatBaseValue(distance, 'runningDistance', units.runningDistance),
 		},
-		{ field: 'time', header: 'Time', value: formatHoursMinutesSeconds(time) },
+		{ field: 'time', header: t('runningPace.time'), value: formatHoursMinutesSeconds(time) },
 		{
 			field: 'pace',
-			header: 'Pace',
+			header: t('runningPace.pace'),
 			value: `${formatMinutesSeconds(paceSeconds)} /${paceDistanceSymbols[units.pace]}`,
 		},
 	];

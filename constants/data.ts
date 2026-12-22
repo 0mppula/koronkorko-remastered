@@ -222,14 +222,16 @@ export const descentInputOptions = [{ value: 'verticalSpeed' }, { value: 'angle'
 
 export const stationTypes = [{ value: 'weight' }, { value: 'fuel' }] as const;
 
+// Labels of the fitness option lists are in messages/<locale>/fitness.json (options), by value.
 export const runningPaceSolveForOptions = [
-	{ value: 'pace', label: 'Pace' },
-	{ value: 'time', label: 'Time' },
-	{ value: 'distance', label: 'Distance' },
+	{ value: 'pace' },
+	{ value: 'time' },
+	{ value: 'distance' },
 ] as const;
 
 // 2024 Adult Compendium (pacompendium.com: walking, running, bicycling, water-activities,
 // conditioning-exercise), measured values only. km/h = mph × 1.609344, rounded to 1 decimal.
+// `label` is read only by the calories burned Info page until it is translated (i18n 08).
 export const fitnessActivities = [
 	{
 		value: 'walkingModerate',

@@ -14,22 +14,25 @@ import {
 } from '@/components/ui/table';
 import { formatHeartRate, formatHeartRateRange } from '@/lib/utils';
 import { HeartRateZonesReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: HeartRateZonesReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('fitness');
+
 	const { age, restingHeartRate, maxHeartRateUsed, isMaxHeartRateMeasured, method, zones } =
 		report;
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Age" value={age.toFixed(0)} />
+			<ReportGroup header={t('heartRateZones.age')} value={age.toFixed(0)} />
 
 			{restingHeartRate != null && (
 				<ReportGroup
-					header="Resting Heart Rate"
+					header={t('heartRateZones.restingHeartRate')}
 					value={formatHeartRate(restingHeartRate)}
 				/>
 			)}
@@ -37,32 +40,36 @@ const Report = ({ report }: ReportProps) => {
 			<ReportDivider />
 
 			<ReportGroup
-				header={`Maximum Heart Rate (${isMaxHeartRateMeasured ? 'measured' : 'estimated'})`}
+				header={
+					isMaxHeartRateMeasured
+						? t('heartRateZones.maxHeartRateMeasured')
+						: t('heartRateZones.maxHeartRateEstimated')
+				}
 				value={formatHeartRate(maxHeartRateUsed)}
 			/>
 
 			<ReportGroup
-				header="Method"
-				value={
-					method === 'heartRateReserve'
-						? 'Heart rate reserve (Karvonen)'
-						: 'Percentage of maximum heart rate'
-				}
+				header={t('heartRateZones.method')}
+				value={t(`heartRateZones.methods.${method}`)}
 			/>
 
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead>Zone</TableHead>
+						<TableHead>{t('heartRateZones.zone')}</TableHead>
 						<TableHead>%</TableHead>
-						<TableHead className="text-right">Heart Rate Range</TableHead>
+						<TableHead className="text-right">
+							{t('heartRateZones.heartRateRange')}
+						</TableHead>
 					</TableRow>
 				</TableHeader>
 
 				<TableBody>
 					{zones.map(({ zone, minPercent, maxPercent, low, high }) => (
 						<TableRow key={zone}>
-							<TableCell className="whitespace-nowrap">Zone {zone}</TableCell>
+							<TableCell className="whitespace-nowrap">
+								{t('heartRateZones.zoneNumber', { zone: String(zone) })}
+							</TableCell>
 							<TableCell className="whitespace-nowrap">
 								{minPercent}–{maxPercent}%
 							</TableCell>

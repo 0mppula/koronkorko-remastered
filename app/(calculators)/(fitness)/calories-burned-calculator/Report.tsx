@@ -8,33 +8,48 @@ import useUnitsStore from '@/hooks/useUnits';
 import { formatBaseValue } from '@/lib/units';
 import { formatCalories, formatHoursMinutes, getFitnessActivity } from '@/lib/utils';
 import { CaloriesBurnedReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: CaloriesBurnedReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('fitness');
 	const { units } = useUnitsStore();
 
 	const { activity, bodyWeight, duration, met, calories } = report;
-	const { label, compendiumCode } = getFitnessActivity(activity);
+	const { compendiumCode } = getFitnessActivity(activity);
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Activity" value={label} fullWidth />
-
-			<ReportGroup header="MET" value={`${met.toFixed(1)} MET, code ${compendiumCode}`} />
+			<ReportGroup
+				header={t('caloriesBurned.activity')}
+				value={t(`options.fitnessActivities.${activity}`)}
+				fullWidth
+			/>
 
 			<ReportGroup
-				header="Body Weight"
+				header={t('caloriesBurned.met')}
+				value={t('caloriesBurned.metValue', { met: met.toFixed(1), code: compendiumCode })}
+			/>
+
+			<ReportGroup
+				header={t('caloriesBurned.bodyWeight')}
 				value={formatBaseValue(bodyWeight, 'weight', units.weight)}
 			/>
 
-			<ReportGroup header="Duration" value={formatHoursMinutes(duration)} />
+			<ReportGroup
+				header={t('caloriesBurned.duration')}
+				value={formatHoursMinutes(duration)}
+			/>
 
 			<ReportDivider />
 
-			<ReportGroup header="Calories Burned" value={formatCalories(calories)} />
+			<ReportGroup
+				header={t('caloriesBurned.caloriesBurned')}
+				value={formatCalories(calories)}
+			/>
 
 			<CalculatorDisclaimer category="fitness" />
 		</ReportSection>

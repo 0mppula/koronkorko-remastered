@@ -15,12 +15,14 @@ import {
 import useUnitsStore from '@/hooks/useUnits';
 import { formatBaseValue } from '@/lib/units';
 import { OneRepMaxReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: OneRepMaxReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('fitness');
 	const { units } = useUnitsStore();
 
 	const { weight, reps, epley, brzycki, percentageRows } = report;
@@ -29,20 +31,26 @@ const Report = ({ report }: ReportProps) => {
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Weight Lifted" value={formatWeight(weight)} />
+			<ReportGroup header={t('oneRepMax.weightLifted')} value={formatWeight(weight)} />
 
-			<ReportGroup header="Reps" value={reps.toFixed(0)} />
+			<ReportGroup header={t('oneRepMax.reps')} value={reps.toFixed(0)} />
 
 			<ReportDivider />
 
-			<ReportGroup header="Estimated 1RM (Epley)" value={formatWeight(epley)} />
+			<ReportGroup
+				header={t('oneRepMax.estimatedOneRepMaxEpley')}
+				value={formatWeight(epley)}
+			/>
 
-			<ReportGroup header="Estimated 1RM (Brzycki)" value={formatWeight(brzycki)} />
+			<ReportGroup
+				header={t('oneRepMax.estimatedOneRepMaxBrzycki')}
+				value={formatWeight(brzycki)}
+			/>
 
 			{reps > 10 && (
 				<ReportGroup
-					header="Accuracy"
-					value="Above about 10 reps the formulas diverge greatly; the estimates are less reliable."
+					header={t('oneRepMax.accuracy')}
+					value={t('oneRepMax.accuracyNote')}
 					fullWidth
 				/>
 			)}
@@ -50,8 +58,8 @@ const Report = ({ report }: ReportProps) => {
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead>% of 1RM (Epley)</TableHead>
-						<TableHead className="text-right">Load</TableHead>
+						<TableHead>{t('oneRepMax.percentOfOneRepMax')}</TableHead>
+						<TableHead className="text-right">{t('oneRepMax.load')}</TableHead>
 					</TableRow>
 				</TableHeader>
 
