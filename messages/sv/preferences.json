@@ -3,5 +3,9 @@
 	"general": "Allmänt",
 	"units": "Enheter",
 	"language": "Språk",
-	"currency": "Valuta"
+	"currency": "Valuta",
+	"selectLanguage": "Välj språk",
+	"selectCurrency": "Välj valuta",
+	"selectUnit": "Välj enhet",
+	"saveError": "Något gick fel när inställningarna sparades. Försök igen"
 }

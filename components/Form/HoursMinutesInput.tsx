@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 import React, { useEffect, useState } from 'react';
 import NumberInputWithIcon from './NumberInputWithIcon';
 
@@ -30,6 +31,7 @@ const EMPTY_BOXES = { hours: '', minutes: '' };
 
 const HoursMinutesInput = React.forwardRef<HTMLInputElement, HoursMinutesInputProps>(
 	({ value, onChange, onBlur, className, ...props }, ref) => {
+		const t = useTranslations('common');
 		const [boxes, setBoxes] = useState(() =>
 			isEmptyValue(value)
 				? EMPTY_BOXES
@@ -83,7 +85,7 @@ const HoursMinutesInput = React.forwardRef<HTMLInputElement, HoursMinutesInputPr
 				/>
 
 				<NumberInputWithIcon
-					aria-label="Minutes"
+					aria-label={t('minutes')}
 					disabled={props.disabled}
 					iconType="unit"
 					unitSymbol="min"

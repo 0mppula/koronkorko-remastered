@@ -62,7 +62,7 @@ export const featuredApps = [
 
 export const footerLinks = [
 	{
-		title: 'Technologies',
+		id: 'technologies',
 		links: [
 			{ url: 'https://nextjs.org/', text: 'Next.js' },
 			{ url: 'https://reactjs.org/', text: 'React.js' },
@@ -83,7 +83,7 @@ export const footerLinks = [
 		],
 	},
 	{
-		title: 'Resources',
+		id: 'resources',
 		links: [
 			{
 				url: 'https://tailwindcss.com/',
@@ -114,25 +114,25 @@ export const footerLinks = [
 		],
 	},
 	{
-		title: 'Developer',
+		id: 'developer',
 		links: [
-			{ url: 'https://www.omarkraidie.com/', text: 'Omar Kraidié Portfolio' },
-			{ url: 'https://github.com/0mppula', text: 'Omar Kraidié GitHub' },
-			{ url: 'https://moneymapper.vercel.app/', text: 'Project: Money Mapper' },
-			{ url: 'https://coincaps.netlify.app/', text: 'Project: CoinCaps' },
-			{ url: 'https://koronkorko.herokuapp.com/', text: 'Project: KoronKorko (MERN)' },
+			{ url: 'https://www.omarkraidie.com/', id: 'portfolio' },
+			{ url: 'https://github.com/0mppula', id: 'github' },
+			{ url: 'https://moneymapper.vercel.app/', id: 'moneyMapper' },
+			{ url: 'https://coincaps.netlify.app/', id: 'coinCaps' },
+			{ url: 'https://koronkorko.herokuapp.com/', id: 'koronKorkoMern' },
 			{
 				url: 'https://www.goodreads.com/review/list/135003326-0mppu?ref=nav_mybooks&shelf=programming',
-				text: 'Technology Books',
+				id: 'technologyBooks',
 			},
 		],
 	},
 	{
-		title: 'Other',
+		id: 'other',
 		links: [
 			{
 				url: 'https://en.wikipedia.org/wiki/Compound_interest',
-				text: 'Compound Interest (Wikipedia)',
+				id: 'compoundInterestWikipedia',
 			},
 			{ url: 'https://www.investopedia.com/', text: 'Investopedia' },
 		],
@@ -141,57 +141,34 @@ export const footerLinks = [
 
 export const footerSocialMedia = [
 	{
-		name: 'GitHub',
+		id: 'github',
 		url: 'https://github.com/0mppula',
 		Icon: FaGithub,
 	},
 	{
-		name: 'LinkedIn',
+		id: 'linkedin',
 		url: 'https://www.linkedin.com/in/omarkraidie/',
 		Icon: FaLinkedin,
 	},
 	{
-		name: 'Email',
+		id: 'email',
 		url: 'mailto:devomarkraidie@gmail.com',
 		Icon: FaEnvelope,
 	},
 	{
-		name: 'Source Code',
+		id: 'sourceCode',
 		url: 'https://github.com/0mppula/koronkorko-remastered',
 		Icon: FaCode,
 	},
 ] as const;
 
+// Names are in messages/<locale>/common.json (common.currencies).
 export const currencies = [
-	{
-		name: 'United States dollar',
-		value: 'usd',
-		symbol: '$',
-		locale: 'en-US',
-		pluralName: 'United States dollars',
-	},
-	{ name: 'Euro', value: 'eur', symbol: '€', locale: 'fi-FI', pluralName: 'Euros' },
-	{
-		name: 'British Pound Sterling ',
-		value: 'gbp',
-		symbol: '£',
-		locale: 'en-US',
-		pluralName: 'British Pounds Sterling',
-	},
-	{
-		name: 'Japanese Yen',
-		value: 'jpy',
-		symbol: '¥',
-		locale: 'en-US',
-		pluralName: 'Japanese Yen',
-	},
-	{
-		name: 'Indian Rupee',
-		value: 'inr',
-		symbol: '₹',
-		locale: 'en-US',
-		pluralName: 'Indian Rupees',
-	},
+	{ value: 'usd', symbol: '$', locale: 'en-US' },
+	{ value: 'eur', symbol: '€', locale: 'fi-FI' },
+	{ value: 'gbp', symbol: '£', locale: 'en-US' },
+	{ value: 'jpy', symbol: '¥', locale: 'en-US' },
+	{ value: 'inr', symbol: '₹', locale: 'en-US' },
 ] as const;
 
 export const durationMultipliers = [
@@ -357,30 +334,21 @@ export const fitnessActivities = [
 
 export const plans = [
 	{
-		title: 'Weekly Plan',
-		interval: 'week',
 		period: 'weekly',
 		price: 5,
-		features: ['Unlimited calculations', 'Priority support', 'Cancel anytime'],
-		actionLabel: 'Get Started',
+		features: ['unlimitedCalculations', 'prioritySupport', 'cancelAnytime'],
 		paymentLink: process.env.NEXT_PUBLIC_STRIPE_WEEKLY_PREMIUM_LINK,
 	},
 	{
-		title: 'Monthly Plan',
-		interval: 'month',
 		period: 'monthly',
 		price: 10,
-		features: ['Unlimited calculations', 'Priority support', 'Save 50%', 'Cancel anytime'],
-		actionLabel: 'Get Started',
+		features: ['unlimitedCalculations', 'prioritySupport', 'save50', 'cancelAnytime'],
 		paymentLink: process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PREMIUM_LINK,
 	},
 	{
-		title: 'Yearly Plan',
-		interval: 'year',
 		period: 'yearly',
 		price: 90,
-		features: ['Unlimited calculations', 'Priority support', 'Save 65%', 'Cancel anytime'],
-		actionLabel: 'Get Started',
+		features: ['unlimitedCalculations', 'prioritySupport', 'save65', 'cancelAnytime'],
 		paymentLink: process.env.NEXT_PUBLIC_STRIPE_YEARLY_PREMIUM_LINK,
 	},
-];
+] as const;

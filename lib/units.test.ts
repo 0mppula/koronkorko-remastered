@@ -39,6 +39,7 @@ import {
 	type UnitFormValues,
 	type UnitPreferences,
 } from '@/lib/units';
+import enUnits from '@/messages/en/units.json';
 
 // Intl may use non-breaking spaces, so compare with plain spaces.
 const normalize = (value: string) => value.replace(/\s/g, ' ');
@@ -611,6 +612,33 @@ describe('getUnitSymbol', () => {
 	it('returns the symbol of a unit', () => {
 		expect(getUnitSymbol('temperature', 'f')).toBe('°F');
 		expect(getUnitSymbol('speed', 'kmh')).toBe('km/h');
+	});
+});
+
+// The Preferences modal looks labels up by value, so a missing message only shows at runtime.
+describe('unit label messages', () => {
+	it('has an English label for every quantity and no other', () => {
+		expect(Object.keys(enUnits.quantities).sort()).toEqual(
+			unitQuantities.map(({ value }) => value).sort()
+		);
+	});
+
+	it('has an English label with the symbol for every unit option and no other', () => {
+		expect(Object.keys(enUnits.options).sort()).toEqual(
+			unitQuantities.map(({ value }) => value).sort()
+		);
+
+		for (const { value: quantity } of unitQuantities) {
+			const labels: Record<string, string> = enUnits.options[quantity];
+
+			expect(Object.keys(labels).sort()).toEqual(
+				unitOptions[quantity].map(({ value }) => value).sort()
+			);
+
+			for (const label of Object.values(labels)) {
+				expect(label).toMatch(/\(\{symbol\}\)$/);
+			}
+		}
 	});
 });
 

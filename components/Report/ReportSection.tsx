@@ -1,6 +1,7 @@
 import TypographyH2 from '@/components/TypographyH2';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 import ReportSpinner from '../Spinners/ReportSpinner';
 
 interface ReportSectionProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -10,12 +11,15 @@ interface ReportSectionProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const ReportSection = ({
-	title = 'Summary',
+	title: titleProp,
 	children,
 	isLoading = false,
 	className,
 	...props
 }: ReportSectionProps) => {
+	const t = useTranslations('common');
+	const title = titleProp ?? t('summary');
+
 	return (
 		<section
 			{...props}

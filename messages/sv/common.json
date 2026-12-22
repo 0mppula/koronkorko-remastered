@@ -1,4 +1,44 @@
 {
 	"save": "Spara",
-	"cancel": "Avbryt"
+	"cancel": "Avbryt",
+	"close": "Stäng",
+	"calculate": "Beräkna",
+	"calculators": "Kalkylatorer",
+	"backToCalculators": "Tillbaka till kalkylatorerna",
+	"closeCalculation": "Stäng beräkningen",
+	"resetCalculator": "Återställ kalkylatorn",
+	"saveCalculation": "Spara beräkningen",
+	"saveCalculationTitle": "Spara beräkning",
+	"renameCalculation": "Byt namn på beräkningen",
+	"renameCalculationTitle": "Byt namn på beräkning",
+	"importCalculation": "Importera beräkning",
+	"importCalculationTitle": "Importera beräkning",
+	"deleteCalculation": "Ta bort beräkning",
+	"importNamed": "Importera {name}",
+	"deleteNamed": "Ta bort {name}",
+	"calculationName": "Beräkningens namn",
+	"savesLeft": "Sparningar kvar {count}",
+	"calculationCount": "Beräkningar {count}",
+	"noSavedCalculations": "Du har inga sparade beräkningar ännu.",
+	"deposit": "Insättning",
+	"withdraw": "Uttag",
+	"percent": "Procent",
+	"minutes": "Minuter",
+	"summary": "Sammanfattning",
+	"learnMoreAt": "Läs mer på",
+	"scrollToTop": "Rulla till början av sidan",
+	"logoAlt": "KoronKorko-logotyp",
+	"fetchUserError": "Något gick fel när dina uppgifter hämtades. Försök igen senare.",
+	"disclaimers": {
+		"finance": "Endast i informations- och utbildningssyfte. Inte finansiell rådgivning.",
+		"aviation": "Endast för utbildning och undervisning. Inte för färdplanering eller navigering.",
+		"fitness": "Endast i informations- och utbildningssyfte. Inte medicinsk rådgivning."
+	},
+	"currencies": {
+		"usd": { "name": "amerikansk dollar", "pluralName": "amerikanska dollar" },
+		"eur": { "name": "euro", "pluralName": "euro" },
+		"gbp": { "name": "brittiskt pund", "pluralName": "brittiska pund" },
+		"jpy": { "name": "japansk yen", "pluralName": "japanska yen" },
+		"inr": { "name": "indisk rupie", "pluralName": "indiska rupier" }
+	}
 }

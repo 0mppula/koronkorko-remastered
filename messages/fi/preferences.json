@@ -3,5 +3,9 @@
 	"general": "Yleiset",
 	"units": "Yksiköt",
 	"language": "Kieli",
-	"currency": "Valuutta"
+	"currency": "Valuutta",
+	"selectLanguage": "Valitse kieli",
+	"selectCurrency": "Valitse valuutta",
+	"selectUnit": "Valitse yksikkö",
+	"saveError": "Asetusten tallentamisessa tapahtui virhe. Yritä uudelleen"
 }

@@ -30,10 +30,10 @@ Namespace `finance`, one object per calculator (`finance.compoundInterest.*`).
 | dividend yield      | —                                                                                                                                                                                                                                                                                                                                   |
 
 Shared finance sources: `components/Form/ContributionToggleInput.tsx` and `DynamicFormLabel.tsx`
-if not done in 03; `lib/utils.ts` label getters (`getCurrencyName`, `getDurationLabel`,
-`getContributionFrequencyLabel`, `getDepositFrequencyShortLabel`) return English labels used in
-reports; components translate by value instead, and getters no longer read are removed with their
-tests.
+are done in 03 (and `getCurrencyName` was removed there); `lib/utils.ts` label getters
+(`getDurationLabel`, `getContributionFrequencyLabel`, `getDepositFrequencyShortLabel`) return
+English labels used in reports; components translate by value instead, and getters no longer read
+are removed with their tests.
 
 The `.xlsx` file name (`compound-interest-breakdown-yyyy-MM-dd`) stays as it is.
 

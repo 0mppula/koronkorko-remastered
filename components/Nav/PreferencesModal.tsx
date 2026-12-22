@@ -1,5 +1,6 @@
 'use client';
 
+import CurrencyIcon from '@/components/CurrencyIcon';
 import FormGroup from '@/components/Form/FormGroup';
 import { Button } from '@/components/ui/button';
 import {
@@ -55,6 +56,8 @@ const PreferencesModal = () => {
 	const t = useTranslations('preferences');
 	const tNav = useTranslations('nav');
 	const tCommon = useTranslations('common');
+	const tUnits = useTranslations('units');
+	type UnitOptionKey = Parameters<typeof tUnits>[0];
 	const queryClient = useQueryClient();
 	const { status: sessionStatus } = useSession();
 	const { resolvedTheme } = useTheme();
@@ -74,7 +77,7 @@ const PreferencesModal = () => {
 			queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY] });
 		},
 		onError: () => {
-			toast.error('Something went wrong while saving your preferences. Please try again');
+			toast.error(t('saveError'));
 		},
 		onSettled: () => {
 			setIsGlobalLoading(false);
@@ -129,7 +132,8 @@ const PreferencesModal = () => {
 				</Button>
 			</DialogTrigger>
 
-			<DialogContent className="max-h-[90vh] overflow-y-auto">
+			{/* Pinned to the top so switching tabs only grows or shrinks it downwards. */}
+			<DialogContent className="top-[5vh] translate-y-0 max-h-[90vh] overflow-y-auto data-[state=open]:!slide-in-from-top-0 data-[state=closed]:!slide-out-to-top-0">
 				<DialogHeader>
 					<DialogTitle>{t('title')}</DialogTitle>
 				</DialogHeader>
@@ -173,7 +177,9 @@ const PreferencesModal = () => {
 												<FormControl>
 													{/* Buttons center text; a truncated value would sit centered. */}
 													<SelectTrigger className="text-left">
-														<SelectValue placeholder="Select a language" />
+														<SelectValue
+															placeholder={t('selectLanguage')}
+														/>
 													</SelectTrigger>
 												</FormControl>
 
@@ -205,14 +211,24 @@ const PreferencesModal = () => {
 												<FormControl>
 													{/* Buttons center text; a truncated value would sit centered. */}
 													<SelectTrigger className="text-left">
-														<SelectValue placeholder="Select a currency" />
+														<SelectValue
+															placeholder={t('selectCurrency')}
+														/>
 													</SelectTrigger>
 												</FormControl>
 
 												<SelectContent>
 													{currencies.map((c) => (
 														<SelectItem key={c.value} value={c.value}>
-															{`${c.name} (${c.value.toUpperCase()})`}
+															{/* Tailwind makes SVGs blocks; keeps the icon and code on one line. */}
+															<span className="flex items-center">
+																<CurrencyIcon
+																	className="mr-2"
+																	currency={c.value}
+																/>
+
+																<span>{c.value.toUpperCase()}</span>
+															</span>
 														</SelectItem>
 													))}
 												</SelectContent>
@@ -237,7 +253,11 @@ const PreferencesModal = () => {
 													name={`units.${quantity.value}`}
 													render={({ field }) => (
 														<FormItem className="w-full">
-															<FormLabel>{quantity.label}</FormLabel>
+															<FormLabel>
+																{tUnits(
+																	`quantities.${quantity.value}`
+																)}
+															</FormLabel>
 
 															<Select
 																onValueChange={field.onChange}
@@ -247,7 +267,9 @@ const PreferencesModal = () => {
 																	{/* Buttons center text; a truncated value would sit centered. */}
 																	<SelectTrigger className="text-left">
 																		<SelectValue
-																			placeholder={`Select a ${quantity.value} unit`}
+																			placeholder={t(
+																				'selectUnit'
+																			)}
 																		/>
 																	</SelectTrigger>
 																</FormControl>
@@ -260,7 +282,13 @@ const PreferencesModal = () => {
 																			key={`${quantity.value}-${option.value}`}
 																			value={option.value}
 																		>
-																			{option.label}
+																			{tUnits(
+																				// Every option has a message; checked in lib/units.test.ts.
+																				`options.${quantity.value}.${option.value}` as UnitOptionKey,
+																				{
+																					symbol: option.symbol,
+																				}
+																			)}
 																		</SelectItem>
 																	))}
 																</SelectContent>

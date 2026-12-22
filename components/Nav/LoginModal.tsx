@@ -18,6 +18,7 @@ import useLoginModal from '@/hooks/useLoginModal';
 import usePremiumModal from '@/hooks/usePremiumModal';
 import { LogIn, Menu } from 'lucide-react';
 import { signIn } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
 import { FaGithub, FaGoogle } from 'react-icons/fa';
@@ -30,6 +31,7 @@ const LoginModal = () => {
 	const [githubIsLoading, setGithubIsLoading] = useState(false);
 	const { setIsOpen: setIsPremiumModalOpen } = usePremiumModal();
 	const { isOpen: isloginModalIsOpen, setIsOpen: setIsLoginModalOpen } = useLoginModal();
+	const t = useTranslations('nav');
 
 	const socialAction = async (provider: string) => {
 		const stripePaymentLink = localStorage.getItem('stripePaymentLink');
@@ -52,7 +54,7 @@ const LoginModal = () => {
 			redirect: true,
 		}).then((callback) => {
 			if (callback?.error) {
-				toast.error('An error occurred while trying to login. Please try again.');
+				toast.error(t('loginError'));
 			}
 		});
 	};
@@ -66,35 +68,35 @@ const LoginModal = () => {
 				{/* Desktop Login button */}
 				<DialogTrigger asChild className="hidden md:flex">
 					<Button>
-						Login <LogIn className="ml-1 h-[1.125rem] w-[1.125rem]" />
+						{t('login')} <LogIn className="ml-1 h-[1.125rem] w-[1.125rem]" />
 					</Button>
 				</DialogTrigger>
 
 				{/* Mobile Login button & Nav */}
 				<DropdownMenu>
 					<DropdownMenuTrigger className="flex md:hidden" asChild>
-						<Button size="icon" variant="ghost" aria-label="Open menu">
+						<Button size="icon" variant="ghost" aria-label={t('openMenu')}>
 							<Menu />
 						</Button>
 					</DropdownMenuTrigger>
 
 					<DropdownMenuContent>
 						<DropdownMenuItem asChild>
-							<Link href="/">Calculators</Link>
+							<Link href="/">{t('calculators')}</Link>
 						</DropdownMenuItem>
 
 						<DropdownMenuItem
 							className="md:hidden"
 							onClick={() => setIsPremiumModalOpen(true)}
 						>
-							Premium
+							{t('premium')}
 						</DropdownMenuItem>
 
 						<DropdownMenuSeparator />
 
 						<DialogTrigger className="w-full">
 							<DropdownMenuItem>
-								Login <LogIn className="ml-1 h-[1.125rem] w-[1.125rem]" />
+								{t('login')} <LogIn className="ml-1 h-[1.125rem] w-[1.125rem]" />
 							</DropdownMenuItem>
 						</DialogTrigger>
 					</DropdownMenuContent>
@@ -103,7 +105,7 @@ const LoginModal = () => {
 				{/* Login Modal */}
 				<DialogContent>
 					<DialogHeader>
-						<DialogTitle>Login to KoronKorko</DialogTitle>
+						<DialogTitle>{t('loginTitle')}</DialogTitle>
 					</DialogHeader>
 
 					<form className="gap-2 flex flex-col" onSubmit={(e) => e.preventDefault()}>
@@ -115,7 +117,7 @@ const LoginModal = () => {
 							icon={FaGoogle}
 							onClick={() => socialAction('google')}
 						>
-							Continue with Google
+							{t('continueWithGoogle')}
 						</ButtonWithIcon>
 
 						<ButtonWithIcon
@@ -126,7 +128,7 @@ const LoginModal = () => {
 							icon={FaGithub}
 							onClick={() => socialAction('github')}
 						>
-							Continue with Github
+							{t('continueWithGithub')}
 						</ButtonWithIcon>
 					</form>
 				</DialogContent>

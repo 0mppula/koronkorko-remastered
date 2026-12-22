@@ -11,7 +11,10 @@ Translate the 28 `Info.tsx` pages: section titles (`ReportSection title`), headi
 
 ## Strings and sources
 
-- `app/(calculators)/(<category>)/<x>-calculator/Info.tsx`, server components (`getTranslations`).
+- `app/(calculators)/(<category>)/<x>-calculator/Info.tsx`. Note from 03: these have no
+  `'use client'` but are imported by their `Calculator.tsx`, so they render on the client
+  (`useTranslations`, not `getTranslations`), and their namespaces reach the client provider.
+  Recheck the approach below before starting.
   40–110 lines each; the longest are aviation (turn performance, crosswind, weight and balance) and
   calories burned (lists all 15 activities with MET values and Compendium codes).
 - Content types: plain paragraphs; paragraphs with inline elements (`&apos;`, `<strong>`, inline

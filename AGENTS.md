@@ -96,7 +96,9 @@ Follow "Adding a calculator" with these differences:
 2. `lib/units.ts`: if the calculator needs a quantity that has no preference yet, add it to
    `unitQuantities`/`unitOptions` (exact conversion factors, cited) and `unitFractionDigits` (a
    unit that needs other digits sets `fractionDigits` on its option), as an optional field on the Prisma `unitPreferences` type, to `unitPreferencesSchema`, and test it
-   in `lib/units.test.ts`. The Units tab of the Preferences modal picks it up automatically.
+   in `lib/units.test.ts`. Add its labels in `en`, `fi` and `sv` to `messages/<locale>/units.json`
+   (`quantities.<quantity>`, `options.<quantity>.<value>` as `"<name> ({symbol})"`; checked in
+   `lib/units.test.ts`). The Units tab of the Preferences modal picks it up automatically.
 3. `schemas/index.ts`: `create<X>FormDataSchema(units)` using `unitNumberFieldSchema` with limits
    in base units, plus `<x>FormDataSchema = create<X>FormDataSchema(BASE_UNITS)` for the API.
    Infer `I<X>FormData` from `<x>FormDataSchema`. Limits are checked in base units (same on client
@@ -185,7 +187,8 @@ calculator to README's fitness section.
 - Every calculator's `Report.tsx` ends with `<CalculatorDisclaimer category="<category>" />`, and
   every `Info.tsx` includes `<p>{calculatorDisclaimers.<category>}</p>` before `ReportSource`.
   Adding a category to `calculatorCategories` requires adding its text to `calculatorDisclaimers`
-  in `constants/data.ts` (a missing category is a type error).
+  in `constants/data.ts` (a missing category is a type error) and to `common.disclaimers` in the
+  messages (`CalculatorDisclaimer` reads it; the Info pages read `calculatorDisclaimers` until 08).
 - `PUT /api/auth/preferences` replaces the whole preferences object: every
   `updateUserPreferences` call sends `theme`, `currency`, `locale` and `units`.
 - Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`) and
@@ -206,10 +209,19 @@ calculator to README's fitness section.
   to `en`, `fi` and `sv` in the same change; `messages/messages.test.ts` checks keys, non-empty
   values, ICU arguments and rich-text tags. A new namespace file also goes into `loadMessages` and
   `Messages` in `i18n/messages.ts` (checked by `i18n/messages.test.ts`).
-- `lib/` code doesn't call next-intl; components pass translated labels in.
+- `lib/` code doesn't call next-intl; components pass translated labels in. Constants and `lib/`
+  keep values; labels come from messages by value (unit labels in `units.json`, currency names in
+  `common.currencies`). Constants without a `value` get a camelCase `id` for the lookup
+  (`footerLinks`, `footerSocialMedia`, `plans[].features`); remove English fields no longer read.
+- A message key built from several values (`options.${quantity}.${unit}`) needs a cast to the
+  key type (`Parameters<typeof t>[0]`) and a test that every combination has an `en` message.
+- Components without `'use client'` that are rendered from client components (e.g. `Info.tsx`
+  inside `Calculator.tsx`, `ReportSource`, `ReportSection`) use `useTranslations`; only components
+  rendered by server components may be async with `getTranslations` (`Nav`, `Footer`,
+  `BackButton`).
 - Number formatting doesn't change with the language (aviation/fitness fixed `en-US`, money by currency).
-- `NextIntlClientProvider` in `app/layout.tsx` sends all messages to the client; keep server-only
-  namespaces (`info*`) out of it once they exist.
+- `NextIntlClientProvider` in `app/layout.tsx` sends all messages to the client. The Info pages
+  render on the client (see Code style), so their namespaces can't be left out of it as things are.
 - `User.preferences.locale` is optional in Prisma (older users have none) but required by
   `userPreferencesSchema`. A missing stored locale must not trigger a preferences write.
 
@@ -239,8 +251,9 @@ calculator to README's fitness section.
   typed with `interface` (`interface ReportProps`). shadcn/ui files are formatted by Prettier like the rest of the code.
 - Naming: component files/folders PascalCase (`Form/SubmitButton.tsx`); routes kebab-case;
   hooks `useX.ts`; lib/constants camelCase; shadcn files lowercase.
-- `page.tsx`, `layout.tsx` and `Info.tsx` are server components; anything using hooks/state
+- `page.tsx` and `layout.tsx` are server components; anything using hooks/state
   (`Calculator.tsx`, most `Report.tsx`, providers, Nav, Form) starts with `'use client';`.
+  `Info.tsx` has no `'use client'` but is imported by `Calculator.tsx`, so it renders on the client.
 - Data: client calls `lib/queryFns/*` (axios) via TanStack Query; calculation mutations go through
   `useCalculator` → `useCalculationMutations` (toasts + query invalidation). Route handlers do
   the DB work via `db` from `lib/db`. Server actions are rare (`getUsersSubscriptionData`).

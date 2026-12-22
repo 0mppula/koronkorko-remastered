@@ -12,6 +12,7 @@ import { withDefaultUnitPreferences } from '@/lib/units';
 import { User } from '@prisma/client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { PropsWithChildren, useEffect } from 'react';
 import { toast } from 'sonner';
@@ -31,6 +32,7 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 	const { locale, setLocale } = useLanguage();
 	const { isGlobalLoading, setIsGlobalLoading } = useLoadingStore();
 	const queryClient = useQueryClient();
+	const t = useTranslations('common');
 
 	const { data, isLoading, isFetching } = useQuery<User | null>({
 		queryKey: [USER_QUERY_KEY, { sessionStatus }],
@@ -48,7 +50,7 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 			queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY] });
 		},
 		onError: () => {
-			toast.error('Something went wrong while fetching your info. Please try again later.');
+			toast.error(t('fetchUserError'));
 		},
 		onSettled: () => {
 			setIsGlobalLoading(false);

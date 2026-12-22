@@ -1,0 +1,68 @@
+{
+	"quantities": {
+		"speed": "Hastighet",
+		"altitude": "Höjd",
+		"temperature": "Temperatur",
+		"pressure": "Tryck",
+		"fuel": "Bränsle",
+		"distance": "Avstånd",
+		"verticalSpeed": "Vertikalhastighet",
+		"weight": "Vikt",
+		"arm": "Hävarm",
+		"runningDistance": "Löpdistans",
+		"pace": "Tempo"
+	},
+	"options": {
+		"speed": {
+			"kt": "Knop ({symbol})",
+			"kmh": "Kilometer i timmen ({symbol})",
+			"mph": "Engelska mil i timmen ({symbol})",
+			"ms": "Meter per sekund ({symbol})"
+		},
+		"altitude": {
+			"ft": "Fot ({symbol})",
+			"m": "Meter ({symbol})"
+		},
+		"temperature": {
+			"c": "Celsius ({symbol})",
+			"f": "Fahrenheit ({symbol})"
+		},
+		"pressure": {
+			"hpa": "Hektopascal ({symbol})",
+			"inhg": "Tum kvicksilver ({symbol})"
+		},
+		"fuel": {
+			"l": "Liter ({symbol})",
+			"usgal": "US-gallon ({symbol})",
+			"kg": "Kilogram ({symbol})",
+			"lb": "Pund ({symbol})"
+		},
+		"distance": {
+			"nm": "Nautiska mil ({symbol})",
+			"km": "Kilometer ({symbol})",
+			"sm": "Engelska mil ({symbol})"
+		},
+		"verticalSpeed": {
+			"fpm": "Fot per minut ({symbol})",
+			"ms": "Meter per sekund ({symbol})"
+		},
+		"weight": {
+			"kg": "Kilogram ({symbol})",
+			"lb": "Pund ({symbol})"
+		},
+		"arm": {
+			"mm": "Millimeter ({symbol})",
+			"cm": "Centimeter ({symbol})",
+			"m": "Meter ({symbol})",
+			"in": "Tum ({symbol})"
+		},
+		"runningDistance": {
+			"km": "Kilometer ({symbol})",
+			"mi": "Engelska mil ({symbol})"
+		},
+		"pace": {
+			"minkm": "Minuter per kilometer ({symbol})",
+			"minmi": "Minuter per engelsk mil ({symbol})"
+		}
+	}
+}
