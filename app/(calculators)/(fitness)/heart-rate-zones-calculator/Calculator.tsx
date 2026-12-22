@@ -29,7 +29,6 @@ import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
-import Info from './Info';
 import Report from './Report';
 
 const defaultValues: IHeartRateZonesFormData = {
@@ -38,7 +37,11 @@ const defaultValues: IHeartRateZonesFormData = {
 	maxHeartRate: null,
 };
 
-const Calculator = () => {
+interface CalculatorProps {
+	children: React.ReactNode;
+}
+
+const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('fitness');
 
 	const form = useForm<IHeartRateZonesFormData>({
@@ -195,7 +198,7 @@ const Calculator = () => {
 
 			{report && <Report report={report} />}
 
-			<Info />
+			{children}
 		</>
 	);
 };

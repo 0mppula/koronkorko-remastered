@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import { locales } from '@/constants/data';
-import { loadMessages } from '@/i18n/messages';
+import { getClientMessages, loadMessages } from '@/i18n/messages';
 
 const messagesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../messages');
 
@@ -21,5 +21,20 @@ describe('loadMessages', () => {
 		);
 
 		expect(await loadMessages(locale)).toEqual(expected);
+	});
+});
+
+describe('getClientMessages', () => {
+	it.each(locales)('keeps every namespace of %s except info*', async (locale) => {
+		const messages = await loadMessages(locale);
+		const clientMessages = getClientMessages(messages);
+		const expected = readdirSync(path.join(messagesDir, locale))
+			.filter((file) => file.endsWith('.json'))
+			.map((file) => path.basename(file, '.json'))
+			.filter((namespace) => !namespace.startsWith('info'))
+			.sort();
+
+		expect(Object.keys(clientMessages).sort()).toEqual(expected);
+		expect(messages).toMatchObject(clientMessages);
 	});
 });

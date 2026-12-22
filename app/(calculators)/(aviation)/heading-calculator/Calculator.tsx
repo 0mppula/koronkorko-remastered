@@ -34,7 +34,6 @@ import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
-import Info from './Info';
 import Report from './Report';
 
 // PHAK Figure 16-16: TH 088°, 10° E, card correction −4° gives MH 078° and CH 074°.
@@ -45,7 +44,11 @@ const defaultValues: IHeadingFormData = {
 	deviationCorrection: -4,
 };
 
-const Calculator = () => {
+interface CalculatorProps {
+	children: React.ReactNode;
+}
+
+const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('aviation');
 
 	const form = useForm<IHeadingFormData>({
@@ -238,7 +241,7 @@ const Calculator = () => {
 
 			{report && <Report report={report} />}
 
-			<Info />
+			{children}
 		</>
 	);
 };

@@ -38,3 +38,11 @@ export const loadMessages = async (locale: Locale): Promise<Messages> => ({
 	premium: (await import(`../messages/${locale}/premium.json`)).default,
 	units: (await import(`../messages/${locale}/units.json`)).default,
 });
+
+type ServerOnlyNamespace = Extract<keyof Messages, `info${string}`>;
+
+// Info pages render on the server, so their long texts stay out of the client provider.
+export const getClientMessages = (messages: Messages) =>
+	Object.fromEntries(
+		Object.entries(messages).filter(([namespace]) => !namespace.startsWith('info'))
+	) as Omit<Messages, ServerOnlyNamespace>;
