@@ -92,7 +92,9 @@ performance 12, descent planning 13, weight and balance 30), one PR.
 4. **Open items from 03 and 04:** the unit terms (Momenttivarsi/Hävarm, Maamailit/Engelska mil,
    Pystynopeus/Vertikalhastighet) and the calculator names and descriptions (true airspeed,
    heading, turn, descent, wind triangle) stay as they were, except the Swedish heading name and
-   description, which now use "styrd kurs" like the forms: "Kalkylator för styrd kurs".
+   description, which now use "styrd kurs" like the forms: "Kalkylator för styrd kurs". The
+   Finnish turn performance description now says "kääntymisnopeus" and "kuormitusmonikerta", like
+   the form (Decided 3).
 5. **English unchanged:** no typos found; the mixed casing (Title Case labels, sentence case radio
    options) stays.
 6. **One PR.**
@@ -120,19 +122,13 @@ implementing; Swedish still needs the native review in Decided 5 of `00-epic.md`
 button. "(optional)" follows the gender in Swedish ("valfri" for en-words, "valfritt" for
 ett-words and the placeholder).
 
-## Follow-up
-
-- The Finnish turn performance description (`calculators.turnPerformance.description`) still says
-  "kaartonopeus" and "kuormituskerroin" (approved in 04), while the form now uses
-  "Kääntymisnopeus" and "Kuormitusmonikerta". Not changed here because the 04 rows were kept.
-
 ## Files changed
 
 1. The 12 calculator folders (`Calculator.tsx`, `Report.tsx`).
 2. `constants/data.ts` (English labels removed from the six lists), `lib/utils.test.ts`,
    `i18n/messages.ts`.
 3. `messages/{en,fi,sv}/aviation.json`, `messages/sv/calculators.json` (heading name and
-   description).
+   description), `messages/fi/calculators.json` (turn performance description).
 4. `docs/plans/i18n/00-epic.md` (checklist, Decided 5), `03-shared-ui-and-nav.md` and
    `04-landing-and-metadata.md` (open items point here), `AGENTS.md`.
 

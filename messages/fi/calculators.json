@@ -90,7 +90,7 @@
 	},
 	"turnPerformance": {
 		"name": "Kaartolaskuri",
-		"description": "Laske kaartonopeus, kaartosäde, kuormituskerroin ja vakiokaarron kallistuskulma tosi ilmanopeuden ja kallistuskulman perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Laske kääntymisnopeus, kaartosäde, kuormitusmonikerta ja vakiokaarron kallistuskulma tosi ilmanopeuden ja kallistuskulman perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"descentPlanning": {
 		"name": "Laskeutumislaskuri",
