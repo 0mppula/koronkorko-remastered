@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/select';
 import { USER_QUERY_KEY } from '@/constants/api';
 import useCurrencyStore from '@/hooks/useCurrency';
+import useLanguage from '@/hooks/useLanguage';
 import useLoadingStore from '@/hooks/useLoadingStore';
 import useUnitsStore from '@/hooks/useUnits';
 import { updateUserPreferences } from '@/lib/queryFns/auth';
@@ -35,6 +36,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { SlidersHorizontal } from 'lucide-react';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -44,6 +46,8 @@ const UnitPreferencesModal = () => {
 	const [isOpen, setIsOpen] = useState(false);
 	const { units, setUnits } = useUnitsStore();
 	const { currency } = useCurrencyStore();
+	const { locale } = useLanguage();
+	const t = useTranslations('common');
 	const queryClient = useQueryClient();
 	const { status: sessionStatus } = useSession();
 	const { resolvedTheme } = useTheme();
@@ -90,7 +94,13 @@ const UnitPreferencesModal = () => {
 		setUnits(values);
 
 		if (sessionStatus === 'authenticated') {
-			mutate({ sessionStatus, theme: resolvedTheme || 'system', currency, units: values });
+			mutate({
+				sessionStatus,
+				theme: resolvedTheme || 'system',
+				currency,
+				locale,
+				units: values,
+			});
 		}
 	};
 
@@ -162,7 +172,7 @@ const UnitPreferencesModal = () => {
 							))}
 
 						<Button type="submit" className="w-full">
-							Save
+							{t('save')}
 						</Button>
 					</form>
 				</Form>

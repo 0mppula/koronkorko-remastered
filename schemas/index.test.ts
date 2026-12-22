@@ -3661,6 +3661,7 @@ describe('userPreferencesSchema', () => {
 	const base = {
 		theme: 'dark',
 		currency: 'eur',
+		locale: 'en',
 		units: {
 			speed: 'kt',
 			altitude: 'ft',
@@ -3685,7 +3686,11 @@ describe('userPreferencesSchema', () => {
 	});
 
 	it('rejects missing units', () => {
-		const result = userPreferencesSchema.safeParse({ theme: 'dark', currency: 'eur' });
+		const result = userPreferencesSchema.safeParse({
+			theme: 'dark',
+			currency: 'eur',
+			locale: 'en',
+		});
 
 		expect(issueMessages(result)).toEqual(['Unit preferences are required']);
 	});
@@ -3709,6 +3714,28 @@ describe('userPreferencesSchema', () => {
 		const result = userPreferencesSchema.safeParse({ ...base, theme: 'neon' });
 
 		expect(issueMessages(result)).toEqual(['Invalid theme']);
+	});
+
+	it.each(['en', 'fi', 'sv'])('accepts the locale %s', (locale) => {
+		expect(userPreferencesSchema.parse({ ...base, locale })).toEqual({ ...base, locale });
+	});
+
+	it.each(['de', 'FI', ''])('rejects the locale "%s"', (locale) => {
+		const result = userPreferencesSchema.safeParse({ ...base, locale });
+
+		expect(issueFields(result)).toEqual(['locale']);
+		expect(issueMessages(result)).toEqual(['Invalid language']);
+	});
+
+	// Every caller sends the locale; only the stored Prisma field is optional.
+	it('rejects a missing locale', () => {
+		const input: Record<string, unknown> = { ...base };
+		delete input.locale;
+
+		const result = userPreferencesSchema.safeParse(input);
+
+		expect(issueFields(result)).toEqual(['locale']);
+		expect(issueMessages(result)).toEqual(['Invalid language']);
 	});
 });
 

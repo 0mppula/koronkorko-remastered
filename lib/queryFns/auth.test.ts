@@ -24,19 +24,20 @@ describe('updateUserPreferences', () => {
 		vi.mocked(axios.put).mockReset();
 	});
 
-	it('sends theme, currency and units', async () => {
+	it('sends theme, currency, locale and units', async () => {
 		const put = vi.mocked(axios.put).mockResolvedValue({ data: { data: { id: 'u1' } } });
 
 		const result = await updateUserPreferences({
 			sessionStatus: 'authenticated',
 			theme: 'dark',
 			currency: 'eur',
+			locale: 'fi',
 			units,
 		});
 
 		expect(put).toHaveBeenCalledWith(
 			'/api/auth/preferences',
-			{ theme: 'dark', currency: 'eur', units },
+			{ theme: 'dark', currency: 'eur', locale: 'fi', units },
 			expect.anything()
 		);
 		expect(result).toEqual({ id: 'u1' });
@@ -49,6 +50,7 @@ describe('updateUserPreferences', () => {
 				sessionStatus,
 				theme: 'dark',
 				currency: 'eur',
+				locale: 'fi',
 				units,
 			});
 

@@ -1,3 +1,4 @@
+import { type Locale } from '@/constants/data';
 import { UnitPreferences } from '@/lib/units';
 import { User } from '@prisma/client';
 import axios from 'axios';
@@ -27,6 +28,7 @@ export const updateUserPreferences = async (variables: {
 	sessionStatus: 'loading' | 'authenticated' | 'unauthenticated';
 	theme: string;
 	currency: string;
+	locale: Locale;
 	units: UnitPreferences;
 }) => {
 	if (variables.sessionStatus !== 'authenticated') {
@@ -38,6 +40,7 @@ export const updateUserPreferences = async (variables: {
 		{
 			theme: variables.theme,
 			currency: variables.currency,
+			locale: variables.locale,
 			units: variables.units,
 		},
 		{

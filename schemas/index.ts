@@ -4,6 +4,7 @@ import {
 	descentSolveForOptions,
 	fitnessActivities,
 	fuelTypes,
+	locales,
 	runningPaceSolveForOptions,
 	stationTypes,
 	themes,
@@ -1562,5 +1563,6 @@ export const userPreferencesSchema = z.object({
 	currency: z.enum(currencies.map((c) => c.value) as [CurrencyValue, ...CurrencyValue[]], {
 		errorMap: () => ({ message: 'Invalid currency' }),
 	}),
+	locale: z.enum(locales, { errorMap: () => ({ message: 'Invalid language' }) }),
 	units: unitPreferencesSchema,
 });

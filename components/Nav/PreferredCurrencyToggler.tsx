@@ -10,6 +10,7 @@ import {
 import { USER_QUERY_KEY } from '@/constants/api';
 import { currencies } from '@/constants/data';
 import useCurrencyStore from '@/hooks/useCurrency';
+import useLanguage from '@/hooks/useLanguage';
 import useLoadingStore from '@/hooks/useLoadingStore';
 import useUnitsStore from '@/hooks/useUnits';
 import { updateUserPreferences } from '@/lib/queryFns/auth';
@@ -22,6 +23,7 @@ import CurrencyIcon from '../CurrencyIcon';
 const PreferredCurrencyToggler = () => {
 	const { currency, setCurrency } = useCurrencyStore();
 	const { units } = useUnitsStore();
+	const { locale } = useLanguage();
 	const queryClient = useQueryClient();
 	const { status: sessionStatus } = useSession();
 	const { resolvedTheme } = useTheme();
@@ -55,6 +57,7 @@ const PreferredCurrencyToggler = () => {
 				sessionStatus,
 				theme: resolvedTheme || 'system',
 				currency: currencyParam,
+				locale,
 				units,
 			});
 		}

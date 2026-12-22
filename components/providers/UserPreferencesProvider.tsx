@@ -3,8 +3,10 @@
 import { USER_QUERY_KEY } from '@/constants/api';
 import { currencies, themes } from '@/constants/data';
 import useCurrencyStore from '@/hooks/useCurrency';
+import useLanguage from '@/hooks/useLanguage';
 import useLoadingStore from '@/hooks/useLoadingStore';
 import useUnitsStore from '@/hooks/useUnits';
+import { isLocale } from '@/lib/locale';
 import { getUser, updateUserPreferences } from '@/lib/queryFns/auth';
 import { withDefaultUnitPreferences } from '@/lib/units';
 import { User } from '@prisma/client';
@@ -26,6 +28,7 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 	const { status: sessionStatus } = useSession();
 	const { currency, setCurrency } = useCurrencyStore();
 	const { units, setUnits } = useUnitsStore();
+	const { locale, setLocale } = useLanguage();
 	const { isGlobalLoading, setIsGlobalLoading } = useLoadingStore();
 	const queryClient = useQueryClient();
 
@@ -56,13 +59,16 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 	useEffect(() => {
 		const storedTheme = data?.preferences?.theme;
 		const storedCurrency = data?.preferences?.currency;
+		const storedLocale = data?.preferences?.locale;
 
+		// A missing locale alone doesn't trigger a write; the next preference save adds it.
 		if (storedCurrency && storedTheme && data?.preferences?.units) return;
 
 		mutate({
 			sessionStatus,
 			theme: isValidTheme(storedTheme) ? storedTheme : theme || 'system',
 			currency: isValidCurrency(storedCurrency) ? storedCurrency : currency,
+			locale: isLocale(storedLocale) ? storedLocale : locale,
 			units,
 		});
 	}, [data?.preferences]);
@@ -71,6 +77,7 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 	useEffect(() => {
 		const storedTheme = data?.preferences?.theme;
 		const storedCurrency = data?.preferences?.currency;
+		const storedLocale = data?.preferences?.locale;
 
 		if (isValidTheme(storedTheme)) {
 			setTheme(storedTheme);
@@ -78,6 +85,10 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 
 		if (isValidCurrency(storedCurrency)) {
 			setCurrency(storedCurrency);
+		}
+
+		if (isLocale(storedLocale) && storedLocale !== locale) {
+			setLocale(storedLocale);
 		}
 
 		if (data?.preferences?.units) {

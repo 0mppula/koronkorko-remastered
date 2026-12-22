@@ -7,6 +7,8 @@ import { appName } from '@/constants/data';
 import { cn } from '@/lib/utils';
 import { Analytics } from '@vercel/analytics/react';
 import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale } from 'next-intl/server';
 import { Poppins } from 'next/font/google';
 import './globals.css';
 
@@ -21,27 +23,31 @@ export const metadata: Metadata = {
 	description: 'A web-application with easy to use finance, aviation and fitness calculators.',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+	const locale = await getLocale();
+
 	return (
-		<html lang="en" suppressHydrationWarning>
+		<html lang={locale} suppressHydrationWarning>
 			<body className={cn(poppins.className, 'overflow-y-scroll')}>
 				<Analytics debug={false} />
-				<Providers>
-					<Nav />
+				<NextIntlClientProvider>
+					<Providers>
+						<Nav />
 
-					<main className="pt-10 lg:pt-16 flex flex-col min-h-[calc(100vh-3.5rem-2px)] max-w-6xl items-center mx-auto px-6 md:px-8 pb-32">
-						{children}
-					</main>
+						<main className="pt-10 lg:pt-16 flex flex-col min-h-[calc(100vh-3.5rem-2px)] max-w-6xl items-center mx-auto px-6 md:px-8 pb-32">
+							{children}
+						</main>
 
-					<Footer />
+						<Footer />
 
-					<ToTop />
-					<Toaster />
-				</Providers>
+						<ToTop />
+						<Toaster />
+					</Providers>
+				</NextIntlClientProvider>
 			</body>
 		</html>
 	);
