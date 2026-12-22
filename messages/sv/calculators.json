@@ -1,0 +1,119 @@
+{
+	"categories": {
+		"finance": "Ekonomi",
+		"aviation": "Flyg",
+		"fitness": "Träning"
+	},
+	"compoundInterest": {
+		"name": "Ränta på ränta-kalkylator",
+		"description": "Beräkna ränta på ränta för en investering eller ta reda på hur länge dina investerade pengar räcker. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"annualizedReturn": {
+		"name": "Kalkylator för årlig avkastning",
+		"description": "Beräkna den årliga avkastningen (CAGR), den totala avkastningen i procent och den totala vinsten för en investering. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"presentValue": {
+		"name": "Nuvärdeskalkylator",
+		"description": "Beräkna nuvärdet av en investering med en angiven diskonteringsränta. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"investmentTime": {
+		"name": "Kalkylator för investeringstid",
+		"description": "Beräkna hur lång tid det tar för en investering att växa till ett visst framtida värde med en given årsränta. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"breakEvenPoint": {
+		"name": "Nollpunktskalkylator",
+		"description": "Beräkna den punkt där de totala kostnaderna är lika stora som de totala intäkterna, så att ditt företag varken går med vinst eller förlust. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"markup": {
+		"name": "Påslagskalkylator",
+		"description": "Beräkna skillnaden mellan kostnaden och försäljningspriset för din produkt. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"eventProbability": {
+		"name": "Sannolikhetskalkylator",
+		"description": "Beräkna sannolikheten att en händelse inträffar minst en gång, mer än en gång eller exakt en gång på ett givet antal försök. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"priceToEarningsRatio": {
+		"name": "Kalkylator för P/E-tal",
+		"description": "Beräkna ett företags P/E-tal (pris i förhållande till vinst) för att avgöra om aktien är över- eller undervärderad. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"dollarCostAverage": {
+		"name": "Kalkylator för genomsnittskostnad",
+		"description": "Beräkna den genomsnittliga kostnaden för en investering under en tidsperiod utifrån en ränta, ett startbelopp och en serie regelbundna investeringar. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"enterpriseValue": {
+		"name": "Kalkylator för företagsvärde",
+		"description": "Beräkna ett bolags företagsvärde utifrån dess börsvärde, totala skulder och totala kassa. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"liquidationPrice": {
+		"name": "Kalkylator för likvidationspris",
+		"description": "Beräkna likvidationspriset för en tillgång utifrån dess ingångspris och investeringens hävstång. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"dividendYield": {
+		"name": "Kalkylator för direktavkastning",
+		"description": "Beräkna direktavkastningen för en aktie utifrån utdelningens storlek, utdelningsfrekvens och aktiekurs. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"crosswind": {
+		"name": "Sidvindskalkylator",
+		"description": "Beräkna sidvindskomposanten och mot- eller medvindskomposanten för en bana utifrån banans riktning samt vindens riktning och styrka. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"windTriangle": {
+		"name": "Vindtriangelkalkylator",
+		"description": "Beräkna rättvisande styrd kurs, vindkorrektionsvinkel och markfart utifrån rättvisande kurs, sann flyghastighet samt vindens riktning och styrka. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"densityAltitude": {
+		"name": "Kalkylator för densitetshöjd",
+		"description": "Beräkna tryckhöjd, ISA-temperaturavvikelse och densitetshöjd utifrån fälthöjd, QNH och utetemperatur. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"fuelPlanning": {
+		"name": "Bränslekalkylator",
+		"description": "Beräkna färdbränsle, reservbränsle och totalt bränsle i volym eller massa utifrån bränsleförbrukning, flygtid, reservtid, valfritt taxi- och extrabränsle samt bränsletyp. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"trueAirspeed": {
+		"name": "Kalkylator för sann flyghastighet",
+		"description": "Beräkna sann flyghastighet, machtal och densitetshöjd utifrån kalibrerad flyghastighet, tryckhöjd och utetemperatur. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"timeSpeedDistance": {
+		"name": "Kalkylator för tid, fart och sträcka",
+		"description": "Beräkna sträcka, markfart eller flygtid när de två andra är kända. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"heading": {
+		"name": "Kalkylator för styrd kurs",
+		"description": "Beräkna missvisande styrd kurs och kompasstyrd kurs utifrån rättvisande styrd kurs, missvisning och kompassens deviationskorrektion. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"cloudBase": {
+		"name": "Molnbaskalkylator",
+		"description": "Uppskatta molnbasen över marken och över medelhavsnivån utifrån temperatur, daggpunkt och fälthöjd. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"glideDistance": {
+		"name": "Kalkylator för glidsträcka",
+		"description": "Beräkna glidsträcka, glidtid och sjunkhastighet utifrån höjd, terränghöjd, glidtal och vind. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"turnPerformance": {
+		"name": "Svängkalkylator",
+		"description": "Beräkna svänghastighet, svängradie, lastfaktor och krängningsvinkel för standardsväng utifrån sann flyghastighet och krängningsvinkel. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"descentPlanning": {
+		"name": "Nedstigningskalkylator",
+		"description": "Beräkna var nedstigningen ska påbörjas eller vilken vertikalhastighet som behövs, samt nedstigningsgradienten, utifrån höjderna och markfarten. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"weightAndBalance": {
+		"name": "Kalkylator för vikt och balans",
+		"description": "Beräkna ett luftfartygs totala vikt, moment och tyngdpunkt utifrån dess lastplatser, med bränsle i volym eller vikt. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"oneRepMax": {
+		"name": "1RM-kalkylator",
+		"description": "Uppskatta ditt 1RM med Epleys och Brzyckis formler och se träningsvikter i procent av det, utifrån lyft vikt och antal repetitioner. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"heartRateZones": {
+		"name": "Pulszonskalkylator",
+		"description": "Beräkna din maxpuls och fem träningszoner utifrån din ålder och, om du vill, din vilopuls och uppmätta maxpuls. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"caloriesBurned": {
+		"name": "Kalkylator för kaloriförbrukning",
+		"description": "Uppskatta hur många kalorier du förbränner under en aktivitet utifrån aktiviteten, din kroppsvikt och tiden. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"runningPace": {
+		"name": "Löptempokalkylator",
+		"description": "Beräkna ditt löptempo, din tid eller din sträcka när de två andra är kända. Inloggade användare kan dessutom spara sina beräkningar."
+	}
+}

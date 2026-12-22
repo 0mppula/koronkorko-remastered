@@ -28,6 +28,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { CloudBaseCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
@@ -47,6 +48,7 @@ const defaultValues: ICloudBaseFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createCloudBaseFormDataSchema(units), [units]);
@@ -131,7 +133,7 @@ const Calculator = () => {
 								name="temperature"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Temperature</FormLabel>
+										<FormLabel>{t('cloudBase.temperature')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -152,7 +154,7 @@ const Calculator = () => {
 								name="dewPoint"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Dew Point</FormLabel>
+										<FormLabel>{t('cloudBase.dewPoint')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -175,7 +177,7 @@ const Calculator = () => {
 								name="elevation"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Field Elevation</FormLabel>
+										<FormLabel>{t('cloudBase.fieldElevation')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -187,7 +189,7 @@ const Calculator = () => {
 													units.altitude
 												)}
 												min0={false}
-												placeholder="Optional"
+												placeholder={t('cloudBase.optional')}
 											/>
 										</FormControl>
 

@@ -1,6 +1,6 @@
 # 02 Preferences Modal
 
-Branch: `feature/i18n-preferences-modal` (from an up-to-date `epic/i18n`, after 01).
+Branch: `feature/preferences-modal` (from an up-to-date `epic/i18n`, after 01).
 
 ## Goal
 
@@ -83,27 +83,46 @@ fields>}` below the tab list.
   structure: `Dialog`, `DialogContent className="max-h-[90vh] overflow-y-auto"`, `DialogHeader`,
   `Form`, Save `Button type="submit" className="w-full"`).
 - Title: "Preferences" (key `preferences.title`). Tabs: "General", "Units" (`preferences.general`,
-  `preferences.units`). Translations of these labels come with 03; check that the longest `fi`/`sv`
-  tab label fits two tabs at 320 px (`TabsTrigger` is `whitespace-nowrap`).
+  `preferences.units`). Field labels "Language", "Currency" (`preferences.language`,
+  `preferences.currency`). These keys and `nav.setPreferences` are translated in this PR:
+
+    | Key                    | en              | fi              | sv                  |
+    | ---------------------- | --------------- | --------------- | ------------------- |
+    | `preferences.title`    | Preferences     | Asetukset       | Inställningar       |
+    | `preferences.general`  | General         | Yleiset         | Allmänt             |
+    | `preferences.units`    | Units           | Yksiköt         | Enheter             |
+    | `preferences.language` | Language        | Kieli           | Språk               |
+    | `preferences.currency` | Currency        | Valuutta        | Valuta              |
+    | `nav.setPreferences`   | Set preferences | Muuta asetuksia | Ändra inställningar |
+
+    The tab labels are short enough for two tabs at 320 px (`TabsTrigger` is `whitespace-nowrap`).
+    The unit labels, the select placeholders and the error toast stay English until 03.
+
 - **General tab:**
     - Language: `Select` like the unit fields, options from `locales`, each shown in its own
-      language (01).
-    - Currency: `Select`, options from `currencies` showing `CurrencyIcon` and the code (as in the
-      removed dropdown) plus the name.
+      language (`localeNames`, 01). Placeholder "Select a language".
+    - Currency: `Select`, options from `currencies` as text, `` `${name} (${CODE})` `` ("Euro
+      (EUR)"), like the unit option labels ("Knots (kt)"). No `CurrencyIcon`: an icon inside a
+      `SelectItem` has no precedent, and its sr-only name would repeat the visible name.
+      Placeholder "Select a currency".
     - The two fields share a `FormGroup` (side by side from `xs:`), like the unit pairs.
 - **Units tab:** the current unit fields unchanged (`unitQuantities` in `FormGroup` pairs).
 - `handleOpenChange(true)`: `form.reset({ locale, currency, units })` and `setTab('general')`.
 
 ## Form and Save
 
-- One `useForm` over `{ locale, currency, units }` with
+- One `useForm<IPreferencesFormData>` over `{ locale, currency, units }` with
   `zodResolver(preferencesFormSchema)`, where `preferencesFormSchema =
-userPreferencesSchema.omit({ theme: true })` in `schemas/index.ts` (+ test). Unit fields use
-  nested names (`units.speed`).
+userPreferencesSchema.omit({ theme: true })` in `schemas/index.ts` (+ test) and
+  `IPreferencesFormData` is inferred in `types/calculations.ts`. Unit fields use nested names
+  (`units.speed`).
 - `onSubmit(values)`: close the modal; if nothing changed, return. Otherwise apply each changed
-  value (`setCurrency`, `setUnits`, `setLocale`), then, when signed in, one
+  value (`setCurrency`, `setUnits` only when a unit changed, since a new `units` object reruns the
+  unit conversion in open calculators, and `setLocale` from `useLanguage`, which writes the cookie
+  and calls `router.refresh()`), then, when signed in, one
   `updateUserPreferences({ sessionStatus, theme: resolvedTheme || 'system', locale, currency,
-units })`. If the locale changed, `router.refresh()` after `setLocale`.
+units })`. The theme is sent as the units modal sent it; a stored `system` theme becomes `light`
+  or `dark` this way (pre-existing, not changed here).
 - One error toast for the whole save (English source: "Something went wrong while saving your
   preferences. Please try again"; replaces the separate unit and currency messages).
 
@@ -126,26 +145,31 @@ content unless `forceMount` is set). Checked behaviour:
 - **Precedent for the invalid callback:** `hooks/useCalculator.ts` line 210,
   `form.handleSubmit(startIfFormIsValid, () => toast.error('Invalid field values'))`.
 
-Switching to the tab with the first error has no precedent; see Open questions.
+Switching to the tab with the first error has no precedent; it is decided (see Decided below).
 
 ## Files to create or change
 
 1. `components/Nav/PreferencesModal.tsx` (renamed from `UnitPreferencesModal.tsx`).
 2. `components/Nav/index.tsx`; delete `components/Nav/PreferredCurrencyToggler.tsx`.
-3. `schemas/index.ts` + test: `preferencesFormSchema`.
-4. `messages/{en,fi,sv}/preferences.json`, `messages/{en,fi,sv}/nav.json` (keys above). The
-   completeness test requires `fi` and `sv` values; they are produced as decided in open question
-   5 of `00-epic.md`.
-5. `AGENTS.md`: replace `Nav/UnitPreferencesModal.tsx` (units button + modal) with
-   `Nav/PreferencesModal.tsx`; mention that the currency is set there.
-6. `docs/plans/i18n/00-epic.md` checklist.
+3. `schemas/index.ts` + test: `preferencesFormSchema`; `types/calculations.ts`:
+   `IPreferencesFormData`.
+4. `lib/preferences.ts` + test: `PreferencesTab`, `getPreferencesTab`.
+5. `messages/{en,fi,sv}/preferences.json`, `messages/{en,fi,sv}/nav.json` (keys above);
+   `i18n/messages.ts` (`Messages`, `loadMessages`). The completeness test requires `fi` and `sv`
+   values; they are reviewed as in Decided 5 of `00-epic.md`.
+6. `AGENTS.md`: replace `Nav/UnitPreferencesModal.tsx` (units button + modal) with
+   `Nav/PreferencesModal.tsx`; mention that the currency is set there. "Units modal" becomes the
+   Preferences modal there and in `docs/adding-a-calculator.md`.
+7. `docs/plans/i18n/00-epic.md` checklist.
 
 ## Tests
 
-- `schemas/index.test.ts`: `preferencesFormSchema` accepts valid values, rejects an invalid
-  locale, currency and unit with their messages, and doesn't require `theme`.
-- If the tab-switch logic (open question) is added, put the mapping from error paths to tabs in a
-  pure function (e.g. `getPreferencesTab(errors)` in `lib/`) with tests; no component tests.
+- `schemas/index.test.ts`: `preferencesFormSchema` accepts valid values without a theme, drops a
+  theme, rejects an invalid locale, currency and unit (path `units.speed`) with their messages,
+  and rejects missing fields.
+- `lib/preferences.test.ts`: `getPreferencesTab(errors)` returns General when `locale` or
+  `currency` has an error (also when `units` has one too, since General fields come first in the
+  schema), Units when only `units` has one, General without errors. No component tests.
 
 ## Acceptance criteria
 
@@ -154,15 +178,10 @@ Switching to the tab with the first error has no precedent; see Open questions.
 - Changing only the language, only the currency, only a unit, or all three with one Save works for
   guests (survives reload) and signed-in users (stored in `User.preferences`).
 - Switching tabs keeps unsaved changes in the other tab; closing without Save discards them.
-- Lint, typecheck, format check and tests pass.
+- Lint, typecheck, format check, tests and build pass.
 
-## Open questions
+## Decided
 
-1. **Errors in the hidden tab** (no precedent for switching tabs or forcing content to stay
-   mounted):
-    - (a) In the `handleSubmit` invalid callback, switch to the tab of the first error
-      (`units.*` → Units, else General); the error message then renders **(recommended)**.
-    - (b) Show an error marker on the `TabsTrigger` of a tab with errors.
-    - (c) Render both tabs and hide the inactive one (`TabsContent forceMount` + `hidden`), so
-      messages exist but are still not visible.
-    - (d) Do nothing: invalid values can only come from tampered storage.
+1. **Errors in the hidden tab** (Decided 7 in `00-epic.md`): in the `handleSubmit` invalid
+   callback, `setTab(getPreferencesTab(errors))` switches to the tab of the first error
+   (`units.*` → Units, else General); the error message then renders. No toast.

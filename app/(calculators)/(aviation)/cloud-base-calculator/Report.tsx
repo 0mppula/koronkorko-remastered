@@ -7,12 +7,14 @@ import ReportSection from '@/components/Report/ReportSection';
 import useUnitsStore from '@/hooks/useUnits';
 import { formatBaseValue, formatUnsignedTemperatureDifference } from '@/lib/units';
 import { CloudBaseReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: CloudBaseReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const { temperature, dewPoint, elevation, spread, cloudBaseAgl, cloudBaseMsl } = report;
@@ -24,25 +26,37 @@ const Report = ({ report }: ReportProps) => {
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Temperature" value={formatTemperature(temperature)} />
+			<ReportGroup
+				header={t('cloudBase.temperature')}
+				value={formatTemperature(temperature)}
+			/>
 
-			<ReportGroup header="Dew Point" value={formatTemperature(dewPoint)} />
+			<ReportGroup header={t('cloudBase.dewPoint')} value={formatTemperature(dewPoint)} />
 
 			{elevation != null && (
-				<ReportGroup header="Field Elevation" value={formatAltitude(elevation)} />
+				<ReportGroup
+					header={t('cloudBase.fieldElevation')}
+					value={formatAltitude(elevation)}
+				/>
 			)}
 
 			<ReportDivider />
 
 			<ReportGroup
-				header="Temperature/Dew Point Spread"
+				header={t('cloudBase.spread')}
 				value={formatUnsignedTemperatureDifference(spread, units.temperature)}
 			/>
 
-			<ReportGroup header="Cloud Base (AGL)" value={formatAltitude(cloudBaseAgl)} />
+			<ReportGroup
+				header={t('cloudBase.cloudBaseAgl')}
+				value={formatAltitude(cloudBaseAgl)}
+			/>
 
 			{cloudBaseMsl !== null && (
-				<ReportGroup header="Cloud Base (MSL)" value={formatAltitude(cloudBaseMsl)} />
+				<ReportGroup
+					header={t('cloudBase.cloudBaseMsl')}
+					value={formatAltitude(cloudBaseMsl)}
+				/>
 			)}
 
 			<CalculatorDisclaimer category="aviation" />

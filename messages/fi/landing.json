@@ -1,0 +1,25 @@
+{
+	"title": "Valitse laskuri",
+	"searchLabel": "Hae laskureita",
+	"searchPlaceholder": "Hae laskureita...",
+	"filterLabel": "Suodata kategorian mukaan",
+	"allCategories": "Kaikki",
+	"calculatorCount": "{count, plural, one {# laskuri} other {# laskuria}}",
+	"categoryCalculator": {
+		"finance": "Talouslaskuri",
+		"aviation": "Ilmailulaskuri",
+		"fitness": "Kuntoilulaskuri"
+	},
+	"featuredApps": "Esittelyssä",
+	"appDescriptions": {
+		"moneyMapper": "Kaikki yhdessä -sovellus oman talouden seurantaan. Käyttäjät voivat seurata ja havainnollistaa rahojaan, tulojaan, nettovarallisuuttaan, velkojaan ja kaikkea siltä väliltä.",
+		"coinCaps": "Verkkosovellus, jolla voi tarkastella 250:tä markkina-arvoltaan suurinta kryptovaluuttaa.",
+		"koronKorkoMern": "KoronKorkon aiempi versio, joka on rakennettu MERN-pinolla. Sen toiminnot vastaavat nykyistä versiota: käyttäjät voivat käyttää erilaisia talouslaskureita ja tallentaa tuloksensa. Nykyisessä versiossa on kuitenkin pieniä parannuksia.",
+		"wsbTickers": "Katso, millainen sentimentti vallitsi reddit.com/r/wallstreetbets-palstan 50 mainituimman osakkeen ympärillä ennen palstan rajapinnan sulkemista 14.10.2023."
+	},
+	"homeTitle": "Etusivu",
+	"description": "Verkkosovellus, jossa on helppokäyttöisiä talous-, ilmailu- ja kuntoilulaskureita.",
+	"redirectingTitle": "Uudelleenohjataan",
+	"thankYouTitle": "Kiitos",
+	"thankYouMessage": "Onnittelut! Olet nyt KoronKorkon premium-jäsen! 🎉"
+}

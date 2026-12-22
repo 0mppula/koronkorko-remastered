@@ -1,0 +1,19 @@
+{
+	"pricingTitle": "Premium Pricing",
+	"upgradeTitle": "Upgrade to Premium",
+	"currentPlan": "Current Plan",
+	"switchPlan": "Switch to this Plan",
+	"getStarted": "Get Started",
+	"plans": {
+		"weekly": { "title": "Weekly Plan", "interval": "week" },
+		"monthly": { "title": "Monthly Plan", "interval": "month" },
+		"yearly": { "title": "Yearly Plan", "interval": "year" }
+	},
+	"features": {
+		"unlimitedCalculations": "Unlimited calculations",
+		"prioritySupport": "Priority support",
+		"save50": "Save 50%",
+		"save65": "Save 65%",
+		"cancelAnytime": "Cancel anytime"
+	}
+}

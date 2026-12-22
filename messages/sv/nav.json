@@ -1,0 +1,20 @@
+{
+	"setPreferences": "Ändra inställningar",
+	"calculators": "Kalkylatorer",
+	"pricing": "Priser",
+	"billingPortal": "Faktureringsportal",
+	"openUserMenu": "Öppna användarmenyn",
+	"signOut": "Logga ut",
+	"openMenu": "Öppna menyn",
+	"premium": "Premium",
+	"login": "Logga in",
+	"loginTitle": "Logga in på KoronKorko",
+	"continueWithGoogle": "Fortsätt med Google",
+	"continueWithGithub": "Fortsätt med Github",
+	"loginError": "Ett fel uppstod vid inloggningen. Försök igen.",
+	"toggleTheme": "Växla tema",
+	"themeLight": "Ljust",
+	"themeDark": "Mörkt",
+	"themeSystem": "System",
+	"themeSaveError": "Något gick fel när temainställningen sparades. Försök igen"
+}

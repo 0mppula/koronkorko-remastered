@@ -17,6 +17,7 @@ import { Subscription } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { CircleCheck } from 'lucide-react';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import { ScrollArea } from '../ui/scroll-area';
@@ -26,6 +27,8 @@ const PremiumModal = () => {
 	const { isOpen: isPremiumModalOpen, setIsOpen: setIsPremiumModalOpen } = usePremiumModal();
 	const { setIsOpen: setIsLoginModalOpen } = useLoginModal();
 	const { status: sessionStatus, data: sessionData } = useSession();
+	const t = useTranslations('premium');
+	const tNav = useTranslations('nav');
 
 	const { data: subData } = useQuery<Subscription | null>({
 		queryKey: [SUBSCRIPTION_QUERY_KEY, { sessionStatus }],
@@ -38,7 +41,7 @@ const PremiumModal = () => {
 		<Dialog open={isPremiumModalOpen} onOpenChange={(state) => setIsPremiumModalOpen(state)}>
 			<DialogTrigger asChild className="hidden md:block">
 				<Button variant="link" className="px-2 lg:px-4">
-					Pricing
+					{tNav('pricing')}
 				</Button>
 			</DialogTrigger>
 
@@ -46,22 +49,22 @@ const PremiumModal = () => {
 				<DialogHeader className="p-6 pb-0">
 					<DialogTitle className="mb-2">
 						{sessionData?.user.plan === 'premium'
-							? 'Premium Pricing'
-							: 'Upgrade to Premium'}
+							? t('pricingTitle')
+							: t('upgradeTitle')}
 					</DialogTitle>
 				</DialogHeader>
 
 				<ScrollArea className="w-full h-full md:max-h-[min(66svh,512px)] p-6 pt-0">
 					<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 						{plans.map((plan) => (
-							<Card key={plan.title} className="flex flex-col">
+							<Card key={plan.period} className="flex flex-col">
 								<CardHeader className="text-center space-y-0">
-									<CardTitle>{plan.title}</CardTitle>
+									<CardTitle>{t(`plans.${plan.period}.title`)}</CardTitle>
 
 									<Separator className="!my-3" />
 
 									<h4 className="scroll-m-20 text-3xl font-semibold tracking-tight first:mt-0">
-										${plan.price} / {plan.interval}
+										${plan.price} / {t(`plans.${plan.period}.interval`)}
 									</h4>
 								</CardHeader>
 
@@ -76,7 +79,7 @@ const PremiumModal = () => {
 													aria-hidden
 													className="text-success size-5 min-w-5 min-h-5 mt-0.5"
 												/>
-												{feature}
+												{t(`features.${feature}`)}
 											</li>
 										))}
 									</ul>
@@ -87,7 +90,7 @@ const PremiumModal = () => {
 										sessionData?.user.plan === 'premium' &&
 										subData?.period === plan.period ? (
 											<Button disabled className="w-full" variant="secondary">
-												Current Plan
+												{t('currentPlan')}
 											</Button>
 										) : (
 											<Button className="w-full" asChild disabled={true}>
@@ -102,8 +105,8 @@ const PremiumModal = () => {
 													}
 												>
 													{sessionData?.user.plan === 'premium'
-														? 'Switch to this Plan'
-														: plan.actionLabel}
+														? t('switchPlan')
+														: t('getStarted')}
 												</Link>
 											</Button>
 										)
@@ -119,7 +122,7 @@ const PremiumModal = () => {
 												setIsLoginModalOpen(true);
 											}}
 										>
-											{plan.actionLabel}
+											{t('getStarted')}
 										</Button>
 									)}
 								</CardFooter>

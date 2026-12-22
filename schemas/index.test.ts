@@ -41,6 +41,7 @@ import {
 	markupFormDataSchema,
 	oneRepMaxFormDataSchema,
 	presentValueFormDataSchema,
+	preferencesFormSchema,
 	priceToEarningsRatioFormDataSchema,
 	runningPaceFormDataSchema,
 	timeSpeedDistanceFormDataSchema,
@@ -3661,6 +3662,7 @@ describe('userPreferencesSchema', () => {
 	const base = {
 		theme: 'dark',
 		currency: 'eur',
+		locale: 'en',
 		units: {
 			speed: 'kt',
 			altitude: 'ft',
@@ -3685,7 +3687,11 @@ describe('userPreferencesSchema', () => {
 	});
 
 	it('rejects missing units', () => {
-		const result = userPreferencesSchema.safeParse({ theme: 'dark', currency: 'eur' });
+		const result = userPreferencesSchema.safeParse({
+			theme: 'dark',
+			currency: 'eur',
+			locale: 'en',
+		});
 
 		expect(issueMessages(result)).toEqual(['Unit preferences are required']);
 	});
@@ -3710,6 +3716,84 @@ describe('userPreferencesSchema', () => {
 
 		expect(issueMessages(result)).toEqual(['Invalid theme']);
 	});
+
+	it.each(['en', 'fi', 'sv'])('accepts the locale %s', (locale) => {
+		expect(userPreferencesSchema.parse({ ...base, locale })).toEqual({ ...base, locale });
+	});
+
+	it.each(['de', 'FI', ''])('rejects the locale "%s"', (locale) => {
+		const result = userPreferencesSchema.safeParse({ ...base, locale });
+
+		expect(issueFields(result)).toEqual(['locale']);
+		expect(issueMessages(result)).toEqual(['Invalid language']);
+	});
+
+	// Every caller sends the locale; only the stored Prisma field is optional.
+	it('rejects a missing locale', () => {
+		const input: Record<string, unknown> = { ...base };
+		delete input.locale;
+
+		const result = userPreferencesSchema.safeParse(input);
+
+		expect(issueFields(result)).toEqual(['locale']);
+		expect(issueMessages(result)).toEqual(['Invalid language']);
+	});
+});
+
+describe('preferencesFormSchema', () => {
+	const base = {
+		locale: 'fi',
+		currency: 'eur',
+		units: {
+			speed: 'kmh',
+			altitude: 'm',
+			temperature: 'f',
+			pressure: 'inhg',
+			fuel: 'lb',
+			distance: 'sm',
+			verticalSpeed: 'ms',
+			weight: 'lb',
+			arm: 'in',
+			runningDistance: 'mi',
+			pace: 'minmi',
+		},
+	};
+
+	it('accepts valid input without a theme', () => {
+		expect(preferencesFormSchema.parse(base)).toEqual(base);
+	});
+
+	it('drops the theme', () => {
+		expect(preferencesFormSchema.parse({ ...base, theme: 'dark' })).toEqual(base);
+	});
+
+	it('rejects an unknown locale', () => {
+		const result = preferencesFormSchema.safeParse({ ...base, locale: 'de' });
+
+		expect(issueFields(result)).toEqual(['locale']);
+		expect(issueMessages(result)).toEqual(['Invalid language']);
+	});
+
+	it('rejects an unknown currency', () => {
+		const result = preferencesFormSchema.safeParse({ ...base, currency: 'btc' });
+
+		expect(issueFields(result)).toEqual(['currency']);
+		expect(issueMessages(result)).toEqual(['Invalid currency']);
+	});
+
+	it('rejects an unknown unit with the path of the unit field', () => {
+		const result = preferencesFormSchema.safeParse({
+			...base,
+			units: { ...base.units, speed: 'furlongs' },
+		});
+
+		expect(result.success ? [] : result.error.issues.map((issue) => issue.path)).toEqual([
+			['units', 'speed'],
+		]);
+		expect(issueMessages(result)).toEqual(['Invalid speed unit']);
+	});
+
+	itRejectsMissingFields(preferencesFormSchema, base);
 });
 
 // Speed limits in kt: 200 kt = 370.4 km/h (1 NM = 1852 m) ≈ 230.1558 mph (1 mi = 1609.344 m).

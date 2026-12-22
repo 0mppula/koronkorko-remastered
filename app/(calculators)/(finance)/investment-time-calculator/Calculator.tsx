@@ -26,6 +26,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { InvestmentTimeCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { ChangeEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
@@ -38,6 +39,8 @@ const defaultValues: IInvestmentTimeFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<IInvestmentTimeFormData>({
 		resolver: zodResolver(investmentTimeFormDataSchema),
 		defaultValues,
@@ -135,7 +138,7 @@ const Calculator = () => {
 								name="startingBalance"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Initial Value</FormLabel>
+										<FormLabel>{t('investmentTime.initialValue')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -159,7 +162,7 @@ const Calculator = () => {
 								name="endingBalance"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Ending Value</FormLabel>
+										<FormLabel>{t('investmentTime.endingValue')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -186,7 +189,9 @@ const Calculator = () => {
 								name="annualInterestRate"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Annual interest rate</FormLabel>
+										<FormLabel>
+											{t('investmentTime.annualInterestRate')}
+										</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon

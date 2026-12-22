@@ -16,12 +16,14 @@ import useUnitsStore from '@/hooks/useUnits';
 import { formatBaseValue, formatMoment, getUnitSymbol } from '@/lib/units';
 import { getFuelTypeLabel } from '@/lib/utils';
 import { WeightAndBalanceReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: WeightAndBalanceReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const {
@@ -55,10 +57,10 @@ const Report = ({ report }: ReportProps) => {
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead>Station</TableHead>
-						<TableHead className="text-right">Weight</TableHead>
-						<TableHead className="text-right">Arm</TableHead>
-						<TableHead className="text-right">Moment</TableHead>
+						<TableHead>{t('weightAndBalance.station')}</TableHead>
+						<TableHead className="text-right">{t('weightAndBalance.weight')}</TableHead>
+						<TableHead className="text-right">{t('weightAndBalance.arm')}</TableHead>
+						<TableHead className="text-right">{t('weightAndBalance.moment')}</TableHead>
 					</TableRow>
 				</TableHeader>
 
@@ -82,23 +84,33 @@ const Report = ({ report }: ReportProps) => {
 
 			<ReportDivider />
 
-			<ReportGroup header="Total Weight" value={formatWeight(totalWeight)} />
-
 			<ReportGroup
-				header="Center of Gravity"
-				value={centerOfGravity === null ? 'Not available' : formatArm(centerOfGravity)}
+				header={t('weightAndBalance.totalWeight')}
+				value={formatWeight(totalWeight)}
 			/>
 
-			<ReportGroup header="Total Moment" value={formatMoment(totalMoment, units)} />
+			<ReportGroup
+				header={t('weightAndBalance.centerOfGravity')}
+				value={
+					centerOfGravity === null
+						? t('weightAndBalance.notAvailable')
+						: formatArm(centerOfGravity)
+				}
+			/>
 
 			<ReportGroup
-				header="Moment/1000"
+				header={t('weightAndBalance.totalMoment')}
+				value={formatMoment(totalMoment, units)}
+			/>
+
+			<ReportGroup
+				header={t('weightAndBalance.momentPer1000')}
 				value={formatMoment(totalMoment, units, { index: true })}
 			/>
 
 			{hasFuelStation && (
 				<ReportGroup
-					header="Fuel Type"
+					header={t('weightAndBalance.fuelType')}
 					value={`${getFuelTypeLabel(fuelType)} (${fuelDensity.toFixed(3)} kg/L)`}
 				/>
 			)}
@@ -106,16 +118,20 @@ const Report = ({ report }: ReportProps) => {
 			{maxTakeoffWeight != null && maxTakeoffWeightMargin !== null && (
 				<>
 					<ReportGroup
-						header="Maximum Takeoff Weight"
+						header={t('weightAndBalance.maxTakeoffWeight')}
 						value={formatWeight(maxTakeoffWeight)}
 					/>
 
 					<ReportGroup
-						header="Weight Check"
+						header={t('weightAndBalance.weightCheck')}
 						value={
 							exceedsMaxTakeoffWeight
-								? `Exceeds the maximum takeoff weight by ${formatWeight(-maxTakeoffWeightMargin)}`
-								: `Within the maximum takeoff weight (${formatWeight(Math.max(0, maxTakeoffWeightMargin))} remaining)`
+								? t('weightAndBalance.exceedsMaxTakeoffWeight', {
+										amount: formatWeight(-maxTakeoffWeightMargin),
+									})
+								: t('weightAndBalance.withinMaxTakeoffWeight', {
+										amount: formatWeight(Math.max(0, maxTakeoffWeightMargin)),
+									})
 						}
 						fullWidth
 					/>

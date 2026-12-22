@@ -7,12 +7,14 @@ import ReportSection from '@/components/Report/ReportSection';
 import useUnitsStore from '@/hooks/useUnits';
 import { formatBaseValue, formatDegrees, fromBaseUnit, unitFractionDigits } from '@/lib/units';
 import { CrosswindReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: CrosswindReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const {
@@ -34,42 +36,63 @@ const Report = ({ report }: ReportProps) => {
 
 	const formatCrosswind = (baseValue: number) => {
 		const displayed = toDisplayed(baseValue);
-		const side = displayed > 0 ? ' from the right' : displayed < 0 ? ' from the left' : '';
+		const speed = formatSpeed(Math.abs(baseValue));
 
-		return `${formatSpeed(Math.abs(baseValue))}${side}`;
+		if (displayed > 0) return t('crosswind.crosswindFromRight', { speed });
+		if (displayed < 0) return t('crosswind.crosswindFromLeft', { speed });
+
+		return speed;
 	};
 
-	const headwindLabel = (baseValue: number) =>
-		toDisplayed(baseValue) < 0 ? 'Tailwind' : 'Headwind';
+	const isTailwind = (baseValue: number) => toDisplayed(baseValue) < 0;
 
 	const hasGust = gustSpeed !== undefined && gustSpeed !== null;
+
+	const direction = formatDegrees(windDirection, { heading: true });
+	const speed = formatSpeed(windSpeed);
 
 	return (
 		<ReportSection>
 			<ReportGroup
-				header="Runway Heading"
+				header={t('crosswind.runwayHeading')}
 				value={formatDegrees(runwayHeading, { heading: true })}
 			/>
 
 			<ReportGroup
-				header="Wind"
-				value={`${formatDegrees(windDirection, { heading: true })} at ${formatSpeed(windSpeed)}${
-					hasGust ? ` gusting ${formatSpeed(gustSpeed)}` : ''
-				}`}
+				header={t('crosswind.wind')}
+				value={
+					hasGust
+						? t('crosswind.windGustValue', {
+								direction,
+								speed,
+								gust: formatSpeed(gustSpeed),
+							})
+						: t('crosswind.windValue', { direction, speed })
+				}
 			/>
 
 			<ReportDivider />
 
-			<ReportGroup header="Crosswind" value={formatCrosswind(crosswind)} />
+			<ReportGroup header={t('crosswind.crosswind')} value={formatCrosswind(crosswind)} />
 
-			<ReportGroup header={headwindLabel(headwind)} value={formatSpeed(Math.abs(headwind))} />
+			<ReportGroup
+				header={isTailwind(headwind) ? t('crosswind.tailwind') : t('crosswind.headwind')}
+				value={formatSpeed(Math.abs(headwind))}
+			/>
 
 			{hasGust && gustCrosswind !== undefined && gustHeadwind !== undefined && (
 				<>
-					<ReportGroup header="Gust Crosswind" value={formatCrosswind(gustCrosswind)} />
+					<ReportGroup
+						header={t('crosswind.gustCrosswind')}
+						value={formatCrosswind(gustCrosswind)}
+					/>
 
 					<ReportGroup
-						header={`Gust ${headwindLabel(gustHeadwind)}`}
+						header={
+							isTailwind(gustHeadwind)
+								? t('crosswind.gustTailwind')
+								: t('crosswind.gustHeadwind')
+						}
 						value={formatSpeed(Math.abs(gustHeadwind))}
 					/>
 				</>

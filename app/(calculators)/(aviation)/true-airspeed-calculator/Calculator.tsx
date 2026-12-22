@@ -29,6 +29,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { TrueAirspeedCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
@@ -48,6 +49,7 @@ const defaultValues: ITrueAirspeedFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createTrueAirspeedFormDataSchema(units), [units]);
@@ -131,8 +133,8 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="Calibrated Airspeed (CAS)"
-											shortLabel="CAS"
+											label={t('trueAirspeed.calibratedAirspeedCas')}
+											shortLabel={t('trueAirspeed.cas')}
 										/>
 										<FormControl>
 											<NumberInputWithIcon
@@ -153,7 +155,7 @@ const Calculator = () => {
 								name="pressureAltitude"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Pressure Altitude</FormLabel>
+										<FormLabel>{t('trueAirspeed.pressureAltitude')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -179,7 +181,9 @@ const Calculator = () => {
 								name="outsideAirTemperature"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Outside Air Temperature</FormLabel>
+										<FormLabel>
+											{t('trueAirspeed.outsideAirTemperature')}
+										</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}

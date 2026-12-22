@@ -4,12 +4,15 @@ import ReportGroup from '@/components/Report/ReportGroup';
 import ReportSection from '@/components/Report/ReportSection';
 import { formatDegrees, formatSignedDegrees, formatVariation } from '@/lib/units';
 import { HeadingReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: HeadingReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('aviation');
+
 	const {
 		trueHeading,
 		variation,
@@ -22,18 +25,18 @@ const Report = ({ report }: ReportProps) => {
 	return (
 		<ReportSection>
 			<ReportGroup
-				header="True Heading"
+				header={t('heading.trueHeading')}
 				value={formatDegrees(trueHeading, { heading: true })}
 			/>
 
 			<ReportGroup
-				header="Variation"
+				header={t('heading.variation')}
 				value={formatVariation(variation, variationDirection)}
 			/>
 
 			{deviationCorrection != null && (
 				<ReportGroup
-					header="Deviation Correction"
+					header={t('heading.deviationCorrection')}
 					value={formatSignedDegrees(deviationCorrection)}
 				/>
 			)}
@@ -41,15 +44,15 @@ const Report = ({ report }: ReportProps) => {
 			<ReportDivider />
 
 			<ReportGroup
-				header="Magnetic Heading"
+				header={t('heading.magneticHeading')}
 				value={formatDegrees(magneticHeading, { heading: true })}
 			/>
 
 			<ReportGroup
-				header="Compass Heading"
+				header={t('heading.compassHeading')}
 				value={
 					compassHeading === null
-						? 'Not calculated (no deviation correction)'
+						? t('heading.notCalculatedNoDeviation')
 						: formatDegrees(compassHeading, { heading: true })
 				}
 			/>

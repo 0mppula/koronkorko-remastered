@@ -8,12 +8,14 @@ import useUnitsStore from '@/hooks/useUnits';
 import { FOOT_IN_METRES, formatBaseValue, NAUTICAL_MILE_IN_METRES } from '@/lib/units';
 import { formatMinutesSeconds } from '@/lib/utils';
 import { TurnPerformanceReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: TurnPerformanceReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const {
@@ -33,35 +35,53 @@ const Report = ({ report }: ReportProps) => {
 
 	return (
 		<ReportSection>
-			<ReportGroup header="True Airspeed" value={formatSpeed(trueAirspeed)} />
+			<ReportGroup
+				header={t('turnPerformance.trueAirspeed')}
+				value={formatSpeed(trueAirspeed)}
+			/>
 
-			<ReportGroup header="Bank Angle" value={`${Number(bankAngle.toFixed(2))}°`} />
+			<ReportGroup
+				header={t('turnPerformance.bankAngle')}
+				value={`${Number(bankAngle.toFixed(2))}°`}
+			/>
 
 			{stallSpeed != null && (
-				<ReportGroup header="Stall Speed" value={formatSpeed(stallSpeed)} />
+				<ReportGroup
+					header={t('turnPerformance.stallSpeed')}
+					value={formatSpeed(stallSpeed)}
+				/>
 			)}
 
 			<ReportDivider />
 
-			<ReportGroup header="Rate of Turn" value={`${rateOfTurn.toFixed(2)}°/s`} />
+			<ReportGroup
+				header={t('turnPerformance.rateOfTurn')}
+				value={`${rateOfTurn.toFixed(2)}°/s`}
+			/>
 
 			<ReportGroup
-				header="Turn Radius"
+				header={t('turnPerformance.turnRadius')}
 				value={`${formatBaseValue(turnRadius, 'altitude', units.altitude)} (${formatBaseValue(radiusInNauticalMiles, 'distance', units.distance)})`}
 			/>
 
-			<ReportGroup header="Load Factor" value={`${loadFactor.toFixed(2)} G`} />
-
-			<ReportGroup header="Time for 360°" value={formatMinutesSeconds(fullTurnTime)} />
+			<ReportGroup
+				header={t('turnPerformance.loadFactor')}
+				value={`${loadFactor.toFixed(2)} G`}
+			/>
 
 			<ReportGroup
-				header="Standard-Rate Bank Angle"
+				header={t('turnPerformance.timeFor360')}
+				value={formatMinutesSeconds(fullTurnTime)}
+			/>
+
+			<ReportGroup
+				header={t('turnPerformance.standardRateBankAngle')}
 				value={`${standardRateBankAngle.toFixed(1)}°`}
 			/>
 
 			{stallSpeedInTurn !== null && (
 				<ReportGroup
-					header="Stall Speed in the Turn"
+					header={t('turnPerformance.stallSpeedInTurn')}
 					value={formatSpeed(stallSpeedInTurn)}
 				/>
 			)}

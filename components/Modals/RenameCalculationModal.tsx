@@ -15,6 +15,7 @@ import { calculationNameFormDataSchema } from '@/schemas';
 import { CalculationType, ICalculationNameFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { SquarePen } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { Form } from '../ui/form';
 
@@ -33,6 +34,7 @@ const RenameCalculationModal = ({
 	activeCalculation,
 	renameStart,
 }: RenameCalculationModalProps) => {
+	const t = useTranslations('common');
 	const form = useForm<ICalculationNameFormData>({
 		resolver: zodResolver(calculationNameFormDataSchema),
 		defaultValues: {
@@ -64,19 +66,19 @@ const RenameCalculationModal = ({
 						>
 							<SquarePen className="h-4 w-4" aria-hidden />
 
-							<span className="sr-only">Rename calculation</span>
+							<span className="sr-only">{t('renameCalculation')}</span>
 						</Button>
 					</DialogTrigger>
 				</TooltipTrigger>
 
 				<TooltipContent>
-					<p>Rename calculation</p>
+					<p>{t('renameCalculation')}</p>
 				</TooltipContent>
 			</Tooltip>
 
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Rename Calculation</DialogTitle>
+					<DialogTitle>{t('renameCalculationTitle')}</DialogTitle>
 				</DialogHeader>
 
 				<Form {...form}>
@@ -86,11 +88,11 @@ const RenameCalculationModal = ({
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Calculation name</FormLabel>
+									<FormLabel>{t('calculationName')}</FormLabel>
 
 									<FormControl>
 										<Input
-											placeholder="Calculation name"
+											placeholder={t('calculationName')}
 											{...field}
 											maxLength={30}
 										/>
@@ -107,11 +109,11 @@ const RenameCalculationModal = ({
 								variant="secondary"
 								className="basis-1/2"
 							>
-								Cancel
+								{t('cancel')}
 							</Button>
 
 							<Button type="submit" className="basis-1/2">
-								Save
+								{t('save')}
 							</Button>
 						</div>
 					</form>

@@ -14,6 +14,19 @@ export const FREE_PLAN_CALCULATION_LIMIT = 3;
 
 export const themes = ['light', 'dark', 'system'] as const;
 
+export const locales = ['en', 'fi', 'sv'] as const;
+
+export type Locale = (typeof locales)[number];
+
+export const defaultLocale: Locale = 'en';
+
+// Shown in their own language, not translated.
+export const localeNames: Record<Locale, string> = {
+	en: 'English',
+	fi: 'Suomi',
+	sv: 'Svenska',
+};
+
 export const calculatorDisclaimers: Record<CalculatorCategory, string> = {
 	finance: 'For informational and educational purposes only. Not financial advice.',
 	aviation: 'For training and educational use only. Not for flight planning or navigation.',
@@ -22,34 +35,30 @@ export const calculatorDisclaimers: Record<CalculatorCategory, string> = {
 
 export const featuredApps = [
 	{
+		id: 'moneyMapper',
 		name: 'Money Mapper',
 		url: 'https://moneymapper.vercel.app/',
-		description:
-			'An all-in-one personal finance tracker. Users can track and visualize their money, income, net worth, debts, and everything in between.',
 	},
 	{
+		id: 'coinCaps',
 		name: 'CoinCaps',
 		url: 'https://coincaps.netlify.app/',
-		description:
-			'A web-application allowing the user to view the 250 most valuable cryptocurrencies by market capitalization.',
 	},
 	{
+		id: 'koronKorkoMern',
 		name: 'KoronKorko (MERN)',
 		url: 'https://github.com/0mppula/KoronKorko',
-		description:
-			'An earlier version of KoronKorko built with the MERN stack. It mirrors the current functionality, enabling users to utilize various financial calculators and save their results. However, the current version boasts slight improvements.',
 	},
 	{
+		id: 'wsbTickers',
 		name: 'WSB-Tickers',
 		url: 'https://wsb-tickers.netlify.app/',
-		description:
-			'View the sentiment of the top 50 stocks mentioned on reddit.com/r/wallstreetbets before the closing of its API on October 14, 2023.',
 	},
 ] as const;
 
 export const footerLinks = [
 	{
-		title: 'Technologies',
+		id: 'technologies',
 		links: [
 			{ url: 'https://nextjs.org/', text: 'Next.js' },
 			{ url: 'https://reactjs.org/', text: 'React.js' },
@@ -70,7 +79,7 @@ export const footerLinks = [
 		],
 	},
 	{
-		title: 'Resources',
+		id: 'resources',
 		links: [
 			{
 				url: 'https://tailwindcss.com/',
@@ -101,25 +110,25 @@ export const footerLinks = [
 		],
 	},
 	{
-		title: 'Developer',
+		id: 'developer',
 		links: [
-			{ url: 'https://www.omarkraidie.com/', text: 'Omar Kraidié Portfolio' },
-			{ url: 'https://github.com/0mppula', text: 'Omar Kraidié GitHub' },
-			{ url: 'https://moneymapper.vercel.app/', text: 'Project: Money Mapper' },
-			{ url: 'https://coincaps.netlify.app/', text: 'Project: CoinCaps' },
-			{ url: 'https://koronkorko.herokuapp.com/', text: 'Project: KoronKorko (MERN)' },
+			{ url: 'https://www.omarkraidie.com/', id: 'portfolio' },
+			{ url: 'https://github.com/0mppula', id: 'github' },
+			{ url: 'https://moneymapper.vercel.app/', id: 'moneyMapper' },
+			{ url: 'https://coincaps.netlify.app/', id: 'coinCaps' },
+			{ url: 'https://koronkorko.herokuapp.com/', id: 'koronKorkoMern' },
 			{
 				url: 'https://www.goodreads.com/review/list/135003326-0mppu?ref=nav_mybooks&shelf=programming',
-				text: 'Technology Books',
+				id: 'technologyBooks',
 			},
 		],
 	},
 	{
-		title: 'Other',
+		id: 'other',
 		links: [
 			{
 				url: 'https://en.wikipedia.org/wiki/Compound_interest',
-				text: 'Compound Interest (Wikipedia)',
+				id: 'compoundInterestWikipedia',
 			},
 			{ url: 'https://www.investopedia.com/', text: 'Investopedia' },
 		],
@@ -128,85 +137,63 @@ export const footerLinks = [
 
 export const footerSocialMedia = [
 	{
-		name: 'GitHub',
+		id: 'github',
 		url: 'https://github.com/0mppula',
 		Icon: FaGithub,
 	},
 	{
-		name: 'LinkedIn',
+		id: 'linkedin',
 		url: 'https://www.linkedin.com/in/omarkraidie/',
 		Icon: FaLinkedin,
 	},
 	{
-		name: 'Email',
+		id: 'email',
 		url: 'mailto:devomarkraidie@gmail.com',
 		Icon: FaEnvelope,
 	},
 	{
-		name: 'Source Code',
+		id: 'sourceCode',
 		url: 'https://github.com/0mppula/koronkorko-remastered',
 		Icon: FaCode,
 	},
 ] as const;
 
+// Names are in messages/<locale>/common.json (common.currencies).
 export const currencies = [
-	{
-		name: 'United States dollar',
-		value: 'usd',
-		symbol: '$',
-		locale: 'en-US',
-		pluralName: 'United States dollars',
-	},
-	{ name: 'Euro', value: 'eur', symbol: '€', locale: 'fi-FI', pluralName: 'Euros' },
-	{
-		name: 'British Pound Sterling ',
-		value: 'gbp',
-		symbol: '£',
-		locale: 'en-US',
-		pluralName: 'British Pounds Sterling',
-	},
-	{
-		name: 'Japanese Yen',
-		value: 'jpy',
-		symbol: '¥',
-		locale: 'en-US',
-		pluralName: 'Japanese Yen',
-	},
-	{
-		name: 'Indian Rupee',
-		value: 'inr',
-		symbol: '₹',
-		locale: 'en-US',
-		pluralName: 'Indian Rupees',
-	},
+	{ value: 'usd', symbol: '$', locale: 'en-US' },
+	{ value: 'eur', symbol: '€', locale: 'fi-FI' },
+	{ value: 'gbp', symbol: '£', locale: 'en-US' },
+	{ value: 'jpy', symbol: '¥', locale: 'en-US' },
+	{ value: 'inr', symbol: '₹', locale: 'en-US' },
 ] as const;
 
+// Labels of the finance option lists are in messages/<locale>/finance.json (options), by id.
 export const durationMultipliers = [
 	// The value represents the amount of months in given option
-	{ value: 12, label: 'Years' },
-	{ value: 3, label: 'Quarters' },
-	{ value: 1, label: 'Months' },
+	{ id: 'years', value: 12 },
+	{ id: 'quarters', value: 3 },
+	{ id: 'months', value: 1 },
 ] as const;
 
 export const contributionFrequencies = [
 	// The value represents the contribution frequency per year in given option
-	{ value: 1, label: 'Annualy', shortLabel: 'y' },
-	{ value: 2, label: 'Bi-Annualy', shortLabel: 'h' },
-	{ value: 4, label: 'Quarterly', shortLabel: 'q' },
-	{ value: 12, label: 'Monthly', shortLabel: 'm' },
+	{ id: 'annually', value: 1 },
+	{ id: 'semiAnnually', value: 2 },
+	{ id: 'quarterly', value: 4 },
+	{ id: 'monthly', value: 12 },
 ] as const;
 
 export const depositFrequencies = [
-	{ value: 7, label: 'Weekly', shortLabel: 'w' },
-	{ value: 30.416666666666666666666666666667, label: 'Monthly', shortLabel: 'm' },
-	{ value: 91.25, label: 'Quarterly', shortLabel: 'q' },
-	{ value: 365, label: 'Yearly', shortLabel: 'y' },
+	{ id: 'weekly', value: 7 },
+	{ id: 'monthly', value: 30.416666666666666666666666666667 },
+	{ id: 'quarterly', value: 91.25 },
+	{ id: 'yearly', value: 365 },
 ] as const;
 
 export const compoundFrequencies = [
 	// The value represents the compound frequency per year in given option
-	{ value: 1, label: 'Annualy' },
-	{ value: 12, label: 'Monthly' },
+	{ id: 'annually', value: 1 },
+	{ id: 'monthly', value: 12 },
 ] as const;
 
 // lb/US gal × kg/lb ÷ L/US gal. FAA-H-8083-1B: AVGAS 6 lb/US gal; Jet A 6.68 at 59 °F (Fig. 3-4).
@@ -215,36 +202,25 @@ export const fuelTypes = [
 	{ value: 'jetA', label: 'Jet A', densityKgPerL: (6.68 * 0.45359237) / 3.785411784 },
 ] as const;
 
+// Labels of the aviation option lists are in messages/<locale>/aviation.json (options), by value.
 export const timeSpeedDistanceSolveForOptions = [
-	{ value: 'distance', label: 'Distance' },
-	{ value: 'groundspeed', label: 'Groundspeed' },
-	{ value: 'time', label: 'Time' },
+	{ value: 'distance' },
+	{ value: 'groundspeed' },
+	{ value: 'time' },
 ] as const;
 
-export const variationDirections = [
-	{ value: 'east', label: 'East' },
-	{ value: 'west', label: 'West' },
-] as const;
+export const variationDirections = [{ value: 'east' }, { value: 'west' }] as const;
 
-export const windTypes = [
-	{ value: 'headwind', label: 'Headwind' },
-	{ value: 'tailwind', label: 'Tailwind' },
-] as const;
+export const windTypes = [{ value: 'headwind' }, { value: 'tailwind' }] as const;
 
 export const descentSolveForOptions = [
-	{ value: 'topOfDescent', label: 'Top of descent' },
-	{ value: 'verticalSpeed', label: 'Required vertical speed' },
+	{ value: 'topOfDescent' },
+	{ value: 'verticalSpeed' },
 ] as const;
 
-export const descentInputOptions = [
-	{ value: 'verticalSpeed', label: 'Vertical speed' },
-	{ value: 'angle', label: 'Descent angle' },
-] as const;
+export const descentInputOptions = [{ value: 'verticalSpeed' }, { value: 'angle' }] as const;
 
-export const stationTypes = [
-	{ value: 'weight', label: 'Weight' },
-	{ value: 'fuel', label: 'Fuel' },
-] as const;
+export const stationTypes = [{ value: 'weight' }, { value: 'fuel' }] as const;
 
 export const runningPaceSolveForOptions = [
 	{ value: 'pace', label: 'Pace' },
@@ -344,30 +320,21 @@ export const fitnessActivities = [
 
 export const plans = [
 	{
-		title: 'Weekly Plan',
-		interval: 'week',
 		period: 'weekly',
 		price: 5,
-		features: ['Unlimited calculations', 'Priority support', 'Cancel anytime'],
-		actionLabel: 'Get Started',
+		features: ['unlimitedCalculations', 'prioritySupport', 'cancelAnytime'],
 		paymentLink: process.env.NEXT_PUBLIC_STRIPE_WEEKLY_PREMIUM_LINK,
 	},
 	{
-		title: 'Monthly Plan',
-		interval: 'month',
 		period: 'monthly',
 		price: 10,
-		features: ['Unlimited calculations', 'Priority support', 'Save 50%', 'Cancel anytime'],
-		actionLabel: 'Get Started',
+		features: ['unlimitedCalculations', 'prioritySupport', 'save50', 'cancelAnytime'],
 		paymentLink: process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PREMIUM_LINK,
 	},
 	{
-		title: 'Yearly Plan',
-		interval: 'year',
 		period: 'yearly',
 		price: 90,
-		features: ['Unlimited calculations', 'Priority support', 'Save 65%', 'Cancel anytime'],
-		actionLabel: 'Get Started',
+		features: ['unlimitedCalculations', 'prioritySupport', 'save65', 'cancelAnytime'],
 		paymentLink: process.env.NEXT_PUBLIC_STRIPE_YEARLY_PREMIUM_LINK,
 	},
-];
+] as const;

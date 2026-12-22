@@ -12,6 +12,7 @@ calculations. Free-plan users are limited to `FREE_PLAN_CALCULATION_LIMIT` saves
 premium is bought via Stripe. Currency and unit preferences (speed, altitude, temperature,
 pressure, fuel, distance, vertical speed, weight, arm, running distance, pace; `unitQuantities` in `lib/units.ts`) are kept
 in persisted Zustand stores (localStorage) and synced to `User.preferences` for signed-in users.
+The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced the same way.
 
 ## Stack
 
@@ -20,6 +21,7 @@ in persisted Zustand stores (localStorage) and synced to `User.preferences` for 
 - Tailwind CSS + shadcn/ui (Radix, `components.json`), lucide-react / react-icons, next-themes
 - TanStack Query v5 + axios (server state), Zustand (client state)
 - react-hook-form + zod; sonner (toasts)
+- next-intl 4 without i18n routing (locale from a cookie, no locale in URLs, no middleware)
 - Stripe (payment links + `app/api/webhooks/stripe` webhook); `@vercel/analytics`
 - recharts, json-as-xlsx and date-fns (only in the compound interest breakdown)
 
@@ -37,18 +39,21 @@ in persisted Zustand stores (localStorage) and synced to `User.preferences` for 
 - `app/api/<name>-calculations/` – calculation CRUD; `app/api/auth/` – user + preferences
 - `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`), `subscription.ts` (server action)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
-  shadcn/ui in `components/ui/`. `Nav/UnitPreferencesModal.tsx` (units button + modal),
+  shadcn/ui in `components/ui/`. `Nav/PreferencesModal.tsx` (Preferences button + modal: language
+  and currency in the General tab, units in the Units tab),
   `Report/CalculatorDisclaimer.tsx`, `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys), `calculators.ts` (list + categories), `data.ts`
   (currencies, limits, `calculatorDisclaimers` per category, option lists for selects and radio
   groups such as `windTypes`, `descentSolveForOptions`)
-- `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), misc hooks
+- `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
-  page search and category filter), `db.ts`, `stripe.ts`, `queryFns/`
+  page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `db.ts`, `stripe.ts`, `queryFns/`
+- `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `messages.ts`
+  (`loadMessages`, `Messages` type) · `messages/<locale>/<namespace>.json` – translations
 - `schemas/index.ts` – all zod schemas · `types/calculations.ts` – form/report/calculation types
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; aviation in
-  `docs/plans/aviation/`, fitness in `docs/plans/fitness/`, `00-epic.md` tracks status)
+  `docs/plans/aviation/`, fitness in `docs/plans/fitness/`, i18n in `docs/plans/i18n/`, `00-epic.md` tracks status)
 
 ## Environment (names only)
 
@@ -72,15 +77,19 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
 6. `schemas/index.test.ts`: add a `describe` block for `<x>FormDataSchema` (valid input, missing,
    negative and out-of-range values, coercion, and `BUG:` cases for inputs with no valid result).
 7. `constants/api.ts`: `<X>_CALCULATIONS_API_URL` + `_QUERY_KEY`, added to `API_URLS` / `QUERY_KEYS`.
-8. `constants/calculators.ts`: `{ name, url, category, description }` (drives home page sections,
-   search, metadata).
+8. `constants/calculators.ts`: `{ id, url, category }` (drives home page sections, search,
+   metadata); `id` is the url without `-calculator` in camelCase. The name and description go in
+   `messages/<locale>/calculators.json` under `<id>` (`name`, `description`) in `en`, `fi` and `sv`.
 9. `app/api/<x>-calculations/route.ts` (`POST` with session + free-plan limit check, `GET`) and
    `[id]/route.ts` (`PUT`, `DELETE`, scoped by `userId`). Parse bodies with the zod schemas.
-10. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (metadata via `getCalculatorWithPathname`),
+10. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata` and an async
+    page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`),
     `Calculator.tsx` (form + `useCalculator` + `useQuery(getCalculations)` + `FormControlsTop`),
     `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
     `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (static explanation, then
-    `<p>{calculatorDisclaimers.<category>}</p>`, then `ReportSource`).
+    `<p>{calculatorDisclaimers.<category>}</p>`, then `ReportSource`). Finance and aviation form and
+    report texts go in `messages/<locale>/<category>.json` under `<id>`
+    (`useTranslations('finance')`, `useTranslations('aviation')`).
 
 ## Adding an aviation calculator
 
@@ -91,7 +100,9 @@ Follow "Adding a calculator" with these differences:
 2. `lib/units.ts`: if the calculator needs a quantity that has no preference yet, add it to
    `unitQuantities`/`unitOptions` (exact conversion factors, cited) and `unitFractionDigits` (a
    unit that needs other digits sets `fractionDigits` on its option), as an optional field on the Prisma `unitPreferences` type, to `unitPreferencesSchema`, and test it
-   in `lib/units.test.ts`. The units modal picks it up automatically.
+   in `lib/units.test.ts`. Add its labels in `en`, `fi` and `sv` to `messages/<locale>/units.json`
+   (`quantities.<quantity>`, `options.<quantity>.<value>` as `"<name> ({symbol})"`; checked in
+   `lib/units.test.ts`). The Units tab of the Preferences modal picks it up automatically.
 3. `schemas/index.ts`: `create<X>FormDataSchema(units)` using `unitNumberFieldSchema` with limits
    in base units, plus `<x>FormDataSchema = create<X>FormDataSchema(BASE_UNITS)` for the API.
    Infer `I<X>FormData` from `<x>FormDataSchema`. Limits are checked in base units (same on client
@@ -165,7 +176,7 @@ calculator to README's fitness section.
 - Cross-field comparisons (dew point vs temperature, headwind vs TAS) use the same relative tolerance as the unit limits.
 - Reuse shared constants and helpers (`NAUTICAL_MILE_IN_METRES`, `FOOT_IN_METRES`, `STANDARD_GRAVITY`, `UNIT_LIMIT_TOLERANCE`, ISA and angle helpers); export them instead of redefining.
 - zod 3.22 `z.preprocess` skips its inner schema once an earlier field has an issue; document it as a `BUG:` test, don't work around it.
-- Calculators extending `lib/units.ts`, Prisma `unitPreferences` and the units modal: merge one before starting the next (or build them in sequence on one branch).
+- Calculators extending `lib/units.ts`, Prisma `unitPreferences` and the Preferences modal: merge one before starting the next (or build them in sequence on one branch).
 - Match rows by `rowId`, never by index: exact base values of rows follow their id through deletes, additions, reorders and unit changes.
 - Row ids are internal only: `rowId` matches rows and `field.id` is the React key. Never render either into DOM attributes (`id`, `htmlFor`, `aria-*`); server and browser counters differ and cause hydration mismatches. Derive DOM ids from the field path (`stations.2.arm`).
 - `z.coerce.number` reads `''` as 0. Where a silent 0 gives a plausible but wrong result (W&B weights, fuel, arms), use `z.unknown()`, report empty values as required in `superRefine`, and don't set empty inputs to 0 on blur.
@@ -180,14 +191,62 @@ calculator to README's fitness section.
 - Every calculator's `Report.tsx` ends with `<CalculatorDisclaimer category="<category>" />`, and
   every `Info.tsx` includes `<p>{calculatorDisclaimers.<category>}</p>` before `ReportSource`.
   Adding a category to `calculatorCategories` requires adding its text to `calculatorDisclaimers`
-  in `constants/data.ts` (a missing category is a type error).
+  in `constants/data.ts` (a missing category is a type error) and to `common.disclaimers` in the
+  messages (`CalculatorDisclaimer` reads it; the Info pages read `calculatorDisclaimers` until 08).
 - `PUT /api/auth/preferences` replaces the whole preferences object: every
-  `updateUserPreferences` call sends `theme`, `currency` and `units`.
+  `updateUserPreferences` call sends `theme`, `currency`, `locale` and `units`.
 - Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`) and
   server-side in every `POST` route.
 - Use the `@/` import alias.
 - Route handlers must `return` their error responses in `catch` blocks: `400` with the first zod
   issue message for a `ZodError`, `500` with `"Something went wrong"` for other errors.
+
+## Translations
+
+- Locales: `locales`, `Locale`, `defaultLocale` (`en`) in `constants/data.ts`. The server reads the
+  `NEXT_LOCALE` cookie in `i18n/request.ts` through `parseLocale` (anything invalid is `en`); the
+  cookie is never trusted as is. First visits are English (no `Accept-Language` detection).
+- Server components: `getTranslations('<namespace>')` / `getLocale()` from `next-intl/server`.
+  Client components: `useTranslations('<namespace>')`; the locale and `setLocale` (writes the
+  cookie, then `router.refresh()`) come from `useLanguage()`. Don't read or write the cookie elsewhere.
+- Messages live in `messages/<locale>/<namespace>.json` (camelCase keys, ICU syntax). Add every key
+  to `en`, `fi` and `sv` in the same change; `messages/messages.test.ts` checks keys, non-empty
+  values, ICU arguments and rich-text tags. A new namespace file also goes into `loadMessages` and
+  `Messages` in `i18n/messages.ts` (checked by `i18n/messages.test.ts`).
+- `lib/` code doesn't call next-intl; components pass translated labels in. Constants and `lib/`
+  keep values; labels come from messages by value (unit labels in `units.json`, currency names in
+  `common.currencies`, aviation option lists in `aviation.options.<list>.<value>`). Constants
+  without a `value`, or whose values can't be keys (decimals such as `depositFrequencies` 91.25),
+  get a camelCase `id` for the lookup (`calculators`, `featuredApps`, `footerLinks`,
+  `footerSocialMedia`, `plans[].features`, the four finance option lists in `finance.options`);
+  remove English fields no longer read.
+- A word that depends on a value (side, direction, "remaining") is a whole-phrase key with the
+  value as an argument (`{speed} from the right`, `{angle} left`); never concatenate translated
+  fragments. Conditional headers (headwind/tailwind) are separate keys.
+- International aviation abbreviations (TAS, CAS, IAS, QNH, QFE, ISA, AGL, MSL, METAR, CG) and E/W
+  in `formatVariation` stay untranslated; an abbreviation used alone is still a key
+  (`aviation.densityAltitude.qnh`). Product names (`fuelTypes`: AVGAS, Jet A) keep their `label`.
+- Text default values (weight and balance station names) are built in the component from messages
+  (`useMemo` on `t`). Saved values are never translated, and no logic may identify a row by its text.
+- Values inside a label are ICU arguments passed as already formatted strings (`{amount}/m`,
+  `{duration} Years`, `Total Return {symbol}`), so number formatting stays as today. Reports
+  look options up with `getDurationMultiplier`, `getContributionFrequency`, `getDepositFrequency`
+  (`lib/utils`), which fall back for values outside the lists.
+- A message key built from several values (`options.${quantity}.${unit}`) needs a cast to the
+  key type (`Parameters<typeof t>[0]`) and a test that every combination has an `en` message.
+- Components without `'use client'` that are rendered from client components (e.g. `Info.tsx`
+  inside `Calculator.tsx`, `ReportSource`, `ReportSection`) use `useTranslations`; only components
+  rendered by server components may be async with `getTranslations` (`Nav`, `Footer`,
+  `BackButton`).
+- Number formatting doesn't change with the language (aviation/fitness fixed `en-US`, money by currency).
+- Landing page search (`filterCalculators`) matches the shown name and description and the English
+  name (from `loadMessages('en')`), case- and accent-insensitively (`paa` finds `pää`).
+- Page metadata uses `generateMetadata` with `getTranslations`. `app/manifest.ts` stays English:
+  browsers fetch it without cookies.
+- `NextIntlClientProvider` in `app/layout.tsx` sends all messages to the client. The Info pages
+  render on the client (see Code style), so their namespaces can't be left out of it as things are.
+- `User.preferences.locale` is optional in Prisma (older users have none) but required by
+  `userPreferencesSchema`. A missing stored locale must not trigger a preferences write.
 
 ## Testing
 
@@ -215,8 +274,9 @@ calculator to README's fitness section.
   typed with `interface` (`interface ReportProps`). shadcn/ui files are formatted by Prettier like the rest of the code.
 - Naming: component files/folders PascalCase (`Form/SubmitButton.tsx`); routes kebab-case;
   hooks `useX.ts`; lib/constants camelCase; shadcn files lowercase.
-- `page.tsx`, `layout.tsx` and `Info.tsx` are server components; anything using hooks/state
+- `page.tsx` and `layout.tsx` are server components; anything using hooks/state
   (`Calculator.tsx`, most `Report.tsx`, providers, Nav, Form) starts with `'use client';`.
+  `Info.tsx` has no `'use client'` but is imported by `Calculator.tsx`, so it renders on the client.
 - Data: client calls `lib/queryFns/*` (axios) via TanStack Query; calculation mutations go through
   `useCalculator` → `useCalculationMutations` (toasts + query invalidation). Route handlers do
   the DB work via `db` from `lib/db`. Server actions are rare (`getUsersSubscriptionData`).

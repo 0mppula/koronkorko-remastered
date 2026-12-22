@@ -39,6 +39,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { FuelPlanningCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
@@ -62,6 +63,7 @@ const defaultValues: IFuelPlanningFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createFuelPlanningFormDataSchema(units), [units]);
@@ -148,12 +150,16 @@ const Calculator = () => {
 								name="fuelType"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Fuel Type</FormLabel>
+										<FormLabel>{t('fuelPlanning.fuelType')}</FormLabel>
 
 										<Select onValueChange={field.onChange} value={field.value}>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a fuel type" />
+													<SelectValue
+														placeholder={t(
+															'fuelPlanning.selectFuelType'
+														)}
+													/>
 												</SelectTrigger>
 											</FormControl>
 
@@ -180,8 +186,8 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="Fuel Burn Rate"
-											shortLabel="Burn Rate"
+											label={t('fuelPlanning.fuelBurnRate')}
+											shortLabel={t('fuelPlanning.burnRate')}
 										/>
 										<FormControl>
 											<NumberInputWithIcon
@@ -209,7 +215,7 @@ const Calculator = () => {
 								name="flightTime"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Flight Time</FormLabel>
+										<FormLabel>{t('fuelPlanning.flightTime')}</FormLabel>
 										<FormControl>
 											<HoursMinutesInput {...field} name="flightTime" />
 										</FormControl>
@@ -224,7 +230,7 @@ const Calculator = () => {
 								name="reserveTime"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Reserve Time</FormLabel>
+										<FormLabel>{t('fuelPlanning.reserveTime')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -250,7 +256,7 @@ const Calculator = () => {
 								name="taxiFuel"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Taxi Fuel (optional)</FormLabel>
+										<FormLabel>{t('fuelPlanning.taxiFuelOptional')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -273,7 +279,7 @@ const Calculator = () => {
 								name="extraFuel"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Extra Fuel (optional)</FormLabel>
+										<FormLabel>{t('fuelPlanning.extraFuelOptional')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}

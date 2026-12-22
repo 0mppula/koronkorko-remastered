@@ -41,6 +41,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { CompoundInterestCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Breakdown from './Breakdown';
 import Info from './Info';
@@ -62,6 +63,8 @@ const defaultValues: ICompoundInterestFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<ICompoundInterestFormData>({
 		resolver: zodResolver(compoundInterestFormDataSchema),
 		defaultValues,
@@ -150,7 +153,7 @@ const Calculator = () => {
 								name="startingBalance"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Initial Value</FormLabel>
+										<FormLabel>{t('compoundInterest.initialValue')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -174,7 +177,7 @@ const Calculator = () => {
 								name="contribution"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Contributions</FormLabel>
+										<FormLabel>{t('compoundInterest.contributions')}</FormLabel>
 
 										<FormControl>
 											<ContributionToggleInput
@@ -203,8 +206,8 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="Contribution Frequency"
-											shortLabel="Frequency"
+											label={t('compoundInterest.contributionFrequency')}
+											shortLabel={t('compoundInterest.frequency')}
 										/>
 
 										<Select
@@ -213,7 +216,11 @@ const Calculator = () => {
 										>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a duration type" />
+													<SelectValue
+														placeholder={t(
+															'compoundInterest.selectDurationType'
+														)}
+													/>
 												</SelectTrigger>
 											</FormControl>
 
@@ -223,7 +230,9 @@ const Calculator = () => {
 														key={`contributionFrequency-${multiplier.value}`}
 														value={String(multiplier.value)}
 													>
-														{multiplier.label}
+														{t(
+															`options.contributionFrequencies.${multiplier.id}`
+														)}
 													</SelectItem>
 												))}
 											</SelectContent>
@@ -241,8 +250,8 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="Annual interest rate"
-											shortLabel="Interest rate"
+											label={t('compoundInterest.annualInterestRate')}
+											shortLabel={t('compoundInterest.interestRate')}
 										/>
 
 										<FormControl>
@@ -267,8 +276,8 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="Compound Interval"
-											shortLabel="Interval"
+											label={t('compoundInterest.compoundInterval')}
+											shortLabel={t('compoundInterest.interval')}
 										/>
 										<Select
 											onValueChange={field.onChange}
@@ -276,7 +285,11 @@ const Calculator = () => {
 										>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a duration type" />
+													<SelectValue
+														placeholder={t(
+															'compoundInterest.selectDurationType'
+														)}
+													/>
 												</SelectTrigger>
 											</FormControl>
 
@@ -286,7 +299,9 @@ const Calculator = () => {
 														key={`compoundFrequency-${multiplier.value}`}
 														value={String(multiplier.value)}
 													>
-														{multiplier.label}
+														{t(
+															`options.compoundFrequencies.${multiplier.id}`
+														)}
 													</SelectItem>
 												))}
 											</SelectContent>
@@ -303,7 +318,7 @@ const Calculator = () => {
 								name="duration"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Duration</FormLabel>
+										<FormLabel>{t('compoundInterest.duration')}</FormLabel>
 
 										<FormControl>
 											<Input
@@ -330,7 +345,10 @@ const Calculator = () => {
 								name="durationMultiplier"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<DynamicFormLabel label="Duration Type" shortLabel="Type" />
+										<DynamicFormLabel
+											label={t('compoundInterest.durationType')}
+											shortLabel={t('compoundInterest.type')}
+										/>
 
 										<Select
 											onValueChange={field.onChange}
@@ -338,7 +356,11 @@ const Calculator = () => {
 										>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a duration type" />
+													<SelectValue
+														placeholder={t(
+															'compoundInterest.selectDurationType'
+														)}
+													/>
 												</SelectTrigger>
 											</FormControl>
 
@@ -348,7 +370,9 @@ const Calculator = () => {
 														key={`durationMultiplier-${multiplier.value}`}
 														value={String(multiplier.value)}
 													>
-														{multiplier.label}
+														{t(
+															`options.durationMultipliers.${multiplier.id}`
+														)}
 													</SelectItem>
 												))}
 											</SelectContent>

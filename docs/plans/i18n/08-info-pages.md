@@ -11,7 +11,10 @@ Translate the 28 `Info.tsx` pages: section titles (`ReportSection title`), headi
 
 ## Strings and sources
 
-- `app/(calculators)/(<category>)/<x>-calculator/Info.tsx`, server components (`getTranslations`).
+- `app/(calculators)/(<category>)/<x>-calculator/Info.tsx`. Note from 03: these have no
+  `'use client'` but are imported by their `Calculator.tsx`, so they render on the client
+  (`useTranslations`, not `getTranslations`), and their namespaces reach the client provider.
+  Recheck the approach below before starting.
   40–110 lines each; the longest are aviation (turn performance, crosswind, weight and balance) and
   calories burned (lists all 15 activities with MET values and Compendium codes).
 - Content types: plain paragraphs; paragraphs with inline elements (`&apos;`, `<strong>`, inline
@@ -37,10 +40,10 @@ Translate the 28 `Info.tsx` pages: section titles (`ReportSection title`), headi
 - Keys follow the page structure: `infoAviation.cloudBase.title`,
   `infoAviation.cloudBase.rule.heading`, `infoAviation.cloudBase.rule.p1`, ...
 - Numbers inside prose (`3,180 ft`, `5.4 °F`) are written in the message as text in the
-  translation's own style or as arguments, following open question 2 in `00-epic.md`. Values that
+  translation's own style or as arguments, following Decided 2 in `00-epic.md`. Values that
   the calculator outputs are quoted exactly as in English (they come from verified sources and
   tests); only their number format may change.
-- Source titles, page numbers and quoted text from sources follow open question 4 in `00-epic.md`.
+- Source titles, page numbers and quoted text from sources follow Decided 4 in `00-epic.md`.
   Translations must not change what a source is cited as saying; when a rule of thumb is
   paraphrased, the cited value and page stay the same.
 - English messages are copied verbatim, so `en` renders exactly as before (compare the rendered
@@ -73,4 +76,4 @@ Translate the 28 `Info.tsx` pages: section titles (`ReportSection title`), headi
 
 ## Open questions
 
-None beyond the epic's (open questions 2, 4 and 5 in `00-epic.md` matter most here).
+None (Decided 2, 4 and 5 in `00-epic.md` matter most here).

@@ -1,0 +1,37 @@
+import type { Locale } from '@/constants/data';
+import type enAviation from '@/messages/en/aviation.json';
+import type enCalculators from '@/messages/en/calculators.json';
+import type enCommon from '@/messages/en/common.json';
+import type enFinance from '@/messages/en/finance.json';
+import type enFooter from '@/messages/en/footer.json';
+import type enLanding from '@/messages/en/landing.json';
+import type enNav from '@/messages/en/nav.json';
+import type enPreferences from '@/messages/en/preferences.json';
+import type enPremium from '@/messages/en/premium.json';
+import type enUnits from '@/messages/en/units.json';
+
+export type Messages = {
+	aviation: typeof enAviation;
+	calculators: typeof enCalculators;
+	common: typeof enCommon;
+	finance: typeof enFinance;
+	footer: typeof enFooter;
+	landing: typeof enLanding;
+	nav: typeof enNav;
+	preferences: typeof enPreferences;
+	premium: typeof enPremium;
+	units: typeof enUnits;
+};
+
+export const loadMessages = async (locale: Locale): Promise<Messages> => ({
+	aviation: (await import(`../messages/${locale}/aviation.json`)).default,
+	calculators: (await import(`../messages/${locale}/calculators.json`)).default,
+	common: (await import(`../messages/${locale}/common.json`)).default,
+	finance: (await import(`../messages/${locale}/finance.json`)).default,
+	footer: (await import(`../messages/${locale}/footer.json`)).default,
+	landing: (await import(`../messages/${locale}/landing.json`)).default,
+	nav: (await import(`../messages/${locale}/nav.json`)).default,
+	preferences: (await import(`../messages/${locale}/preferences.json`)).default,
+	premium: (await import(`../messages/${locale}/premium.json`)).default,
+	units: (await import(`../messages/${locale}/units.json`)).default,
+});

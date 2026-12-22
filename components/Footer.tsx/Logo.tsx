@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import Image, { StaticImageData } from 'next/image';
 import { HtmlHTMLAttributes, useEffect, useState } from 'react';
@@ -14,6 +15,7 @@ const Logo = ({ className, ...props }: LogoProps) => {
 	const [src, setSrc] = useState<null | StaticImageData>(null);
 
 	const { resolvedTheme } = useTheme();
+	const t = useTranslations('common');
 
 	useEffect(() => {
 		setSrc(resolvedTheme === 'dark' ? logo_dark : logo_light);
@@ -24,7 +26,7 @@ const Logo = ({ className, ...props }: LogoProps) => {
 				<Image
 					{...props}
 					src={src}
-					alt="KoronKorko Logo"
+					alt={t('logoAlt')}
 					className={cn(
 						'h-[50px] w-[50px] cursor-pointer select-none min-h-[50px] min-w-[50px]',
 						className

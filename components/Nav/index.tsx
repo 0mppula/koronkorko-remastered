@@ -1,16 +1,17 @@
 import { getAuthSession } from '@/app/actions/auth';
+import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import LoginModal from './LoginModal';
 import Logo from './Logo';
-import PreferredCurrencyToggler from './PreferredCurrencyToggler';
+import PreferencesModal from './PreferencesModal';
 import PremiumModal from './PremiumModal';
 import ThemeToggler from './ThemeToggler';
-import UnitPreferencesModal from './UnitPreferencesModal';
 import UserAccountNav from './UserAccountNav';
 
 const Nav = async () => {
 	const session = await getAuthSession();
+	const t = await getTranslations('nav');
 
 	return (
 		<header className="sticky inset-x-0 top-0 w-full z-50 bg-card/75 border-b-2 backdrop-blur-sm">
@@ -19,7 +20,7 @@ const Nav = async () => {
 
 				<div className="gap-2 hidden md:flex">
 					<Button variant="link" className="px-2 lg:px-4">
-						<Link href="/">Calculators</Link>
+						<Link href="/">{t('calculators')}</Link>
 					</Button>
 
 					<PremiumModal />
@@ -31,16 +32,14 @@ const Nav = async () => {
 								target="_blank"
 								href={process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL! || '#'}
 							>
-								Billing Portal
+								{t('billingPortal')}
 							</Link>
 						</Button>
 					)}
 				</div>
 
 				<div className="flex items-center gap-2">
-					<UnitPreferencesModal />
-
-					<PreferredCurrencyToggler />
+					<PreferencesModal />
 
 					<ThemeToggler />
 

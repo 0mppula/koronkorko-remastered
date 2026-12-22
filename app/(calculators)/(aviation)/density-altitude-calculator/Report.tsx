@@ -7,12 +7,14 @@ import ReportSection from '@/components/Report/ReportSection';
 import useUnitsStore from '@/hooks/useUnits';
 import { formatBaseValue, formatTemperatureDifference } from '@/lib/units';
 import { DensityAltitudeReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: DensityAltitudeReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
 	const {
@@ -32,27 +34,42 @@ const Report = ({ report }: ReportProps) => {
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Field Elevation" value={formatAltitude(fieldElevation)} />
-
-			<ReportGroup header="QNH" value={formatBaseValue(qnh, 'pressure', units.pressure)} />
+			<ReportGroup
+				header={t('densityAltitude.fieldElevation')}
+				value={formatAltitude(fieldElevation)}
+			/>
 
 			<ReportGroup
-				header="Outside Air Temperature"
+				header={t('densityAltitude.qnh')}
+				value={formatBaseValue(qnh, 'pressure', units.pressure)}
+			/>
+
+			<ReportGroup
+				header={t('densityAltitude.outsideAirTemperature')}
 				value={formatTemperature(outsideAirTemperature)}
 			/>
 
 			<ReportDivider />
 
-			<ReportGroup header="Pressure Altitude" value={formatAltitude(pressureAltitude)} />
-
-			<ReportGroup header="ISA Temperature" value={formatTemperature(isaTemperature)} />
+			<ReportGroup
+				header={t('densityAltitude.pressureAltitude')}
+				value={formatAltitude(pressureAltitude)}
+			/>
 
 			<ReportGroup
-				header="ISA Deviation"
+				header={t('densityAltitude.isaTemperature')}
+				value={formatTemperature(isaTemperature)}
+			/>
+
+			<ReportGroup
+				header={t('densityAltitude.isaDeviation')}
 				value={formatTemperatureDifference(isaDeviation, units.temperature)}
 			/>
 
-			<ReportGroup header="Density Altitude" value={formatAltitude(densityAltitude)} />
+			<ReportGroup
+				header={t('densityAltitude.densityAltitude')}
+				value={formatAltitude(densityAltitude)}
+			/>
 
 			<CalculatorDisclaimer category="aviation" />
 		</ReportSection>

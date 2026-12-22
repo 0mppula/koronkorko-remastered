@@ -1,0 +1,25 @@
+{
+	"title": "Välj en kalkylator",
+	"searchLabel": "Sök kalkylatorer",
+	"searchPlaceholder": "Sök kalkylatorer...",
+	"filterLabel": "Filtrera efter kategori",
+	"allCategories": "Alla",
+	"calculatorCount": "{count, plural, one {# kalkylator} other {# kalkylatorer}}",
+	"categoryCalculator": {
+		"finance": "Ekonomikalkylator",
+		"aviation": "Flygkalkylator",
+		"fitness": "Träningskalkylator"
+	},
+	"featuredApps": "Utvalda appar",
+	"appDescriptions": {
+		"moneyMapper": "En allt-i-ett-app för att följa privatekonomin. Användare kan följa och visualisera sina pengar, inkomster, nettoförmögenhet, skulder och allt däremellan.",
+		"coinCaps": "En webbapplikation där användaren kan se de 250 mest värdefulla kryptovalutorna efter marknadsvärde.",
+		"koronKorkoMern": "En tidigare version av KoronKorko byggd med MERN-stacken. Den har samma funktioner som den nuvarande versionen: användare kan använda olika finansiella kalkylatorer och spara sina resultat. Den nuvarande versionen har dock några små förbättringar.",
+		"wsbTickers": "Se sentimentet för de 50 mest omnämnda aktierna på reddit.com/r/wallstreetbets innan dess API stängdes den 14 oktober 2023."
+	},
+	"homeTitle": "Startsida",
+	"description": "En webbapplikation med lättanvända kalkylatorer för ekonomi, flyg och träning.",
+	"redirectingTitle": "Omdirigerar",
+	"thankYouTitle": "Tack",
+	"thankYouMessage": "Grattis! Du är nu premiummedlem i KoronKorko! 🎉"
+}

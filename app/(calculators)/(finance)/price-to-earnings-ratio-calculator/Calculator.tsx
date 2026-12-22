@@ -30,6 +30,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { PriceToEarningsRatioCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
 import Report from './Report';
@@ -40,6 +41,8 @@ const defaultValues: IPriceToEarningsRatioFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<IPriceToEarningsRatioFormData>({
 		resolver: zodResolver(priceToEarningsRatioFormDataSchema),
 		defaultValues,
@@ -122,7 +125,9 @@ const Calculator = () => {
 								name="sharePrice"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Share Price</FormLabel>
+										<FormLabel>
+											{t('priceToEarningsRatio.sharePrice')}
+										</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -150,8 +155,8 @@ const Calculator = () => {
 								render={({ field }) => (
 									<FormItem className="w-full">
 										<DynamicFormLabel
-											label="Earnings per Share"
-											shortLabel="EPS"
+											label={t('priceToEarningsRatio.earningsPerShare')}
+											shortLabel={t('priceToEarningsRatio.eps')}
 										/>
 
 										<FormControl>

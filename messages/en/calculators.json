@@ -1,0 +1,119 @@
+{
+	"categories": {
+		"finance": "Finance",
+		"aviation": "Aviation",
+		"fitness": "Fitness"
+	},
+	"compoundInterest": {
+		"name": "Compound Interest Calculator",
+		"description": "Calculate the compound interest of an investment or determine how long your invested money can last. Additionally, logged in users can save their calculations."
+	},
+	"annualizedReturn": {
+		"name": "Annualized Return Calculator",
+		"description": "Calculate the annualized return (CAGR), total percent return, and total profit of an investment. Additionally, logged in users can save their calculations."
+	},
+	"presentValue": {
+		"name": "Present Value Calculator",
+		"description": "Calculate the present value of an investment with a specified discount rate. Additionally, logged in users can save their calculations."
+	},
+	"investmentTime": {
+		"name": "Investment Time Calculator",
+		"description": "Calculate the amount of time needed to grow an investment to a certain future value given an annual interest rate. Additionally, logged in users can save their calculations."
+	},
+	"breakEvenPoint": {
+		"name": "Break Even Point Calculator",
+		"description": "Calculate the point at which total cost equals total revenue, indicating neither profit nor loss for your business. Additionally, logged in users can save their calculations."
+	},
+	"markup": {
+		"name": "Markup Calculator",
+		"description": "Calculate the difference between the cost and the selling price of your product. Additionally, logged in users can save their calculations."
+	},
+	"eventProbability": {
+		"name": "Event Probability Calculator",
+		"description": "Calculate the probability of an event occurring at least once, more than once, or exactly once in a given number of attempts. Additionally, logged in users can save their calculations."
+	},
+	"priceToEarningsRatio": {
+		"name": "Price to Earnings Ratio Calculator",
+		"description": "Calculate the price-to-earnings (P/E) ratio of a company to determine if its stock is overvalued or undervalued. Additionally, logged in users can save their calculations."
+	},
+	"dollarCostAverage": {
+		"name": "Dollar Cost Average Calculator",
+		"description": "Calculate the average cost of an investment over a time period, given an interest rate, initial investment amount and a series of periodic investments. Additionally, logged in users can save their calculations."
+	},
+	"enterpriseValue": {
+		"name": "Enterprise Value Calculator",
+		"description": "Calculate the enterprise value of a company, given its market capitalization, total debt, and total cash. Additionally, logged in users can save their calculations."
+	},
+	"liquidationPrice": {
+		"name": "Liquidation Price Calculator",
+		"description": "Calculate the liquidation price of an asset, given its entry price and the leverage ratio of the investment. Additionally, logged in users can save their calculations."
+	},
+	"dividendYield": {
+		"name": "Dividend Yield Calculator",
+		"description": "Calculate the dividend yield of a stock, given its dividend amount, frequency, and share price. Additionally, logged in users can save their calculations."
+	},
+	"crosswind": {
+		"name": "Crosswind Calculator",
+		"description": "Calculate the crosswind and headwind or tailwind components for a runway, given the runway heading and the wind direction and speed. Additionally, logged in users can save their calculations."
+	},
+	"windTriangle": {
+		"name": "Wind Triangle Calculator",
+		"description": "Calculate the true heading, wind correction angle and groundspeed, given the true course, true airspeed and the wind direction and speed. Additionally, logged in users can save their calculations."
+	},
+	"densityAltitude": {
+		"name": "Density Altitude Calculator",
+		"description": "Calculate the pressure altitude, ISA temperature deviation and density altitude, given the field elevation, QNH and outside air temperature. Additionally, logged in users can save their calculations."
+	},
+	"fuelPlanning": {
+		"name": "Fuel Planning Calculator",
+		"description": "Calculate the trip fuel, reserve fuel and total fuel by volume or mass, given the fuel burn rate, flight time, reserve time, optional taxi and extra fuel, and fuel type. Additionally, logged in users can save their calculations."
+	},
+	"trueAirspeed": {
+		"name": "True Airspeed Calculator",
+		"description": "Calculate the true airspeed, Mach number and density altitude, given the calibrated airspeed, pressure altitude and outside air temperature. Additionally, logged in users can save their calculations."
+	},
+	"timeSpeedDistance": {
+		"name": "Time Speed Distance Calculator",
+		"description": "Calculate the distance, groundspeed or flight time, given the other two. Additionally, logged in users can save their calculations."
+	},
+	"heading": {
+		"name": "True, Magnetic and Compass Heading Calculator",
+		"description": "Calculate the magnetic and compass heading, given the true heading, magnetic variation and compass deviation correction. Additionally, logged in users can save their calculations."
+	},
+	"cloudBase": {
+		"name": "Cloud Base Calculator",
+		"description": "Estimate the cloud base above ground level and mean sea level, given the temperature, dew point and field elevation. Additionally, logged in users can save their calculations."
+	},
+	"glideDistance": {
+		"name": "Glide Distance Calculator",
+		"description": "Calculate the glide distance, time and descent rate, given the altitude, terrain elevation, glide ratio and wind. Additionally, logged in users can save their calculations."
+	},
+	"turnPerformance": {
+		"name": "Turn Performance Calculator",
+		"description": "Calculate the rate of turn, turn radius, load factor and standard-rate bank angle, given the true airspeed and bank angle. Additionally, logged in users can save their calculations."
+	},
+	"descentPlanning": {
+		"name": "Descent Planning Calculator",
+		"description": "Calculate where to start the descent or the vertical speed needed, and the descent gradient, given the altitudes and groundspeed. Additionally, logged in users can save their calculations."
+	},
+	"weightAndBalance": {
+		"name": "Weight and Balance Calculator",
+		"description": "Calculate the total weight, moment and center of gravity of an aircraft from its stations, with fuel by volume or weight. Additionally, logged in users can save their calculations."
+	},
+	"oneRepMax": {
+		"name": "One-Rep Max Calculator",
+		"description": "Estimate your one-rep max with the Epley and Brzycki formulas and see training loads at percentages of it, given the weight lifted and the number of reps. Additionally, logged in users can save their calculations."
+	},
+	"heartRateZones": {
+		"name": "Heart Rate Zones Calculator",
+		"description": "Calculate your maximum heart rate and five training zones, given your age and optionally your resting and measured maximum heart rate. Additionally, logged in users can save their calculations."
+	},
+	"caloriesBurned": {
+		"name": "Calories Burned Calculator",
+		"description": "Estimate the calories burned during an activity, given the activity, your body weight and the duration. Additionally, logged in users can save their calculations."
+	},
+	"runningPace": {
+		"name": "Running Pace Calculator",
+		"description": "Calculate your running pace, time or distance, given the other two. Additionally, logged in users can save their calculations."
+	}
+}

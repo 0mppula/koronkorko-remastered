@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 import React from 'react';
 import { buttonVariants } from '../ui/button';
 
@@ -8,9 +9,11 @@ interface ReportSourceProps extends React.HTMLAttributes<HTMLParagraphElement> {
 }
 
 const ReportSource = ({ href, text, className, ...props }: ReportSourceProps) => {
+	const t = useTranslations('common');
+
 	return (
 		<p {...props} className={cn('ml-auto', className)}>
-			Learn more at{' '}
+			{t('learnMoreAt')}{' '}
 			<a
 				className={cn(
 					buttonVariants({

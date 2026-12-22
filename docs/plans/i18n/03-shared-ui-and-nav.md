@@ -9,71 +9,97 @@ their own strings.
 
 ## Strings and sources
 
-| Source                                                                                                                                         | Strings                                                                                                   | Rendered on                | Namespace     |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------- | ------------- |
-| `components/Nav/index.tsx`                                                                                                                     | "Calculators", "Billing Portal"                                                                           | server (`getTranslations`) | `nav`         |
-| `components/Nav/UserAccountNav.tsx`                                                                                                            | "Open user menu", "Calculators", "Pricing", "Billing Portal", "Sign out"                                  | client                     | `nav`         |
-| `components/Nav/LoginModal.tsx`                                                                                                                | "Login", "Open menu", "Login to KoronKorko", "Continue with Google/Github", menu links, login error toast | client                     | `nav`         |
-| `components/Nav/PremiumModal.tsx` + `plans` in `constants/data.ts`                                                                             | "Premium Pricing", "Upgrade to Premium", plan titles, prices text, features, buttons                      | client                     | `premium`     |
-| `components/Nav/ThemeToggler.tsx`                                                                                                              | "Light", "Dark", "System", sr-only text                                                                   | client                     | `nav`         |
-| `components/Nav/PreferencesModal.tsx` (02)                                                                                                     | remaining labels, select placeholders (`Select a ${quantity.value} unit`)                                 | client                     | `preferences` |
-| `components/Modals/SaveCalculationModal.tsx`, `RenameCalculationModal.tsx`, `ImportCalculationModal.tsx`                                       | titles, "Calculation name", "Saves left {count}", "Cancel", "Save", import texts                          | client                     | `common`      |
-| `components/Form/FormControlsTop.tsx`, `SubmitButton.tsx`, `BackButton.tsx`, `ContributionToggleInput.tsx`, `DynamicFormLabel.tsx`             | "Calculate", "Calculators", "Back to calculators", tooltips, sr-only texts                                | client                     | `common`      |
-| `components/Report/ReportSource.tsx`, `CalculatorDisclaimer.tsx`; `calculatorDisclaimers`                                                      | "Learn more at", the three disclaimers                                                                    | client and server (Info)   | `common`      |
-| `components/Footer.tsx/*` + `footerLinks`, `footerSocialMedia`                                                                                 | section titles, link texts, "Developed by", "Made in Finland"                                             | server                     | `footer`      |
-| `components/providers/UserPreferencesProvider.tsx`                                                                                             | fetch error toast                                                                                         | client                     | `common`      |
-| `lib/units.ts`: `unitQuantities[].label`, unit option `label`s                                                                                 | 11 quantity labels, ~28 unit labels (e.g. "Knots (kt)")                                                   | client (Preferences modal) | `units`       |
-| `constants/data.ts`: `currencies[].name`, `pluralName`                                                                                         | 5 + 5                                                                                                     | client                     | `common`      |
-| `lib/utils.ts` formatter words: `formatHoursMinutes`, `formatMinutesSeconds`, `formatHoursMinutesSeconds`, `formatHeartRate`, `formatCalories` | `h`, `min`, `s`, `bpm`, `kcal`                                                                            | client                     | `units`       |
+| Source                                                                                                                                       | Strings                                                                                                                | Rendered on                            | Namespace      |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | -------------- |
+| `components/Nav/index.tsx`                                                                                                                   | "Calculators", "Billing Portal"                                                                                        | server (async, `getTranslations`)      | `nav`          |
+| `components/Nav/UserAccountNav.tsx`                                                                                                          | "Open user menu", "Calculators", "Pricing", "Billing Portal", "Sign out"                                               | client                                 | `nav`          |
+| `components/Nav/LoginModal.tsx`                                                                                                              | "Login", "Open menu", "Login to KoronKorko", "Continue with Google/Github", menu links, login error toast              | client                                 | `nav`          |
+| `components/Nav/PremiumModal.tsx` + `plans` in `constants/data.ts`                                                                           | "Pricing", "Premium Pricing", "Upgrade to Premium", plan titles, intervals, features, buttons                          | client                                 | `premium`      |
+| `components/Nav/ThemeToggler.tsx`                                                                                                            | "Light", "Dark", "System", sr-only text, save error toast                                                              | client                                 | `nav`          |
+| `components/Nav/Logo.tsx`, `components/Footer.tsx/Logo.tsx`                                                                                  | logo alt text; the nav's "Premium" label                                                                               | client                                 | `common`/`nav` |
+| `components/Nav/PreferencesModal.tsx` (02)                                                                                                   | select placeholders, save error toast                                                                                  | client                                 | `preferences`  |
+| `components/Modals/SaveCalculationModal.tsx`, `RenameCalculationModal.tsx`, `ImportCalculationModal.tsx`                                     | titles, tooltips, sr-only texts, "Calculation name", "Saves left {count}", "Calculations {count}", "Cancel", "Save"    | client                                 | `common`       |
+| `components/Form/FormControlsTop.tsx`, `SubmitButton.tsx`, `ContributionToggleInput.tsx`, `NumberInputWithIcon.tsx`, `HoursMinutesInput.tsx` | "Calculate", tooltips, sr-only texts ("Percent", "Minutes", Deposit/Withdraw, currency plural name)                    | client                                 | `common`       |
+| `components/Form/BackButton.tsx`                                                                                                             | "Calculators", "Back to calculators"                                                                                   | server (async, rendered by `page.tsx`) | `common`       |
+| `components/Report/ReportSection.tsx`, `ReportSource.tsx`, `CalculatorDisclaimer.tsx`                                                        | default title "Summary", "Learn more at", the three disclaimers                                                        | client (see Findings)                  | `common`       |
+| `components/Footer.tsx/index.tsx` + `footerLinks`, `footerSocialMedia`                                                                       | section titles, translatable link texts, social aria-labels, "Developed by", "Made in Finland", "All rights reserved." | server (async, `getTranslations`)      | `footer`       |
+| `components/ToTop.tsx`, `components/ui/dialog.tsx`                                                                                           | sr-only "Scroll to the top of the page", "Close"                                                                       | client                                 | `common`       |
+| `components/providers/UserPreferencesProvider.tsx`                                                                                           | fetch error toast                                                                                                      | client                                 | `common`       |
+| `lib/units.ts`: quantity and unit option labels                                                                                              | 11 quantity labels, 28 unit labels                                                                                     | client (Preferences modal)             | `units`        |
+| `constants/data.ts`: currency names (`CurrencyIcon` and `ContributionToggleInput` sr-only text)                                              | 5 names + 5 plural names                                                                                               | client                                 | `common`       |
 
-Unit **symbols** (`kt`, `km/h`, `hPa`, `°C`, ...) stay as they are; only the descriptive labels are
-translated.
+`DynamicFormLabel.tsx` has no text of its own. Unit **symbols** (`kt`, `km/h`, `hPa`, `°C`, ...)
+and the formatter abbreviations in `lib/utils.ts` (`h`, `min`, `s`, `bpm`, `kcal`) stay the same in
+all languages (decided); `lib/utils.ts` formatters are unchanged.
 
 ## Approach
 
-- Constants keep their `value`s; labels are looked up by value
-  (``t(`units.speed.${option.value}`)``), so stored data and tests on values don't change. English
-  `label`/`name` fields that are no longer read after this PR are removed in the same PR.
-- `"Saves left {count}"` and similar use ICU arguments; plural forms where the noun changes with
-  the count (`{count, plural, one {...} other {...}}`).
-- Formatter words: formatters in `lib/utils.ts` stay locale-free. Either they take an optional
-  `labels` argument (`formatHoursMinutes(minutes, { hours: 'h', minutes: 'min' })`, defaulting to
-  today's English) or the words stay as they are if they are the same in all three languages
-  (see Open questions). Existing tests stay; new tests cover passed labels.
-- Server components use `getTranslations`, client components `useTranslations`.
+- Constants keep their `value`s; labels are looked up by value. English fields that are no longer
+  read are removed: unit `label`s in `lib/units.ts` (`UnitOption.label`, `unitQuantities[].label`),
+  `currencies[].name`/`pluralName` and `getCurrencyName` in `lib/utils.ts`, `plans[].title`/
+  `interval`/`actionLabel`. `calculatorDisclaimers` stays: the Info pages read it until 08.
+- Constants without a `value` get a camelCase `id` for the lookup: `footerLinks` sections,
+  `footerSocialMedia` entries, and the footer links that need translating (proper-name links such
+  as Next.js or Investopedia keep `text`; the footer shows `t(\`links.${id}\`)`when a link has an
+id).`plans[].features` are keys (`premium.features.<key>`); titles and intervals come from
+`premium.plans.<period>`. `plans`is now`as const`.
+- Unit labels: `units.quantities.<quantity>` and `units.options.<quantity>.<value>`, each option
+  message `"<name> ({symbol})"` with the symbol passed in, so symbols can't be translated and
+  English stays "Knots (kt)". The option key is built from two values, so the modal casts it to the
+  message key type (`Parameters<typeof tUnits>[0]`); `lib/units.test.ts` checks that every quantity
+  and option has an English label with `({symbol})`.
+- Unit select placeholder: one key, "Select a unit" (decided; replaces `` `Select a ${quantity} unit` ``).
+- ICU arguments: `savesLeft`/`calculationCount` (`{count}`), `importNamed`/`deleteNamed` (`{name}`,
+  user text). No plurals needed.
+- Server components (`Nav/index.tsx`, `Footer.tsx/index.tsx`, `BackButton`) are async and use
+  `getTranslations`; everything else uses `useTranslations`.
 
-## Example (marked as example, not a reviewed translation)
+## Preferences modal fixes (02 follow-up)
 
-`messages/fi/common.json` (example):
+- Currency options render as the removed nav dropdown did: the markup copied from
+  `PreferredCurrencyToggler` (`<CurrencyIcon className="mr-2" />` + `<span>{CODE}</span>`), inside
+  `<span className="flex items-center">`, because Tailwind makes SVGs blocks and a `SelectItem`
+  puts its children in an inline span (the dropdown item was `flex items-center`). The currency
+  name is only `CurrencyIcon`'s sr-only text (`common.currencies.<code>.name`).
+- The modal is pinned to the top so switching tabs only changes its height downwards:
+  `top-[5vh] translate-y-0 max-h-[90vh] overflow-y-auto` plus
+  `data-[state=open]:!slide-in-from-top-0 data-[state=closed]:!slide-out-to-top-0`, so it fades
+  and zooms like the other dialogs instead of sliding. `components/ui/dialog.tsx` keeps its classes.
 
-```json
-{ "cancel": "Peruuta", "save": "Tallenna" }
-```
+## Translations
 
-## Files to create or change
+The `en`/`fi`/`sv` texts are in `messages/<locale>/{common,nav,preferences,premium,footer,units}.json`
+(reviewed by the owner before implementing; Swedish still needs the native review in Decided 5).
+Aviation unit terms (Momenttivarsi/Hävarm, Maamailit/Engelska mil, Pystynopeus/Vertikalhastighet)
+were reviewed in 06 and kept.
 
-1. The components and constants listed above.
-2. `messages/{en,fi,sv}/{common,nav,premium,preferences,footer,units}.json`.
-3. `lib/utils.ts` + test only if formatter labels become parameters.
-4. `docs/plans/i18n/00-epic.md` checklist.
+## Findings
+
+- Every `Info.tsx` is imported by its `Calculator.tsx` (`'use client'`), so the Info pages and the
+  report components render on the client, not the server. `ReportSource` therefore uses
+  `useTranslations`, and 08 can't keep `info*` namespaces out of `NextIntlClientProvider` while the
+  Info pages stay inside the calculators.
+
+## Files changed
+
+1. The components above, `components/CurrencyIcon.tsx`, `constants/data.ts`, `lib/units.ts` +
+   test, `lib/utils.ts`, `i18n/messages.ts`.
+2. `messages/{en,fi,sv}/{common,nav,preferences,premium,footer,units}.json`.
+3. `docs/plans/i18n/00-epic.md` checklist, `AGENTS.md`.
 
 ## Completeness check
 
 - `messages/messages.test.ts` (01) passes: same keys, no empty values, same arguments.
-- No literal English left in the touched files: search them for JSX text and string props, e.g.
-  `>[^<>{}]*[A-Za-z]{2,}[^<>{}]*<` and `(label|placeholder|title|aria-label|header)="[A-Za-z]`;
-  every remaining hit is a proper name, a unit symbol or a code (listed in the PR description).
+- Searched the 24 touched component files for `>[^<>{}]*[A-Za-z]{2,}[^<>{}]*<`,
+  `(label|placeholder|title|aria-label|header|alt)="[A-Za-z]`, `toast.(error|success)('…` and lines
+  with only words: no matches except the proper names "KoronKorko" (footer heading and nav logo
+  text), "Omar Kraidié" and "Kraidie Consulting Oy".
 - Manual check in `fi` and `sv`: nav at 320 px and desktop, every dropdown and modal, footer,
   login and premium flows (texts only; Stripe and auth logic unchanged), save/rename/import.
 
 ## Acceptance criteria
 
-- All listed strings render in the selected language; `en` is unchanged.
+- All listed strings render in the selected language; `en` is unchanged except the unit select
+  placeholder ("Select a unit").
 - No layout breaks with longer `fi`/`sv` strings at 320 px (nav dropdowns, modal buttons, tabs).
-- Lint, typecheck, format check and tests pass.
-
-## Open questions
-
-1. **Duration and rate abbreviations** (`h`, `min`, `s`, `bpm`, `kcal`): keep the same symbols in
-   all languages (**recommended**; `h`, `min`, `s` are SI symbols), or localize words like `bpm`
-   (example: Finnish "lyöntiä/min") via a `labels` argument.
+- Lint, typecheck, format check, tests and build pass.

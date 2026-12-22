@@ -1,0 +1,11 @@
+{
+	"title": "Preferences",
+	"general": "General",
+	"units": "Units",
+	"language": "Language",
+	"currency": "Currency",
+	"selectLanguage": "Select a language",
+	"selectCurrency": "Select a currency",
+	"selectUnit": "Select a unit",
+	"saveError": "Something went wrong while saving your preferences. Please try again"
+}

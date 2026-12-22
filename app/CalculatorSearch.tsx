@@ -15,6 +15,7 @@ import {
 	parseCategory,
 } from '@/lib/filterCalculators';
 import { Calculator, Search } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -26,6 +27,8 @@ const CalculatorSearch = ({ filteredCound }: CalculatorSearchProps) => {
 	const searchParams = useSearchParams();
 	const router = useRouter();
 	const pathname = usePathname();
+	const t = useTranslations('landing');
+	const tCalculators = useTranslations('calculators');
 
 	const [internalQuery, setInternalQuery] = useState(searchParams.get('q') || '');
 	const [category, setCategory] = useState(parseCategory(searchParams.get('category')));
@@ -78,10 +81,10 @@ const CalculatorSearch = ({ filteredCound }: CalculatorSearchProps) => {
 				<Input
 					className="pl-10 w-full"
 					type="search"
-					aria-label="Search calculators"
+					aria-label={t('searchLabel')}
 					value={internalQuery}
 					onChange={(e) => handleQueryChange(e.target.value)}
-					placeholder="Search calculators..."
+					placeholder={t('searchPlaceholder')}
 				/>
 
 				<div className="absolute top-[4px] left-[4px] pointer-events-none flex items-center justify-center p-2 transition-all text-neutral-700 dark:text-neutral-300">
@@ -92,16 +95,16 @@ const CalculatorSearch = ({ filteredCound }: CalculatorSearchProps) => {
 			<Select value={category} onValueChange={handleCategoryChange}>
 				<SelectTrigger
 					className="w-[140px] sm:w-[180px] shrink-0 grow basis-0 xs:grow-0 xs:basis-auto"
-					aria-label="Filter by category"
+					aria-label={t('filterLabel')}
 				>
 					<SelectValue />
 				</SelectTrigger>
 
 				<SelectContent>
-					<SelectItem value="all">All</SelectItem>
+					<SelectItem value="all">{t('allCategories')}</SelectItem>
 					{calculatorCategories.map((c) => (
 						<SelectItem key={c.value} value={c.value}>
-							{c.label}
+							{tCalculators(`categories.${c.value}`)}
 						</SelectItem>
 					))}
 				</SelectContent>
@@ -115,9 +118,7 @@ const CalculatorSearch = ({ filteredCound }: CalculatorSearchProps) => {
 				>
 					{filteredCound}
 				</span>
-				<span className="sr-only">
-					{filteredCound} {filteredCound === 1 ? 'calculator' : 'calculators'}
-				</span>
+				<span className="sr-only">{t('calculatorCount', { count: filteredCound })}</span>
 			</div>
 
 			<div className="hidden sm:flex justify-center items-center gap-1">

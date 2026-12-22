@@ -21,7 +21,6 @@ export interface UnitContext {
 
 export interface UnitOption {
 	readonly value: string;
-	readonly label: string;
 	readonly symbol: string;
 	readonly kind?: 'volume' | 'mass';
 	// Overrides the quantity's display precision for this unit.
@@ -30,18 +29,19 @@ export interface UnitOption {
 	readonly fromBase: (value: number, context?: UnitContext) => number;
 }
 
+// Labels are in messages/<locale>/units.json (units.quantities, units.options).
 export const unitQuantities = [
-	{ value: 'speed', label: 'Speed' },
-	{ value: 'altitude', label: 'Altitude' },
-	{ value: 'temperature', label: 'Temperature' },
-	{ value: 'pressure', label: 'Pressure' },
-	{ value: 'fuel', label: 'Fuel' },
-	{ value: 'distance', label: 'Distance' },
-	{ value: 'verticalSpeed', label: 'Vertical speed' },
-	{ value: 'weight', label: 'Weight' },
-	{ value: 'arm', label: 'Arm' },
-	{ value: 'runningDistance', label: 'Running distance' },
-	{ value: 'pace', label: 'Pace' },
+	{ value: 'speed' },
+	{ value: 'altitude' },
+	{ value: 'temperature' },
+	{ value: 'pressure' },
+	{ value: 'fuel' },
+	{ value: 'distance' },
+	{ value: 'verticalSpeed' },
+	{ value: 'weight' },
+	{ value: 'arm' },
+	{ value: 'runningDistance' },
+	{ value: 'pace' },
 ] as const;
 
 export type UnitQuantity = (typeof unitQuantities)[number]['value'];
@@ -60,44 +60,39 @@ const getFuelDensityFromContext = (context?: UnitContext) => {
 
 export const unitOptions = {
 	speed: [
-		{ value: 'kt', label: 'Knots (kt)', symbol: 'kt', toBase: identity, fromBase: identity },
+		{ value: 'kt', symbol: 'kt', toBase: identity, fromBase: identity },
 		{
 			value: 'kmh',
-			label: 'Kilometres per hour (km/h)',
 			symbol: 'km/h',
 			toBase: (value: number) => value / (NAUTICAL_MILE_IN_METRES / 1000),
 			fromBase: (value: number) => value * (NAUTICAL_MILE_IN_METRES / 1000),
 		},
 		{
 			value: 'mph',
-			label: 'Miles per hour (mph)',
 			symbol: 'mph',
 			toBase: (value: number) => (value * MILE_IN_METRES) / NAUTICAL_MILE_IN_METRES,
 			fromBase: (value: number) => (value * NAUTICAL_MILE_IN_METRES) / MILE_IN_METRES,
 		},
 		{
 			value: 'ms',
-			label: 'Metres per second (m/s)',
 			symbol: 'm/s',
 			toBase: (value: number) => (value * SECONDS_IN_HOUR) / NAUTICAL_MILE_IN_METRES,
 			fromBase: (value: number) => (value * NAUTICAL_MILE_IN_METRES) / SECONDS_IN_HOUR,
 		},
 	],
 	altitude: [
-		{ value: 'ft', label: 'Feet (ft)', symbol: 'ft', toBase: identity, fromBase: identity },
+		{ value: 'ft', symbol: 'ft', toBase: identity, fromBase: identity },
 		{
 			value: 'm',
-			label: 'Metres (m)',
 			symbol: 'm',
 			toBase: (value: number) => value / FOOT_IN_METRES,
 			fromBase: (value: number) => value * FOOT_IN_METRES,
 		},
 	],
 	temperature: [
-		{ value: 'c', label: 'Celsius (°C)', symbol: '°C', toBase: identity, fromBase: identity },
+		{ value: 'c', symbol: '°C', toBase: identity, fromBase: identity },
 		{
 			value: 'f',
-			label: 'Fahrenheit (°F)',
 			symbol: '°F',
 			toBase: (value: number) => ((value - 32) * 5) / 9,
 			fromBase: (value: number) => (value * 9) / 5 + 32,
@@ -106,14 +101,12 @@ export const unitOptions = {
 	pressure: [
 		{
 			value: 'hpa',
-			label: 'Hectopascals (hPa)',
 			symbol: 'hPa',
 			toBase: identity,
 			fromBase: identity,
 		},
 		{
 			value: 'inhg',
-			label: 'Inches of mercury (inHg)',
 			symbol: 'inHg',
 			toBase: (value: number) => value * INCH_OF_MERCURY_IN_HECTOPASCALS,
 			fromBase: (value: number) => value / INCH_OF_MERCURY_IN_HECTOPASCALS,
@@ -122,7 +115,6 @@ export const unitOptions = {
 	fuel: [
 		{
 			value: 'l',
-			label: 'Litres (L)',
 			symbol: 'L',
 			kind: 'volume',
 			toBase: identity,
@@ -130,7 +122,6 @@ export const unitOptions = {
 		},
 		{
 			value: 'usgal',
-			label: 'US gallons (US gal)',
 			symbol: 'US gal',
 			kind: 'volume',
 			toBase: (value: number) => value * US_GALLON_IN_LITRES,
@@ -138,7 +129,6 @@ export const unitOptions = {
 		},
 		{
 			value: 'kg',
-			label: 'Kilograms (kg)',
 			symbol: 'kg',
 			kind: 'mass',
 			toBase: (value: number, context?: UnitContext) =>
@@ -148,7 +138,6 @@ export const unitOptions = {
 		},
 		{
 			value: 'lb',
-			label: 'Pounds (lb)',
 			symbol: 'lb',
 			kind: 'mass',
 			toBase: (value: number, context?: UnitContext) =>
@@ -160,21 +149,18 @@ export const unitOptions = {
 	distance: [
 		{
 			value: 'nm',
-			label: 'Nautical miles (NM)',
 			symbol: 'NM',
 			toBase: identity,
 			fromBase: identity,
 		},
 		{
 			value: 'km',
-			label: 'Kilometres (km)',
 			symbol: 'km',
 			toBase: (value: number) => value / (NAUTICAL_MILE_IN_METRES / 1000),
 			fromBase: (value: number) => value * (NAUTICAL_MILE_IN_METRES / 1000),
 		},
 		{
 			value: 'sm',
-			label: 'Statute miles (SM)',
 			symbol: 'SM',
 			toBase: (value: number) => (value * MILE_IN_METRES) / NAUTICAL_MILE_IN_METRES,
 			fromBase: (value: number) => (value * NAUTICAL_MILE_IN_METRES) / MILE_IN_METRES,
@@ -183,14 +169,12 @@ export const unitOptions = {
 	verticalSpeed: [
 		{
 			value: 'fpm',
-			label: 'Feet per minute (ft/min)',
 			symbol: 'ft/min',
 			toBase: identity,
 			fromBase: identity,
 		},
 		{
 			value: 'ms',
-			label: 'Metres per second (m/s)',
 			symbol: 'm/s',
 			fractionDigits: 2,
 			toBase: (value: number) => (value * 60) / FOOT_IN_METRES,
@@ -200,14 +184,12 @@ export const unitOptions = {
 	weight: [
 		{
 			value: 'kg',
-			label: 'Kilograms (kg)',
 			symbol: 'kg',
 			toBase: identity,
 			fromBase: identity,
 		},
 		{
 			value: 'lb',
-			label: 'Pounds (lb)',
 			symbol: 'lb',
 			toBase: (value: number) => value * POUND_IN_KILOGRAMS,
 			fromBase: (value: number) => value / POUND_IN_KILOGRAMS,
@@ -216,14 +198,12 @@ export const unitOptions = {
 	arm: [
 		{
 			value: 'mm',
-			label: 'Millimetres (mm)',
 			symbol: 'mm',
 			toBase: identity,
 			fromBase: identity,
 		},
 		{
 			value: 'cm',
-			label: 'Centimetres (cm)',
 			symbol: 'cm',
 			fractionDigits: 1,
 			toBase: (value: number) => value * 10,
@@ -231,7 +211,6 @@ export const unitOptions = {
 		},
 		{
 			value: 'm',
-			label: 'Metres (m)',
 			symbol: 'm',
 			fractionDigits: 3,
 			toBase: (value: number) => value * 1000,
@@ -239,7 +218,6 @@ export const unitOptions = {
 		},
 		{
 			value: 'in',
-			label: 'Inches (in)',
 			symbol: 'in',
 			fractionDigits: 2,
 			toBase: (value: number) => value * INCH_IN_MILLIMETRES,
@@ -249,14 +227,12 @@ export const unitOptions = {
 	runningDistance: [
 		{
 			value: 'km',
-			label: 'Kilometres (km)',
 			symbol: 'km',
 			toBase: identity,
 			fromBase: identity,
 		},
 		{
 			value: 'mi',
-			label: 'Miles (mi)',
 			symbol: 'mi',
 			toBase: (value: number) => value * (MILE_IN_METRES / 1000),
 			fromBase: (value: number) => value / (MILE_IN_METRES / 1000),
@@ -265,14 +241,12 @@ export const unitOptions = {
 	pace: [
 		{
 			value: 'minkm',
-			label: 'Minutes per kilometre (min/km)',
 			symbol: 'min/km',
 			toBase: identity,
 			fromBase: identity,
 		},
 		{
 			value: 'minmi',
-			label: 'Minutes per mile (min/mi)',
 			symbol: 'min/mi',
 			toBase: (value: number) => value / (MILE_IN_METRES / 1000),
 			fromBase: (value: number) => value * (MILE_IN_METRES / 1000),

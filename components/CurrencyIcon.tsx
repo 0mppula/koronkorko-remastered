@@ -1,5 +1,5 @@
 import { currencies } from '@/constants/data';
-import { cn, getCurrencyName } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import {
 	DollarSign,
 	Euro,
@@ -8,6 +8,7 @@ import {
 	LucideProps,
 	PoundSterling,
 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 interface CurrencyIconProps extends Omit<LucideProps, 'ref'> {
 	currency: (typeof currencies)[number]['value'];
@@ -20,9 +21,13 @@ const CurrencyIcon = ({
 	className,
 	...props
 }: CurrencyIconProps) => {
+	const t = useTranslations('common');
+
 	const getIcon = () => {
 		const SRCurrencyName = (
-			<span className="sr-only">{getCurrencyName(currency, SrNamePlural)}</span>
+			<span className="sr-only">
+				{t(`currencies.${currency}.${SrNamePlural ? 'pluralName' : 'name'}`)}
+			</span>
 		);
 
 		switch (currency) {

@@ -9,6 +9,7 @@ import {
 } from '@/types/calculations';
 import { useIsMutating } from '@tanstack/react-query';
 import { RotateCw, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { FieldValues } from 'react-hook-form';
 import ImportCalculationModal from '../Modals/ImportCalculationModal';
 import RenameCalculationModal from '../Modals/RenameCalculationModal';
@@ -61,6 +62,7 @@ const FormControlsTop = <
 	closeImportModal,
 }: FormControlsTopProps<TCalculation>) => {
 	const saveLoading = useIsMutating({ mutationKey: [SAVE_CALCULATION_MUTATION_KEY] }) > 0;
+	const t = useTranslations('common');
 
 	return (
 		<>
@@ -91,12 +93,12 @@ const FormControlsTop = <
 										>
 											<X aria-hidden className="h-4 w-4" />
 
-											<span className="sr-only">Close calculation</span>
+											<span className="sr-only">{t('closeCalculation')}</span>
 										</Button>
 									</TooltipTrigger>
 
 									<TooltipContent>
-										<p>Close calculation</p>
+										<p>{t('closeCalculation')}</p>
 									</TooltipContent>
 								</Tooltip>
 							</div>
@@ -134,12 +136,12 @@ const FormControlsTop = <
 							>
 								<RotateCw aria-hidden className="h-4 w-4 " />
 
-								<span className="sr-only">Reset calculator</span>
+								<span className="sr-only">{t('resetCalculator')}</span>
 							</Button>
 						</TooltipTrigger>
 
 						<TooltipContent>
-							<p>Reset calculator</p>
+							<p>{t('resetCalculator')}</p>
 						</TooltipContent>
 					</Tooltip>
 				</div>

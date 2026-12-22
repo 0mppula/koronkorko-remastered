@@ -7,6 +7,7 @@ import {
 	createCounpoundInterestTableData,
 } from '@/lib/createCounpoundInterestChartData';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import BreakdownChart from './BreakdownChart';
 import BreakdownControls from './BreakdownControls';
@@ -14,6 +15,7 @@ import BreakdownTable from './BreakdownTable';
 import { ReportProps } from './Calculator';
 
 const Breakdown = ({ report }: ReportProps) => {
+	const t = useTranslations('finance');
 	const [visualizationType, setVisualizationType] = useState<'chart' | 'table'>('chart');
 	const [breakdownInterval, setBreakdownInterval] = useState<'monthly' | 'yearly'>('yearly');
 
@@ -98,7 +100,7 @@ const Breakdown = ({ report }: ReportProps) => {
 	}, [filteredChartData, breakdownInterval]);
 
 	return (
-		<ReportSection isLoading={isChartDataLoading} title="Breakdown">
+		<ReportSection isLoading={isChartDataLoading} title={t('compoundInterest.breakdown')}>
 			<BreakdownControls
 				isLoading={isChartDataLoading}
 				visualizationType={visualizationType}

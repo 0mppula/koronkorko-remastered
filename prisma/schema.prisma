@@ -43,6 +43,7 @@ type unitPreferences {
 type preferences {
   theme    String
   currency String
+  locale   String?
   units    unitPreferences?
 }
 

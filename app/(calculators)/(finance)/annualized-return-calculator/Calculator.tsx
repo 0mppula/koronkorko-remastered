@@ -36,6 +36,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AnnualizedReturnCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
 import Report from './Report';
@@ -48,6 +49,8 @@ const defaultValues: IAnnualizedReturnFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<IAnnualizedReturnFormData>({
 		resolver: zodResolver(annualizedReturnFormDataSchema),
 		defaultValues,
@@ -130,7 +133,7 @@ const Calculator = () => {
 								name="startingBalance"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Initial Value</FormLabel>
+										<FormLabel>{t('annualizedReturn.initialValue')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -152,7 +155,7 @@ const Calculator = () => {
 								name="endingBalance"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Ending Value</FormLabel>
+										<FormLabel>{t('annualizedReturn.endingValue')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -176,7 +179,7 @@ const Calculator = () => {
 								name="duration"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Duration</FormLabel>
+										<FormLabel>{t('annualizedReturn.duration')}</FormLabel>
 
 										<FormControl>
 											<Input
@@ -203,7 +206,10 @@ const Calculator = () => {
 								name="durationMultiplier"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<DynamicFormLabel label="Duration Type" shortLabel="Type" />
+										<DynamicFormLabel
+											label={t('annualizedReturn.durationType')}
+											shortLabel={t('annualizedReturn.type')}
+										/>
 
 										<Select
 											onValueChange={field.onChange}
@@ -211,7 +217,11 @@ const Calculator = () => {
 										>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a duration type" />
+													<SelectValue
+														placeholder={t(
+															'annualizedReturn.selectDurationType'
+														)}
+													/>
 												</SelectTrigger>
 											</FormControl>
 
@@ -221,7 +231,9 @@ const Calculator = () => {
 														key={`durationMultiplier-${multiplier.value}`}
 														value={String(multiplier.value)}
 													>
-														{multiplier.label}
+														{t(
+															`options.durationMultipliers.${multiplier.id}`
+														)}
 													</SelectItem>
 												))}
 											</SelectContent>

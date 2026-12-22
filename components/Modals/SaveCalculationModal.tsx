@@ -20,6 +20,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { DialogTrigger } from '@radix-ui/react-dialog';
 import { Save } from 'lucide-react';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { FieldValues, useForm } from 'react-hook-form';
 import { ImSpinner8 } from 'react-icons/im';
 import { Form } from '../ui/form';
@@ -45,6 +46,7 @@ const SaveCalculationModal = <
 	saveLoading,
 }: SaveCalculationModalProps<TCalculation>) => {
 	const session = useSession();
+	const t = useTranslations('common');
 	const form = useForm<ICalculationNameFormData>({
 		resolver: zodResolver(calculationNameFormDataSchema),
 		defaultValues: {
@@ -80,19 +82,19 @@ const SaveCalculationModal = <
 								<Save className="h-4 w-4" aria-hidden />
 							)}
 
-							<span className="sr-only">Save calculation</span>
+							<span className="sr-only">{t('saveCalculation')}</span>
 						</Button>
 					</DialogTrigger>
 				</TooltipTrigger>
 
 				<TooltipContent>
-					<p>Save calculation</p>
+					<p>{t('saveCalculation')}</p>
 				</TooltipContent>
 			</Tooltip>
 
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Save Calculation</DialogTitle>
+					<DialogTitle>{t('saveCalculationTitle')}</DialogTitle>
 				</DialogHeader>
 
 				<Form {...form}>
@@ -102,11 +104,11 @@ const SaveCalculationModal = <
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Calculation name</FormLabel>
+									<FormLabel>{t('calculationName')}</FormLabel>
 
 									<FormControl>
 										<Input
-											placeholder="Calculation name"
+											placeholder={t('calculationName')}
 											{...field}
 											maxLength={30}
 										/>
@@ -120,10 +122,15 @@ const SaveCalculationModal = <
 													'text-destructive'
 											)}
 										>
-											Saves left{' '}
-											{FREE_PLAN_CALCULATION_LIMIT - calculationCount === 0
-												? 0
-												: FREE_PLAN_CALCULATION_LIMIT - calculationCount}
+											{t('savesLeft', {
+												count:
+													FREE_PLAN_CALCULATION_LIMIT -
+														calculationCount ===
+													0
+														? 0
+														: FREE_PLAN_CALCULATION_LIMIT -
+															calculationCount,
+											})}
 										</FormDescription>
 									)}
 									<FormMessage />
@@ -138,11 +145,11 @@ const SaveCalculationModal = <
 								variant="secondary"
 								className="basis-1/2"
 							>
-								Cancel
+								{t('cancel')}
 							</Button>
 
 							<Button type="submit" className="basis-1/2" disabled={saveLoading}>
-								Save
+								{t('save')}
 							</Button>
 						</div>
 					</form>

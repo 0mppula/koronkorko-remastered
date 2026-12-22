@@ -2,6 +2,7 @@ import useCurrencyStore from '@/hooks/useCurrency';
 import { formatUnitInputValue } from '@/lib/units';
 import { cn } from '@/lib/utils';
 import { Percent } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import React from 'react';
 import CurrencyIcon from '../CurrencyIcon';
 import { InputProps } from '../ui/input';
@@ -30,6 +31,7 @@ const NumberInputWithIcon = React.forwardRef<HTMLInputElement, NumberInputWithIc
 		ref
 	) => {
 		const { currency } = useCurrencyStore();
+		const t = useTranslations('common');
 
 		const getIcon = () => {
 			if (iconType === 'unit') {
@@ -43,7 +45,7 @@ const NumberInputWithIcon = React.forwardRef<HTMLInputElement, NumberInputWithIc
 				return (
 					<>
 						<Percent className="h-4 w-4" aria-hidden />
-						<span className="sr-only">Percent</span>
+						<span className="sr-only">{t('percent')}</span>
 					</>
 				);
 			} else {

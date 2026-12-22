@@ -1,0 +1,208 @@
+{
+	"options": {
+		"timeSpeedDistanceSolveForOptions": {
+			"distance": "Sträcka",
+			"groundspeed": "Markfart",
+			"time": "Tid"
+		},
+		"variationDirections": {
+			"east": "Öst",
+			"west": "Väst"
+		},
+		"windTypes": {
+			"headwind": "Motvind",
+			"tailwind": "Medvind"
+		},
+		"descentSolveForOptions": {
+			"topOfDescent": "Nedstigningspunkt",
+			"verticalSpeed": "Erforderlig vertikalhastighet"
+		},
+		"descentInputOptions": {
+			"verticalSpeed": "Vertikalhastighet",
+			"angle": "Nedstigningsvinkel"
+		},
+		"stationTypes": {
+			"weight": "Vikt",
+			"fuel": "Bränsle"
+		}
+	},
+	"crosswind": {
+		"runwayHeadingMagnetic": "Banriktning (missvisande)",
+		"runway": "Bana",
+		"windDirectionMagneticFrom": "Vindriktning (missvisande, från)",
+		"windDirection": "Vindriktning",
+		"windSpeed": "Vindhastighet",
+		"gustSpeedOptional": "Byhastighet (valfri)",
+		"runwayHeading": "Banriktning",
+		"wind": "Vind",
+		"windValue": "{direction}, {speed}",
+		"windGustValue": "{direction}, {speed}, i byarna {gust}",
+		"crosswind": "Sidvind",
+		"crosswindFromRight": "{speed} från höger",
+		"crosswindFromLeft": "{speed} från vänster",
+		"headwind": "Motvind",
+		"tailwind": "Medvind",
+		"gustCrosswind": "Sidvind i byarna",
+		"gustHeadwind": "Motvind i byarna",
+		"gustTailwind": "Medvind i byarna"
+	},
+	"windTriangle": {
+		"trueCourse": "Rättvisande kurs",
+		"trueAirspeed": "Sann flyghastighet",
+		"windDirectionTrueFrom": "Vindriktning (rättvisande, från)",
+		"windDirection": "Vindriktning",
+		"windSpeed": "Vindhastighet",
+		"wind": "Vind",
+		"windValue": "{direction}, {speed}",
+		"windCorrectionAngle": "Vindkorrektionsvinkel",
+		"correctionRight": "{angle} höger",
+		"correctionLeft": "{angle} vänster",
+		"trueHeading": "Rättvisande styrd kurs",
+		"groundspeed": "Markfart"
+	},
+	"densityAltitude": {
+		"fieldElevation": "Fälthöjd",
+		"qnhAltimeterSetting": "QNH / höjdmätarinställning",
+		"qnh": "QNH",
+		"outsideAirTemperature": "Utetemperatur",
+		"pressureAltitude": "Tryckhöjd",
+		"isaTemperature": "ISA-temperatur",
+		"isaDeviation": "ISA-avvikelse",
+		"densityAltitude": "Densitetshöjd"
+	},
+	"fuelPlanning": {
+		"fuelType": "Bränsletyp",
+		"selectFuelType": "Välj bränsletyp",
+		"fuelBurnRate": "Bränsleförbrukning",
+		"burnRate": "Förbrukning",
+		"flightTime": "Flygtid",
+		"reserveTime": "Reservtid",
+		"taxiFuelOptional": "Taxibränsle (valfritt)",
+		"extraFuelOptional": "Extrabränsle (valfritt)",
+		"tripFuel": "Färdbränsle",
+		"reserveFuel": "Reservbränsle",
+		"taxiFuel": "Taxibränsle",
+		"extraFuel": "Extrabränsle",
+		"totalFuel": "Totalt bränsle",
+		"totalFuelMass": "Totalt bränsle (massa)",
+		"totalFuelVolume": "Totalt bränsle (volym)"
+	},
+	"trueAirspeed": {
+		"calibratedAirspeedCas": "Kalibrerad flyghastighet (CAS)",
+		"cas": "CAS",
+		"pressureAltitude": "Tryckhöjd",
+		"outsideAirTemperature": "Utetemperatur",
+		"calibratedAirspeed": "Kalibrerad flyghastighet",
+		"trueAirspeed": "Sann flyghastighet",
+		"machNumber": "Machtal",
+		"densityAltitude": "Densitetshöjd",
+		"aboveNotCalculated": "Över {altitude} (inte beräknad)"
+	},
+	"timeSpeedDistance": {
+		"solveFor": "Lös ut",
+		"distance": "Sträcka",
+		"groundspeed": "Markfart",
+		"time": "Tid"
+	},
+	"heading": {
+		"trueHeading": "Rättvisande styrd kurs",
+		"variation": "Missvisning",
+		"variationDirection": "Missvisningens riktning",
+		"direction": "Riktning",
+		"selectEastOrWest": "Välj öst eller väst",
+		"deviationCorrectionFromCompassCard": "Deviationskorrektion från deviationstabellen",
+		"deviationCorrection": "Deviationskorrektion",
+		"optional": "Valfritt",
+		"magneticHeading": "Missvisande styrd kurs",
+		"compassHeading": "Kompasstyrd kurs",
+		"notCalculatedNoDeviation": "Inte beräknad (ingen deviationskorrektion)"
+	},
+	"cloudBase": {
+		"temperature": "Temperatur",
+		"dewPoint": "Daggpunkt",
+		"fieldElevation": "Fälthöjd",
+		"optional": "Valfritt",
+		"spread": "Skillnad mellan temperatur och daggpunkt",
+		"cloudBaseAgl": "Molnbas (AGL)",
+		"cloudBaseMsl": "Molnbas (MSL)"
+	},
+	"glideDistance": {
+		"altitude": "Höjd",
+		"terrainElevation": "Terränghöjd",
+		"glideRatio": "Glidtal",
+		"glideTrueAirspeedOptional": "Sann flyghastighet i glidflykt (valfri)",
+		"windSpeedOptional": "Vindhastighet (valfri)",
+		"windType": "Vindtyp",
+		"type": "Typ",
+		"headwindOrTailwind": "Mot- eller medvind",
+		"glideTrueAirspeed": "Sann flyghastighet i glidflykt",
+		"heightAboveTerrain": "Höjd över terrängen",
+		"glideDistance": "Glidsträcka",
+		"groundspeed": "Markfart",
+		"glideTime": "Glidtid",
+		"descentRate": "Sjunkhastighet"
+	},
+	"turnPerformance": {
+		"trueAirspeedTas": "Sann flyghastighet (TAS)",
+		"tas": "TAS",
+		"bankAngle": "Krängningsvinkel",
+		"stallSpeedOptional": "Stallhastighet (valfri)",
+		"trueAirspeed": "Sann flyghastighet",
+		"stallSpeed": "Stallhastighet",
+		"rateOfTurn": "Svänghastighet",
+		"turnRadius": "Svängradie",
+		"loadFactor": "Lastfaktor",
+		"timeFor360": "Tid för 360°-sväng",
+		"standardRateBankAngle": "Krängningsvinkel för standardsväng",
+		"stallSpeedInTurn": "Stallhastighet i svängen"
+	},
+	"descentPlanning": {
+		"solveFor": "Lös ut",
+		"descentBy": "Nedstigning enligt",
+		"currentAltitude": "Nuvarande höjd",
+		"targetAltitude": "Målhöjd",
+		"groundspeed": "Markfart",
+		"verticalSpeed": "Vertikalhastighet",
+		"descentAngle": "Nedstigningsvinkel",
+		"distance": "Avstånd",
+		"topOfDescent": "Nedstigningspunkt",
+		"startDescentBefore": "Påbörja nedstigningen {distance} före målet",
+		"requiredVerticalSpeed": "Erforderlig vertikalhastighet",
+		"timeToDescend": "Nedstigningstid",
+		"descentGradient": "Nedstigningsgradient"
+	},
+	"weightAndBalance": {
+		"stationNumber": "Lastplats {number}",
+		"removeStationNumber": "Ta bort lastplats {number}",
+		"remove": "Ta bort",
+		"name": "Namn",
+		"type": "Typ",
+		"selectType": "Välj typ",
+		"fuel": "Bränsle",
+		"weight": "Vikt",
+		"arm": "Hävarm",
+		"addStation": "Lägg till lastplats",
+		"fuelType": "Bränsletyp",
+		"selectFuelType": "Välj bränsletyp",
+		"maxTakeoffWeightOptional": "Maximal startvikt (valfri)",
+		"station": "Lastplats",
+		"moment": "Moment",
+		"totalWeight": "Total vikt",
+		"centerOfGravity": "Tyngdpunkt",
+		"notAvailable": "Inte tillgänglig",
+		"totalMoment": "Totalt moment",
+		"momentPer1000": "Moment/1000",
+		"maxTakeoffWeight": "Maximal startvikt",
+		"weightCheck": "Viktkontroll",
+		"exceedsMaxTakeoffWeight": "Överskrider maximal startvikt med {amount}",
+		"withinMaxTakeoffWeight": "Inom maximal startvikt ({amount} kvar)",
+		"defaultStations": {
+			"emptyAircraft": "Tomt flygplan",
+			"pilot": "Pilot",
+			"frontPassenger": "Passagerare fram",
+			"rearPassengers": "Passagerare bak",
+			"baggage": "Bagage",
+			"fuel": "Bränsle"
+		}
+	}
+}

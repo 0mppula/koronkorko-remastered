@@ -48,6 +48,7 @@ import { WeightAndBalanceCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import Info from './Info';
@@ -63,31 +64,68 @@ export const weightAndBalanceUnitFields: UnitFields<IWeightAndBalanceFormData> =
 const lb = (value: number) => value * POUND_IN_KILOGRAMS;
 const inches = (value: number) => value * INCH_IN_MILLIMETRES;
 
-// Base units: kg, L and mm. FAA PHAK Fig. 10-5 (p. 10-7), front seat occupants split in two.
-const defaultValues: IWeightAndBalanceFormData = {
-	stations: [
-		{ name: 'Empty aircraft', type: 'weight', weight: lb(2100), fuel: null, arm: inches(78.3) },
-		{ name: 'Pilot', type: 'weight', weight: lb(170), fuel: null, arm: inches(85) },
-		{ name: 'Front passenger', type: 'weight', weight: lb(170), fuel: null, arm: inches(85) },
-		{ name: 'Rear passengers', type: 'weight', weight: lb(350), fuel: null, arm: inches(121) },
-		{ name: 'Baggage', type: 'weight', weight: lb(80), fuel: null, arm: inches(150) },
-		{
-			name: 'Fuel',
-			type: 'fuel',
-			weight: null,
-			fuel: 75 * US_GALLON_IN_LITRES,
-			arm: inches(75),
-		},
-	],
-	fuelType: 'avgas',
-	maxTakeoffWeight: lb(3400),
-};
-
-// With base units the unit effect doesn't reset the form on mount, so the rows get ids here.
-const initialFormValues = withRowIds(defaultValues, weightAndBalanceUnitFields);
-
 const Calculator = () => {
+	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
+
+	// Base units: kg, L and mm. FAA PHAK Fig. 10-5 (p. 10-7), front seat occupants split in two.
+	const defaultValues = useMemo<IWeightAndBalanceFormData>(
+		() => ({
+			stations: [
+				{
+					name: t('weightAndBalance.defaultStations.emptyAircraft'),
+					type: 'weight',
+					weight: lb(2100),
+					fuel: null,
+					arm: inches(78.3),
+				},
+				{
+					name: t('weightAndBalance.defaultStations.pilot'),
+					type: 'weight',
+					weight: lb(170),
+					fuel: null,
+					arm: inches(85),
+				},
+				{
+					name: t('weightAndBalance.defaultStations.frontPassenger'),
+					type: 'weight',
+					weight: lb(170),
+					fuel: null,
+					arm: inches(85),
+				},
+				{
+					name: t('weightAndBalance.defaultStations.rearPassengers'),
+					type: 'weight',
+					weight: lb(350),
+					fuel: null,
+					arm: inches(121),
+				},
+				{
+					name: t('weightAndBalance.defaultStations.baggage'),
+					type: 'weight',
+					weight: lb(80),
+					fuel: null,
+					arm: inches(150),
+				},
+				{
+					name: t('weightAndBalance.defaultStations.fuel'),
+					type: 'fuel',
+					weight: null,
+					fuel: 75 * US_GALLON_IN_LITRES,
+					arm: inches(75),
+				},
+			],
+			fuelType: 'avgas',
+			maxTakeoffWeight: lb(3400),
+		}),
+		[t]
+	);
+
+	// With base units the unit effect doesn't reset the form on mount, so the rows get ids here.
+	const initialFormValues = useMemo(
+		() => withRowIds(defaultValues, weightAndBalanceUnitFields),
+		[defaultValues]
+	);
 
 	const schema = useMemo(() => createWeightAndBalanceFormDataSchema(units), [units]);
 
@@ -156,7 +194,7 @@ const Calculator = () => {
 	const addStation = () => {
 		append({
 			rowId: createRowId(),
-			name: `Station ${fields.length + 1}`,
+			name: t('weightAndBalance.stationNumber', { number: String(fields.length + 1) }),
 			type: 'weight',
 			weight: 0,
 			fuel: null,
@@ -192,16 +230,18 @@ const Calculator = () => {
 					<form onSubmit={form.handleSubmit(onCalculate)} className="space-y-4">
 						{fields.map((field, index) => {
 							const type = stations?.[index]?.type ?? field.type;
+							const number = String(index + 1);
+							const stationNumber = t('weightAndBalance.stationNumber', { number });
 
 							return (
 								<div
 									key={field.id}
 									role="group"
-									aria-label={`Station ${index + 1}`}
+									aria-label={stationNumber}
 									className="rounded-md border border-input p-3 sm:p-4"
 								>
 									<div className="mb-2 flex items-center justify-between gap-2">
-										<p className="font-semibold">Station {index + 1}</p>
+										<p className="font-semibold">{stationNumber}</p>
 
 										<ButtonWithIcon
 											type="button"
@@ -209,11 +249,13 @@ const Calculator = () => {
 											size="sm"
 											icon={Trash2}
 											iconPosition="left"
-											aria-label={`Remove station ${index + 1}`}
+											aria-label={t('weightAndBalance.removeStationNumber', {
+												number,
+											})}
 											disabled={fields.length <= 1}
 											onClick={() => remove(index)}
 										>
-											Remove
+											{t('weightAndBalance.remove')}
 										</ButtonWithIcon>
 									</div>
 
@@ -223,7 +265,9 @@ const Calculator = () => {
 											name={`stations.${index}.name`}
 											render={({ field }) => (
 												<FormItem className="w-full">
-													<FormLabel>Name</FormLabel>
+													<FormLabel>
+														{t('weightAndBalance.name')}
+													</FormLabel>
 													<FormControl>
 														<Input
 															{...field}
@@ -243,7 +287,9 @@ const Calculator = () => {
 											name={`stations.${index}.type`}
 											render={({ field }) => (
 												<FormItem className="w-full">
-													<FormLabel>Type</FormLabel>
+													<FormLabel>
+														{t('weightAndBalance.type')}
+													</FormLabel>
 
 													<Select
 														onValueChange={(value) => {
@@ -255,7 +301,11 @@ const Calculator = () => {
 													>
 														<FormControl>
 															<SelectTrigger>
-																<SelectValue placeholder="Select a type" />
+																<SelectValue
+																	placeholder={t(
+																		'weightAndBalance.selectType'
+																	)}
+																/>
 															</SelectTrigger>
 														</FormControl>
 
@@ -265,7 +315,9 @@ const Calculator = () => {
 																	key={`stationType-${stationType.value}`}
 																	value={stationType.value}
 																>
-																	{stationType.label}
+																	{t(
+																		`options.stationTypes.${stationType.value}`
+																	)}
 																</SelectItem>
 															))}
 														</SelectContent>
@@ -282,7 +334,9 @@ const Calculator = () => {
 												name={`stations.${index}.fuel`}
 												render={({ field }) => (
 													<FormItem className="w-full">
-														<FormLabel>Fuel</FormLabel>
+														<FormLabel>
+															{t('weightAndBalance.fuel')}
+														</FormLabel>
 														<FormControl>
 															<NumberInputWithIcon
 																{...field}
@@ -304,7 +358,9 @@ const Calculator = () => {
 												name={`stations.${index}.weight`}
 												render={({ field }) => (
 													<FormItem className="w-full">
-														<FormLabel>Weight</FormLabel>
+														<FormLabel>
+															{t('weightAndBalance.weight')}
+														</FormLabel>
 														<FormControl>
 															<NumberInputWithIcon
 																{...field}
@@ -326,7 +382,9 @@ const Calculator = () => {
 											name={`stations.${index}.arm`}
 											render={({ field }) => (
 												<FormItem className="w-full">
-													<FormLabel>Arm</FormLabel>
+													<FormLabel>
+														{t('weightAndBalance.arm')}
+													</FormLabel>
 													<FormControl>
 														<NumberInputWithIcon
 															{...field}
@@ -360,7 +418,7 @@ const Calculator = () => {
 							disabled={fields.length >= MAX_STATIONS}
 							onClick={addStation}
 						>
-							Add station
+							{t('weightAndBalance.addStation')}
 						</ButtonWithIcon>
 
 						<div className="flex flex-col gap-4 sm:flex-row">
@@ -370,7 +428,7 @@ const Calculator = () => {
 									name="fuelType"
 									render={({ field }) => (
 										<FormItem className="w-full">
-											<FormLabel>Fuel Type</FormLabel>
+											<FormLabel>{t('weightAndBalance.fuelType')}</FormLabel>
 
 											<Select
 												onValueChange={field.onChange}
@@ -378,7 +436,11 @@ const Calculator = () => {
 											>
 												<FormControl>
 													<SelectTrigger>
-														<SelectValue placeholder="Select a fuel type" />
+														<SelectValue
+															placeholder={t(
+																'weightAndBalance.selectFuelType'
+															)}
+														/>
 													</SelectTrigger>
 												</FormControl>
 
@@ -405,7 +467,9 @@ const Calculator = () => {
 								name="maxTakeoffWeight"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Maximum Takeoff Weight (optional)</FormLabel>
+										<FormLabel>
+											{t('weightAndBalance.maxTakeoffWeightOptional')}
+										</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}

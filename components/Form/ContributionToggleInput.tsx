@@ -1,7 +1,8 @@
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import useCurrencyStore from '@/hooks/useCurrency';
-import { cn, getCurrencyName } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { HandCoins, PiggyBank } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import React from 'react';
 import { Button } from '../ui/button';
 import { InputProps } from '../ui/input';
@@ -14,6 +15,7 @@ interface ContributionToggleInputProps extends InputProps {
 const ContributionToggleInput = React.forwardRef<HTMLInputElement, ContributionToggleInputProps>(
 	({ className, type, contributionMultiplier, setContributionMultiplier, ...props }, ref) => {
 		const { currency } = useCurrencyStore();
+		const t = useTranslations('common');
 
 		const isDepositting = contributionMultiplier === 1;
 
@@ -34,7 +36,7 @@ const ContributionToggleInput = React.forwardRef<HTMLInputElement, ContributionT
 				<>
 					{icon}
 					<span className="sr-only">
-						{contributionMultiplier === -1 ? 'Withdraw' : 'Deposit'}
+						{contributionMultiplier === -1 ? t('withdraw') : t('deposit')}
 					</span>
 				</>
 			);
@@ -55,7 +57,7 @@ const ContributionToggleInput = React.forwardRef<HTMLInputElement, ContributionT
 					{...props}
 				/>
 
-				<span className="sr-only">{getCurrencyName(currency, true)}</span>
+				<span className="sr-only">{t(`currencies.${currency}.pluralName`)}</span>
 
 				<Tooltip>
 					<TooltipTrigger asChild>
@@ -71,7 +73,7 @@ const ContributionToggleInput = React.forwardRef<HTMLInputElement, ContributionT
 					</TooltipTrigger>
 
 					<TooltipContent>
-						<p>{isDepositting ? 'Withdraw' : 'Deposit'}</p>
+						<p>{isDepositting ? t('withdraw') : t('deposit')}</p>
 					</TooltipContent>
 				</Tooltip>
 			</div>
