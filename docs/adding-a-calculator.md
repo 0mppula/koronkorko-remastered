@@ -7,7 +7,7 @@ repeat them.
 ## 1. Decide whether a plan file is needed
 
 - **Plan file needed:** any new calculator, anything that adds a unit preference or changes shared
-  code (`lib/units.ts`, `useCalculator`, Prisma `unitPreferences`, the units modal), or several
+  code (`lib/units.ts`, `useCalculator`, Prisma `unitPreferences`, the Preferences modal), or several
   calculators built together.
 - **No plan file:** small follow-ups (copy, styling, a fix with a failing test first). Describe
   them directly in the prompt.
@@ -52,7 +52,7 @@ Review the plan before implementing:
 
 Start a new chat for each calculator. Build calculators **one at a time, in order, never in
 parallel**. Calculators that change shared unit code (`lib/units.ts`, Prisma `unitPreferences`,
-the units modal) are merged one at a time, or built in sequence on one branch.
+the Preferences modal) are merged one at a time, or built in sequence on one branch.
 
 ```text
 Implement docs/plans/<area>/NN-<name>.md. Read it and AGENTS.md (including the pitfalls) first.
@@ -83,7 +83,8 @@ the code.
 Run `npm run dev` and check:
 
 - The calculator appears in its landing page section, the category filter and search.
-- Results match the plan's source examples, in every unit (switch units in the units modal and
+- Results match the plan's source examples, in every unit (switch units in the Units tab of the
+  Preferences modal and
   press Save; values convert without drift).
 - Every limit message, including computed-result limits, at and beyond the limit.
 - Optional and hidden fields: empty, cleared, switching modes clears the form errors.

@@ -1,0 +1,288 @@
+'use client';
+
+import FormGroup from '@/components/Form/FormGroup';
+import { Button } from '@/components/ui/button';
+import {
+	Dialog,
+	DialogContent,
+	DialogHeader,
+	DialogTitle,
+	DialogTrigger,
+} from '@/components/ui/dialog';
+import {
+	Form,
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from '@/components/ui/form';
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from '@/components/ui/select';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { USER_QUERY_KEY } from '@/constants/api';
+import { currencies, localeNames, locales } from '@/constants/data';
+import useCurrencyStore from '@/hooks/useCurrency';
+import useLanguage from '@/hooks/useLanguage';
+import useLoadingStore from '@/hooks/useLoadingStore';
+import useUnitsStore from '@/hooks/useUnits';
+import { getPreferencesTab, PreferencesTab } from '@/lib/preferences';
+import { updateUserPreferences } from '@/lib/queryFns/auth';
+import { getUnitOptions, unitQuantities } from '@/lib/units';
+import { preferencesFormSchema } from '@/schemas';
+import { IPreferencesFormData } from '@/types/calculations';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { SlidersHorizontal } from 'lucide-react';
+import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
+import { useTheme } from 'next-themes';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
+
+const PreferencesModal = () => {
+	const [isOpen, setIsOpen] = useState(false);
+	const [tab, setTab] = useState<PreferencesTab>('general');
+	const { units, setUnits } = useUnitsStore();
+	const { currency, setCurrency } = useCurrencyStore();
+	const { locale, setLocale } = useLanguage();
+	const t = useTranslations('preferences');
+	const tNav = useTranslations('nav');
+	const tCommon = useTranslations('common');
+	const queryClient = useQueryClient();
+	const { status: sessionStatus } = useSession();
+	const { resolvedTheme } = useTheme();
+	const { setIsGlobalLoading } = useLoadingStore();
+
+	const form = useForm<IPreferencesFormData>({
+		resolver: zodResolver(preferencesFormSchema),
+		defaultValues: { locale, currency, units },
+	});
+
+	const { mutate } = useMutation({
+		mutationFn: updateUserPreferences,
+		onMutate: () => {
+			setIsGlobalLoading(true);
+		},
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY] });
+		},
+		onError: () => {
+			toast.error('Something went wrong while saving your preferences. Please try again');
+		},
+		onSettled: () => {
+			setIsGlobalLoading(false);
+		},
+	});
+
+	const handleOpenChange = (open: boolean) => {
+		if (open) {
+			form.reset({ locale, currency, units });
+			setTab('general');
+		}
+
+		setIsOpen(open);
+	};
+
+	const onSubmit = (values: IPreferencesFormData) => {
+		setIsOpen(false);
+
+		const localeChanged = values.locale !== locale;
+		const currencyChanged = values.currency !== currency;
+		const unitsChanged = unitQuantities.some(
+			({ value: quantity }) => values.units[quantity] !== units[quantity]
+		);
+
+		if (!localeChanged && !currencyChanged && !unitsChanged) return;
+
+		if (currencyChanged) setCurrency(values.currency);
+
+		// A new units object reruns the unit conversion in open calculators.
+		if (unitsChanged) setUnits(values.units);
+
+		if (localeChanged) setLocale(values.locale);
+
+		if (sessionStatus === 'authenticated') {
+			mutate({
+				sessionStatus,
+				theme: resolvedTheme || 'system',
+				currency: values.currency,
+				locale: values.locale,
+				units: values.units,
+			});
+		}
+	};
+
+	return (
+		<Dialog open={isOpen} onOpenChange={handleOpenChange}>
+			<DialogTrigger asChild>
+				<Button variant="ghost" size="icon">
+					<SlidersHorizontal className="h-[1.25rem] w-[1.25rem]" aria-hidden />
+
+					<span className="sr-only">{tNav('setPreferences')}</span>
+				</Button>
+			</DialogTrigger>
+
+			<DialogContent className="max-h-[90vh] overflow-y-auto">
+				<DialogHeader>
+					<DialogTitle>{t('title')}</DialogTitle>
+				</DialogHeader>
+
+				<Tabs
+					onValueChange={(value) => setTab(value as PreferencesTab)}
+					value={tab}
+					className="w-full"
+				>
+					<TabsList className="w-full h-11">
+						<TabsTrigger value="general" className="w-full">
+							{t('general')}
+						</TabsTrigger>
+
+						<TabsTrigger value="units" className="w-full">
+							{t('units')}
+						</TabsTrigger>
+					</TabsList>
+				</Tabs>
+
+				<Form {...form}>
+					<form
+						onSubmit={form.handleSubmit(onSubmit, (errors) =>
+							setTab(getPreferencesTab(errors))
+						)}
+						className="space-y-4"
+					>
+						{tab === 'general' ? (
+							<FormGroup>
+								<FormField
+									control={form.control}
+									name="locale"
+									render={({ field }) => (
+										<FormItem className="w-full">
+											<FormLabel>{t('language')}</FormLabel>
+
+											<Select
+												onValueChange={field.onChange}
+												value={field.value}
+											>
+												<FormControl>
+													{/* Buttons center text; a truncated value would sit centered. */}
+													<SelectTrigger className="text-left">
+														<SelectValue placeholder="Select a language" />
+													</SelectTrigger>
+												</FormControl>
+
+												<SelectContent>
+													{locales.map((l) => (
+														<SelectItem key={l} value={l}>
+															{localeNames[l]}
+														</SelectItem>
+													))}
+												</SelectContent>
+											</Select>
+
+											<FormMessage />
+										</FormItem>
+									)}
+								/>
+
+								<FormField
+									control={form.control}
+									name="currency"
+									render={({ field }) => (
+										<FormItem className="w-full">
+											<FormLabel>{t('currency')}</FormLabel>
+
+											<Select
+												onValueChange={field.onChange}
+												value={field.value}
+											>
+												<FormControl>
+													{/* Buttons center text; a truncated value would sit centered. */}
+													<SelectTrigger className="text-left">
+														<SelectValue placeholder="Select a currency" />
+													</SelectTrigger>
+												</FormControl>
+
+												<SelectContent>
+													{currencies.map((c) => (
+														<SelectItem key={c.value} value={c.value}>
+															{`${c.name} (${c.value.toUpperCase()})`}
+														</SelectItem>
+													))}
+												</SelectContent>
+											</Select>
+
+											<FormMessage />
+										</FormItem>
+									)}
+								/>
+							</FormGroup>
+						) : (
+							unitQuantities
+								.filter((_, index) => index % 2 === 0)
+								.map((firstQuantity, pairIndex) => (
+									<FormGroup key={firstQuantity.value}>
+										{unitQuantities
+											.slice(pairIndex * 2, pairIndex * 2 + 2)
+											.map((quantity) => (
+												<FormField
+													key={quantity.value}
+													control={form.control}
+													name={`units.${quantity.value}`}
+													render={({ field }) => (
+														<FormItem className="w-full">
+															<FormLabel>{quantity.label}</FormLabel>
+
+															<Select
+																onValueChange={field.onChange}
+																value={field.value}
+															>
+																<FormControl>
+																	{/* Buttons center text; a truncated value would sit centered. */}
+																	<SelectTrigger className="text-left">
+																		<SelectValue
+																			placeholder={`Select a ${quantity.value} unit`}
+																		/>
+																	</SelectTrigger>
+																</FormControl>
+
+																<SelectContent>
+																	{getUnitOptions(
+																		quantity.value
+																	).map((option) => (
+																		<SelectItem
+																			key={`${quantity.value}-${option.value}`}
+																			value={option.value}
+																		>
+																			{option.label}
+																		</SelectItem>
+																	))}
+																</SelectContent>
+															</Select>
+
+															<FormMessage />
+														</FormItem>
+													)}
+												/>
+											))}
+									</FormGroup>
+								))
+						)}
+
+						<Button type="submit" className="w-full">
+							{tCommon('save')}
+						</Button>
+					</form>
+				</Form>
+			</DialogContent>
+		</Dialog>
+	);
+};
+
+export default PreferencesModal;

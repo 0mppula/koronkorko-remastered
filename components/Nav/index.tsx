@@ -3,10 +3,9 @@ import Link from 'next/link';
 import { Button } from '../ui/button';
 import LoginModal from './LoginModal';
 import Logo from './Logo';
-import PreferredCurrencyToggler from './PreferredCurrencyToggler';
+import PreferencesModal from './PreferencesModal';
 import PremiumModal from './PremiumModal';
 import ThemeToggler from './ThemeToggler';
-import UnitPreferencesModal from './UnitPreferencesModal';
 import UserAccountNav from './UserAccountNav';
 
 const Nav = async () => {
@@ -38,9 +37,7 @@ const Nav = async () => {
 				</div>
 
 				<div className="flex items-center gap-2">
-					<UnitPreferencesModal />
-
-					<PreferredCurrencyToggler />
+					<PreferencesModal />
 
 					<ThemeToggler />
 

@@ -39,7 +39,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `app/api/<name>-calculations/` – calculation CRUD; `app/api/auth/` – user + preferences
 - `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`), `subscription.ts` (server action)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
-  shadcn/ui in `components/ui/`. `Nav/UnitPreferencesModal.tsx` (units button + modal),
+  shadcn/ui in `components/ui/`. `Nav/PreferencesModal.tsx` (Preferences button + modal: language
+  and currency in the General tab, units in the Units tab),
   `Report/CalculatorDisclaimer.tsx`, `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys), `calculators.ts` (list + categories), `data.ts`
   (currencies, limits, `calculatorDisclaimers` per category, option lists for selects and radio
@@ -95,7 +96,7 @@ Follow "Adding a calculator" with these differences:
 2. `lib/units.ts`: if the calculator needs a quantity that has no preference yet, add it to
    `unitQuantities`/`unitOptions` (exact conversion factors, cited) and `unitFractionDigits` (a
    unit that needs other digits sets `fractionDigits` on its option), as an optional field on the Prisma `unitPreferences` type, to `unitPreferencesSchema`, and test it
-   in `lib/units.test.ts`. The units modal picks it up automatically.
+   in `lib/units.test.ts`. The Units tab of the Preferences modal picks it up automatically.
 3. `schemas/index.ts`: `create<X>FormDataSchema(units)` using `unitNumberFieldSchema` with limits
    in base units, plus `<x>FormDataSchema = create<X>FormDataSchema(BASE_UNITS)` for the API.
    Infer `I<X>FormData` from `<x>FormDataSchema`. Limits are checked in base units (same on client
@@ -169,7 +170,7 @@ calculator to README's fitness section.
 - Cross-field comparisons (dew point vs temperature, headwind vs TAS) use the same relative tolerance as the unit limits.
 - Reuse shared constants and helpers (`NAUTICAL_MILE_IN_METRES`, `FOOT_IN_METRES`, `STANDARD_GRAVITY`, `UNIT_LIMIT_TOLERANCE`, ISA and angle helpers); export them instead of redefining.
 - zod 3.22 `z.preprocess` skips its inner schema once an earlier field has an issue; document it as a `BUG:` test, don't work around it.
-- Calculators extending `lib/units.ts`, Prisma `unitPreferences` and the units modal: merge one before starting the next (or build them in sequence on one branch).
+- Calculators extending `lib/units.ts`, Prisma `unitPreferences` and the Preferences modal: merge one before starting the next (or build them in sequence on one branch).
 - Match rows by `rowId`, never by index: exact base values of rows follow their id through deletes, additions, reorders and unit changes.
 - Row ids are internal only: `rowId` matches rows and `field.id` is the React key. Never render either into DOM attributes (`id`, `htmlFor`, `aria-*`); server and browser counters differ and cause hydration mismatches. Derive DOM ids from the field path (`stations.2.arm`).
 - `z.coerce.number` reads `''` as 0. Where a silent 0 gives a plausible but wrong result (W&B weights, fuel, arms), use `z.unknown()`, report empty values as required in `superRefine`, and don't set empty inputs to 0 on blur.
