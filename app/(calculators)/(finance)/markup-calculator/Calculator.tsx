@@ -23,6 +23,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { MarkupCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
 import Report from './Report';
@@ -33,6 +34,8 @@ const defaultValues: IMarkupFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<IMarkupFormData>({
 		resolver: zodResolver(markupFormDataSchema),
 		defaultValues,
@@ -111,7 +114,7 @@ const Calculator = () => {
 								name="cost"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Cost</FormLabel>
+										<FormLabel>{t('markup.cost')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -132,7 +135,7 @@ const Calculator = () => {
 								name="salesPrice"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Sales Price</FormLabel>
+										<FormLabel>{t('markup.salesPrice')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon

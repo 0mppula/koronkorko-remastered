@@ -36,6 +36,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { PresentValueCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
 import Report from './Report';
@@ -48,6 +49,8 @@ const defaultValues: IPresentValueFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<IPresentValueFormData>({
 		resolver: zodResolver(presentValueFormDataSchema),
 		defaultValues,
@@ -126,7 +129,7 @@ const Calculator = () => {
 								name="startingBalance"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Future Value</FormLabel>
+										<FormLabel>{t('presentValue.futureValue')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -148,7 +151,7 @@ const Calculator = () => {
 								name="discountRate"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Discount Rate</FormLabel>
+										<FormLabel>{t('presentValue.discountRate')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -173,7 +176,7 @@ const Calculator = () => {
 								name="duration"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Duration</FormLabel>
+										<FormLabel>{t('presentValue.duration')}</FormLabel>
 
 										<FormControl>
 											<Input
@@ -200,7 +203,10 @@ const Calculator = () => {
 								name="durationMultiplier"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<DynamicFormLabel label="Duration Type" shortLabel="Type" />
+										<DynamicFormLabel
+											label={t('presentValue.durationType')}
+											shortLabel={t('presentValue.type')}
+										/>
 
 										<Select
 											onValueChange={field.onChange}
@@ -208,7 +214,11 @@ const Calculator = () => {
 										>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a duration type" />
+													<SelectValue
+														placeholder={t(
+															'presentValue.selectDurationType'
+														)}
+													/>
 												</SelectTrigger>
 											</FormControl>
 
@@ -218,7 +228,9 @@ const Calculator = () => {
 														key={`durationMultiplier-${multiplier.value}`}
 														value={String(multiplier.value)}
 													>
-														{multiplier.label}
+														{t(
+															`options.durationMultipliers.${multiplier.id}`
+														)}
 													</SelectItem>
 												))}
 											</SelectContent>

@@ -7,12 +7,14 @@ import ReportSection from '@/components/Report/ReportSection';
 import useCurrencyStore from '@/hooks/useCurrency';
 import { formatCurrency, formatNumber, formatPercentage } from '@/lib/utils';
 import { InvestmentTimeReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: InvestmentTimeReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('finance');
 	const { currency } = useCurrencyStore();
 
 	const {
@@ -26,35 +28,43 @@ const Report = ({ report }: ReportProps) => {
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Initial Value" value={formatCurrency(startingBalance, currency)} />
-
-			<ReportGroup header="Ending Value" value={formatCurrency(endingBalance, currency)} />
+			<ReportGroup
+				header={t('investmentTime.initialValue')}
+				value={formatCurrency(startingBalance, currency)}
+			/>
 
 			<ReportGroup
-				header="Annual interest rate"
+				header={t('investmentTime.endingValue')}
+				value={formatCurrency(endingBalance, currency)}
+			/>
+
+			<ReportGroup
+				header={t('investmentTime.annualInterestRate')}
 				value={formatPercentage(annualInterestRate)}
 			/>
 
 			<ReportDivider />
 
 			<ReportGroup
-				header="Total Interest"
+				header={t('investmentTime.totalInterest')}
 				value={formatCurrency(endingBalance - startingBalance, currency)}
 			/>
 
 			<ReportGroup
-				header="Years required"
-				value={isFinite(yearsRequired) ? formatNumber(yearsRequired, 2) : 'N/A'}
+				header={t('investmentTime.yearsRequired')}
+				value={isFinite(yearsRequired) ? formatNumber(yearsRequired, 2) : t('notAvailable')}
 			/>
 
 			<ReportGroup
-				header="Months required"
-				value={isFinite(yearsRequired) ? formatNumber(monthsRequired, 2) : 'N/A'}
+				header={t('investmentTime.monthsRequired')}
+				value={
+					isFinite(yearsRequired) ? formatNumber(monthsRequired, 2) : t('notAvailable')
+				}
 			/>
 
 			<ReportGroup
-				header="Days required"
-				value={isFinite(yearsRequired) ? formatNumber(daysRequired, 2) : 'N/A'}
+				header={t('investmentTime.daysRequired')}
+				value={isFinite(yearsRequired) ? formatNumber(daysRequired, 2) : t('notAvailable')}
 			/>
 
 			<CalculatorDisclaimer category="finance" />

@@ -26,6 +26,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { BreakEvenPointCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
 import Report from './Report';
@@ -37,6 +38,8 @@ const defaultValues: IBreakEvenPointFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<IBreakEvenPointFormData>({
 		resolver: zodResolver(breakEvenPointFormDataSchema),
 		defaultValues,
@@ -119,7 +122,7 @@ const Calculator = () => {
 								name="fixedCosts"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Fixed Costs</FormLabel>
+										<FormLabel>{t('breakEvenPoint.fixedCosts')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -141,7 +144,9 @@ const Calculator = () => {
 								name="variableCostPerUnit"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Variable Cost Per Unit</FormLabel>
+										<FormLabel>
+											{t('breakEvenPoint.variableCostPerUnit')}
+										</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -165,7 +170,7 @@ const Calculator = () => {
 								name="pricePerUnit"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Price Per Unit</FormLabel>
+										<FormLabel>{t('breakEvenPoint.pricePerUnit')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon

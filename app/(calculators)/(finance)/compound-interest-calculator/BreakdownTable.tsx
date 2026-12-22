@@ -12,6 +12,7 @@ import {
 import useCurrencyStore from '@/hooks/useCurrency';
 import { ICompoundInterestTableData } from '@/lib/createCounpoundInterestChartData';
 import { cn, formatCurrency } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 import { ReportProps } from './Calculator';
 
 interface BreakdownTableProps extends ReportProps {
@@ -20,6 +21,8 @@ interface BreakdownTableProps extends ReportProps {
 }
 
 const BreakdownTable = ({ data, breakdownInterval, report }: BreakdownTableProps) => {
+	const t = useTranslations('finance');
+	const tCommon = useTranslations('common');
 	const { currency } = useCurrencyStore();
 
 	const isDepositting = report.contributionMultiplier === 1;
@@ -64,15 +67,23 @@ const BreakdownTable = ({ data, breakdownInterval, report }: BreakdownTableProps
 		<Table>
 			<TableHeader>
 				<TableRow>
-					<TableHead className="min-w-[78px]">{`${
-						breakdownInterval === 'yearly' ? 'Year' : 'Month'
-					}`}</TableHead>
-					<TableHead>{`${isDepositting ? 'Deposit' : 'Withdrawal'}`}</TableHead>
-					<TableHead>Interest</TableHead>
-					<TableHead>{`Total ${isDepositting ? 'Deposits' : 'Withdrawals'}`}</TableHead>
-					<TableHead>Total Interest</TableHead>
+					<TableHead className="min-w-[78px]">
+						{breakdownInterval === 'yearly'
+							? t('compoundInterest.year')
+							: t('compoundInterest.month')}
+					</TableHead>
+					<TableHead>
+						{isDepositting ? tCommon('deposit') : t('compoundInterest.withdrawal')}
+					</TableHead>
+					<TableHead>{t('compoundInterest.interest')}</TableHead>
+					<TableHead>
+						{isDepositting
+							? t('compoundInterest.totalDeposits')
+							: t('compoundInterest.totalWithdrawals')}
+					</TableHead>
+					<TableHead>{t('compoundInterest.totalInterest')}</TableHead>
 
-					<TableHead>Balance</TableHead>
+					<TableHead>{t('compoundInterest.balance')}</TableHead>
 				</TableRow>
 			</TableHeader>
 

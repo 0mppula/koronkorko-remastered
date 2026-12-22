@@ -167,32 +167,33 @@ export const currencies = [
 	{ value: 'inr', symbol: '₹', locale: 'en-US' },
 ] as const;
 
+// Labels of the finance option lists are in messages/<locale>/finance.json (options), by id.
 export const durationMultipliers = [
 	// The value represents the amount of months in given option
-	{ value: 12, label: 'Years' },
-	{ value: 3, label: 'Quarters' },
-	{ value: 1, label: 'Months' },
+	{ id: 'years', value: 12 },
+	{ id: 'quarters', value: 3 },
+	{ id: 'months', value: 1 },
 ] as const;
 
 export const contributionFrequencies = [
 	// The value represents the contribution frequency per year in given option
-	{ value: 1, label: 'Annualy', shortLabel: 'y' },
-	{ value: 2, label: 'Bi-Annualy', shortLabel: 'h' },
-	{ value: 4, label: 'Quarterly', shortLabel: 'q' },
-	{ value: 12, label: 'Monthly', shortLabel: 'm' },
+	{ id: 'annually', value: 1 },
+	{ id: 'semiAnnually', value: 2 },
+	{ id: 'quarterly', value: 4 },
+	{ id: 'monthly', value: 12 },
 ] as const;
 
 export const depositFrequencies = [
-	{ value: 7, label: 'Weekly', shortLabel: 'w' },
-	{ value: 30.416666666666666666666666666667, label: 'Monthly', shortLabel: 'm' },
-	{ value: 91.25, label: 'Quarterly', shortLabel: 'q' },
-	{ value: 365, label: 'Yearly', shortLabel: 'y' },
+	{ id: 'weekly', value: 7 },
+	{ id: 'monthly', value: 30.416666666666666666666666666667 },
+	{ id: 'quarterly', value: 91.25 },
+	{ id: 'yearly', value: 365 },
 ] as const;
 
 export const compoundFrequencies = [
 	// The value represents the compound frequency per year in given option
-	{ value: 1, label: 'Annualy' },
-	{ value: 12, label: 'Monthly' },
+	{ id: 'annually', value: 1 },
+	{ id: 'monthly', value: 12 },
 ] as const;
 
 // lb/US gal × kg/lb ÷ L/US gal. FAA-H-8083-1B: AVGAS 6 lb/US gal; Jet A 6.68 at 59 °F (Fig. 3-4).

@@ -39,18 +39,24 @@ export const getCurrencySymbol = (value: (typeof currencies)[number]['value']): 
 	return currencies.find((currency) => currency.value === value)?.symbol || '$';
 };
 
-export const getDurationLabel = (value: number) => {
-	return durationMultipliers.find((duration) => duration.value === value)?.label || 'Years';
+export const getDurationMultiplier = (value: number) => {
+	return (
+		durationMultipliers.find((duration) => duration.value === value) ?? durationMultipliers[0]
+	);
 };
 
-export const getContributionFrequencyLabel = (value: number, short = false) => {
-	const key = short ? 'shortLabel' : 'label';
-
-	return contributionFrequencies.find((duration) => duration.value === value)?.[key] || 'y';
+export const getContributionFrequency = (value: number) => {
+	return (
+		contributionFrequencies.find((frequency) => frequency.value === value) ??
+		contributionFrequencies[0]
+	);
 };
 
-export const getDepositFrequencyShortLabel = (value: number) => {
-	return depositFrequencies.find((duration) => duration.value === value)?.shortLabel || 'y';
+export const getDepositFrequency = (value: number) => {
+	return (
+		depositFrequencies.find((frequency) => frequency.value === value) ??
+		depositFrequencies[depositFrequencies.length - 1]
+	);
 };
 
 export type FuelType = (typeof fuelTypes)[number]['value'];

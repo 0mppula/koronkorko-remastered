@@ -1,0 +1,189 @@
+{
+	"notAvailable": "N/A",
+	"options": {
+		"durationMultipliers": {
+			"years": "Years",
+			"quarters": "Quarters",
+			"months": "Months"
+		},
+		"durationValues": {
+			"years": "{duration} Years",
+			"quarters": "{duration} Quarters",
+			"months": "{duration} Months"
+		},
+		"contributionFrequencies": {
+			"annually": "Annually",
+			"semiAnnually": "Semi-annually",
+			"quarterly": "Quarterly",
+			"monthly": "Monthly"
+		},
+		"contributionAmounts": {
+			"annually": "{amount}/y",
+			"semiAnnually": "{amount}/h",
+			"quarterly": "{amount}/q",
+			"monthly": "{amount}/m"
+		},
+		"depositFrequencies": {
+			"weekly": "Weekly",
+			"monthly": "Monthly",
+			"quarterly": "Quarterly",
+			"yearly": "Yearly"
+		},
+		"depositAmounts": {
+			"weekly": "{amount}/w",
+			"monthly": "{amount}/m",
+			"quarterly": "{amount}/q",
+			"yearly": "{amount}/y"
+		},
+		"compoundFrequencies": {
+			"annually": "Annually",
+			"monthly": "Monthly"
+		}
+	},
+	"compoundInterest": {
+		"initialValue": "Initial Value",
+		"contributions": "Contributions",
+		"contributionFrequency": "Contribution Frequency",
+		"frequency": "Frequency",
+		"annualInterestRate": "Annual interest rate",
+		"interestRate": "Interest rate",
+		"compoundInterval": "Compound Interval",
+		"interval": "Interval",
+		"duration": "Duration",
+		"durationType": "Duration Type",
+		"type": "Type",
+		"selectDurationType": "Select a duration type",
+		"totalDeposits": "Total Deposits",
+		"totalWithdrawals": "Total Withdrawals",
+		"netContributions": "Net Contributions",
+		"totalInterest": "Total Interest",
+		"endingValue": "Ending Value",
+		"totalReturnPercent": "Total Return %",
+		"totalReturnApy": "Total Return (APY)",
+		"breakdown": "Breakdown",
+		"yearly": "Yearly",
+		"monthly": "Monthly",
+		"chart": "Chart",
+		"table": "Table",
+		"downloadXlsx": "Download breakdown as .xlsx",
+		"exportSuccess": "Data exported in excel format",
+		"signInToDownload": "Please sign in to download your data.",
+		"exportError": "Error exporting data to excel. Please try again.",
+		"sheetName": "Compound Interest Breakdown",
+		"year": "Year",
+		"month": "Month",
+		"withdrawal": "Withdrawal",
+		"interest": "Interest",
+		"balance": "Balance",
+		"totalPrincipal": "Total Principal",
+		"yearNumber": "Year {year}",
+		"monthNumber": "Month {month}",
+		"chartTooltipValue": "{name}: {value}"
+	},
+	"annualizedReturn": {
+		"initialValue": "Initial Value",
+		"endingValue": "Ending Value",
+		"duration": "Duration",
+		"durationType": "Duration Type",
+		"type": "Type",
+		"selectDurationType": "Select a duration type",
+		"totalReturnAmount": "Total Return {symbol}",
+		"totalReturnPercent": "Total Return %",
+		"annualizedReturn": "Annualized Return"
+	},
+	"presentValue": {
+		"futureValue": "Future Value",
+		"discountRate": "Discount Rate",
+		"duration": "Duration",
+		"durationType": "Duration Type",
+		"type": "Type",
+		"selectDurationType": "Select a duration type",
+		"presentValue": "Present Value",
+		"totalInterest": "Total Interest"
+	},
+	"investmentTime": {
+		"initialValue": "Initial Value",
+		"endingValue": "Ending Value",
+		"annualInterestRate": "Annual interest rate",
+		"totalInterest": "Total Interest",
+		"yearsRequired": "Years required",
+		"monthsRequired": "Months required",
+		"daysRequired": "Days required"
+	},
+	"breakEvenPoint": {
+		"fixedCosts": "Fixed Costs",
+		"variableCostPerUnit": "Variable Cost Per Unit",
+		"pricePerUnit": "Price Per Unit",
+		"contributionMarginPercent": "Contribution Margin %",
+		"contributionMarginAmount": "Contribution Margin {symbol}",
+		"breakEvenPointUnits": "Break Even Point (Unit)",
+		"breakEvenPointRevenue": "Break Even Point Revenue"
+	},
+	"markup": {
+		"cost": "Cost",
+		"salesPrice": "Sales Price",
+		"markup": "Markup",
+		"profit": "Profit"
+	},
+	"eventProbability": {
+		"eventProbability": "Event Probability",
+		"totalAttempts": "Total Attempts",
+		"atLeastOnce": "At Least Once Probability",
+		"neverOccurs": "Never Occurs Probability",
+		"moreThanOnce": "More Than Once Probability",
+		"exactlyOnce": "Exactly Once Probability"
+	},
+	"priceToEarningsRatio": {
+		"sharePrice": "Share Price",
+		"earningsPerShare": "Earnings per Share",
+		"eps": "EPS",
+		"peRatio": "P/E Ratio"
+	},
+	"dollarCostAverage": {
+		"initialInvestment": "Initial Investment",
+		"sharePrice": "Share Price",
+		"depositFrequency": "Deposit Frequency",
+		"frequency": "Frequency",
+		"annualInterestRate": "Annual interest rate",
+		"interestRate": "Interest rate",
+		"compoundInterval": "Compound Interval",
+		"interval": "Interval",
+		"duration": "Duration",
+		"durationType": "Duration Type",
+		"type": "Type",
+		"selectDurationType": "Select a duration type",
+		"initialSharePrice": "Initial Share Price",
+		"deposits": "Deposits",
+		"totalInvested": "Total Invested",
+		"endingValue": "Ending Value",
+		"totalReturnAmount": "Total Return {symbol}",
+		"totalReturnPercent": "Total Return %",
+		"dollarCostAverage": "Dollar Cost Average",
+		"totalShares": "Total Shares",
+		"endingSharePrice": "Ending Share Price",
+		"priceChangePercent": "Price Change %"
+	},
+	"enterpriseValue": {
+		"sharePrice": "Share Price",
+		"sharesOutstanding": "Shares Outstanding",
+		"totalCash": "Total Cash",
+		"totalDebt": "Total Debt",
+		"marketCapitalization": "Market Capitalization",
+		"enterpriseValue": "Enterprise value"
+	},
+	"liquidationPrice": {
+		"entryPrice": "Entry Price",
+		"leverageRatio": "Leverage Ratio",
+		"liquidationPrice": "Liquidation Price",
+		"priceChangePercent": "Price Change %"
+	},
+	"dividendYield": {
+		"dividendAmount": "Dividend Amount",
+		"distributionFrequency": "Distribution Frequency",
+		"frequency": "Frequency",
+		"selectDistributionType": "Select a distribution type",
+		"sharePrice": "Share Price",
+		"annualizedDividend": "Annualized Dividend",
+		"dividendYieldPercent": "Dividend Yield %"
+	}
+}

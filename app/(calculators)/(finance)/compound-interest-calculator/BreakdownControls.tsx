@@ -7,6 +7,7 @@ import { format } from 'date-fns';
 import xlsx, { IJsonSheet, ISettings } from 'json-as-xlsx';
 import { Download } from 'lucide-react';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { ReportProps } from './Calculator';
@@ -31,6 +32,9 @@ const BreakdownControls = ({
 }: BreakdownControlsProps) => {
 	const [canGenerateXlsx, setCanGenerateXlsx] = useState(true);
 
+	const t = useTranslations('finance');
+	const tCommon = useTranslations('common');
+
 	const session = useSession();
 
 	const isDepositting = report.contributionMultiplier === 1;
@@ -43,14 +47,14 @@ const BreakdownControls = ({
 			rateLimit = setTimeout(() => {
 				setCanGenerateXlsx(true);
 
-				toast.success('Data exported in excel format');
+				toast.success(t('compoundInterest.exportSuccess'));
 			}, 500);
 		}
 
 		return () => {
 			clearTimeout(rateLimit);
 		};
-	}, [canGenerateXlsx]);
+	}, [canGenerateXlsx, t]);
 
 	const handleBreakdownIntervalChange = (value: 'yearly' | 'monthly') => {
 		setBreakdownInterval(value);
@@ -62,7 +66,7 @@ const BreakdownControls = ({
 
 	const downloadToExcel = async () => {
 		if (session.status !== 'authenticated') {
-			toast.error('Pleae sign in to download your data.');
+			toast.error(t('compoundInterest.signInToDownload'));
 			return;
 		}
 
@@ -71,30 +75,37 @@ const BreakdownControls = ({
 			try {
 				const columns: IJsonSheet[] = [
 					{
-						sheet: 'Compound Interest Breakdown',
+						sheet: t('compoundInterest.sheetName'),
 						columns: [
 							{
-								label: breakdownInterval === 'yearly' ? 'Year' : 'Month',
+								label:
+									breakdownInterval === 'yearly'
+										? t('compoundInterest.year')
+										: t('compoundInterest.month'),
 								value: (row) => row?.i,
 							},
 							{
-								label: isDepositting ? 'Deposit' : 'Withdrawal',
+								label: isDepositting
+									? tCommon('deposit')
+									: t('compoundInterest.withdrawal'),
 								value: (row) => row?.contributions,
 							},
 							{
-								label: 'Interest',
+								label: t('compoundInterest.interest'),
 								value: (row) => row?.interest,
 							},
 							{
-								label: `Total ${isDepositting ? 'Deposits' : 'Withdrawals'}`,
+								label: isDepositting
+									? t('compoundInterest.totalDeposits')
+									: t('compoundInterest.totalWithdrawals'),
 								value: (row) => row?.totalContributions,
 							},
 							{
-								label: 'Total Interest',
+								label: t('compoundInterest.totalInterest'),
 								value: (row) => row?.totalInterest,
 							},
 							{
-								label: 'Balance',
+								label: t('compoundInterest.balance'),
 								value: (row) => row?.balance,
 							},
 						], // @ts-ignore
@@ -108,7 +119,7 @@ const BreakdownControls = ({
 
 				resolve(xlsx(columns, settings));
 			} catch (error) {
-				toast.error('Error exporting data to excel. Please try again.');
+				toast.error(t('compoundInterest.exportError'));
 			}
 		});
 
@@ -126,11 +137,11 @@ const BreakdownControls = ({
 			>
 				<TabsList className="w-full h-11">
 					<TabsTrigger value="yearly" className="w-full" disabled={isLoading}>
-						Yearly
+						{t('compoundInterest.yearly')}
 					</TabsTrigger>
 
 					<TabsTrigger value="monthly" className="w-full" disabled={isLoading}>
-						Monthly
+						{t('compoundInterest.monthly')}
 					</TabsTrigger>
 				</TabsList>
 			</Tabs>
@@ -142,10 +153,10 @@ const BreakdownControls = ({
 			>
 				<TabsList className="w-full h-11">
 					<TabsTrigger value="chart" className="w-full" disabled={isLoading}>
-						Chart
+						{t('compoundInterest.chart')}
 					</TabsTrigger>
 					<TabsTrigger value="table" className="w-full" disabled={isLoading}>
-						Table
+						{t('compoundInterest.table')}
 					</TabsTrigger>
 				</TabsList>
 			</Tabs>
@@ -158,7 +169,7 @@ const BreakdownControls = ({
 				icon={Download}
 			>
 				<span aria-hidden>.xlsx</span>
-				<span className="sr-only">Download breakdown as .xlsx</span>
+				<span className="sr-only">{t('compoundInterest.downloadXlsx')}</span>
 			</ButtonWithIcon>
 		</div>
 	);

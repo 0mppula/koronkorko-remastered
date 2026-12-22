@@ -7,12 +7,14 @@ import ReportSection from '@/components/Report/ReportSection';
 import useCurrencyStore from '@/hooks/useCurrency';
 import { formatCurrency, formatNumber, formatPercentage, getCurrencySymbol } from '@/lib/utils';
 import { BreakEvenPointReportProps } from '@/types/calculations';
+import { useTranslations } from 'next-intl';
 
 interface ReportProps {
 	report: BreakEvenPointReportProps;
 }
 
 const Report = ({ report }: ReportProps) => {
+	const t = useTranslations('finance');
 	const { currency } = useCurrencyStore();
 
 	const {
@@ -27,42 +29,51 @@ const Report = ({ report }: ReportProps) => {
 
 	return (
 		<ReportSection>
-			<ReportGroup header="Fixed Costs" value={formatCurrency(fixedCosts, currency)} />
+			<ReportGroup
+				header={t('breakEvenPoint.fixedCosts')}
+				value={formatCurrency(fixedCosts, currency)}
+			/>
 
 			<ReportGroup
-				header="Variable Cost Per Unit"
+				header={t('breakEvenPoint.variableCostPerUnit')}
 				value={formatCurrency(variableCostPerUnit, currency)}
 			/>
 
 			<ReportGroup
 				fullWidth
-				header="Price Per Unit"
+				header={t('breakEvenPoint.pricePerUnit')}
 				value={formatCurrency(pricePerUnit, currency)}
 			/>
 
 			<ReportDivider />
 
 			<ReportGroup
-				header="Contribution Margin %"
+				header={t('breakEvenPoint.contributionMarginPercent')}
 				value={formatPercentage(contributionMarginPercent)}
 			/>
 
 			<ReportGroup
-				header={`Contribution Margin ${getCurrencySymbol(currency)}`}
+				header={t('breakEvenPoint.contributionMarginAmount', {
+					symbol: getCurrencySymbol(currency),
+				})}
 				value={formatCurrency(contributionMarginMoney, currency)}
 			/>
 
 			<ReportGroup
-				header="Break Even Point (Unit)"
-				value={isFinite(breakEvenPointUnits) ? formatNumber(breakEvenPointUnits, 2) : 'N/A'}
+				header={t('breakEvenPoint.breakEvenPointUnits')}
+				value={
+					isFinite(breakEvenPointUnits)
+						? formatNumber(breakEvenPointUnits, 2)
+						: t('notAvailable')
+				}
 			/>
 
 			<ReportGroup
-				header="Break Even Point Revenue"
+				header={t('breakEvenPoint.breakEvenPointRevenue')}
 				value={
 					isFinite(breakEvenPointUnits)
 						? formatCurrency(breakEvenPointMoney, currency)
-						: 'N/A'
+						: t('notAvailable')
 				}
 			/>
 

@@ -20,6 +20,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { EnterpriseValueCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
 import Report from './Report';
@@ -36,6 +37,8 @@ const defaultValues: IEnterpriseValueFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('finance');
+
 	const form = useForm<IEnterpriseValueFormData>({
 		resolver: zodResolver(enterpriseValueFormDataSchema),
 		defaultValues,
@@ -118,7 +121,7 @@ const Calculator = () => {
 								name="sharePrice"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Share Price</FormLabel>
+										<FormLabel>{t('enterpriseValue.sharePrice')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -140,7 +143,9 @@ const Calculator = () => {
 								name="sharesOutstanding"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Shares Outstanding</FormLabel>
+										<FormLabel>
+											{t('enterpriseValue.sharesOutstanding')}
+										</FormLabel>
 
 										<FormControl>
 											<Input
@@ -167,7 +172,7 @@ const Calculator = () => {
 								name="cash"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Total Cash</FormLabel>
+										<FormLabel>{t('enterpriseValue.totalCash')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon
@@ -187,7 +192,7 @@ const Calculator = () => {
 								name="debt"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Total Debt</FormLabel>
+										<FormLabel>{t('enterpriseValue.totalDebt')}</FormLabel>
 
 										<FormControl>
 											<NumberInputWithIcon

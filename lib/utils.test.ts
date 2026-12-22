@@ -9,12 +9,22 @@ import {
 	formatHoursMinutesSeconds,
 	formatMinutes,
 	formatMinutesSeconds,
+	getContributionFrequency,
+	getDepositFrequency,
+	getDurationMultiplier,
 	getFitnessActivity,
 	getFuelDensity,
 	getFuelTypeLabel,
 	getFuelUnitContext,
 } from '@/lib/utils';
-import { fitnessActivities } from '@/constants/data';
+import {
+	compoundFrequencies,
+	contributionFrequencies,
+	depositFrequencies,
+	durationMultipliers,
+	fitnessActivities,
+} from '@/constants/data';
+import enFinance from '@/messages/en/finance.json';
 
 // Intl uses non-breaking spaces (e.g. fi-FI), so compare with plain spaces.
 const normalize = (value: string) => value.replace(/\s/g, ' ');
@@ -97,6 +107,73 @@ describe('getFuelTypeLabel', () => {
 	it('returns the label of a fuel type', () => {
 		expect(getFuelTypeLabel('avgas')).toBe('AVGAS');
 		expect(getFuelTypeLabel('jetA')).toBe('Jet A');
+	});
+});
+
+describe('getDurationMultiplier', () => {
+	it('returns the option of a duration multiplier', () => {
+		expect(getDurationMultiplier(12).id).toBe('years');
+		expect(getDurationMultiplier(3).id).toBe('quarters');
+		expect(getDurationMultiplier(1).id).toBe('months');
+	});
+
+	it('falls back to years for an unknown value', () => {
+		expect(getDurationMultiplier(5).id).toBe('years');
+	});
+});
+
+describe('getContributionFrequency', () => {
+	it('returns the option of a contribution frequency', () => {
+		expect(getContributionFrequency(1).id).toBe('annually');
+		expect(getContributionFrequency(2).id).toBe('semiAnnually');
+		expect(getContributionFrequency(4).id).toBe('quarterly');
+		expect(getContributionFrequency(12).id).toBe('monthly');
+	});
+
+	it('falls back to annually for an unknown value', () => {
+		expect(getContributionFrequency(3).id).toBe('annually');
+	});
+});
+
+describe('getDepositFrequency', () => {
+	it('returns the option of a stored deposit frequency in days', () => {
+		expect(getDepositFrequency(7).id).toBe('weekly');
+		expect(getDepositFrequency(30.416666666666666666666666666667).id).toBe('monthly');
+		expect(getDepositFrequency(365 / 12).id).toBe('monthly');
+		expect(getDepositFrequency(91.25).id).toBe('quarterly');
+		expect(getDepositFrequency(365).id).toBe('yearly');
+	});
+
+	it('falls back to yearly for an unknown value', () => {
+		expect(getDepositFrequency(10).id).toBe('yearly');
+	});
+});
+
+// Reports and selects look labels up by id, so a missing message only shows at runtime.
+describe('finance option messages', () => {
+	const ids = (options: readonly { id: string }[]) => options.map(({ id }) => id).sort();
+
+	it.each([
+		['durationMultipliers', durationMultipliers],
+		['contributionFrequencies', contributionFrequencies],
+		['depositFrequencies', depositFrequencies],
+		['compoundFrequencies', compoundFrequencies],
+	] as const)('has an English label for every %s id and no other', (list, options) => {
+		expect(Object.keys(enFinance.options[list]).sort()).toEqual(ids(options));
+	});
+
+	it.each([
+		['durationValues', '{duration}', durationMultipliers],
+		['contributionAmounts', '{amount}', contributionFrequencies],
+		['depositAmounts', '{amount}', depositFrequencies],
+	] as const)('has an English %s message with %s for every id', (list, argument, options) => {
+		const messages: Record<string, string> = enFinance.options[list];
+
+		expect(Object.keys(messages).sort()).toEqual(ids(options));
+
+		for (const message of Object.values(messages)) {
+			expect(message).toContain(argument);
+		}
 	});
 });
 
