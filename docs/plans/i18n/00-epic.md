@@ -122,7 +122,7 @@ route, and the `auth.test.ts` fixture.
 Each feature has its own plan file. Update this checklist in the feature's PR.
 
 - [x] **01 Infrastructure** – `01-infrastructure.md` – `feature/i18n-infrastructure`
-- [ ] **02 Preferences modal** – `02-preferences-modal.md` – `feature/i18n-preferences-modal`
+- [x] **02 Preferences modal** – `02-preferences-modal.md` – `feature/preferences-modal`
 - [ ] **03 Shared UI and nav** – `03-shared-ui-and-nav.md` – `feature/i18n-shared-ui`
 - [ ] **04 Landing page and metadata** – `04-landing-and-metadata.md` –
       `feature/i18n-landing-and-metadata`
