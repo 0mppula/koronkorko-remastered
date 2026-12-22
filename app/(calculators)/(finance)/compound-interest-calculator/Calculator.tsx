@@ -44,7 +44,6 @@ import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Breakdown from './Breakdown';
-import Info from './Info';
 import Report from './Report';
 
 export interface ReportProps {
@@ -62,7 +61,11 @@ const defaultValues: ICompoundInterestFormData = {
 	duration: 0,
 };
 
-const Calculator = () => {
+interface CalculatorProps {
+	children: React.ReactNode;
+}
+
+const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
 
 	const form = useForm<ICompoundInterestFormData>({
@@ -392,7 +395,7 @@ const Calculator = () => {
 
 			{report && <Breakdown report={report} />}
 
-			<Info />
+			{children}
 		</>
 	);
 };

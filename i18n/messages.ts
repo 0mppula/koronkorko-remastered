@@ -5,6 +5,7 @@ import type enCommon from '@/messages/en/common.json';
 import type enFinance from '@/messages/en/finance.json';
 import type enFitness from '@/messages/en/fitness.json';
 import type enFooter from '@/messages/en/footer.json';
+import type enInfoFinance from '@/messages/en/infoFinance.json';
 import type enLanding from '@/messages/en/landing.json';
 import type enNav from '@/messages/en/nav.json';
 import type enPreferences from '@/messages/en/preferences.json';
@@ -18,6 +19,7 @@ export type Messages = {
 	finance: typeof enFinance;
 	fitness: typeof enFitness;
 	footer: typeof enFooter;
+	infoFinance: typeof enInfoFinance;
 	landing: typeof enLanding;
 	nav: typeof enNav;
 	preferences: typeof enPreferences;
@@ -32,9 +34,18 @@ export const loadMessages = async (locale: Locale): Promise<Messages> => ({
 	finance: (await import(`../messages/${locale}/finance.json`)).default,
 	fitness: (await import(`../messages/${locale}/fitness.json`)).default,
 	footer: (await import(`../messages/${locale}/footer.json`)).default,
+	infoFinance: (await import(`../messages/${locale}/infoFinance.json`)).default,
 	landing: (await import(`../messages/${locale}/landing.json`)).default,
 	nav: (await import(`../messages/${locale}/nav.json`)).default,
 	preferences: (await import(`../messages/${locale}/preferences.json`)).default,
 	premium: (await import(`../messages/${locale}/premium.json`)).default,
 	units: (await import(`../messages/${locale}/units.json`)).default,
 });
+
+type ServerOnlyNamespace = Extract<keyof Messages, `info${string}`>;
+
+// Info pages render on the server, so their long texts stay out of the client provider.
+export const getClientMessages = (messages: Messages) =>
+	Object.fromEntries(
+		Object.entries(messages).filter(([namespace]) => !namespace.startsWith('info'))
+	) as Omit<Messages, ServerOnlyNamespace>;

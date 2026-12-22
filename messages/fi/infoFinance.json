@@ -1,0 +1,111 @@
+{
+	"keyTakeaways": "Keskeiset asiat",
+	"compoundInterest": {
+		"title": "Mitä on korkoa korolle?",
+		"p1": "Korkoa korolle on korkoa, jota kertyy sijoituksen tai lainan alkuperäisen pääoman lisäksi myös aiemmilta jaksoilta kertyneelle korolle. Toisin sanoen saat tai maksat korkoa myös korolle.",
+		"p2": "Korkoa korolle -ilmiön ansiosta rahasumma kasvaa nopeammin kuin jos pelkälle pääomalle laskettaisiin vain yksinkertaista korkoa. Mitä useampia pääomitusjaksoja on, sitä suurempi on korkoa korolle -kasvu. Säästöissä ja sijoituksissa korkoa korolle on ystäväsi, sillä se kasvattaa rahojasi kiihtyvää tahtia. Jos sinulla taas on velkaa, maksamatta olevan koron pääomittuminen voi tehdä velan takaisinmaksusta yhä vaikeampaa.",
+		"takeaway1": "Korkoa korolle kasvattaa säästöjä tai velkaa kiihtyvää tahtia.",
+		"takeaway2": "Korkoa korolle on korkoa, joka lasketaan sekä alkuperäiselle pääomalle että kaikelle aiemmin kertyneelle korolle.",
+		"takeaway3": "Korolle kertyvää korkoa (koronkorkoa) kutsutaan korkoa korolle -ilmiön voimaksi.",
+		"takeaway4": "Korko voidaan pääomittaa eri tiheyksillä, esimerkiksi päivittäin, kuukausittain, neljännesvuosittain tai vuosittain.",
+		"takeaway5": "Mitä useampia pääomitusjaksoja on, sitä suurempi on korkoa korolle -vaikutus."
+	},
+	"annualizedReturn": {
+		"title": "Mikä on vuotuinen tuotto?",
+		"p1": "Vuotuinen kokonaistuotto on geometrinen keskiarvo siitä rahamäärästä, jonka sijoitus tuottaa vuosittain tietyn ajanjakson aikana. Vuotuisen tuoton kaava lasketaan geometrisena keskiarvona, jotta nähdään, mitä sijoittaja ansaitsisi tietyssä ajassa, jos vuosituotto kasvaisi korkoa korolle.",
+		"p2": "Vuotuinen kokonaistuotto antaa vain tilannekuvan sijoituksen kehityksestä eikä kerro sijoittajille mitään sen volatiliteetista tai hintavaihteluista.",
+		"takeaway1": "Vuotuinen kokonaistuotto on geometrinen keskiarvo siitä rahamäärästä, jonka sijoitus tuottaa vuosittain tietyn ajanjakson aikana.",
+		"takeaway2": "Vuotuisen tuoton kaava näyttää, mitä sijoittaja ansaitsisi tietyn ajanjakson aikana, jos vuosituotto kasvaisi korkoa korolle.",
+		"takeaway3": "Vuotuisen tuottoasteen laskemiseen tarvitaan vain kaksi muuttujaa: ajanjakson tuotto (Loppuarvo - Alkuarvo) ja aika, jonka sijoitusta pidettiin."
+	},
+	"presentValue": {
+		"title": "Mikä on nykyarvo?",
+		"p1": "Nykyarvo (PV) on tulevan rahasumman tai kassavirtojen sarjan arvo tänään. Se määritetään diskonttaamalla tuleva arvo arvioidulla tuotolla, jonka rahat voisivat ansaita, jos ne sijoitettaisiin. Nykyarvolaskelmista voi olla hyötyä sijoittamisessa ja yritysten strategisessa suunnittelussa.",
+		"takeaway1": "Nykyarvo (PV) perustuu ajatukseen, että tietty rahasumma on tänään todennäköisesti arvokkaampi kuin sama summa tulevaisuudessa, koska sen voi sijoittaa ja se voi tuottaa sillä välin.",
+		"takeaway2": "Nykyarvolaskelmat edellyttävät arviota tästä mahdollisesta tuotosta, jota kutsutaan diskonttauskoroksi.",
+		"takeaway3": "Koska diskonttauskorkoa voidaan vain arvioida, myös nykyarvolaskelma menee pieleen, jos arvio on epätarkka.",
+		"takeaway4": "Sijoittajat voivat myös laskea tulevan arvon (FV) soveltamalla arvioitua tuottoa rahasumman nykyiseen arvoon."
+	},
+	"investmentTime": {
+		"title": "Mikä on sijoitushorisontti?",
+		"p1": "Sijoitushorisontti eli lyhyemmin horisontti on aika, jonka sijoittaja aikoo pitää sijoituksen, kunnes hän tarvitsee rahat takaisin tai haluaa saavuttaa tietyn taloudellisen tavoitteen. Sijoitushorisontin määräävät pitkälti sijoitustavoitteet ja -strategiat. Esimerkiksi säästäminen asunnon käsirahaan ehkä kahden vuoden ajan on lyhyt sijoitushorisontti, opintoihin säästäminen keskipitkä ja eläkettä varten sijoittaminen pitkä sijoitushorisontti.",
+		"takeaway1": "Sijoitushorisontti on aika, jonka sijoituksia pidetään, kunnes rahoja tarvitaan.",
+		"takeaway2": "Sijoitushorisontti vaihtelee sijoitustavoitteen mukaan, lyhyestä pitkään.",
+		"takeaway3": "Sijoitushorisontti vaihtelee myös sen mukaan, milloin aloitat sijoittamisen.",
+		"takeaway4": "Mitä pidempi sijoitushorisontti, sitä pidempään korkoa korolle -ilmiö ehtii vaikuttaa.",
+		"takeaway5": "Yleisesti ottaen mitä pidempi sijoitushorisontti, sitä enemmän riskiä sijoittaja voi salkussaan ottaa, ja päinvastoin."
+	},
+	"breakEvenPoint": {
+		"title": "Mikä on kannattavuusraja?",
+		"p1": "Yrityksen laskentatoimessa kannattavuusraja (BEP) on hetki, jolloin yrityksen toiminta lakkaa olemasta tappiollista ja alkaa tuottaa voittoa. Kannattavuusraja on se tuotantotaso, jolla tuotteen kokonaistuotot ovat yhtä suuret kuin kokonaiskustannukset. Kannattavuusrajaa voidaan käyttää rahoitusalalla muutenkin, esimerkiksi kaupankäynnissä.",
+		"takeaway1": "Laskentatoimessa kannattavuusraja lasketaan jakamalla tuotannon kiinteät kustannukset kappalekohtaisen myyntihinnan ja tuotannon muuttuvien kustannusten erotuksella.",
+		"takeaway2": "Kannattavuusraja on se tuotantotaso, jolla tuotantokustannukset ovat yhtä suuret kuin tuotteen tuotot.",
+		"takeaway3": "Sijoittamisessa kannattavuusrajan sanotaan täyttyvän, kun omaisuuserän markkinahinta on sama kuin sen alkuperäinen hankintahinta.",
+		"takeaway4": "Kannattavuusanalyysi voi auttaa löytämään puuttuvia kuluja, vähentämään tunteisiin perustuvia päätöksiä, asettamaan tavoitteita, hankkimaan rahoitusta ja hinnoittelemaan oikein."
+	},
+	"markup": {
+		"title": "Mikä on kate?",
+		"p1": "Rahoituksessa katteella tarkoitetaan tuotteen tai palvelun hankintahinnan ja myyntihinnan välistä eroa. Se on käytännössä summa, joka lisätään tavaroiden tai palvelujen hankintahintaan kulujen kattamiseksi ja voiton tuottamiseksi.",
+		"p2": "Katteella voidaan tarkoittaa myös eroa sijoituksen alimman välittäjä-kauppiaiden tällä hetkellä tarjoaman myyntihinnan ja asiakkaalta veloitetun hinnan välillä. Katetta syntyy, kun välittäjät toimivat omaan lukuunsa eli ostavat ja myyvät arvopapereita omalta tililtään omalla riskillään sen sijaan, että ottaisivat palkkion kaupan välittämisestä. Useimmat kauppiaat ovat myös välittäjiä ja päinvastoin, joten puhutaan yleisesti välittäjä-kauppiaista (broker-dealer).",
+		"takeaway1": "Kate on tuotteen tai palvelun hankintahinnan ja myyntihinnan välinen ero.",
+		"takeaway2": "Kate ilmaistaan yleensä prosentteina hankintahinnasta.",
+		"takeaway3": "Vähittäiskaupassa katetta syntyy, kun kauppias nostaa tavaran myyntihintaa tietyllä summalla tai prosentilla voiton tuottamiseksi.",
+		"takeaway4": "Kate on ero välittäjä-kauppiaan itse omistaman arvopaperin markkinahinnan ja asiakkaan maksaman hinnan välillä.",
+		"takeaway5": "Kate on välittäjä-kauppiaille hyväksyttävä tapa tehdä voittoa arvopapereiden myynnillä.",
+		"takeaway6": "Kauppiaiden ei kuitenkaan aina tarvitse ilmoittaa katetta asiakkaille."
+	},
+	"eventProbability": {
+		"title": "Mikä on todennäköisyys?",
+		"p1": "Todennäköisyys mittaa, kuinka todennäköisesti mahdollinen mutta ei varma tapahtuma toteutuu.",
+		"p2": "Todennäköisyysteoria on matematiikan ala, joka keskittyy satunnaisten tapahtumien analysointiin. Britannican mukaan satunnaisen tapahtuman lopputulosta ei voida ennustaa ennen kuin se tapahtuu. Se voi kuitenkin olla mikä tahansa mahdollisista lopputuloksista. Todellisen lopputuloksen katsotaan määräytyvän sattumalta.",
+		"takeaway1": "Todennäköisyys kuvaa, kuinka todennäköisesti tapahtuma sattuu.",
+		"takeaway2": "Tapahtuman todennäköisyys voidaan ilmaista prosentteina tai murtolukuna.",
+		"takeaway3": "Satunnaisen tapahtuman lopputulosta ei voida ennustaa ennen kuin se tapahtuu."
+	},
+	"priceToEarningsRatio": {
+		"title": "Mikä on P/E-luku?",
+		"p1": "P/E-luku (hinta-voittosuhde) vertaa yrityksen osakekurssia sen osakekohtaiseen tulokseen (EPS). P/E-lukua kutsutaan usein myös hinta- tai tuloskertoimeksi, ja se auttaa arvioimaan yrityksen osakkeen suhteellista arvoa. Se on kätevä, kun yrityksen arvostusta verrataan sen omaan historiaan, muihin saman toimialan yrityksiin tai koko markkinaan.",
+		"takeaway1": "P/E-luku (hinta-voittosuhde) on yrityksen osakekurssin ja osakekohtaisen tuloksen suhde.",
+		"takeaway2": "Korkea P/E-luku voi tarkoittaa, että yrityksen osake on yliarvostettu tai että sijoittajat odottavat nopeaa kasvua.",
+		"takeaway3": "Yrityksillä, joilla ei ole tulosta tai jotka tekevät tappiota, ei ole P/E-lukua, koska nimittäjään ei ole mitään laitettavaa.",
+		"takeaway4": "Kaksi yleisimmin käytettyä P/E-lukua ovat ennuste-P/E ja toteutunut P/E.",
+		"takeaway5": "P/E-luvut ovat hyödyllisimpiä, kun verrataan samankaltaisia yrityksiä samalla toimialalla tai yhtä yritystä ajan kuluessa."
+	},
+	"dollarCostAverage": {
+		"title": "Mikä on keskihintamenetelmä?",
+		"p1": "Sijoittaminen voi olla haastavaa. Kokeneetkin sijoittajat, jotka yrittävät ajoittaa markkinoita ja ostaa otollisimpina hetkinä, voivat epäonnistua.",
+		"p2": "Keskihintamenetelmä on strategia, joka voi helpottaa epävarmoilla markkinoilla toimimista tekemällä ostoista automaattisia. Se tukee myös sijoittajan pyrkimystä sijoittaa säännöllisesti.",
+		"p3": "Keskihintamenetelmässä samaan kohdearvopaperiin sijoitetaan sama rahasumma säännöllisin väliajoin tietyn ajanjakson aikana hinnasta riippumatta. Keskihintamenetelmällä sijoittajat voivat laskea osakkeiden keskimääräistä hankintahintaa ja vähentää volatiliteetin vaikutusta salkkuihinsa.",
+		"p4": "Käytännössä tämä strategia poistaa tarpeen yrittää ajoittaa markkinoita parhaiden hintojen saamiseksi.",
+		"p5": "Keskihintamenetelmä tunnetaan myös nimellä constant dollar plan.",
+		"takeaway1": "Keskihintamenetelmässä sijoitetaan järjestelmällisesti yhtä suuria rahasummia säännöllisin väliajoin arvopaperin hinnasta riippumatta.",
+		"takeaway2": "Keskihintamenetelmä voi vähentää hintavaihteluiden kokonaisvaikutusta ja laskea osakkeiden keskimääräistä hankintahintaa.",
+		"takeaway3": "Kun sijoittajat ostavat säännöllisesti sekä nousevilla että laskevilla markkinoilla, he saavat enemmän osakkeita alemmilla hinnoilla ja vähemmän korkeammilla hinnoilla.",
+		"takeaway4": "Keskihintamenetelmän tavoitteena on välttää huonosti ajoitettu kertasijoitus mahdollisesti korkeampaan hintaan.",
+		"takeaway5": "Sekä aloittelevat että kokeneet sijoittajat voivat hyötyä keskihintamenetelmästä."
+	},
+	"enterpriseValue": {
+		"title": "Mikä on yritysarvo?",
+		"p1": "Yritysarvo (EV) mittaa yrityksen kokonaisarvoa, ja sitä käytetään usein kattavampana vaihtoehtona markkina-arvolle. Yritysarvon laskennassa otetaan huomioon yrityksen markkina-arvon lisäksi lyhyt- ja pitkäaikaiset velat sekä taseen käteisvarat tai niihin rinnastettavat erät.",
+		"takeaway1": "Yritysarvo (EV) mittaa yrityksen kokonaisarvoa, ja sitä käytetään usein kattavampana vaihtoehtona osakekannan markkina-arvolle.",
+		"takeaway2": "Yritysarvon laskennassa otetaan huomioon yrityksen markkina-arvon lisäksi lyhyt- ja pitkäaikaiset velat sekä taseen käteisvarat.",
+		"takeaway3": "Yritysarvo on monien yrityksen suoriutumista mittaavien tunnuslukujen perusta."
+	},
+	"liquidationPrice": {
+		"title": "Mikä on likvidaatiohinta?",
+		"p1": "Likvidaatiohinta on hinta, jolla välittäjä sulkee kaupankävijän position pakolla estääkseen lisätappiot. Sitä ennen tulee yleensä varoitus eli lisävakuusvaatimus (margin call) tallettaa lisää varoja, jota ei ole täytetty. Välittäjä määrittää rajan ennen kuin asiakas aloittaa kaupankäynnin marginaalitilillä.",
+		"takeaway1": "Likvidaatiotaso, joka ilmaistaan yleensä prosentteina, on raja, jonka saavuttaminen käynnistää positioiden automaattisen sulkemisen.",
+		"takeaway2": "Välittäjä määrittää likvidaatiotason yleensä etukäteen.",
+		"takeaway3": "Likvidaatiotasot liittyvät tyypillisesti valuuttakaupan (forex) ja kryptovaluuttakaupan marginaalitileihin, mutta ne koskevat kaikkia marginaalilla kaupattavia arvopapereita, myös osakkeita ja muita arvopapereita.",
+		"takeaway4": "Likvidaatiotaso on varmistus- eli riskienhallintakeino, joka suojaa kaupankävijöitä ja kauppiaita merkittäviltä tappioilta tietyn rajan jälkeen."
+	},
+	"dividendYield": {
+		"title": "Mikä on osinkotuotto?",
+		"p1": "Osakkeen osinkotuotto on suhdeluku, joka kertoo, kuinka paljon yritys maksaa osinkoja vuodessa suhteessa osakekurssiinsa. Osinkotuoton käänteisluku on osakekurssin ja osingon suhde (P/D-luku).",
+		"takeaway1": "Osinkotuotto on rahamäärä, jonka yritys maksaa osakkeenomistajille yhden osakkeen omistamisesta, jaettuna osakkeen nykyisellä kurssilla.",
+		"takeaway2": "Vakiintuneet yritykset maksavat todennäköisimmin osinkoja.",
+		"takeaway3": "Yleishyödyllisten palvelujen ja päivittäistavaroiden toimialojen yrityksillä on usein suhteellisen korkea osinkotuotto.",
+		"takeaway4": "Kiinteistösijoitusyhtiöt, master limited partnership -yhtiöt ja business development company -yhtiöt maksavat keskimääräistä suurempia osinkoja, mutta näiden yhtiöiden osinkoja verotetaan korkeammalla verokannalla.",
+		"takeaway5": "Korkea osinkotuotto ei aina tarkoita houkuttelevaa sijoitusmahdollisuutta, koska osakkeen osinkotuotto voi olla koholla laskeneen osakekurssin vuoksi."
+	}
+}

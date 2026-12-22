@@ -25,7 +25,6 @@ import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
-import Info from './Info';
 import Report from './Report';
 
 const defaultValues: IMarkupFormData = {
@@ -33,7 +32,11 @@ const defaultValues: IMarkupFormData = {
 	salesPrice: 0,
 };
 
-const Calculator = () => {
+interface CalculatorProps {
+	children: React.ReactNode;
+}
+
+const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
 
 	const form = useForm<IMarkupFormData>({
@@ -160,7 +163,7 @@ const Calculator = () => {
 
 			{report && <Report report={report} />}
 
-			<Info />
+			{children}
 		</>
 	);
 };

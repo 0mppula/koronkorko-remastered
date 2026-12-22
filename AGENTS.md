@@ -50,7 +50,7 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
   page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `db.ts`, `stripe.ts`, `queryFns/`
 - `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `messages.ts`
-  (`loadMessages`, `Messages` type) · `messages/<locale>/<namespace>.json` – translations
+  (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
 - `schemas/index.ts` – all zod schemas · `types/calculations.ts` – form/report/calculation types
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; aviation in
   `docs/plans/aviation/`, fitness in `docs/plans/fitness/`, i18n in `docs/plans/i18n/`, `00-epic.md` tracks status)
@@ -83,13 +83,16 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
 9. `app/api/<x>-calculations/route.ts` (`POST` with session + free-plan limit check, `GET`) and
    `[id]/route.ts` (`PUT`, `DELETE`, scoped by `userId`). Parse bodies with the zod schemas.
 10. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata` and an async
-    page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`),
-    `Calculator.tsx` (form + `useCalculator` + `useQuery(getCalculations)` + `FormControlsTop`),
-    `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
-    `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (static explanation, then
-    `<p>{calculatorDisclaimers.<category>}</p>`, then `ReportSource`). Form and report texts go in
+    page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
+    rendering `<Calculator><Info /></Calculator>`), `Calculator.tsx` (form + `useCalculator` +
+    `useQuery(getCalculations)` + `FormControlsTop`; renders its `children`, the Info page, after
+    the report), `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
+    `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (server component: static
+    explanation, then the disclaimer paragraph, then `ReportSource`). Form and report texts go in
     `messages/<locale>/<category>.json` under `<id>` (`useTranslations('finance')`,
-    `useTranslations('aviation')`, `useTranslations('fitness')`).
+    `useTranslations('aviation')`, `useTranslations('fitness')`). Finance Info texts go in
+    `messages/<locale>/infoFinance.json` under `<id>` (async `Info` with
+    `getTranslations('infoFinance')`); aviation and fitness Info pages are English until their 08 PRs.
 
 ## Adding an aviation calculator
 
@@ -189,10 +192,12 @@ calculator to README's fitness section.
 - Format aviation values with `formatBaseValue(value, quantity, units[quantity])` from `lib/units`
   (`value` in base units); `units` from `useUnitsStore`.
 - Every calculator's `Report.tsx` ends with `<CalculatorDisclaimer category="<category>" />`, and
-  every `Info.tsx` includes `<p>{calculatorDisclaimers.<category>}</p>` before `ReportSource`.
+  every `Info.tsx` has the disclaimer paragraph before `ReportSource`: finance reads
+  `common.disclaimers.finance` (`getTranslations('common')`), aviation and fitness read
+  `<p>{calculatorDisclaimers.<category>}</p>` until their 08 PRs.
   Adding a category to `calculatorCategories` requires adding its text to `calculatorDisclaimers`
   in `constants/data.ts` (a missing category is a type error) and to `common.disclaimers` in the
-  messages (`CalculatorDisclaimer` reads it; the Info pages read `calculatorDisclaimers` until 08).
+  messages (`CalculatorDisclaimer` and the finance Info pages read it).
 - `PUT /api/auth/preferences` replaces the whole preferences object: every
   `updateUserPreferences` call sends `theme`, `currency`, `locale` and `units`.
 - Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`) and
@@ -238,17 +243,18 @@ calculator to README's fitness section.
   (`lib/utils`), which fall back for values outside the lists.
 - A message key built from several values (`options.${quantity}.${unit}`) needs a cast to the
   key type (`Parameters<typeof t>[0]`) and a test that every combination has an `en` message.
-- Components without `'use client'` that are rendered from client components (e.g. `Info.tsx`
-  inside `Calculator.tsx`, `ReportSource`, `ReportSection`) use `useTranslations`; only components
-  rendered by server components may be async with `getTranslations` (`Nav`, `Footer`,
-  `BackButton`).
+- Components without `'use client'` that render on both sides (`ReportSection`, `ReportSource`:
+  server in Info pages, client in reports) or only inside client components use
+  `useTranslations`, which works in both; only components rendered by server components may be
+  async with `getTranslations` (`Nav`, `Footer`, `BackButton`, `Info`).
 - Number formatting doesn't change with the language (aviation/fitness fixed `en-US`, money by currency).
 - Landing page search (`filterCalculators`) matches the shown name and description and the English
   name (from `loadMessages('en')`), case- and accent-insensitively (`paa` finds `pää`).
 - Page metadata uses `generateMetadata` with `getTranslations`. `app/manifest.ts` stays English:
   browsers fetch it without cookies.
-- `NextIntlClientProvider` in `app/layout.tsx` sends all messages to the client. The Info pages
-  render on the client (see Code style), so their namespaces can't be left out of it as things are.
+- `NextIntlClientProvider` in `app/layout.tsx` sends every namespace except `info*` to the client
+  (`getClientMessages` in `i18n/messages.ts`, tested). Namespaces read only by the server-rendered
+  Info pages are named `info<Category>` (`infoFinance`); never use them in client components.
 - `User.preferences.locale` is optional in Prisma (older users have none) but required by
   `userPreferencesSchema`. A missing stored locale must not trigger a preferences write.
 
@@ -280,7 +286,8 @@ calculator to README's fitness section.
   hooks `useX.ts`; lib/constants camelCase; shadcn files lowercase.
 - `page.tsx` and `layout.tsx` are server components; anything using hooks/state
   (`Calculator.tsx`, most `Report.tsx`, providers, Nav, Form) starts with `'use client';`.
-  `Info.tsx` has no `'use client'` but is imported by `Calculator.tsx`, so it renders on the client.
+  `Info.tsx` is a server component: `page.tsx` renders it and passes it to `Calculator` as
+  `children`. Don't import it in `Calculator.tsx`; it would render on the client.
 - Data: client calls `lib/queryFns/*` (axios) via TanStack Query; calculation mutations go through
   `useCalculator` → `useCalculationMutations` (toasts + query invalidation). Route handlers do
   the DB work via `db` from `lib/db`. Server actions are rare (`getUsersSubscriptionData`).

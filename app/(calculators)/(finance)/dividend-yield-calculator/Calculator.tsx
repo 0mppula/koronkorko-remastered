@@ -38,7 +38,6 @@ import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import Report from './Report';
-import Info from './Info';
 
 const defaultValues: IDividendYieldFormData = {
 	distributionFrequency: 1,
@@ -46,7 +45,11 @@ const defaultValues: IDividendYieldFormData = {
 	sharePrice: 1,
 };
 
-const Calculator = () => {
+interface CalculatorProps {
+	children: React.ReactNode;
+}
+
+const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
 
 	const form = useForm<IDividendYieldFormData>({
@@ -218,7 +221,7 @@ const Calculator = () => {
 
 			{report && <Report report={report} />}
 
-			<Info />
+			{children}
 		</>
 	);
 };

@@ -6,6 +6,7 @@ import { getCalculatorWithPathname } from '@/lib/utils';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Calculator from './Calculator';
+import Info from './Info';
 
 const calculator = getCalculatorWithPathname('price-to-earnings-ratio-calculator');
 
@@ -28,7 +29,9 @@ const page = async () => {
 			<CalculatorContainer>
 				<BackButton />
 
-				<Calculator />
+				<Calculator>
+					<Info />
+				</Calculator>
 			</CalculatorContainer>
 		</>
 	);

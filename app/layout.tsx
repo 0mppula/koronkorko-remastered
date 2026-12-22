@@ -4,11 +4,12 @@ import ToTop from '@/components/ToTop';
 import Providers from '@/components/providers';
 import { Toaster } from '@/components/ui/sonner';
 import { appName } from '@/constants/data';
+import { getClientMessages } from '@/i18n/messages';
 import { cn } from '@/lib/utils';
 import { Analytics } from '@vercel/analytics/react';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { Poppins } from 'next/font/google';
 import './globals.css';
 
@@ -33,12 +34,13 @@ export default async function RootLayout({
 	children: React.ReactNode;
 }>) {
 	const locale = await getLocale();
+	const messages = getClientMessages(await getMessages());
 
 	return (
 		<html lang={locale} suppressHydrationWarning>
 			<body className={cn(poppins.className, 'overflow-y-scroll')}>
 				<Analytics debug={false} />
-				<NextIntlClientProvider>
+				<NextIntlClientProvider messages={messages}>
 					<Providers>
 						<Nav />
 

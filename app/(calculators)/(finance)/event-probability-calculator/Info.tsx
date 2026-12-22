@@ -1,40 +1,29 @@
 import ReportSection from '@/components/Report/ReportSection';
 import ReportSource from '@/components/Report/ReportSource';
 import TypographyH3 from '@/components/TypographyH3';
-import { calculatorDisclaimers } from '@/constants/data';
+import { getTranslations } from 'next-intl/server';
 
-const Info = () => {
+const Info = async () => {
+	const t = await getTranslations('infoFinance');
+	const tCommon = await getTranslations('common');
+
 	return (
-		<ReportSection title="What is Probability?">
-			<p>
-				Probability measures the likelihood that a possible, but not guaranteed event, will
-				happen.
-			</p>
+		<ReportSection title={t('eventProbability.title')}>
+			<p>{t('eventProbability.p1')}</p>
 
-			<p>
-				The probability theory is a branch of mathematics that focuses on the analysis of
-				random events. According to Britannica, the outcome of a random occurrence cannot be
-				predicted before it occurs. However, it may be any one of possible outcomes. The
-				actual outcome is deemed to be determined by chance.
-			</p>
+			<p>{t('eventProbability.p2')}</p>
 
 			<div className="mt-4">
-				<TypographyH3>Key Takeaways</TypographyH3>
+				<TypographyH3>{t('keyTakeaways')}</TypographyH3>
 
 				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
-					<li>Probability is the likelihood of an event occurring.</li>
-
-					<li>
-						The probability of an event can be expressed in a percentage or a fraction.
-					</li>
-
-					<li>
-						The outcome of a random occurrence cannot be predicted before it occurs.
-					</li>
+					<li>{t('eventProbability.takeaway1')}</li>
+					<li>{t('eventProbability.takeaway2')}</li>
+					<li>{t('eventProbability.takeaway3')}</li>
 				</ul>
 			</div>
 
-			<p>{calculatorDisclaimers.finance}</p>
+			<p>{tCommon('disclaimers.finance')}</p>
 
 			<ReportSource href="https://en.wikipedia.org/wiki/Probability" text="Wikipedia" />
 		</ReportSection>
