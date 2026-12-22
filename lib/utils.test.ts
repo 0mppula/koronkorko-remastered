@@ -25,6 +25,7 @@ import {
 	descentSolveForOptions,
 	durationMultipliers,
 	fitnessActivities,
+	runningPaceSolveForOptions,
 	stationTypes,
 	timeSpeedDistanceSolveForOptions,
 	variationDirections,
@@ -32,6 +33,9 @@ import {
 } from '@/constants/data';
 import enAviation from '@/messages/en/aviation.json';
 import enFinance from '@/messages/en/finance.json';
+import enFitness from '@/messages/en/fitness.json';
+import fiFitness from '@/messages/fi/fitness.json';
+import svFitness from '@/messages/sv/fitness.json';
 
 // Intl uses non-breaking spaces (e.g. fi-FI), so compare with plain spaces.
 const normalize = (value: string) => value.replace(/\s/g, ' ');
@@ -200,6 +204,32 @@ describe('aviation option messages', () => {
 	});
 });
 
+// The activity select and the running pace radio group look labels up by value.
+describe('fitness option messages', () => {
+	it.each([
+		['runningPaceSolveForOptions', runningPaceSolveForOptions],
+		['fitnessActivities', fitnessActivities],
+	] as const)('has an English label for every %s value and no other', (list, options) => {
+		expect(Object.keys(enFitness.options[list]).sort()).toEqual(
+			options.map(({ value }) => value).sort()
+		);
+	});
+
+	// Only the words are translated; Compendium speeds, paces, reps and watts stay as in English.
+	it.each([
+		['fi', fiFitness.options.fitnessActivities],
+		['sv', svFitness.options.fitnessActivities],
+	] as const)('keeps the numbers and units of every activity label in %s', (locale, labels) => {
+		const tokens = (label: string) => label.match(/<?\d+(?:\.\d+)?|mph|km\/h|min\/mile|\bW\b/g);
+
+		for (const { value } of fitnessActivities) {
+			expect(tokens(labels[value]), `${locale} ${value}`).toEqual(
+				tokens(enFitness.options.fitnessActivities[value])
+			);
+		}
+	});
+});
+
 describe('formatHoursMinutes', () => {
 	it('splits minutes into hours and minutes', () => {
 		expect(formatHoursMinutes(90)).toBe('1 h 30 min');
@@ -342,6 +372,7 @@ describe('fitnessActivities', () => {
 		['yoga', '02175', 2.3, 'Yoga, general'],
 	] as const)('%s is Compendium code %s, %d MET', (value, compendiumCode, met, label) => {
 		expect(getFitnessActivity(value)).toEqual({ value, label, met, compendiumCode });
+		expect(enFitness.options.fitnessActivities[value]).toBe(label);
 	});
 
 	it('has 15 activities with unique values and codes', () => {

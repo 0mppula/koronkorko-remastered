@@ -29,6 +29,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { OneRepMaxCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Info from './Info';
@@ -45,6 +46,7 @@ const defaultValues: IOneRepMaxFormData = {
 };
 
 const Calculator = () => {
+	const t = useTranslations('fitness');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createOneRepMaxFormDataSchema(units), [units]);
@@ -127,7 +129,7 @@ const Calculator = () => {
 								name="weight"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Weight Lifted</FormLabel>
+										<FormLabel>{t('oneRepMax.weightLifted')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -147,7 +149,7 @@ const Calculator = () => {
 								name="reps"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Reps</FormLabel>
+										<FormLabel>{t('oneRepMax.reps')}</FormLabel>
 										<FormControl>
 											<Input
 												{...field}

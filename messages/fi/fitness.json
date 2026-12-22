@@ -1,0 +1,67 @@
+{
+	"options": {
+		"runningPaceSolveForOptions": {
+			"pace": "Vauhti",
+			"time": "Aika",
+			"distance": "Matka"
+		},
+		"fitnessActivities": {
+			"walkingModerate": "Kävely, 2.8–3.4 mph / 4.5–5.5 km/h, kohtuullinen vauhti",
+			"walkingBrisk": "Kävely, 3.5–3.9 mph / 5.6–6.3 km/h, reipas, kuntoiluna",
+			"hiking": "Patikointi, normaali vauhti, pelloilla ja rinteillä, ilman taakkaa",
+			"runningSlow": "Juoksu, 5.0–5.2 mph / 8.0–8.4 km/h (12 min/mile)",
+			"runningModerate": "Juoksu, 6-6.3 mph / 9.7–10.1 km/h (10 min/mile)",
+			"runningFast": "Juoksu, 7.5 mph / 12.1 km/h (8 min/mile)",
+			"cyclingLeisure": "Pyöräily, <10 mph / <16.1 km/h, vapaa-ajalla",
+			"cyclingModerate": "Pyöräily, 12-13.9 mph / 19.3–22.4 km/h, vapaa-ajalla, kohtuullinen rasitus",
+			"swimmingSlow": "Ratauinti, vapaauinti, hidas, harrastustaso",
+			"swimmingFast": "Ratauinti, vapaauinti, nopea, kova rasitus",
+			"weightTraining": "Voimaharjoittelu, useita liikkeitä, 8–15 toistoa",
+			"weightTrainingVigorous": "Painonnosto, voimanosto tai kehonrakennus, raskas",
+			"ellipticalModerate": "Crosstrainer, kohtuullinen rasitus",
+			"rowingMachineModerate": "Soutu, soutulaite, <100 W, kohtuullinen",
+			"yoga": "Jooga, yleinen"
+		}
+	},
+	"oneRepMax": {
+		"weightLifted": "Nostettu paino",
+		"reps": "Toistot",
+		"estimatedOneRepMaxEpley": "Arvioitu 1RM (Epley)",
+		"estimatedOneRepMaxBrzycki": "Arvioitu 1RM (Brzycki)",
+		"accuracy": "Tarkkuus",
+		"accuracyNote": "Noin 10 toistoa suuremmilla toistomäärillä kaavojen tulokset eroavat selvästi; arviot ovat epäluotettavampia.",
+		"percentOfOneRepMax": "% 1RM:stä (Epley)",
+		"load": "Kuorma"
+	},
+	"heartRateZones": {
+		"age": "Ikä",
+		"restingHeartRate": "Leposyke",
+		"restingHeartRateOptional": "Leposyke (valinnainen)",
+		"maxHeartRateOptional": "Maksimisyke (valinnainen)",
+		"maxHeartRateMeasured": "Maksimisyke (mitattu)",
+		"maxHeartRateEstimated": "Maksimisyke (arvioitu)",
+		"method": "Menetelmä",
+		"methods": {
+			"heartRateReserve": "Sykereservi (Karvonen)",
+			"maxHeartRate": "Prosenttia maksimisykkeestä"
+		},
+		"zone": "Alue",
+		"zoneNumber": "Alue {zone}",
+		"heartRateRange": "Sykeväli"
+	},
+	"caloriesBurned": {
+		"activity": "Laji",
+		"selectActivity": "Valitse laji",
+		"bodyWeight": "Kehonpaino",
+		"duration": "Kesto",
+		"met": "MET",
+		"metValue": "{met} MET, koodi {code}",
+		"caloriesBurned": "Kulutetut kalorit"
+	},
+	"runningPace": {
+		"solveFor": "Laskettava",
+		"distance": "Matka",
+		"time": "Aika",
+		"pace": "Vauhti"
+	}
+}

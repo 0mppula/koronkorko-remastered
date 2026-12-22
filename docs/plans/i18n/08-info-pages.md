@@ -54,6 +54,9 @@ Translate the 28 `Info.tsx` pages: section titles (`ReportSection title`), headi
 1. The `Info.tsx` files of the category.
 2. `messages/{en,fi,sv}/info<Category>.json`.
 3. `docs/plans/i18n/00-epic.md` checklist (tick 08 after the third PR).
+4. Fitness PR: the calories burned activity list takes its names from
+   `fitness.options.fitnessActivities.<value>` (07); then remove `fitnessActivities[].label` (kept
+   only for this page) and its assertion in `lib/utils.test.ts`.
 
 ## Completeness check
 
