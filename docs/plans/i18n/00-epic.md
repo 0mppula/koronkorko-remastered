@@ -132,7 +132,7 @@ Each feature has its own plan file. Update this checklist in the feature's PR.
 - [x] **06 Aviation calculators** – `06-aviation.md` – `feature/i18n-aviation`
 - [x] **07 Fitness calculators** – `07-fitness.md` – `feature/i18n-fitness`
 - [ ] **08 Info pages** – `08-info-pages.md` – three PRs: `feature/i18n-info-finance` (done),
-      `feature/i18n-info-aviation`, `feature/i18n-info-fitness`
+      `feature/i18n-info-aviation` (done), `feature/i18n-info-fitness`
 - [ ] **09 Validation messages and toasts** – `09-validation-and-toasts.md` –
       `feature/i18n-validation-and-toasts`
 

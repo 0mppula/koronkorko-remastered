@@ -90,9 +90,10 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
     `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (server component: static
     explanation, then the disclaimer paragraph, then `ReportSource`). Form and report texts go in
     `messages/<locale>/<category>.json` under `<id>` (`useTranslations('finance')`,
-    `useTranslations('aviation')`, `useTranslations('fitness')`). Finance Info texts go in
-    `messages/<locale>/infoFinance.json` under `<id>` (async `Info` with
-    `getTranslations('infoFinance')`); aviation and fitness Info pages are English until their 08 PRs.
+    `useTranslations('aviation')`, `useTranslations('fitness')`). Finance and aviation Info texts go
+    in `messages/<locale>/info<Category>.json` under `<id>` (async `Info` with
+    `getTranslations('infoFinance')`/`getTranslations('infoAviation')`); fitness Info pages are
+    English until their 08 PR.
 
 ## Adding an aviation calculator
 
@@ -128,7 +129,8 @@ Follow "Adding a calculator" with these differences:
    API routes map rows explicitly so a `rowId` is never stored.
 6. `Report.tsx`: format unit values with `formatBaseValue` in the user's units, never
    `formatUnitValue` directly on base values; end with `<CalculatorDisclaimer category="aviation" />`.
-7. `Info.tsx`: explain the formula and sources, then `<p>{calculatorDisclaimers.aviation}</p>`,
+7. `Info.tsx`: explain the formula and sources (texts in `infoAviation.<id>`), then
+   `<p>{tCommon('disclaimers.aviation')}</p>`,
    then `ReportSource`.
 8. `constants/calculators.ts`: `category: 'aviation'`. Add the calculator to README's aviation
    section.
@@ -192,12 +194,12 @@ calculator to README's fitness section.
 - Format aviation values with `formatBaseValue(value, quantity, units[quantity])` from `lib/units`
   (`value` in base units); `units` from `useUnitsStore`.
 - Every calculator's `Report.tsx` ends with `<CalculatorDisclaimer category="<category>" />`, and
-  every `Info.tsx` has the disclaimer paragraph before `ReportSource`: finance reads
-  `common.disclaimers.finance` (`getTranslations('common')`), aviation and fitness read
-  `<p>{calculatorDisclaimers.<category>}</p>` until their 08 PRs.
+  every `Info.tsx` has the disclaimer paragraph before `ReportSource`: finance and aviation read
+  `common.disclaimers.<category>` (`getTranslations('common')`), fitness reads
+  `<p>{calculatorDisclaimers.fitness}</p>` until its 08 PR.
   Adding a category to `calculatorCategories` requires adding its text to `calculatorDisclaimers`
   in `constants/data.ts` (a missing category is a type error) and to `common.disclaimers` in the
-  messages (`CalculatorDisclaimer` and the finance Info pages read it).
+  messages (`CalculatorDisclaimer` and the finance and aviation Info pages read it).
 - `PUT /api/auth/preferences` replaces the whole preferences object: every
   `updateUserPreferences` call sends `theme`, `currency`, `locale` and `units`.
 - Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`) and
@@ -254,7 +256,13 @@ calculator to README's fitness section.
   browsers fetch it without cookies.
 - `NextIntlClientProvider` in `app/layout.tsx` sends every namespace except `info*` to the client
   (`getClientMessages` in `i18n/messages.ts`, tested). Namespaces read only by the server-rendered
-  Info pages are named `info<Category>` (`infoFinance`); never use them in client components.
+  Info pages are named `info<Category>` (`infoFinance`, `infoAviation`); never use them in client
+  components.
+- Inline elements inside a sentence (calculator links in Info pages) use `t.rich` with a tag
+  (`<link>…</link>`) mapped to the component in the JSX; the link text stays in the message so it
+  can be inflected. Info messages keep numbers (en-US format), unit symbols, formulas,
+  abbreviations and source titles exactly as in English; unit words and "p." are translated, and
+  quotations from English sources are paraphrased without quotation marks.
 - `User.preferences.locale` is optional in Prisma (older users have none) but required by
   `userPreferencesSchema`. A missing stored locale must not trigger a preferences write.
 

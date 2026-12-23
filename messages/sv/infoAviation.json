@@ -1,0 +1,256 @@
+{
+	"keyTerms": "Viktiga begrepp",
+	"howItIsCalculated": "Så beräknas det",
+	"enteringTheInputs": "Att ange värdena",
+	"crosswind": {
+		"title": "Vad är sidvinds- och motvindskomponenter?",
+		"p1": "Vinden blåser sällan rakt längs en bana. Sidvindskomponenten är den del av vinden som blåser tvärs över banan, och motvindskomponenten den del som blåser längs med den, mot färdriktningen. En negativ motvind är en medvind.",
+		"whyTheyMatter": {
+			"heading": "Varför de spelar roll",
+			"item1": "De flesta luftfartyg har en högsta demonstrerad sidvindskomponent i sin flyghandbok, och piloter har sina egna personliga gränser. Sidvinden avgör om en bana kan användas.",
+			"item2": "Motvind förkortar start- och landningssträckan, medan medvind förlänger den avsevärt. Därför startar och landar piloter oftast mot vinden.",
+			"item3": "Byar gör vinden starkare under korta stunder. Bykomponenterna visar sid- och motvinden vid byhastigheten, med samma vindriktning."
+		},
+		"howItIsCalculated": {
+			"p1": "Vindvinkeln är skillnaden mellan vindriktningen och banriktningen. Komponenterna är då:",
+			"item1": "Sidvind = vindhastighet × sin(vindvinkel)",
+			"item2": "Motvind = vindhastighet × cos(vindvinkel)",
+			"p2": "Det är samma vektoruppdelning som sidvindsdiagrammet i FAA Pilot's Handbook of Aeronautical Knowledge och E6B-navigationsräknaren löser grafiskt."
+		},
+		"enteringTheInputs": {
+			"item1": "Som bana anges banriktningen, inte bannumret. Bannumret är ungefär den missvisande riktningen delad med 10, så bana 09 är ungefär 090°. Den publicerade banriktningen är mer exakt.",
+			"item2": "Vindriktningen är den riktning som vinden blåser från. Nord anges som 360.",
+			"item3": "Vindriktningen och banriktningen måste båda vara missvisande. Vindar från tornet och ATIS är missvisande, liksom banriktningar. Vindar i METAR och TAF är rättvisande och måste först räknas om till missvisande med den lokala missvisningen (dra ifrån ostlig missvisning, lägg till västlig missvisning)."
+		}
+	},
+	"windTriangle": {
+		"title": "Vad är vindtriangeln?",
+		"p1": "Ett luftfartyg rör sig genom luften, och luften själv rör sig med vinden. För att flyga en planerad kurs över marken styr piloten luftfartyget något upp i vinden. Vindtriangeln förbinder de tre vektorerna: luftfartygets styrda kurs och sanna flyghastighet, vinden samt den resulterande kursen och markfarten.",
+		"keyTerms": {
+			"item1": "Den rättvisande kursen är den planerade färdvägen över marken. Den rättvisande styrda kursen är dit luftfartygets nos pekar för att hålla den kursen.",
+			"item2": "Den sanna flyghastigheten (TAS) är farten genom luften. Markfarten är farten över marken, och den avgör flygtiden.",
+			"item3": "Vindkorrektionsvinkeln (WCA) är skillnaden mellan den styrda kursen och kursen. Vind från höger kräver en korrektion åt höger, och vind från vänster en korrektion åt vänster."
+		},
+		"howItIsCalculated": {
+			"p1": "Vindvinkeln är skillnaden mellan vindriktningen och den rättvisande kursen. Då gäller:",
+			"item1": "WCA = asin(vindhastighet × sin(vindvinkel) / TAS)",
+			"item2": "Rättvisande styrd kurs = rättvisande kurs + WCA",
+			"item3": "Markfart = TAS × cos(WCA) − vindhastighet × cos(vindvinkel)",
+			"p2": "Det är vindtriangelns slutna lösning, som vindsidan på E6B-navigationsräknaren löser grafiskt, enligt navigationskapitlet i FAA Pilot's Handbook of Aeronautical Knowledge och Ed Williams Aviation Formulary.",
+			"p3": "Om vinden tvärs kursen är starkare än den sanna flyghastigheten kan ingen styrd kurs hålla kursen. Om vinden inte lämnar någon markfart framåt kommer luftfartyget inte framåt längs kursen. Båda fallen visas som ett fel i stället för ett resultat."
+		},
+		"enteringTheInputs": {
+			"item1": "Alla riktningar är rättvisande. Den rättvisande kursen mäts på kartan, och höjdvindsprognoser anger vindriktningen som rättvisande, så resultatet är en rättvisande styrd kurs. Att räkna om den till missvisande styrd kurs med den lokala missvisningen är upp till piloten.",
+			"item2": "Vindriktningen är den riktning som vinden blåser från. Nord anges som 360."
+		}
+	},
+	"densityAltitude": {
+		"title": "Vad är densitetshöjd?",
+		"p1": "Densitetshöjden är den höjd i standardatmosfären där luften har samma densitet som luften som luftfartyget faktiskt flyger i. Vingar, propellrar och motorer påverkas av luftens densitet, så luftfartyget presterar som om det befann sig på sin densitetshöjd, inte på fälthöjden.",
+		"keyTerms": {
+			"item1": "Tryckhöjden är den höjd som en höjdmätare inställd på standardtrycket 1013.25 hPa (29.92 inHg) visar. Den är lika med fälthöjden bara när QNH är standard.",
+			"item2": "QNH, eller höjdmätarinställningen, är den tryckinställning som gör att höjdmätaren visar fälthöjden på marken.",
+			"item3": "ISA-temperaturen är temperaturen i den internationella standardatmosfären på tryckhöjden: 15 °C vid havsnivån, och den sjunker med 6.5 °C per 1,000 m (ungefär 2 °C per 1,000 ft). ISA-avvikelsen är utetemperaturen minus ISA-temperaturen."
+		},
+		"whyItMatters": {
+			"heading": "Varför det spelar roll",
+			"p1": "Som FAA Pilot's Handbook of Aeronautical Knowledge förklarar innebär en hög densitetshöjd tunnare luft: motorn ger mindre effekt, propellern ger mindre dragkraft och vingen behöver en högre sann flyghastighet för att ge samma lyftkraft. Startsträckorna blir längre och stighastigheterna lägre. Höga, varma och fuktiga förhållanden är mest krävande."
+		},
+		"howItIsCalculated": {
+			"p1": "Kalkylatorn använder de exakta formlerna för ICAO:s standardatmosfär i troposfären:",
+			"item1": "Stationstrycket följer av QNH och fälthöjden, eftersom en höjdmätare inställd på QNH visar fälthöjden.",
+			"item2": "Tryckhöjden är den höjd i standardatmosfären som har det trycket.",
+			"item3": "Luftens densitet följer av stationstrycket och utetemperaturen (allmänna gaslagen), och densitetshöjden är den höjd i standardatmosfären som har den densiteten.",
+			"p2": "En vanlig tumregel är att densitetshöjden stiger med ungefär 120 ft för varje 1 °C som temperaturen ligger över ISA, och sjunker när den ligger under. Den är användbar för att kontrollräkna i huvudet, men kalkylatorn använder den inte, så dess resultat skiljer sig något från tumregeln.",
+			"p3": "Beräkningen förutsätter torr luft. Fuktig luft har lägre densitet än torr luft, så luftfuktighet höjer densitetshöjden något över det beräknade värdet."
+		}
+	},
+	"fuelPlanning": {
+		"title": "Vad är bränsleplanering?",
+		"p1": "Bränsleplanering innebär att man före en flygning räknar ut hur mycket bränsle luftfartyget behöver ha med sig. Grundberäkningen är densamma för alla luftfartyg: förbrukat bränsle är bränsleförbrukningen multiplicerad med tiden den pågår.",
+		"keyTerms": {
+			"item1": "Färdbränslet är bränslet som förbrukas under flygningen: förbrukningen multiplicerad med flygtiden.",
+			"item2": "Reservbränslet är bränslet för att flyga vidare under reservtiden med samma förbrukning, till exempel när destinationen är hårt trafikerad eller vädret är sämre än prognosen.",
+			"item3": "Taxibränslet är bränslet som används på marken för motorstart, taxning och motorprov före start.",
+			"item4": "Extrabränslet är bränsle som tankas efter pilotens bedömning, till exempel för ett förväntat väntläge eller en möjlig flygning till en alternativ flygplats.",
+			"p1": "Det totala bränslet är summan av färd-, reserv-, taxi- och extrabränslet."
+		},
+		"reserveFuel": {
+			"heading": "Reservbränsle",
+			"p1": "Typiska minimireserver är 30 minuter för flygningar i dagsljus enligt visuellflygreglerna och 45 minuter i mörker eller enligt instrumentflygreglerna. Den reserv som krävs beror på landet, typen av verksamhet och luftfartyget, så kontrollera alltid de regler som gäller för din flygning. Kalkylatorn kontrollerar inte reservtiden mot några bestämmelser."
+		},
+		"volumeAndMass": {
+			"heading": "Volym och massa",
+			"p1": "Bränsle tankas efter volym, i liter eller gallon, men vikt- och balansberäkningar behöver dess massa. Kalkylatorn räknar om mellan dem med bränslets densitet. Den använder fasta vikter från FAA Aircraft Weight and Balance Handbook (FAA-H-8083-1B): 6.0 lb per US-gallon (ungefär 0.719 kg/L) för AVGAS, som också används i FAA Pilot's Handbook of Aeronautical Knowledge, och 6.68 lb per US-gallon (ungefär 0.800 kg/L) för Jet A, handbokens värde vid 15 °C (59 °F). Värdet för Jet A avrundas ofta till 6.7 lb per US-gallon.",
+			"p2": "Den faktiska densiteten varierar med temperaturen och med bränslepartiet: kallt bränsle har högre densitet än varmt, så samma volym väger mer. Använd luftfartygets dokument eller den uppmätta densiteten när den exakta massan spelar roll.",
+			"p3": "När bränsleenheten är en massenhet (kg eller lb) räknas de angivna mängderna om till volym med densiteten för den valda bränsletypen, så när bränsletypen ändras behålls de angivna massorna och deras volym ändras."
+		}
+	},
+	"trueAirspeed": {
+		"title": "Vad är sann flyghastighet?",
+		"p1": "Sann flyghastighet (TAS) är luftfartygets hastighet i förhållande till luften som det flyger i. Det är den hastighet som används vid färdplanering. Eftersom luften blir tunnare med höjden visar fartmätaren mindre än den sanna flyghastigheten på höjd, och skillnaden växer ju högre och varmare luften är.",
+		"keyTerms": {
+			"item1": "Indikerad flyghastighet (IAS) är den hastighet som fartmätaren visar.",
+			"item2": "Kalibrerad flyghastighet (CAS) är IAS korrigerad för instrument- och installationsfel. Den finns i fartmätarens kalibreringstabell i luftfartygets flyghandbok (POH). Enligt FAA Pilot's Handbook of Aeronautical Knowledge är IAS och CAS ungefär lika vid marschfart men kan skilja sig åt med flera knop vid låga farter. Att ange IAS i stället för CAS ger bara ett närmevärde.",
+			"item3": "Tryckhöjden är den höjd som en höjdmätare inställd på 1013.25 hPa (29.92 inHg) visar. Om du inte vet den beräknar <link>Kalkylatorn för densitetshöjd</link> den från fälthöjden och QNH.",
+			"item4": "Utetemperaturen (OAT) är den statiska, eller sanna, lufttemperaturen. Vid hög fart visar termometern för utetemperatur för högt, eftersom luften värms upp när den trycks ihop mot givaren (eng. ram rise). Enligt Aviation Formulary är den indikerade temperaturen ungefär OAT + K × TAS² / 7592 (°C och kt), där återvinningsfaktorn K vanligen är 0.95–1.0."
+		},
+		"howItIsCalculated": {
+			"p1": "Kalkylatorn använder de exakta formlerna för kompressibel strömning från Aviation Formulary tillsammans med ICAO:s standardatmosfär:",
+			"item1": "Det statiska trycket följer av tryckhöjden, och stautrycket i pitotröret följer av CAS.",
+			"item2": "Machtalet följer av förhållandet mellan dessa två tryck. Endast underljudsfarter (under Mach 1) stöds.",
+			"item3": "Den sanna flyghastigheten är Machtalet gånger ljudhastigheten vid utetemperaturen.",
+			"item4": "Densitetshöjden är den höjd i standardatmosfären där luften har samma densitet. Den beräknas inte över tropopausen (36,089 ft eller 11,000 m), där troposfärens formler inte gäller.",
+			"p2": "Vid låga farter (under ungefär Mach 0.3) kan kompressibiliteten försummas, och den sanna flyghastigheten är ungefär TAS = CAS × √(ρ₀ / ρ), där ρ är luftens densitet och ρ₀ standarddensiteten vid havsnivån.",
+			"p3": "Två tumregler ger snabba uppskattningar: FAA Pilot's Handbook of Aeronautical Knowledge föreslår att man lägger till 2 % av CAS för varje 1,000 ft höjd, och enligt Aviation Formulary ökar TAS med ungefär 1.5 % per 1,000 ft. De är användbara för att kontrollräkna i huvudet, men kalkylatorn använder dem inte, så dess resultat skiljer sig från dem."
+		}
+	},
+	"timeSpeedDistance": {
+		"title": "Vad är beräkningar av tid, fart och sträcka?",
+		"p1": "Före en navigationsflygning räknar piloten ut hur lång tid varje etapp tar, hur långt luftfartyget flyger på en viss tid eller vilken markfart det håller. Sträcka, markfart och tid hänger ihop, så två av dem ger den tredje.",
+		"howItIsCalculated": {
+			"p1": "FAA Pilot's Handbook of Aeronautical Knowledge ger tre samband, med tiden (T) i timmar, sträckan (D) i nautiska mil och markfarten (GS) i knop:",
+			"item1": "Tid: T = D / GS. Tiden för att flyga 210 NM med en markfart på 140 knop är 210 ÷ 140 = 1.5 timmar, eller 1 h 30 min.",
+			"item2": "Sträcka: D = GS × T. Sträckan som flygs på 1 timme 45 minuter med en markfart på 120 knop är 120 × 1.75 = 210 NM.",
+			"item3": "Markfart: GS = D / T. Om ett luftfartyg flyger 270 NM på 3 timmar är dess markfart 270 ÷ 3 = 90 knop.",
+			"p2": "För att använda minuter i formlerna delar du dem med 60 för att få timmar: 45 minuter är 45 ÷ 60 = 0.75 timmar. Kalkylatorn gör detta åt dig och fungerar likadant i kilometer och engelska mil, så länge farten anges i motsvarande enhet."
+		},
+		"groundspeed": {
+			"heading": "Markfart",
+			"p1": "Markfarten är luftfartygets fart över marken: den sanna flyghastigheten korrigerad för vinden. Motvind gör den lägre än den sanna flyghastigheten och medvind högre. <link>Vindtriangelkalkylatorn</link> beräknar markfarten från den sanna flyghastigheten och vinden."
+		}
+	},
+	"heading": {
+		"title": "Vad är rättvisande, missvisande och kompasstyrd kurs?",
+		"p1": "Kartor ritas med meridianer som pekar mot den geografiska nordpolen, så en kurs som mäts på en karta är en rättvisande riktning. Magnetkompassen pekar mot den magnetiska nordpolen, som inte ligger på samma plats, och den påverkas också av magnetfält i luftfartyget. För att flyga en rättvisande styrd kurs med kompassen räknar piloten om den till en missvisande styrd kurs och sedan till en kompasstyrd kurs.",
+		"trueHeading": {
+			"heading": "Börja med den rättvisande styrda kursen",
+			"p1": "Den rättvisande styrda kursen är den rättvisande kursen korrigerad för vinden. <link>Vindtriangelkalkylatorn</link> beräknar den från den rättvisande kursen, den sanna flyghastigheten och vinden."
+		},
+		"variation": {
+			"heading": "Missvisning: rättvisande till missvisande",
+			"p1": "Missvisningen är vinkeln mellan rättvisande nord och magnetisk nord. Flygkartor visar den med isogoner, som förbinder punkter med samma missvisning. Längs agonen är missvisningen noll. Missvisningen beror på var du befinner dig, inte på kursen.",
+			"p2": "För att få den missvisande styrda kursen drar du ifrån ostlig missvisning och lägger till västlig (den engelska minnesregeln ”east is least, west is best”). Med en missvisning på 9° E blir en rättvisande styrd kurs på 360° en missvisande styrd kurs på 351°, 090° blir 081°, 180° blir 171° och 270° blir 261°. Nära Washington, D.C., där missvisningen är 10° W, blir en rättvisande styrd kurs på 180° 190° missvisande."
+		},
+		"deviation": {
+			"heading": "Deviation: missvisande till kompass",
+			"p1": "Deviation är det kompassfel som luftfartyget självt orsakar: elektrisk utrustning, radioapparater och magnetiserade metalldelar. Till skillnad från missvisningen ändras den med kursen. När kompassen har kontrollerats på en kompassros skrivs de återstående korrektionerna in i en deviationstabell som sitter nära kompassen, vanligen för var 30°.",
+			"p2": "Ange korrektionen som den står i tabellen, med tecken, för den missvisande styrda kurs du flyger. Den läggs till den missvisande styrda kursen: en missvisande styrd kurs på 190° med korrektionen -2° ger en kompasstyrd kurs på 188°. Utan korrektion ger kalkylatorn bara den missvisande styrda kursen."
+		},
+		"windDirection": {
+			"heading": "Vindriktning för banor",
+			"p1": "Vindar i METAR och TAF anges i förhållande till rättvisande nord, medan bannummer är missvisande. Om du räknar om en rapporterad vindriktning till missvisande här kan du använda den i <link>Sidvindskalkylatorn</link>."
+		}
+	},
+	"cloudBase": {
+		"title": "Hur uppskattas molnbasen?",
+		"p1": "När omättad luft stiger kyls den snabbare än daggpunkten sjunker. På den höjd där temperaturen når daggpunkten är luften mättad och moln börjar bildas. Den höjden är molnbasen, och den kan uppskattas från temperaturen och daggpunkten vid marken som rapporteras i en METAR.",
+		"rule": {
+			"heading": "Regeln",
+			"p1": "Som FAA Pilot's Handbook of Aeronautical Knowledge förklarar kyls omättad luft som lyfts med ungefär 5.4 °F per 1,000 ft, medan dess daggpunkt sjunker med ungefär 1 °F per 1,000 ft. De närmar sig varandra med 4.4 °F per 1,000 ft, så molnbasen över marken är skillnaden mellan temperatur och daggpunkt i °F delad med 4.4, gånger 1,000 ft.",
+			"p2": "Handbokens exempel: med en temperatur på 85 °F och en daggpunkt på 71 °F är skillnaden 14 °F, 14 ÷ 4.4 = 3.18 och molnbasen ligger på ungefär 3,180 ft AGL. Kalkylatorn avrundar inte kvoten, så den visar 3,182 ft.",
+			"p3": "Skillnaden är en temperaturdifferens, så den räknas om utan förskjutningen på 32°: en skillnad på 10 °C är 18 °F. Resultatet är detsamma i alla temperaturenheter."
+		},
+		"whenItApplies": {
+			"heading": "När regeln gäller",
+			"p1": "Regeln uppskattar basen för konvektiva moln (cumulusmoln), som bildas i stigande, instabil luft. Den gäller inte för stratusmoln, dimma eller frontmoln, som bildas på andra sätt. En skillnad på noll eller bara några grader innebär att dimma eller mycket låga moln är sannolika."
+		},
+		"aglAndMsl": {
+			"heading": "AGL och MSL",
+			"p1": "Regeln ger molnbasen över marken (AGL), räknat från platsen där temperaturen och daggpunkten rapporterades. Kartor, höjdmätare och marschhöjder använder höjder över medelhavsnivån (MSL), så när en fälthöjd anges lägger kalkylatorn till den och ger molnbasen över MSL."
+		}
+	},
+	"glideDistance": {
+		"title": "Hur beräknas glidsträckan?",
+		"p1": "Om motorn stannar avgör den sträcka ett flygplan kan glida vilka landningsplatser som går att nå. Kalkylatorn uppskattar den sträckan från höjden över terrängen och glidtalet, och om du vill även effekten av motvind eller medvind.",
+		"glideRatio": {
+			"heading": "Glidtal",
+			"p1": "Som FAA Airplane Flying Handbook förklarar är glidtalet den sträcka ett flygplan färdas i förhållande till den höjd det förlorar: ett flygplan som färdas 10,000 ft framåt medan det sjunker 1,000 ft har glidtalet 10:1. Glidtalet är bäst vid bästa glidfart, som anges i flyghandboken (POH), och båda bör hämtas därifrån.",
+			"p2": "Höjden över terrängen är höjden minus terränghöjden. I stilla luft är glidsträckan höjden gånger glidtalet, omräknad från fot till nautiska mil (1 NM = 1,852 m = 6,076.12 ft)."
+		},
+		"wind": {
+			"heading": "Vind",
+			"p1": "Med medvind glider flygplanet längre tack vare den högre markfarten, och med motvind glider det inte lika långt. FAA Glider Flying Handbook ger exemplet med ett segelflygplan som flyger med 60 knop sann flyghastighet: i 25 knops motvind är markfarten bara 35 knop, och med 25 knops medvind är den 85 knop.",
+			"p2": "Flygplanet sjunker lika fort oavsett vind, så tiden i luften är glidsträckan i stilla luft delad med den sanna flyghastigheten i glidflykt. Sjunkhastigheten är den sanna flyghastigheten i glidflykt delad med glidtalet: Glider Flying Handbook anger att ett segelflygplan i 50 knop sjunker med 2.1 knop, ett glidtal på ungefär 24:1. Vinden ändrar bara hur långt flygplanet förflyttar sig över marken under den tiden: glidsträckan är glidsträckan i stilla luft gånger markfarten delad med den sanna flyghastigheten. Vind kräver därför den sanna flyghastigheten i glidflykt, och en motvind måste vara lägre än den. Vindhastigheten 0 är detsamma som ingen vind. Ange mot- eller medvindskomponenten; Sidvindskalkylatorn ger den från en rapporterad vind.",
+			"p3": "I motvind flyger piloter något fortare än bästa glidfart för att komma så långt som möjligt (Airplane Flying Handbook; Glider Flying Handbook föreslår att man lägger till halva motvindskomponenten). Den här kalkylatorn modellerar inte det: den behåller glidtalet och den sanna flyghastigheten som de angetts."
+		},
+		"notIncluded": {
+			"heading": "Vad som inte ingår",
+			"p1": "Svängar, utfällda klaffar eller landställ, en väderkvarnande propeller och stigande terräng förkortar alla glidningen. Resultatet är en uppskattning längs en rak linje över plan terräng på den angivna höjden."
+		}
+	},
+	"turnPerformance": {
+		"title": "Hur beräknas svängprestandan?",
+		"p1": "I en koordinerad sväng i horisontalplanet avgör krängningsvinkeln och den sanna flyghastigheten hur fort flygplanet svänger, hur mycket utrymme svängen tar och hur stor last vingarna bär. Kalkylatorn använder svängens exakta fysik med standardtyngdacceleration (g = 9.80665 m/s²); vind, stigningar, nedstigningar och okoordinerade svängar ingår inte.",
+		"rateAndRadius": {
+			"heading": "Svänghastighet och svängradie",
+			"p1": "FAA Pilot's Handbook of Aeronautical Knowledge (PHAK) anger svänghastigheten som 1,091 gånger tangens för krängningsvinkeln delat med den sanna flyghastigheten i knop, och radien som den sanna flyghastigheten i kvadrat delad med 11.26 gånger tangens för krängningsvinkeln. Vid 120 knop och 30° krängning ger dess exempel 5.25° per sekund, 68.6 sekunder för ett helt varv och en radie på 2,215 ft; vid 240 knop halveras svänghastigheten och radien fyrdubblas.",
+			"p2": "Konstanterna 1,091 och 11.26 är avrundade; de exakta värdena med standardtyngdacceleration är 1,092.2 och 11.294. Kalkylatorn visar därför 5.25° per sekund, 1 min 9 s och 2,208 ft för PHAK-exemplet. Tiden för 360° är 360° delat med svänghastigheten."
+		},
+		"standardRateTurn": {
+			"heading": "Standardsväng",
+			"p1": "En standardsväng är 3° per sekund, så en hel 360°-sväng tar 2 minuter. Krängningsvinkeln som krävs ökar med den sanna flyghastigheten. Kalkylatorn ger det exakta värdet, och det finns tumregler för att uppskatta det under flygning:",
+			"item1": "Aviation Formulary: den sanna flyghastigheten i knop delad med 7, med en noggrannhet på ungefär 1 grad för farter under 250 knop. Vid 120 knop blir det ungefär 17°.",
+			"item2": "FAA Instrument Flying Handbook (s. 4-11): dela flyghastigheten med tio och lägg till 7. Vid 120 knop blir det 19°.",
+			"item3": "FAA Instrument Flying Handbook (s. 7-19): 15 procent av den sanna flyghastigheten. Vid 120 knop blir det 18°.",
+			"p2": "Det exakta värdet vid 120 knop är 18.2°."
+		},
+		"loadFactor": {
+			"heading": "Lastfaktor och stallhastighet",
+			"p1": "I en horisontell sväng måste vingarna bära mer än flygplanets vikt: lastfaktorn är 1 delat med cosinus för krängningsvinkeln. PHAK konstaterar att lastfaktorn vid 60° krängning är 2 G och att stallhastigheten ökar med kvadratroten ur lastfaktorn, så ett flygplan som stallar vid 50 knop i planflykt kan stalla vid 100 knop vid 4 G.",
+			"p2": "Ange stallhastigheten från flyghandboken (POH) för att få stallhastigheten i svängen. Stallhastigheterna i POH är indikerade eller kalibrerade flyghastigheter, så jämför stallhastigheten i svängen med den indikerade flyghastigheten, inte med den sanna flyghastigheten som angetts ovan: på höjd är den sanna flyghastigheten högre än den indikerade, och jämförelsen skulle missa en stall."
+		}
+	},
+	"descentPlanning": {
+		"title": "Hur planeras nedstigningen?",
+		"p1": "För att nå en målhöjd på rätt plats räknar piloten ut var nedstigningen ska påbörjas (nedstigningspunkten) eller vilken vertikalhastighet som krävs för att förlora höjden på en given sträcka. Kalkylatorn använder höjden som ska förloras, markfarten och en jämn nedstigning, och visar också nedstigningstiden och nedstigningsgradienten.",
+		"howItIsCalculated": {
+			"p1": "Med höjden som ska förloras (Δh) i fot, markfarten (GS) i knop och vertikalhastigheten (VS) i fot per minut:",
+			"item1": "Nedstigningspunkt enligt vertikalhastighet: avstånd = Δh × GS / (60 × VS).",
+			"item2": "Nedstigningspunkt enligt vinkel: gradienten i fot per nautisk mil är tangens för vinkeln gånger 6,076.12 ft (1 NM); avstånd = Δh / gradient och VS = gradient × GS / 60.",
+			"item3": "Erforderlig vertikalhastighet: VS = Δh × GS / (60 × avstånd).",
+			"item4": "Nedstigningstid = Δh / VS. Gradient = Δh / avstånd, visas i ft/NM, i procent och i grader.",
+			"p2": "Nedstigningen behandlas som en rak linje över en plan jord, utan inbromsnings- eller utplaningssegment."
+		},
+		"examples": {
+			"heading": "Exempel ur FAA Instrument Procedures Handbook",
+			"item1": "Förlora 6,000 ft vid 120 knop och 600 fpm: påbörja nedstigningen 20 NM före; nedstigningen tar 10 minuter (s. 3-4).",
+			"item2": "Från 12,000 ft till 6,000 ft vid 180 knop och 500 fpm: påbörja nedstigningen 36 NM före (s. 3-20).",
+			"item3": "Från 12,000 ft till 6,000 ft inom 23 NM vid 180 knop: handboken avrundar tiden uppåt till 8 minuter och kräver minst 750 fpm; det exakta värdet är 783 fpm på 7.7 minuter (s. 3-20)."
+		},
+		"rulesOfThumb": {
+			"heading": "Tumregler",
+			"item1": "Avstånd för att påbörja nedstigningen: dela höjden som ska förloras med 300. 6,000 ft ÷ 300 = 20 NM (s. 3-4).",
+			"item2": "Vertikalhastighet för en 3°-glidbana: multiplicera markfarten med 5. 120 knop × 5 = 600 fpm (s. 3-4).",
+			"item3": "En 3°-glidbana är ungefär 318 ft/NM (s. 3-12).",
+			"p1": "Detta är närmevärden. Den exakta 3°-glidbanan är 318.4 ft/NM, så att förlora 6,000 ft vid 120 knop på en 3°-glidbana tar 18.84 NM vid 637 fpm."
+		},
+		"groundspeed": {
+			"heading": "Markfart, inte flyghastighet",
+			"p1": "Sträckan som tillryggaläggs under nedstigningen beror på markfarten: den sanna flyghastigheten korrigerad för vinden. Medvind gör att nedstigningen täcker mer mark, så den måste påbörjas tidigare eller göras med högre vertikalhastighet; motvind har motsatt effekt. Vinden ändras ofta under en nedstigning, så använd den förväntade genomsnittliga markfarten. <link>Kalkylatorn för tid, fart och sträcka</link> visar sambandet mellan markfart, sträcka och tid."
+		}
+	},
+	"weightAndBalance": {
+		"title": "Vad är vikt och balans?",
+		"p1": "Vikt och balans innebär att man före en flygning kontrollerar att luftfartyget inte är för tungt och att dess tyngdpunkt (CG) ligger inom de gränser som tillverkaren har fastställt. Ett luftfartyg som är lastat över sin maximala vikt eller med CG utanför gränserna kan vara svårt eller omöjligt att kontrollera och presterar sämre än handboken visar.",
+		"keyTerms": {
+			"item1": "Referensplanet är ett tänkt vertikalt plan från vilket alla avstånd mäts. Dess läge bestäms av tillverkaren och anges i luftfartygets dokument.",
+			"item2": "Hävarmen är det horisontella avståndet från referensplanet till ett föremål. Hävarmar bakom referensplanet är positiva; hävarmar framför referensplanet är negativa (FAA Pilot's Handbook of Aeronautical Knowledge, FAA-H-8083-25C, s. 10-6).",
+			"item3": "En lastplats är en plats i luftfartyget som anges med sin hävarm, till exempel en stolsrad, ett bagageutrymme eller en bränsletank.",
+			"item4": "Momentet är ett föremåls vikt multiplicerad med dess hävarm. Ett momentindex är ett moment delat med en konstant, till exempel 100 eller 1,000, vilket håller talen små (s. 10-5). Kalkylatorn visar det totala momentet delat med 1,000."
+		},
+		"howItIsCalculated": {
+			"p1": "Varje lastplats moment är dess vikt multiplicerad med dess hävarm. Den totala vikten är summan av lastplatsernas vikter, det totala momentet är summan av lastplatsernas moment, och CG är det totala momentet delat med den totala vikten (s. 10-7).",
+			"p2": "I handbokens beräkningsmetod (figur 10-5, s. 10-7) väger till exempel ett luftfartyg med en tomvikt på 2,100 lb vid 78.3 in, 340 lb personer i framsätet vid 85.0 in, 350 lb personer i baksätet vid 121.0 in, 75 gallon AVGAS (450 lb) vid 75.0 in och 80 lb bagage vid 150.0 in totalt 3,320 lb, med ett totalt moment på 281,430 lb-in. Dess CG är 281,430 ÷ 3,320 = 84.8 in. Dessa värden är kalkylatorns standardlastplatser."
+		},
+		"fuelAndStandardWeights": {
+			"heading": "Bränsle och standardvikter",
+			"p1": "Bränslelastplatser tar bränslemängden i bränsleenheten, omräknad till vikt med densiteten för den valda bränsletypen: 6.0 lb per US-gallon för AVGAS och 6.68 lb per US-gallon för Jet A (FAA Aircraft Weight and Balance Handbook, FAA-H-8083-1B). Pilot's Handbook of Aeronautical Knowledge anger 6.8 lb per US-gallon för Jet A som standardvikt (s. 10-5).",
+			"p2": "Använd om möjligt verkliga vikter för personer och bagage, och tomvikten, hävarmarna och bränsledensiteterna från luftfartygets vikt- och balansdokument och dess flyghandbok (AFM/POH). De har företräde framför värdena i den här kalkylatorn."
+		},
+		"cgLimits": {
+			"heading": "Kontroll av CG-gränserna",
+			"p1": "Kalkylatorn kontrollerar den totala vikten mot en valfri maximal startvikt, men den kontrollerar inte CG-gränserna. CG-diagrammet för många luftfartyg är inte ett enkelt intervall: den främre gränsen flyttas ofta bakåt vid högre vikter, så ett enda par främre och bakre gränser kan visa en lastning som inom gränserna när den inte är det. Jämför den totala vikten med CG, eller med moment/1000, i diagrammet i ditt luftfartygs flyghandbok."
+		}
+	}
+}
