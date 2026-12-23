@@ -13,6 +13,8 @@ export const FREE_PLAN_CALCULATION_LIMIT = 3;
 
 export const themes = ['light', 'dark', 'system'] as const;
 
+export type Theme = (typeof themes)[number];
+
 export const locales = ['en', 'fi', 'sv'] as const;
 
 export type Locale = (typeof locales)[number];

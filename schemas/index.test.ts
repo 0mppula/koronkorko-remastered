@@ -48,7 +48,6 @@ const headingFormDataSchema = schemas.createHeadingFormDataSchema(t);
 const heartRateZonesFormDataSchema = schemas.createHeartRateZonesFormDataSchema(t);
 const unitPreferencesSchema = schemas.createUnitPreferencesSchema(t);
 const userPreferencesSchema = schemas.createUserPreferencesSchema(t);
-const preferencesFormSchema = schemas.createPreferencesFormSchema(t);
 
 const createCrosswindFormDataSchema = (units: UnitPreferences) =>
 	schemas.createCrosswindFormDataSchema(units, t);
@@ -3760,19 +3759,28 @@ describe('userPreferencesSchema', () => {
 			units: { ...base.units, temperature: 'k' },
 		});
 
+		expect(result.success ? [] : result.error.issues.map((issue) => issue.path)).toEqual([
+			['units', 'temperature'],
+		]);
 		expect(issueMessages(result)).toEqual(['Invalid temperature unit']);
 	});
 
 	it('rejects an unknown currency', () => {
 		const result = userPreferencesSchema.safeParse({ ...base, currency: 'btc' });
 
+		expect(issueFields(result)).toEqual(['currency']);
 		expect(issueMessages(result)).toEqual(['Invalid currency']);
 	});
 
 	it('rejects an unknown theme', () => {
 		const result = userPreferencesSchema.safeParse({ ...base, theme: 'neon' });
 
+		expect(issueFields(result)).toEqual(['theme']);
 		expect(issueMessages(result)).toEqual(['Invalid theme']);
+	});
+
+	it.each(['light', 'dark', 'system'])('accepts the theme %s', (theme) => {
+		expect(userPreferencesSchema.parse({ ...base, theme })).toEqual({ ...base, theme });
 	});
 
 	it.each(['en', 'fi', 'sv'])('accepts the locale %s', (locale) => {
@@ -3796,62 +3804,8 @@ describe('userPreferencesSchema', () => {
 		expect(issueFields(result)).toEqual(['locale']);
 		expect(issueMessages(result)).toEqual(['Invalid language']);
 	});
-});
 
-describe('preferencesFormSchema', () => {
-	const base = {
-		locale: 'fi',
-		currency: 'eur',
-		units: {
-			speed: 'kmh',
-			altitude: 'm',
-			temperature: 'f',
-			pressure: 'inhg',
-			fuel: 'lb',
-			distance: 'sm',
-			verticalSpeed: 'ms',
-			weight: 'lb',
-			arm: 'in',
-			runningDistance: 'mi',
-			pace: 'minmi',
-		},
-	};
-
-	it('accepts valid input without a theme', () => {
-		expect(preferencesFormSchema.parse(base)).toEqual(base);
-	});
-
-	it('drops the theme', () => {
-		expect(preferencesFormSchema.parse({ ...base, theme: 'dark' })).toEqual(base);
-	});
-
-	it('rejects an unknown locale', () => {
-		const result = preferencesFormSchema.safeParse({ ...base, locale: 'de' });
-
-		expect(issueFields(result)).toEqual(['locale']);
-		expect(issueMessages(result)).toEqual(['Invalid language']);
-	});
-
-	it('rejects an unknown currency', () => {
-		const result = preferencesFormSchema.safeParse({ ...base, currency: 'btc' });
-
-		expect(issueFields(result)).toEqual(['currency']);
-		expect(issueMessages(result)).toEqual(['Invalid currency']);
-	});
-
-	it('rejects an unknown unit with the path of the unit field', () => {
-		const result = preferencesFormSchema.safeParse({
-			...base,
-			units: { ...base.units, speed: 'furlongs' },
-		});
-
-		expect(result.success ? [] : result.error.issues.map((issue) => issue.path)).toEqual([
-			['units', 'speed'],
-		]);
-		expect(issueMessages(result)).toEqual(['Invalid speed unit']);
-	});
-
-	itRejectsMissingFields(preferencesFormSchema, base);
+	itRejectsMissingFields(userPreferencesSchema, base);
 });
 
 // Speed limits in kt: 200 kt = 370.4 km/h (1 NM = 1852 m) ≈ 230.1558 mph (1 mi = 1609.344 m).

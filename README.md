@@ -23,7 +23,7 @@ The users of KoronKorko can select a preferred currency in which all the monetar
 
 Users can also choose their preferred units (speed, altitude, temperature, pressure, fuel, distance, vertical speed, weight, arm, running distance and pace) for the aviation and fitness calculators. The unit preferences are stored the same way as the preferred currency, and so is the preferred theme (light, dark or system).
 
-KoronKorko is available in English, Finnish and Swedish. The language, currency and units are chosen in the Preferences modal in the navigation bar. The preferred language is kept in a cookie and, for authenticated users, saved in their preferences. The first visit is in English, and the URLs are the same in every language.
+KoronKorko is available in English, Finnish and Swedish. The language, currency, theme and units are chosen in the Preferences modal in the navigation bar. The preferred language is kept in a cookie and, for authenticated users, saved in their preferences. The first visit is in English, and the URLs are the same in every language.
 
 Every calculator shows a disclaimer: the finance calculators are for informational and educational purposes only and are not financial advice, and the aviation calculators are for training and educational use only and not for flight planning or navigation. The fitness calculators are for informational and educational purposes only and are not medical advice.
 

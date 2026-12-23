@@ -4,8 +4,10 @@
 	"units": "Enheter",
 	"language": "Språk",
 	"currency": "Valuta",
+	"theme": "Tema",
 	"selectLanguage": "Välj språk",
 	"selectCurrency": "Välj valuta",
+	"selectTheme": "Välj tema",
 	"selectUnit": "Välj enhet",
 	"saveError": "Något gick fel när inställningarna sparades. Försök igen"
 }

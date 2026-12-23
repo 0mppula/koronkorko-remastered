@@ -1,5 +1,9 @@
 # 02 Preferences Modal
 
+> Changed later (`feature/theme-in-preferences-modal`): the theme moved into the General tab,
+> `ThemeToggler` was removed, the saved theme is the user's choice instead of `resolvedTheme`, and
+> the form uses `createUserPreferencesSchema` (`createPreferencesFormSchema` was removed).
+
 Branch: `feature/preferences-modal` (from an up-to-date `epic/i18n`, after 01).
 
 ## Goal

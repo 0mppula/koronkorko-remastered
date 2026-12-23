@@ -27,25 +27,32 @@ import {
 } from '@/components/ui/select';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { USER_QUERY_KEY } from '@/constants/api';
-import { currencies, localeNames, locales } from '@/constants/data';
+import { currencies, localeNames, locales, themes } from '@/constants/data';
 import useCurrencyStore from '@/hooks/useCurrency';
 import useLanguage from '@/hooks/useLanguage';
 import useLoadingStore from '@/hooks/useLoadingStore';
 import useUnitsStore from '@/hooks/useUnits';
 import { getPreferencesTab, PreferencesTab } from '@/lib/preferences';
 import { updateUserPreferences } from '@/lib/queryFns/auth';
+import { parseTheme } from '@/lib/theme';
 import { getUnitOptions, unitQuantities } from '@/lib/units';
-import { createPreferencesFormSchema } from '@/schemas';
+import { createUserPreferencesSchema } from '@/schemas';
 import { IPreferencesFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { SlidersHorizontal } from 'lucide-react';
+import { Laptop, Moon, SlidersHorizontal, Sun } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+
+const themeOptions = {
+	light: { Icon: Sun, label: 'themeLight' },
+	dark: { Icon: Moon, label: 'themeDark' },
+	system: { Icon: Laptop, label: 'themeSystem' },
+} as const;
 
 const PreferencesModal = () => {
 	const [isOpen, setIsOpen] = useState(false);
@@ -61,14 +68,15 @@ const PreferencesModal = () => {
 	type UnitOptionKey = Parameters<typeof tUnits>[0];
 	const queryClient = useQueryClient();
 	const { status: sessionStatus } = useSession();
-	const { resolvedTheme } = useTheme();
+	const { theme: themeChoice, setTheme } = useTheme();
+	const theme = parseTheme(themeChoice);
 	const { setIsGlobalLoading } = useLoadingStore();
 
-	const schema = useMemo(() => createPreferencesFormSchema(tValidation), [tValidation]);
+	const schema = useMemo(() => createUserPreferencesSchema(tValidation), [tValidation]);
 
 	const form = useForm<IPreferencesFormData>({
 		resolver: zodResolver(schema),
-		defaultValues: { locale, currency, units },
+		defaultValues: { theme, locale, currency, units },
 	});
 
 	const { mutate } = useMutation({
@@ -89,7 +97,7 @@ const PreferencesModal = () => {
 
 	const handleOpenChange = (open: boolean) => {
 		if (open) {
-			form.reset({ locale, currency, units });
+			form.reset({ theme, locale, currency, units });
 			setTab('general');
 		}
 
@@ -99,13 +107,16 @@ const PreferencesModal = () => {
 	const onSubmit = (values: IPreferencesFormData) => {
 		setIsOpen(false);
 
+		const themeChanged = values.theme !== theme;
 		const localeChanged = values.locale !== locale;
 		const currencyChanged = values.currency !== currency;
 		const unitsChanged = unitQuantities.some(
 			({ value: quantity }) => values.units[quantity] !== units[quantity]
 		);
 
-		if (!localeChanged && !currencyChanged && !unitsChanged) return;
+		if (!themeChanged && !localeChanged && !currencyChanged && !unitsChanged) return;
+
+		if (themeChanged) setTheme(values.theme);
 
 		if (currencyChanged) setCurrency(values.currency);
 
@@ -117,7 +128,7 @@ const PreferencesModal = () => {
 		if (sessionStatus === 'authenticated') {
 			mutate({
 				sessionStatus,
-				theme: resolvedTheme || 'system',
+				theme: values.theme,
 				currency: values.currency,
 				locale: values.locale,
 				units: values.units,
@@ -165,83 +176,142 @@ const PreferencesModal = () => {
 						className="space-y-4"
 					>
 						{tab === 'general' ? (
-							<FormGroup>
-								<FormField
-									control={form.control}
-									name="locale"
-									render={({ field }) => (
-										<FormItem className="w-full">
-											<FormLabel>{t('language')}</FormLabel>
+							<>
+								<FormGroup>
+									<FormField
+										control={form.control}
+										name="locale"
+										render={({ field }) => (
+											<FormItem className="w-full">
+												<FormLabel>{t('language')}</FormLabel>
 
-											<Select
-												onValueChange={field.onChange}
-												value={field.value}
-											>
-												<FormControl>
-													{/* Buttons center text; a truncated value would sit centered. */}
-													<SelectTrigger className="text-left">
-														<SelectValue
-															placeholder={t('selectLanguage')}
-														/>
-													</SelectTrigger>
-												</FormControl>
+												<Select
+													onValueChange={field.onChange}
+													value={field.value}
+												>
+													<FormControl>
+														{/* Buttons center text; a truncated value would sit centered. */}
+														<SelectTrigger className="text-left">
+															<SelectValue
+																placeholder={t('selectLanguage')}
+															/>
+														</SelectTrigger>
+													</FormControl>
 
-												<SelectContent>
-													{locales.map((l) => (
-														<SelectItem key={l} value={l}>
-															{localeNames[l]}
-														</SelectItem>
-													))}
-												</SelectContent>
-											</Select>
+													<SelectContent>
+														{locales.map((l) => (
+															<SelectItem key={l} value={l}>
+																{localeNames[l]}
+															</SelectItem>
+														))}
+													</SelectContent>
+												</Select>
 
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
+												<FormMessage />
+											</FormItem>
+										)}
+									/>
 
-								<FormField
-									control={form.control}
-									name="currency"
-									render={({ field }) => (
-										<FormItem className="w-full">
-											<FormLabel>{t('currency')}</FormLabel>
+									<FormField
+										control={form.control}
+										name="currency"
+										render={({ field }) => (
+											<FormItem className="w-full">
+												<FormLabel>{t('currency')}</FormLabel>
 
-											<Select
-												onValueChange={field.onChange}
-												value={field.value}
-											>
-												<FormControl>
-													{/* Buttons center text; a truncated value would sit centered. */}
-													<SelectTrigger className="text-left">
-														<SelectValue
-															placeholder={t('selectCurrency')}
-														/>
-													</SelectTrigger>
-												</FormControl>
+												<Select
+													onValueChange={field.onChange}
+													value={field.value}
+												>
+													<FormControl>
+														{/* Buttons center text; a truncated value would sit centered. */}
+														<SelectTrigger className="text-left">
+															<SelectValue
+																placeholder={t('selectCurrency')}
+															/>
+														</SelectTrigger>
+													</FormControl>
 
-												<SelectContent>
-													{currencies.map((c) => (
-														<SelectItem key={c.value} value={c.value}>
-															{/* Tailwind makes SVGs blocks; keeps the icon and code on one line. */}
-															<span className="flex items-center">
-																<CurrencyIcon
-																	className="mr-2"
-																	currency={c.value}
-																/>
+													<SelectContent>
+														{currencies.map((c) => (
+															<SelectItem
+																key={c.value}
+																value={c.value}
+															>
+																{/* Tailwind makes SVGs blocks; keeps the icon and code on one line. */}
+																<span className="flex items-center">
+																	<CurrencyIcon
+																		className="mr-2"
+																		currency={c.value}
+																	/>
 
-																<span>{c.value.toUpperCase()}</span>
-															</span>
-														</SelectItem>
-													))}
-												</SelectContent>
-											</Select>
+																	<span>
+																		{c.value.toUpperCase()}
+																	</span>
+																</span>
+															</SelectItem>
+														))}
+													</SelectContent>
+												</Select>
 
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
-							</FormGroup>
+												<FormMessage />
+											</FormItem>
+										)}
+									/>
+								</FormGroup>
+
+								<FormGroup>
+									<FormField
+										control={form.control}
+										name="theme"
+										render={({ field }) => (
+											<FormItem className="w-full">
+												<FormLabel>{t('theme')}</FormLabel>
+
+												<Select
+													onValueChange={field.onChange}
+													value={field.value}
+												>
+													<FormControl>
+														{/* Buttons center text; a truncated value would sit centered. */}
+														<SelectTrigger className="text-left">
+															<SelectValue
+																placeholder={t('selectTheme')}
+															/>
+														</SelectTrigger>
+													</FormControl>
+
+													<SelectContent>
+														{themes.map((value) => {
+															const { Icon, label } =
+																themeOptions[value];
+
+															return (
+																<SelectItem
+																	key={value}
+																	value={value}
+																>
+																	{/* Tailwind makes SVGs blocks; keeps the icon and label on one line. */}
+																	<span className="flex items-center">
+																		<Icon
+																			className="mr-2 h-4 w-4"
+																			aria-hidden
+																		/>
+
+																		<span>{tNav(label)}</span>
+																	</span>
+																</SelectItem>
+															);
+														})}
+													</SelectContent>
+												</Select>
+
+												<FormMessage />
+											</FormItem>
+										)}
+									/>
+								</FormGroup>
+							</>
 						) : (
 							unitQuantities
 								.filter((_, index) => index % 2 === 0)

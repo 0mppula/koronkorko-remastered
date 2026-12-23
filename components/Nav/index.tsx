@@ -6,7 +6,6 @@ import LoginModal from './LoginModal';
 import Logo from './Logo';
 import PreferencesModal from './PreferencesModal';
 import PremiumModal from './PremiumModal';
-import ThemeToggler from './ThemeToggler';
 import UserAccountNav from './UserAccountNav';
 
 const Nav = async () => {
@@ -40,8 +39,6 @@ const Nav = async () => {
 
 				<div className="flex items-center gap-2">
 					<PreferencesModal />
-
-					<ThemeToggler />
 
 					{session?.user ? <UserAccountNav user={session.user} /> : <LoginModal />}
 				</div>
