@@ -1,6 +1,7 @@
 # Adding a calculator with an agent
 
-The human workflow used for calculators 01–12 (`docs/plans/aviation/`). All technical rules
+The human workflow used for the aviation (`docs/plans/aviation/`) and fitness
+(`docs/plans/fitness/`) calculators. All technical rules
 (files, schemas, units, tests, pitfalls, git) are in [AGENTS.md](../AGENTS.md); this guide doesn't
 repeat them.
 
@@ -13,8 +14,13 @@ repeat them.
   them directly in the prompt.
 
 Plans go in `docs/plans/<area>/NN-<name>.md`, start from [\_template.md](plans/_template.md) and
-use the closest existing plan as a model (06–12 for aviation). A group of calculators gets an
-epic or status file (`00-epic.md`).
+use the closest existing plan as a model (aviation 06–13, fitness 02–05). A group of calculators
+gets an epic or status file (`00-epic.md`).
+
+Those plans predate the i18n epic: take their length, structure and domain content, but files,
+messages and patterns from AGENTS.md and the template. Their `calculatorDisclaimers`, English names
+in `constants/calculators.ts`, `create<X>FormDataSchema(units)` and English validation messages
+are outdated.
 
 ## 2. Write the plan (Plan mode, docs only)
 
@@ -31,7 +37,8 @@ repeating conventions. Read the code only where needed.
 
 Before writing anything, ask me the domain and design questions (inputs, outputs, formulas,
 limits including limits on computed results, new unit preferences, what's in and out of scope).
-Then write my answers into the plan as decisions.
+Then write my answers into the plan as decisions. Propose the main Finnish and Swedish terms
+(aviation: official Traficom/Transportstyrelsen terms) and flag the ones you aren't sure of.
 
 Don't guess formulas or reference values. Only cite a source as confirming a value if you opened
 it and checked the number; otherwise say it wasn't opened.
@@ -47,6 +54,8 @@ Review the plan before implementing:
 - Limits are in base units and include limits on computed results.
 - Each test row names its source, and there is an independent verification method.
 - Where a source rounds, the plan states the exact value and the tolerance to the source's figure.
+- The main `fi` and `sv` terms are listed for review, with a source only if it was opened;
+  uncertain Swedish terms are flagged for a native speaker.
 
 ## 3. Implement (one chat per calculator)
 
@@ -72,6 +81,8 @@ Before saying "go", check that it:
 - Reuses existing helpers and components instead of new ones (see AGENTS.md).
 - Names where each error message appears (field path) and how hidden or optional fields are stored.
 - Computes expected test values independently, not by running the new code.
+- Lists the message keys it adds in `en`, `fi` and `sv` (`calculators`, `<category>` including
+  option labels, `info<Category>`, `validation`, and `units` for a new quantity).
 - Flags differences between the plan and the code instead of silently choosing one.
 
 Reply with corrections as a numbered list and ask the agent to update the plan file accordingly,
@@ -90,8 +101,8 @@ Run `npm run dev` and check:
 - Optional and hidden fields: empty, cleared, switching modes clears the form errors.
 - Signed in: save, rename, update, import (also after switching units), delete, free-plan limit.
 - Light and dark mode, 320 px, 375 px and desktop. Report and `Info.tsx` end with the disclaimer.
-- Form, report and Info page in `fi` and `sv` (language in the Preferences modal): no English left
-  except abbreviations and proper names; `en` unchanged.
+- Form, validation messages, toasts, report, Info page and page title in `fi` and `sv` (language in
+  the Preferences modal): no English left except abbreviations and proper names; `en` unchanged.
 
 If the dev overlay blocks clicks on the first compile, reload the page.
 
