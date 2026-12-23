@@ -2,5 +2,269 @@
 	"notAuthorized": "Inte behörig",
 	"calculationLimitReached": "Du har nått det högsta antalet beräkningar som din plan tillåter.",
 	"somethingWentWrong": "Något gick fel",
-	"invalidRequestBody": "Ogiltigt innehåll i begäran"
+	"invalidRequestBody": "Ogiltigt innehåll i begäran",
+	"generic": {
+		"required": "{field}: ett värde krävs",
+		"notString": "{field}: värdet måste vara text",
+		"tooLong": "{field}: värdet får vara högst {max} tecken långt",
+		"notNumber": "{field}: värdet måste vara ett tal",
+		"notFinite": "{field}: värdet måste vara ett ändligt tal",
+		"negative": "{field}: värdet får inte vara negativt",
+		"greaterThan": "{field}: värdet måste vara större än {limit}",
+		"min": "{field}: värdet får inte vara lägre än {limit}",
+		"max": "{field}: värdet får inte vara större än {limit}",
+		"atLeast": "{field}: värdet måste vara minst {limit}",
+		"between": "{field}: värdet måste vara mellan {min} och {max}",
+		"wholeNumber": "{field}: värdet måste vara ett heltal"
+	},
+	"calculationName": {
+		"fields": { "name": "Namn" },
+		"empty": "Namnet får inte vara tomt"
+	},
+	"preferences": {
+		"invalidTheme": "Ogiltigt tema",
+		"invalidCurrency": "Ogiltig valuta",
+		"invalidLanguage": "Ogiltigt språk",
+		"unitsRequired": "Enhetsinställningar krävs",
+		"invalidUnit": {
+			"speed": "Ogiltig hastighetsenhet",
+			"altitude": "Ogiltig höjdenhet",
+			"temperature": "Ogiltig temperaturenhet",
+			"pressure": "Ogiltig tryckenhet",
+			"fuel": "Ogiltig bränsleenhet",
+			"distance": "Ogiltig avståndsenhet",
+			"verticalSpeed": "Ogiltig enhet för vertikalhastighet",
+			"weight": "Ogiltig viktenhet",
+			"arm": "Ogiltig enhet för hävarm",
+			"runningDistance": "Ogiltig enhet för löpdistans",
+			"pace": "Ogiltig tempoenhet"
+		}
+	},
+	"markup": {
+		"fields": { "cost": "Kostnad", "salesPrice": "Försäljningspris" }
+	},
+	"breakEvenPoint": {
+		"fields": {
+			"fixedCosts": "Fasta kostnader",
+			"variableCostPerUnit": "Rörlig kostnad per enhet",
+			"pricePerUnit": "Pris per enhet"
+		},
+		"priceNotAboveVariableCost": "Priset per enhet måste vara högre än den rörliga kostnaden per enhet"
+	},
+	"investmentTime": {
+		"fields": {
+			"startingBalance": "Startkapital",
+			"endingBalance": "Slutkapital",
+			"annualInterestRate": "Årsränta"
+		},
+		"endingNotAboveStarting": "Slutkapitalet måste vara större än startkapitalet",
+		"startingNotBelowEnding": "Startkapitalet måste vara mindre än slutkapitalet"
+	},
+	"presentValue": {
+		"fields": {
+			"startingBalance": "Framtida värde",
+			"duration": "Tid",
+			"durationMultiplier": "Tidsenhet",
+			"discountRate": "Diskonteringsränta"
+		}
+	},
+	"annualizedReturn": {
+		"fields": {
+			"startingBalance": "Startvärde",
+			"endingBalance": "Slutvärde",
+			"duration": "Placeringstid",
+			"durationMultiplier": "Tidsenhet"
+		}
+	},
+	"compoundInterest": {
+		"fields": {
+			"startingBalance": "Startkapital",
+			"contribution": "Insättningar",
+			"contributionMultiplier": "Insättningarnas multiplikator",
+			"contributionFrequency": "Insättningsfrekvens",
+			"interestRate": "Ränta",
+			"compoundFrequency": "Kapitaliseringsintervall",
+			"duration": "Placeringstid",
+			"durationMultiplier": "Tidsenhet"
+		},
+		"invalidContributionMultiplier": "Insättningarnas multiplikator måste vara antingen -1 eller 1"
+	},
+	"eventProbability": {
+		"fields": {
+			"eventProbabilityPercent": "Händelsens sannolikhet",
+			"eventTries": "Antal försök"
+		}
+	},
+	"priceToEarningsRatio": {
+		"fields": { "sharePrice": "Aktiekurs", "earningsPerShare": "Vinst per aktie" }
+	},
+	"dollarCostAverage": {
+		"fields": {
+			"initialInvestment": "Startbelopp",
+			"sharePrice": "Aktiekurs",
+			"deposit": "Insättning",
+			"depositFrequency": "Insättningsfrekvens",
+			"interestRate": "Ränta",
+			"compoundFrequency": "Kapitaliseringsintervall",
+			"duration": "Placeringstid",
+			"durationMultiplier": "Tidsenhet"
+		}
+	},
+	"enterpriseValue": {
+		"fields": {
+			"sharePrice": "Aktiekurs",
+			"sharesOutstanding": "Utestående aktier",
+			"cash": "Kassa",
+			"debt": "Skulder"
+		}
+	},
+	"liquidationPrice": {
+		"fields": { "entryPrice": "Ingångspris", "leverageRatio": "Hävstång" },
+		"leverageBelowOne": "Hävstången får inte vara mindre än 1"
+	},
+	"dividendYield": {
+		"fields": {
+			"dividendAmount": "Utdelningsbelopp",
+			"distributionFrequency": "Utdelningsfrekvens",
+			"sharePrice": "Aktiekurs"
+		}
+	},
+	"crosswind": {
+		"fields": {
+			"runwayHeading": "Banriktning",
+			"windDirection": "Vindriktning",
+			"windSpeed": "Vindhastighet",
+			"gustSpeed": "Byhastighet"
+		},
+		"gustNotAboveWind": "Byhastigheten måste vara högre än vindhastigheten"
+	},
+	"windTriangle": {
+		"fields": {
+			"trueCourse": "Rättvisande kurs",
+			"trueAirspeed": "Sann flyghastighet",
+			"windDirection": "Vindriktning",
+			"windSpeed": "Vindhastighet"
+		},
+		"crosswindExceedsTrueAirspeed": "Vindens sidvindskomponent är större än den sanna flyghastigheten, så kursen kan inte flygas",
+		"groundspeedNotPositive": "Vinden är för stark: markfarten skulle bli noll eller negativ"
+	},
+	"densityAltitude": {
+		"fields": {
+			"fieldElevation": "Fälthöjd",
+			"qnh": "QNH",
+			"outsideAirTemperature": "Utetemperatur"
+		}
+	},
+	"trueAirspeed": {
+		"fields": {
+			"calibratedAirspeed": "Kalibrerad flyghastighet",
+			"pressureAltitude": "Tryckhöjd",
+			"outsideAirTemperature": "Utetemperatur"
+		},
+		"machOneOrMore": "Den kalibrerade flyghastigheten ger Mach 1 eller mer på den här tryckhöjden; endast underljudshastigheter stöds"
+	},
+	"fuelPlanning": {
+		"fields": {
+			"fuelBurnRate": "Bränsleförbrukning",
+			"flightTime": "Flygtid",
+			"reserveTime": "Reservtid",
+			"taxiFuel": "Taxibränsle",
+			"extraFuel": "Extrabränsle"
+		},
+		"invalidFuelType": "Bränsletypen måste vara AVGAS eller Jet A"
+	},
+	"timeSpeedDistance": {
+		"fields": { "distance": "Sträcka", "groundspeed": "Markfart", "time": "Tid" },
+		"invalidSolveFor": "Det som ska lösas ut måste vara sträcka, markfart eller tid",
+		"resultingDistance": "Den beräknade sträckan skulle överstiga {limit}",
+		"resultingGroundspeed": "Den beräknade markfarten skulle överstiga {limit}",
+		"resultingTime": "Den beräknade tiden skulle överstiga {limit}"
+	},
+	"runningPace": {
+		"fields": { "distance": "Sträcka", "time": "Tid", "pace": "Tempo" },
+		"invalidSolveFor": "Det som ska lösas ut måste vara tempo, tid eller sträcka",
+		"resultingDistance": "Den beräknade sträckan skulle överstiga {limit}",
+		"resultingTime": "Den beräknade tiden skulle överstiga {limit}",
+		"resultingPaceFaster": "Det beräknade tempot skulle vara snabbare än {limit}",
+		"resultingPaceSlower": "Det beräknade tempot skulle vara långsammare än {limit}"
+	},
+	"heading": {
+		"fields": {
+			"trueHeading": "Rättvisande styrd kurs",
+			"variation": "Missvisning",
+			"deviationCorrection": "Deviationskorrektion"
+		},
+		"invalidVariationDirection": "Missvisningens riktning måste vara öst eller väst"
+	},
+	"cloudBase": {
+		"fields": { "temperature": "Temperatur", "dewPoint": "Daggpunkt", "elevation": "Fälthöjd" },
+		"dewPointAboveTemperature": "Daggpunkten får inte vara högre än temperaturen",
+		"resultingCloudBase": "Den beräknade molnbasen skulle överstiga {limit} MSL"
+	},
+	"glideDistance": {
+		"fields": {
+			"altitude": "Höjd",
+			"terrainElevation": "Terränghöjd",
+			"glideRatio": "Glidtal",
+			"glideTrueAirspeed": "Sann flyghastighet i glidflykt",
+			"windSpeed": "Vindhastighet"
+		},
+		"invalidWindType": "Välj motvind eller medvind",
+		"altitudeNotAboveTerrain": "Höjden måste vara högre än terränghöjden",
+		"trueAirspeedRequiredWithWind": "Sann flyghastighet i glidflykt krävs när en vind anges",
+		"headwindNotBelowTrueAirspeed": "Motvinden måste vara lägre än den sanna flyghastigheten i glidflykt"
+	},
+	"turnPerformance": {
+		"fields": {
+			"trueAirspeed": "Sann flyghastighet",
+			"bankAngle": "Krängningsvinkel",
+			"stallSpeed": "Stallhastighet"
+		}
+	},
+	"descentPlanning": {
+		"fields": {
+			"currentAltitude": "Nuvarande höjd",
+			"targetAltitude": "Målhöjd",
+			"groundspeed": "Markfart",
+			"verticalSpeed": "Vertikalhastighet",
+			"descentAngle": "Nedstigningsvinkel",
+			"distance": "Avstånd"
+		},
+		"invalidSolveFor": "Det som ska lösas ut måste vara nedstigningspunkt eller erforderlig vertikalhastighet",
+		"invalidDescentInput": "Nedstigningssättet måste vara vertikalhastighet eller nedstigningsvinkel",
+		"targetNotBelowCurrent": "Målhöjden måste vara lägre än den nuvarande höjden",
+		"resultingDistance": "Det beräknade avståndet skulle överstiga {limit}",
+		"resultingVerticalSpeed": "Den beräknade vertikalhastigheten skulle överstiga {limit}",
+		"resultingDescentAngle": "Den beräknade nedstigningsvinkeln skulle överstiga {limit}"
+	},
+	"weightAndBalance": {
+		"fields": {
+			"stationName": "Lastplatsens namn",
+			"weight": "Vikt",
+			"fuel": "Bränsle",
+			"arm": "Hävarm",
+			"maxTakeoffWeight": "Maximal startvikt",
+			"fuelWeight": "Bränslets vikt",
+			"totalWeight": "Total vikt"
+		},
+		"invalidStationType": "Lastplatsens typ måste vara vikt eller bränsle",
+		"minStations": "Lägg till minst en lastplats",
+		"maxStations": "Du kan lägga till högst {max} lastplatser",
+		"invalidFuelType": "Bränsletypen måste vara AVGAS eller Jet A"
+	},
+	"oneRepMax": {
+		"fields": { "weight": "Lyft vikt", "reps": "Repetitioner" }
+	},
+	"heartRateZones": {
+		"fields": {
+			"age": "Ålder",
+			"restingHeartRate": "Vilopuls",
+			"maxHeartRate": "Maxpuls"
+		},
+		"restingNotBelowMax": "Vilopulsen måste vara lägre än maxpulsen ({maxHeartRate})"
+	},
+	"caloriesBurned": {
+		"fields": { "bodyWeight": "Kroppsvikt", "duration": "Tid" },
+		"invalidActivity": "Välj en aktivitet i listan"
+	}
 }

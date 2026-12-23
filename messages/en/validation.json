@@ -2,5 +2,270 @@
 	"notAuthorized": "Not Authorized",
 	"calculationLimitReached": "You have reached the maximum number of calculations allowed for your plan.",
 	"somethingWentWrong": "Something went wrong",
-	"invalidRequestBody": "Invalid request body"
+	"invalidRequestBody": "Invalid request body",
+	"generic": {
+		"required": "{field} is required",
+		"notString": "{field} has to be a string",
+		"tooLong": "{field} cannot be longer than {max} characters",
+		"notNumber": "{field} has to be a number",
+		"notFinite": "{field} has to be a finite number",
+		"negative": "{field} cannot be negative",
+		"greaterThan": "{field} must be greater than {limit}",
+		"min": "{field} cannot be lower than {limit}",
+		"max": "{field} cannot be greater than {limit}",
+		"atLeast": "{field} must be at least {limit}",
+		"between": "{field} must be between {min} and {max}",
+		"wholeNumber": "{field} must be a whole number"
+	},
+	"calculationName": {
+		"fields": { "name": "Name" },
+		"empty": "Name cannot be empty"
+	},
+	"preferences": {
+		"invalidTheme": "Invalid theme",
+		"invalidCurrency": "Invalid currency",
+		"invalidLanguage": "Invalid language",
+		"unitsRequired": "Unit preferences are required",
+		"invalidUnit": {
+			"speed": "Invalid speed unit",
+			"altitude": "Invalid altitude unit",
+			"temperature": "Invalid temperature unit",
+			"pressure": "Invalid pressure unit",
+			"fuel": "Invalid fuel unit",
+			"distance": "Invalid distance unit",
+			"verticalSpeed": "Invalid vertical speed unit",
+			"weight": "Invalid weight unit",
+			"arm": "Invalid arm unit",
+			"runningDistance": "Invalid running distance unit",
+			"pace": "Invalid pace unit"
+		}
+	},
+	"markup": {
+		"fields": { "cost": "Cost", "salesPrice": "Sales price" }
+	},
+	"breakEvenPoint": {
+		"fields": {
+			"fixedCosts": "Fixed costs",
+			"variableCostPerUnit": "Variable cost per unit",
+			"pricePerUnit": "Price per unit"
+		},
+		"priceNotAboveVariableCost": "Price per unit must be greater than variable cost per unit"
+	},
+	"investmentTime": {
+		"fields": {
+			"startingBalance": "Initial value",
+			"endingBalance": "Ending value",
+			"annualInterestRate": "Annual interest rate"
+		},
+		"endingNotAboveStarting": "Future value must be greater than starting value",
+		"startingNotBelowEnding": "Starting value must be less than future value"
+	},
+	"presentValue": {
+		"fields": {
+			"startingBalance": "Future value",
+			"duration": "Duration",
+			"durationMultiplier": "Duration multiplier",
+			"discountRate": "Discount rate"
+		}
+	},
+	"annualizedReturn": {
+		"fields": {
+			"startingBalance": "Initial value",
+			"endingBalance": "Ending value",
+			"duration": "Duration",
+			"durationMultiplier": "Duration multiplier"
+		}
+	},
+	"compoundInterest": {
+		"fields": {
+			"startingBalance": "Initial value",
+			"contribution": "Contributions",
+			"contributionMultiplier": "Contribution multiplier",
+			"contributionFrequency": "Contribution frequency",
+			"interestRate": "Interest rate",
+			"compoundFrequency": "Compound frequency",
+			"duration": "Duration",
+			"durationMultiplier": "Duration multiplier"
+		},
+		"invalidContributionMultiplier": "Contribution multiplier must be either -1 or 1"
+	},
+	"eventProbability": {
+		"fields": { "eventProbabilityPercent": "Event probability", "eventTries": "Event tries" }
+	},
+	"priceToEarningsRatio": {
+		"fields": { "sharePrice": "Share price", "earningsPerShare": "Earnings per share" }
+	},
+	"dollarCostAverage": {
+		"fields": {
+			"initialInvestment": "Initial investment",
+			"sharePrice": "Share price",
+			"deposit": "Deposit",
+			"depositFrequency": "Deposit frequency",
+			"interestRate": "Interest rate",
+			"compoundFrequency": "Compound frequency",
+			"duration": "Duration",
+			"durationMultiplier": "Duration multiplier"
+		}
+	},
+	"enterpriseValue": {
+		"fields": {
+			"sharePrice": "Share price",
+			"sharesOutstanding": "Shares outstanding",
+			"cash": "Cash",
+			"debt": "Debt"
+		}
+	},
+	"liquidationPrice": {
+		"fields": { "entryPrice": "Entry price", "leverageRatio": "Leverage" },
+		"leverageBelowOne": "Leverage cannot be less than 1"
+	},
+	"dividendYield": {
+		"fields": {
+			"dividendAmount": "Dividend amount",
+			"distributionFrequency": "Distribution frequency",
+			"sharePrice": "Share price"
+		}
+	},
+	"crosswind": {
+		"fields": {
+			"runwayHeading": "Runway heading",
+			"windDirection": "Wind direction",
+			"windSpeed": "Wind speed",
+			"gustSpeed": "Gust speed"
+		},
+		"gustNotAboveWind": "Gust speed must be greater than wind speed"
+	},
+	"windTriangle": {
+		"fields": {
+			"trueCourse": "True course",
+			"trueAirspeed": "True airspeed",
+			"windDirection": "Wind direction",
+			"windSpeed": "Wind speed"
+		},
+		"crosswindExceedsTrueAirspeed": "The wind's crosswind component exceeds the true airspeed, so this course can't be flown",
+		"groundspeedNotPositive": "The wind is too strong: groundspeed would be zero or negative"
+	},
+	"densityAltitude": {
+		"fields": {
+			"fieldElevation": "Field elevation",
+			"qnh": "QNH",
+			"outsideAirTemperature": "Outside air temperature"
+		}
+	},
+	"trueAirspeed": {
+		"fields": {
+			"calibratedAirspeed": "Calibrated airspeed",
+			"pressureAltitude": "Pressure altitude",
+			"outsideAirTemperature": "Outside air temperature"
+		},
+		"machOneOrMore": "Calibrated airspeed gives Mach 1 or more at this pressure altitude; only subsonic speeds are supported"
+	},
+	"fuelPlanning": {
+		"fields": {
+			"fuelBurnRate": "Fuel burn rate",
+			"flightTime": "Flight time",
+			"reserveTime": "Reserve time",
+			"taxiFuel": "Taxi fuel",
+			"extraFuel": "Extra fuel"
+		},
+		"invalidFuelType": "Fuel type must be AVGAS or Jet A"
+	},
+	"timeSpeedDistance": {
+		"fields": { "distance": "Distance", "groundspeed": "Groundspeed", "time": "Time" },
+		"invalidSolveFor": "Solve for must be distance, groundspeed or time",
+		"resultingDistance": "The resulting distance would exceed {limit}",
+		"resultingGroundspeed": "The resulting groundspeed would exceed {limit}",
+		"resultingTime": "The resulting time would exceed {limit}"
+	},
+	"runningPace": {
+		"fields": { "distance": "Distance", "time": "Time", "pace": "Pace" },
+		"invalidSolveFor": "Solve for must be pace, time or distance",
+		"resultingDistance": "The resulting distance would exceed {limit}",
+		"resultingTime": "The resulting time would exceed {limit}",
+		"resultingPaceFaster": "The resulting pace would be faster than {limit}",
+		"resultingPaceSlower": "The resulting pace would be slower than {limit}"
+	},
+	"heading": {
+		"fields": {
+			"trueHeading": "True heading",
+			"variation": "Variation",
+			"deviationCorrection": "Deviation correction"
+		},
+		"invalidVariationDirection": "Variation must be East or West"
+	},
+	"cloudBase": {
+		"fields": {
+			"temperature": "Temperature",
+			"dewPoint": "Dew point",
+			"elevation": "Elevation"
+		},
+		"dewPointAboveTemperature": "Dew point cannot be higher than the temperature",
+		"resultingCloudBase": "The resulting cloud base would exceed {limit} MSL"
+	},
+	"glideDistance": {
+		"fields": {
+			"altitude": "Altitude",
+			"terrainElevation": "Terrain elevation",
+			"glideRatio": "Glide ratio",
+			"glideTrueAirspeed": "Glide true airspeed",
+			"windSpeed": "Wind speed"
+		},
+		"invalidWindType": "Choose headwind or tailwind",
+		"altitudeNotAboveTerrain": "Altitude must be above the terrain elevation",
+		"trueAirspeedRequiredWithWind": "Glide true airspeed is required when a wind is entered",
+		"headwindNotBelowTrueAirspeed": "The headwind must be lower than the glide true airspeed"
+	},
+	"turnPerformance": {
+		"fields": {
+			"trueAirspeed": "True airspeed",
+			"bankAngle": "Bank angle",
+			"stallSpeed": "Stall speed"
+		}
+	},
+	"descentPlanning": {
+		"fields": {
+			"currentAltitude": "Current altitude",
+			"targetAltitude": "Target altitude",
+			"groundspeed": "Groundspeed",
+			"verticalSpeed": "Vertical speed",
+			"descentAngle": "Descent angle",
+			"distance": "Distance"
+		},
+		"invalidSolveFor": "Solve for must be top of descent or required vertical speed",
+		"invalidDescentInput": "Descent by must be vertical speed or descent angle",
+		"targetNotBelowCurrent": "Target altitude must be below the current altitude",
+		"resultingDistance": "The resulting distance would exceed {limit}",
+		"resultingVerticalSpeed": "The resulting vertical speed would exceed {limit}",
+		"resultingDescentAngle": "The resulting descent angle would exceed {limit}"
+	},
+	"weightAndBalance": {
+		"fields": {
+			"stationName": "Station name",
+			"weight": "Weight",
+			"fuel": "Fuel",
+			"arm": "Arm",
+			"maxTakeoffWeight": "Maximum takeoff weight",
+			"fuelWeight": "Fuel weight",
+			"totalWeight": "Total weight"
+		},
+		"invalidStationType": "Station type must be weight or fuel",
+		"minStations": "Add at least one station",
+		"maxStations": "You can add at most {max} stations",
+		"invalidFuelType": "Fuel type must be AVGAS or Jet A"
+	},
+	"oneRepMax": {
+		"fields": { "weight": "Weight", "reps": "Reps" }
+	},
+	"heartRateZones": {
+		"fields": {
+			"age": "Age",
+			"restingHeartRate": "Resting heart rate",
+			"maxHeartRate": "Maximum heart rate"
+		},
+		"restingNotBelowMax": "Resting heart rate must be lower than the maximum heart rate ({maxHeartRate})"
+	},
+	"caloriesBurned": {
+		"fields": { "bodyWeight": "Body weight", "duration": "Duration" },
+		"invalidActivity": "Choose an activity from the list"
+	}
 }
