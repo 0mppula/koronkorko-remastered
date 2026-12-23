@@ -4,8 +4,10 @@
 	"units": "Units",
 	"language": "Language",
 	"currency": "Currency",
+	"theme": "Theme",
 	"selectLanguage": "Select a language",
 	"selectCurrency": "Select a currency",
+	"selectTheme": "Select a theme",
 	"selectUnit": "Select a unit",
 	"saveError": "Something went wrong while saving your preferences. Please try again"
 }

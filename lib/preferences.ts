@@ -6,7 +6,7 @@ export type PreferencesTab = 'general' | 'units';
 export const getPreferencesTab = (
 	errors: Partial<Record<keyof IPreferencesFormData, unknown>>
 ): PreferencesTab => {
-	if (errors.locale || errors.currency) return 'general';
+	if (errors.theme || errors.locale || errors.currency) return 'general';
 
 	return errors.units ? 'units' : 'general';
 };

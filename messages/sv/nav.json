@@ -12,9 +12,7 @@
 	"continueWithGoogle": "Fortsätt med Google",
 	"continueWithGithub": "Fortsätt med Github",
 	"loginError": "Ett fel uppstod vid inloggningen. Försök igen.",
-	"toggleTheme": "Växla tema",
 	"themeLight": "Ljust",
 	"themeDark": "Mörkt",
-	"themeSystem": "System",
-	"themeSaveError": "Något gick fel när temainställningen sparades. Försök igen"
+	"themeSystem": "System"
 }

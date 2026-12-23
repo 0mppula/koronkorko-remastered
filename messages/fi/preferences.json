@@ -4,8 +4,10 @@
 	"units": "Yksiköt",
 	"language": "Kieli",
 	"currency": "Valuutta",
+	"theme": "Teema",
 	"selectLanguage": "Valitse kieli",
 	"selectCurrency": "Valitse valuutta",
+	"selectTheme": "Valitse teema",
 	"selectUnit": "Valitse yksikkö",
 	"saveError": "Asetusten tallentamisessa tapahtui virhe. Yritä uudelleen"
 }

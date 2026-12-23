@@ -22,12 +22,12 @@ import {
 	createMarkupFormDataSchema,
 	createOneRepMaxFormDataSchema,
 	createPresentValueFormDataSchema,
-	createPreferencesFormSchema,
 	createPriceToEarningsRatioFormDataSchema,
 	createRunningPaceFormDataSchema,
 	createTimeSpeedDistanceFormDataSchema,
 	createTrueAirspeedFormDataSchema,
 	createTurnPerformanceFormDataSchema,
+	createUserPreferencesSchema,
 	createWeightAndBalanceFormDataSchema,
 	createWindTriangleFormDataSchema,
 } from '@/schemas';
@@ -83,7 +83,7 @@ export type ICalculationNameFormData = z.infer<
 	ReturnType<typeof createCalculationNameFormDataSchema>
 >;
 
-export type IPreferencesFormData = z.infer<ReturnType<typeof createPreferencesFormSchema>>;
+export type IPreferencesFormData = z.infer<ReturnType<typeof createUserPreferencesSchema>>;
 
 // Break Even Point Calculator
 export type IBreakEvenPointFormData = z.infer<

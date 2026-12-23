@@ -1,4 +1,4 @@
-import { type Locale } from '@/constants/data';
+import { type Locale, type Theme } from '@/constants/data';
 import { UnitPreferences } from '@/lib/units';
 import { User } from '@prisma/client';
 import axios from 'axios';
@@ -26,7 +26,7 @@ export const getUser = async (
 
 export const updateUserPreferences = async (variables: {
 	sessionStatus: 'loading' | 'authenticated' | 'unauthenticated';
-	theme: string;
+	theme: Theme;
 	currency: string;
 	locale: Locale;
 	units: UnitPreferences;

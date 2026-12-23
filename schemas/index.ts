@@ -1785,6 +1785,3 @@ export const createUserPreferencesSchema = (t: ValidationTranslator) =>
 		}),
 		units: createUnitPreferencesSchema(t),
 	});
-
-export const createPreferencesFormSchema = (t: ValidationTranslator) =>
-	createUserPreferencesSchema(t).omit({ theme: true });

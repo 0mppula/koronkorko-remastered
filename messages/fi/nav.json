@@ -12,9 +12,7 @@
 	"continueWithGoogle": "Jatka Googlella",
 	"continueWithGithub": "Jatka Githubilla",
 	"loginError": "Kirjautumisessa tapahtui virhe. Yritä uudelleen.",
-	"toggleTheme": "Vaihda teema",
 	"themeLight": "Vaalea",
 	"themeDark": "Tumma",
-	"themeSystem": "Järjestelmä",
-	"themeSaveError": "Teema-asetuksen tallentamisessa tapahtui virhe. Yritä uudelleen"
+	"themeSystem": "Järjestelmä"
 }

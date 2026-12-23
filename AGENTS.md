@@ -39,8 +39,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `app/api/<name>-calculations/` – calculation CRUD; `app/api/auth/` – user + preferences
 - `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`), `subscription.ts` (server action)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
-  shadcn/ui in `components/ui/`. `Nav/PreferencesModal.tsx` (Preferences button + modal: language
-  and currency in the General tab, units in the Units tab),
+  shadcn/ui in `components/ui/`. `Nav/PreferencesModal.tsx` (Preferences button + modal: language,
+  currency and theme in the General tab, units in the Units tab),
   `Report/CalculatorDisclaimer.tsx`, `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys), `calculators.ts` (ids, urls, categories; names
   in messages), `data.ts` (currencies, limits, option values for selects and radio groups such as
@@ -48,7 +48,7 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
-  page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `db.ts`, `stripe.ts`, `queryFns/`
+  page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts` (`parseTheme`), `db.ts`, `stripe.ts`, `queryFns/`
 - `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `server.ts`
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
@@ -217,6 +217,8 @@ opened).
   namespaces.
 - `PUT /api/auth/preferences` replaces the whole preferences object: every
   `updateUserPreferences` call sends `theme`, `currency`, `locale` and `units`.
+  `theme` is the user's choice (`theme` from `useTheme`, through `parseTheme`), never
+  `resolvedTheme`, which would replace `system` with `light` or `dark`.
 - Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`, which
   throws the translated `limitMessage` passed by `useCalculator`) and server-side in every `POST`
   route.
@@ -258,7 +260,7 @@ opened).
   `Messages` in `i18n/messages.ts`.
 - Namespaces: `common` (shared buttons and labels, toasts such as `calculationCreated` and
   `calculationImported` with `{name}`, `disclaimers.<category>`, `currencies.<value>`), `nav` (nav
-  bar, login modal, account menu), `preferences` (Preferences modal), `premium` (premium modal and
+  bar, login modal, account menu, theme names), `preferences` (Preferences modal), `premium` (premium modal and
   plans), `footer`, `landing` (landing page and search, site metadata, thank-you and auth callback
   pages), `calculators` (`<id>.name`, `<id>.description`, `categories`), `units` (`quantities`,
   `options.<quantity>.<unit>`), `finance`, `aviation` and `fitness` (form and report texts under

@@ -1,13 +1,14 @@
 'use client';
 
 import { USER_QUERY_KEY } from '@/constants/api';
-import { currencies, themes } from '@/constants/data';
+import { currencies } from '@/constants/data';
 import useCurrencyStore from '@/hooks/useCurrency';
 import useLanguage from '@/hooks/useLanguage';
 import useLoadingStore from '@/hooks/useLoadingStore';
 import useUnitsStore from '@/hooks/useUnits';
 import { isLocale } from '@/lib/locale';
 import { getUser, updateUserPreferences } from '@/lib/queryFns/auth';
+import { isTheme, parseTheme } from '@/lib/theme';
 import { withDefaultUnitPreferences } from '@/lib/units';
 import { User } from '@prisma/client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -17,9 +18,6 @@ import { useTheme } from 'next-themes';
 import { PropsWithChildren, useEffect } from 'react';
 import { toast } from 'sonner';
 import LargeSpinner from '../Spinners/LargeSpinner';
-
-const isValidTheme = (value?: string | null): value is (typeof themes)[number] =>
-	themes.some((t) => t === value);
 
 const isValidCurrency = (value?: string | null): value is (typeof currencies)[number]['value'] =>
 	currencies.some((c) => c.value === value);
@@ -68,7 +66,7 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 
 		mutate({
 			sessionStatus,
-			theme: isValidTheme(storedTheme) ? storedTheme : theme || 'system',
+			theme: isTheme(storedTheme) ? storedTheme : parseTheme(theme),
 			currency: isValidCurrency(storedCurrency) ? storedCurrency : currency,
 			locale: isLocale(storedLocale) ? storedLocale : locale,
 			units,
@@ -81,7 +79,7 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 		const storedCurrency = data?.preferences?.currency;
 		const storedLocale = data?.preferences?.locale;
 
-		if (isValidTheme(storedTheme)) {
+		if (isTheme(storedTheme)) {
 			setTheme(storedTheme);
 		}
 
