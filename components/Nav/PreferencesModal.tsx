@@ -214,55 +214,6 @@ const PreferencesModal = () => {
 
 									<FormField
 										control={form.control}
-										name="currency"
-										render={({ field }) => (
-											<FormItem className="w-full">
-												<FormLabel>{t('currency')}</FormLabel>
-
-												<Select
-													onValueChange={field.onChange}
-													value={field.value}
-												>
-													<FormControl>
-														{/* Buttons center text; a truncated value would sit centered. */}
-														<SelectTrigger className="text-left">
-															<SelectValue
-																placeholder={t('selectCurrency')}
-															/>
-														</SelectTrigger>
-													</FormControl>
-
-													<SelectContent>
-														{currencies.map((c) => (
-															<SelectItem
-																key={c.value}
-																value={c.value}
-															>
-																{/* Tailwind makes SVGs blocks; keeps the icon and code on one line. */}
-																<span className="flex items-center">
-																	<CurrencyIcon
-																		className="mr-2"
-																		currency={c.value}
-																	/>
-
-																	<span>
-																		{c.value.toUpperCase()}
-																	</span>
-																</span>
-															</SelectItem>
-														))}
-													</SelectContent>
-												</Select>
-
-												<FormMessage />
-											</FormItem>
-										)}
-									/>
-								</FormGroup>
-
-								<FormGroup>
-									<FormField
-										control={form.control}
 										name="theme"
 										render={({ field }) => (
 											<FormItem className="w-full">
@@ -303,6 +254,55 @@ const PreferencesModal = () => {
 																</SelectItem>
 															);
 														})}
+													</SelectContent>
+												</Select>
+
+												<FormMessage />
+											</FormItem>
+										)}
+									/>
+								</FormGroup>
+
+								<FormGroup>
+									<FormField
+										control={form.control}
+										name="currency"
+										render={({ field }) => (
+											<FormItem className="w-full">
+												<FormLabel>{t('currency')}</FormLabel>
+
+												<Select
+													onValueChange={field.onChange}
+													value={field.value}
+												>
+													<FormControl>
+														{/* Buttons center text; a truncated value would sit centered. */}
+														<SelectTrigger className="text-left">
+															<SelectValue
+																placeholder={t('selectCurrency')}
+															/>
+														</SelectTrigger>
+													</FormControl>
+
+													<SelectContent>
+														{currencies.map((c) => (
+															<SelectItem
+																key={c.value}
+																value={c.value}
+															>
+																{/* Tailwind makes SVGs blocks; keeps the icon and code on one line. */}
+																<span className="flex items-center">
+																	<CurrencyIcon
+																		className="mr-2"
+																		currency={c.value}
+																	/>
+
+																	<span>
+																		{c.value.toUpperCase()}
+																	</span>
+																</span>
+															</SelectItem>
+														))}
 													</SelectContent>
 												</Select>
 
