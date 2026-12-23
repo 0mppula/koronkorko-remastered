@@ -1,0 +1,67 @@
+{
+	"options": {
+		"runningPaceSolveForOptions": {
+			"pace": "Tempo",
+			"time": "Tid",
+			"distance": "Sträcka"
+		},
+		"fitnessActivities": {
+			"walkingModerate": "Gång, 2.8–3.4 mph / 4.5–5.5 km/h, måttligt tempo",
+			"walkingBrisk": "Gång, 3.5–3.9 mph / 5.6–6.3 km/h, rask, som motion",
+			"hiking": "Vandring, normalt tempo, fält och sluttningar, utan packning",
+			"runningSlow": "Löpning, 5.0–5.2 mph / 8.0–8.4 km/h (12 min/mile)",
+			"runningModerate": "Löpning, 6-6.3 mph / 9.7–10.1 km/h (10 min/mile)",
+			"runningFast": "Löpning, 7.5 mph / 12.1 km/h (8 min/mile)",
+			"cyclingLeisure": "Cykling, <10 mph / <16.1 km/h, fritid",
+			"cyclingModerate": "Cykling, 12-13.9 mph / 19.3–22.4 km/h, fritid, måttlig ansträngning",
+			"swimmingSlow": "Bassängsimning, crawl, långsamt, motionsnivå",
+			"swimmingFast": "Bassängsimning, crawl, snabbt, hård ansträngning",
+			"weightTraining": "Styrketräning, flera övningar, 8–15 repetitioner",
+			"weightTrainingVigorous": "Tyngdlyftning, styrkelyft eller kroppsbyggning, hård",
+			"ellipticalModerate": "Crosstrainer, måttlig ansträngning",
+			"rowingMachineModerate": "Rodd, roddmaskin, <100 W, måttlig",
+			"yoga": "Yoga, allmänt"
+		}
+	},
+	"oneRepMax": {
+		"weightLifted": "Lyft vikt",
+		"reps": "Repetitioner",
+		"estimatedOneRepMaxEpley": "Uppskattat 1RM (Epley)",
+		"estimatedOneRepMaxBrzycki": "Uppskattat 1RM (Brzycki)",
+		"accuracy": "Noggrannhet",
+		"accuracyNote": "Över ungefär 10 repetitioner skiljer sig formlerna kraftigt åt; uppskattningarna är mindre tillförlitliga.",
+		"percentOfOneRepMax": "% av 1RM (Epley)",
+		"load": "Träningsvikt"
+	},
+	"heartRateZones": {
+		"age": "Ålder",
+		"restingHeartRate": "Vilopuls",
+		"restingHeartRateOptional": "Vilopuls (valfri)",
+		"maxHeartRateOptional": "Maxpuls (valfri)",
+		"maxHeartRateMeasured": "Maxpuls (uppmätt)",
+		"maxHeartRateEstimated": "Maxpuls (uppskattad)",
+		"method": "Metod",
+		"methods": {
+			"heartRateReserve": "Pulsreserv (Karvonen)",
+			"maxHeartRate": "Procent av maxpuls"
+		},
+		"zone": "Zon",
+		"zoneNumber": "Zon {zone}",
+		"heartRateRange": "Pulsintervall"
+	},
+	"caloriesBurned": {
+		"activity": "Aktivitet",
+		"selectActivity": "Välj en aktivitet",
+		"bodyWeight": "Kroppsvikt",
+		"duration": "Tid",
+		"met": "MET",
+		"metValue": "{met} MET, kod {code}",
+		"caloriesBurned": "Förbrända kalorier"
+	},
+	"runningPace": {
+		"solveFor": "Lös ut",
+		"distance": "Sträcka",
+		"time": "Tid",
+		"pace": "Tempo"
+	}
+}

@@ -1,0 +1,256 @@
+{
+	"keyTerms": "Keskeiset käsitteet",
+	"howItIsCalculated": "Näin se lasketaan",
+	"enteringTheInputs": "Arvojen syöttäminen",
+	"crosswind": {
+		"title": "Mitä ovat sivutuuli- ja vastatuulikomponentti?",
+		"p1": "Tuuli puhaltaa harvoin suoraan kiitotien suuntaisesti. Sivutuulikomponentti on se osa tuulesta, joka puhaltaa kiitotien poikki, ja vastatuulikomponentti se osa, joka puhaltaa kiitotien suuntaisesti kulkusuuntaa vastaan. Negatiivinen vastatuuli on myötätuuli.",
+		"whyTheyMatter": {
+			"heading": "Miksi niillä on merkitystä",
+			"item1": "Useimpien ilma-alusten lentokäsikirjassa on suurin osoitettu sivutuulikomponentti, ja ohjaajilla on omat henkilökohtaiset rajansa. Sivutuuli ratkaisee, voiko kiitotietä käyttää.",
+			"item2": "Vastatuuli lyhentää lentoonlähtö- ja laskeutumismatkaa, kun taas myötätuuli pidentää sitä huomattavasti. Siksi ohjaajat yleensä lähtevät ja laskeutuvat vastatuuleen.",
+			"item3": "Puuskat voimistavat tuulta hetkellisesti. Puuskakomponentit näyttävät sivu- ja vastatuulen puuskanopeudella olettaen, että tuulen suunta pysyy samana."
+		},
+		"howItIsCalculated": {
+			"p1": "Tuulikulma on tuulen suunnan ja kiitotien suunnan erotus. Komponentit ovat silloin:",
+			"item1": "Sivutuuli = tuulen nopeus × sin(tuulikulma)",
+			"item2": "Vastatuuli = tuulen nopeus × cos(tuulikulma)",
+			"p2": "Tämä on sama vektorin jako komponentteihin, jonka FAA Pilot's Handbook of Aeronautical Knowledge -käsikirjan sivutuulikomponenttikaavio ja E6B-navigointilaskin ratkaisevat graafisesti."
+		},
+		"enteringTheInputs": {
+			"item1": "Kiitotieksi syötetään kiitotien suunta, ei kiitotien numeroa. Kiitotien numero on suunnilleen magneettinen suunta jaettuna 10:llä, joten kiitotie 09 on suunnilleen 090°. Julkaistu kiitotien suunta on tarkempi.",
+			"item2": "Tuulen suunta on suunta, josta tuuli puhaltaa. Pohjoinen syötetään arvona 360.",
+			"item3": "Tuulen suunnan ja kiitotien suunnan on molempien oltava magneettisia. Lennonjohtotornin ja ATIS:n ilmoittamat tuulet ovat magneettisia, kuten kiitotien suunnat. METAR- ja TAF-sanomien tuulet ovat tosisuuntia, ja ne on ensin muunnettava magneettisiksi paikallisella erannolla (itäinen eranto vähennetään, läntinen eranto lisätään)."
+		}
+	},
+	"windTriangle": {
+		"title": "Mikä on tuulikolmio?",
+		"p1": "Ilma-alus liikkuu ilmassa, ja ilma itse liikkuu tuulen mukana. Lentääkseen suunniteltua suuntaa maan suhteen ohjaaja suuntaa ilma-aluksen hieman tuuleen päin. Tuulikolmio yhdistää kolme vektoria: ilma-aluksen ohjaussuunnan ja tosi ilmanopeuden, tuulen sekä tuloksena syntyvän suunnan ja maanopeuden.",
+		"keyTerms": {
+			"item1": "Tosi suunta on suunniteltu reitti maan suhteen. Tosi ohjaussuunta on suunta, johon ilma-aluksen nokka osoittaa, jotta se pysyy tällä reitillä.",
+			"item2": "Tosi ilmanopeus (TAS) on nopeus ilman suhteen. Maanopeus on nopeus maan suhteen, ja se ratkaisee lentoajan.",
+			"item3": "Tuulikorjauskulma (WCA) on ohjaussuunnan ja reitin suunnan erotus. Oikealta puhaltava tuuli vaatii korjauksen oikealle ja vasemmalta puhaltava korjauksen vasemmalle."
+		},
+		"howItIsCalculated": {
+			"p1": "Tuulikulma on tuulen suunnan ja tosi suunnan erotus. Silloin:",
+			"item1": "WCA = asin(tuulen nopeus × sin(tuulikulma) / TAS)",
+			"item2": "Tosi ohjaussuunta = tosi suunta + WCA",
+			"item3": "Maanopeus = TAS × cos(WCA) − tuulen nopeus × cos(tuulikulma)",
+			"p2": "Tämä on tuulikolmion suljetun muodon ratkaisu, jonka E6B-navigointilaskimen tuulipuoli ratkaisee graafisesti, kuten FAA Pilot's Handbook of Aeronautical Knowledge -käsikirjan navigointiluvussa ja Ed Williamsin Aviation Formulary -kokoelmassa kuvataan.",
+			"p3": "Jos reitin poikki puhaltava tuuli on voimakkaampi kuin tosi ilmanopeus, mikään ohjaussuunta ei pidä ilma-alusta reitillä. Jos tuuli ei jätä maanopeutta eteenpäin, ilma-alus ei etene reitillä. Molemmat tapaukset näytetään virheenä tuloksen sijaan."
+		},
+		"enteringTheInputs": {
+			"item1": "Kaikki suunnat ovat tosisuuntia. Tosi suunta mitataan kartalta, ja yläilmojen tuuliennusteet antavat tuulen suunnan tosisuuntana, joten tulos on tosi ohjaussuunta. Sen muuntaminen magneettiseksi ohjaussuunnaksi paikallisella erannolla jää ohjaajan tehtäväksi.",
+			"item2": "Tuulen suunta on suunta, josta tuuli puhaltaa. Pohjoinen syötetään arvona 360."
+		}
+	},
+	"densityAltitude": {
+		"title": "Mikä on tiheyskorkeus?",
+		"p1": "Tiheyskorkeus on se standardi-ilmakehän korkeus, jossa ilman tiheys on sama kuin sen ilman, jossa ilma-alus todellisuudessa lentää. Siivet, potkurit ja moottorit reagoivat ilman tiheyteen, joten ilma-alus suoriutuu kuin se olisi tiheyskorkeudessaan eikä kentän korkeudessa.",
+		"keyTerms": {
+			"item1": "Painekorkeus on korkeus, jonka korkeusmittari näyttää, kun sen asetus on standardipaine 1013.25 hPa (29.92 inHg). Se on sama kuin kentän korkeus vain silloin, kun QNH on standardi.",
+			"item2": "QNH eli korkeusmittarin asetus on paineasetus, jolla korkeusmittari näyttää maassa kentän korkeuden.",
+			"item3": "ISA-lämpötila on kansainvälisen standardi-ilmakehän lämpötila painekorkeudella: merenpinnan tasolla 15 °C, ja se laskee 6.5 °C 1,000 m:n välein (noin 2 °C 1,000 ft:n välein). ISA-poikkeama on ulkoilman lämpötila miinus ISA-lämpötila."
+		},
+		"whyItMatters": {
+			"heading": "Miksi sillä on merkitystä",
+			"p1": "Kuten FAA Pilot's Handbook of Aeronautical Knowledge -käsikirja selittää, suuri tiheyskorkeus tarkoittaa ohuempaa ilmaa: moottori tuottaa vähemmän tehoa, potkuri vähemmän työntövoimaa, ja siipi tarvitsee suuremman tosi ilmanopeuden tuottaakseen saman nosteen. Lentoonlähtökiidot pitenevät ja nousunopeudet pienenevät. Vaativimpia ovat korkeat, kuumat ja kosteat olosuhteet."
+		},
+		"howItIsCalculated": {
+			"p1": "Laskuri käyttää ICAO:n standardi-ilmakehän tarkkoja kaavoja troposfäärille:",
+			"item1": "Asemapaine saadaan QNH:sta ja kentän korkeudesta, koska QNH:hon asetettu korkeusmittari näyttää kentän korkeuden.",
+			"item2": "Painekorkeus on se standardi-ilmakehän korkeus, jossa paine on sama.",
+			"item3": "Ilman tiheys saadaan asemapaineesta ja ulkoilman lämpötilasta (ideaalikaasun tilanyhtälö), ja tiheyskorkeus on se standardi-ilmakehän korkeus, jossa tiheys on sama.",
+			"p2": "Yleinen nyrkkisääntö on, että tiheyskorkeus nousee noin 120 ft jokaista 1 °C kohden, jonka lämpötila on ISA:n yläpuolella, ja laskee, kun lämpötila on sen alapuolella. Se on hyödyllinen päässälaskun tarkistus, mutta laskuri ei käytä sitä, joten sen tulokset poikkeavat hieman nyrkkisäännöstä.",
+			"p3": "Laskelma olettaa ilman kuivaksi. Kostean ilman tiheys on pienempi kuin kuivan ilman, joten kosteus nostaa tiheyskorkeutta hieman laskettua arvoa korkeammaksi."
+		}
+	},
+	"fuelPlanning": {
+		"title": "Mitä on polttoainesuunnittelu?",
+		"p1": "Polttoainesuunnittelussa selvitetään ennen lentoa, kuinka paljon polttoainetta ilma-aluksessa on oltava mukana. Peruslaskelma on sama kaikille ilma-aluksille: kulunut polttoaine on polttoaineenkulutus kerrottuna kulutuksen kestolla.",
+		"keyTerms": {
+			"item1": "Matkapolttoaine on lennon aikana kuluva polttoaine: kulutus kerrottuna lentoajalla.",
+			"item2": "Varapolttoaine on polttoaine, jolla voidaan lentää varalentoajan verran samalla kulutuksella, esimerkiksi kun määräkenttä on ruuhkainen tai sää on ennustettua huonompi.",
+			"item3": "Rullauspolttoaine on maassa ennen lentoonlähtöä käynnistykseen, rullaukseen ja moottorin koekäyttöön kuluva polttoaine.",
+			"item4": "Lisäpolttoaine on ohjaajan harkinnan mukaan lisättävä polttoaine, esimerkiksi odotettavissa olevaa odotuskuviota tai mahdollista lentoa varakentälle varten.",
+			"p1": "Kokonaispolttoaine on matka-, vara-, rullaus- ja lisäpolttoaineen summa."
+		},
+		"reserveFuel": {
+			"heading": "Varapolttoaine",
+			"p1": "Tyypilliset vähimmäisvarat ovat 30 minuuttia päivällä näkölentosääntöjen mukaisilla lennoilla ja 45 minuuttia yöllä tai mittarilentosääntöjen mukaisilla lennoilla. Vaadittu vara riippuu maasta, toiminnan tyypistä ja ilma-aluksesta, joten tarkista aina lentoasi koskevat säännöt. Laskuri ei tarkista varalentoaikaa minkään määräyksen mukaan."
+		},
+		"volumeAndMass": {
+			"heading": "Tilavuus ja massa",
+			"p1": "Polttoaine tankataan tilavuutena, litroina tai gallonoina, mutta massa- ja painopistelaskelmissa tarvitaan sen massa. Laskuri muuntaa niiden välillä polttoaineen tiheydellä. Se käyttää kiinteitä painoarvoja FAA Aircraft Weight and Balance Handbook -käsikirjasta (FAA-H-8083-1B): AVGAS:lle 6.0 lb US-gallonaa kohden (noin 0.719 kg/L), jota käytetään myös FAA Pilot's Handbook of Aeronautical Knowledge -käsikirjassa, ja Jet A:lle 6.68 lb US-gallonaa kohden (noin 0.800 kg/L), joka on käsikirjan arvo 15 °C:ssa (59 °F). Jet A:n arvo pyöristetään usein arvoon 6.7 lb US-gallonaa kohden.",
+			"p2": "Todellinen tiheys vaihtelee lämpötilan ja polttoaine-erän mukaan: kylmä polttoaine on tiheämpää kuin lämmin, joten sama tilavuus painaa enemmän. Käytä ilma-aluksen asiakirjoja tai mitattua tiheyttä, kun tarkalla massalla on merkitystä.",
+			"p3": "Kun polttoaineen yksikkö on massayksikkö (kg tai lb), syötetyt määrät muunnetaan tilavuudeksi valitun polttoainetyypin tiheydellä, joten polttoainetyypin vaihtaminen säilyttää syötetyt massat ja muuttaa niiden tilavuutta."
+		}
+	},
+	"trueAirspeed": {
+		"title": "Mikä on tosi ilmanopeus?",
+		"p1": "Tosi ilmanopeus (TAS) on ilma-aluksen nopeus suhteessa ilmaan, jossa se lentää. Sitä käytetään lennonsuunnittelussa. Koska ilma ohenee korkeuden kasvaessa, ilmanopeusmittari näyttää korkealla vähemmän kuin tosi ilmanopeus, ja ero kasvaa sitä mukaa kuin korkeus ja ilman lämpötila nousevat.",
+		"keyTerms": {
+			"item1": "Mittarinopeus (IAS) on ilmanopeusmittarin näyttämä nopeus.",
+			"item2": "Kalibroitu ilmanopeus (CAS) on IAS, josta on korjattu mittari- ja asennusvirhe. Sen löytää ilma-aluksen lentokäsikirjan (POH) ilmanopeuden kalibrointitaulukosta. FAA Pilot's Handbook of Aeronautical Knowledge -käsikirjan mukaan IAS ja CAS ovat matkalentonopeuksilla lähes samat, mutta pienillä nopeuksilla ne voivat erota useita solmuja. CAS:n sijaan syötetty IAS antaa vain likiarvon.",
+			"item3": "Painekorkeus on korkeus, jonka korkeusmittari näyttää, kun sen asetus on 1013.25 hPa (29.92 inHg). Jos et tiedä sitä, <link>Tiheyskorkeuslaskuri</link> laskee sen kentän korkeudesta ja QNH:sta.",
+			"item4": "Ulkoilman lämpötila (OAT) on staattinen eli todellinen ilman lämpötila. Suurella nopeudella ulkolämpömittari näyttää liikaa, koska ilma lämpenee puristuessaan anturia vasten (engl. ram rise). Aviation Formulary -kokoelman mukaan mittarin näyttämä lämpötila on noin OAT + K × TAS² / 7592 (°C ja kt), missä palautumiskerroin K on yleensä 0.95–1.0."
+		},
+		"howItIsCalculated": {
+			"p1": "Laskuri käyttää Aviation Formulary -kokoelman tarkkoja kokoonpuristuvan virtauksen kaavoja ja ICAO:n standardi-ilmakehää:",
+			"item1": "Staattinen paine saadaan painekorkeudesta ja pitot-putken patopaine CAS:sta.",
+			"item2": "Mach-luku saadaan näiden kahden paineen suhteesta. Laskuri tukee vain aliääninopeuksia (alle Mach 1).",
+			"item3": "Tosi ilmanopeus on Mach-luku kerrottuna äänen nopeudella ulkoilman lämpötilassa.",
+			"item4": "Tiheyskorkeus on se standardi-ilmakehän korkeus, jossa ilman tiheys on sama. Sitä ei lasketa tropopaussin (36,089 ft eli 11,000 m) yläpuolella, missä troposfäärin kaavat eivät päde.",
+			"p2": "Pienillä nopeuksilla (alle noin Mach 0.3) kokoonpuristuvuus voidaan jättää huomiotta, ja tosi ilmanopeus on likimain TAS = CAS × √(ρ₀ / ρ), missä ρ on ilman tiheys ja ρ₀ standardi-ilmakehän tiheys merenpinnan tasolla.",
+			"p3": "Kaksi nyrkkisääntöä antaa nopean arvion: FAA Pilot's Handbook of Aeronautical Knowledge -käsikirja neuvoo lisäämään 2 % CAS:sta jokaista 1,000 ft:n korkeutta kohden, ja Aviation Formulary -kokoelman mukaan TAS kasvaa noin 1.5 % 1,000 ft:n välein. Ne ovat hyödyllisiä päässälaskun tarkistuksia, mutta laskuri ei käytä niitä, joten sen tulokset poikkeavat niistä."
+		}
+	},
+	"timeSpeedDistance": {
+		"title": "Mitä ovat aika-, nopeus- ja matkalaskelmat?",
+		"p1": "Ennen matkalentoa ohjaaja selvittää, kuinka kauan kukin osuus kestää, kuinka pitkälle ilma-alus lentää tietyssä ajassa tai mikä sen maanopeus on. Matka, maanopeus ja aika liittyvät toisiinsa, joten kahdesta niistä saadaan kolmas.",
+		"howItIsCalculated": {
+			"p1": "FAA Pilot's Handbook of Aeronautical Knowledge -käsikirja antaa kolme yhtälöä, joissa aika (T) on tunteina, matka (D) meripeninkulmina ja maanopeus (GS) solmuina:",
+			"item1": "Aika: T = D / GS. Aika 210 NM:n lentämiseen 140 solmun maanopeudella on 210 ÷ 140 = 1.5 tuntia eli 1 h 30 min.",
+			"item2": "Matka: D = GS × T. Matka, joka lennetään 1 tunnissa 45 minuutissa 120 solmun maanopeudella, on 120 × 1.75 = 210 NM.",
+			"item3": "Maanopeus: GS = D / T. Jos ilma-alus lentää 270 NM 3 tunnissa, sen maanopeus on 270 ÷ 3 = 90 solmua.",
+			"p2": "Jos käytät kaavoissa minuutteja, jaa ne 60:llä, jolloin saat tunnit: 45 minuuttia on 45 ÷ 60 = 0.75 tuntia. Laskuri tekee tämän puolestasi ja toimii samoin kilometreillä ja maamaileilla, kunhan nopeus on vastaavassa yksikössä."
+		},
+		"groundspeed": {
+			"heading": "Maanopeus",
+			"p1": "Maanopeus on ilma-aluksen nopeus maan suhteen: tosi ilmanopeus tuulella korjattuna. Vastatuuli tekee siitä tosi ilmanopeutta pienemmän ja myötätuuli suuremman. <link>Tuulikolmiolaskuri</link> laskee maanopeuden tosi ilmanopeudesta ja tuulesta."
+		}
+	},
+	"heading": {
+		"title": "Mitä ovat tosi, magneettinen ja kompassiohjaussuunta?",
+		"p1": "Kartat piirretään pituuspiireillä, jotka osoittavat maantieteelliseen pohjoisnapaan, joten kartalta mitattu suunta on tosisuunta. Magneettinen kompassi osoittaa magneettiseen pohjoisnapaan, joka ei ole samassa paikassa, ja lisäksi ilma-aluksen omat magneettikentät poikkeuttavat sitä. Lentääkseen tosi ohjaussuuntaa kompassin avulla ohjaaja muuntaa sen ensin magneettiseksi ohjaussuunnaksi ja sitten kompassiohjaussuunnaksi.",
+		"trueHeading": {
+			"heading": "Aloita tosi ohjaussuunnasta",
+			"p1": "Tosi ohjaussuunta on tosi suunta tuulella korjattuna. <link>Tuulikolmiolaskuri</link> laskee sen tosi suunnasta, tosi ilmanopeudesta ja tuulesta."
+		},
+		"variation": {
+			"heading": "Eranto: tosisuunnasta magneettiseksi",
+			"p1": "Eranto on maantieteellisen pohjoisen ja magneettisen pohjoisen välinen kulma. Ilmailukartoissa se esitetään isogoneilla, jotka yhdistävät pisteet, joissa eranto on yhtä suuri. Agonilla eranto on nolla. Eranto riippuu sijainnista, ei ohjaussuunnasta.",
+			"p2": "Magneettinen ohjaussuunta saadaan vähentämällä itäinen eranto ja lisäämällä läntinen (englanninkielinen muistisääntö: ”east is least, west is best”). Kun eranto on 9° E, tosi ohjaussuunnasta 360° tulee magneettinen ohjaussuunta 351°, 090°:sta tulee 081°, 180°:sta 171° ja 270°:sta 261°. Washington, D.C.:n lähellä, missä eranto on 10° W, tosi ohjaussuunnasta 180° tulee magneettinen 190°."
+		},
+		"deviation": {
+			"heading": "Eksymä: magneettisesta kompassisuunnaksi",
+			"p1": "Eksymä on ilma-aluksen itsensä aiheuttama kompassivirhe: sähkölaitteet, radiot ja magnetoituneet metalliosat. Toisin kuin eranto, se muuttuu ohjaussuunnan mukaan. Kun kompassi on tarkastettu kompassiruusulla, jäljelle jäävät korjaukset kirjataan kompassin lähelle kiinnitettyyn eksymätaulukkoon, yleensä 30°:n välein.",
+			"p2": "Syötä lentämääsi magneettista ohjaussuuntaa vastaava korjaus etumerkkeineen sellaisena kuin se on taulukossa. Se lisätään magneettiseen ohjaussuuntaan: magneettinen ohjaussuunta 190° ja korjaus -2° antavat kompassiohjaussuunnaksi 188°. Ilman korjausta laskuri antaa vain magneettisen ohjaussuunnan."
+		},
+		"windDirection": {
+			"heading": "Tuulen suunta kiitoteitä varten",
+			"p1": "METAR- ja TAF-sanomissa tuulet ilmoitetaan suhteessa maantieteelliseen pohjoiseen, kun taas kiitotienumerot ovat magneettisia. Kun muunnat ilmoitetun tuulen suunnan tässä magneettiseksi, voit käyttää sitä <link>Sivutuulilaskurissa</link>."
+		}
+	},
+	"cloudBase": {
+		"title": "Miten pilvikorkeus arvioidaan?",
+		"p1": "Kun kyllästymätön ilma nousee, se jäähtyy nopeammin kuin sen kastepiste laskee. Korkeudella, jossa lämpötila saavuttaa kastepisteen, ilma on kyllästynyttä ja pilviä alkaa muodostua. Tämä korkeus on pilvikorkeus, ja sen voi arvioida METAR-sanomassa ilmoitetusta maanpinnan lämpötilasta ja kastepisteestä.",
+		"rule": {
+			"heading": "Sääntö",
+			"p1": "Kuten FAA Pilot's Handbook of Aeronautical Knowledge -käsikirja selittää, nouseva kyllästymätön ilma jäähtyy noin 5.4 °F 1,000 ft:n välein, kun taas sen kastepiste laskee noin 1 °F 1,000 ft:n välein. Ne lähestyvät toisiaan 4.4 °F 1,000 ft:n välein, joten pilvikorkeus maanpinnasta on lämpötilan ja kastepisteen ero °F:nä jaettuna 4.4:llä ja kerrottuna 1,000 ft:llä.",
+			"p2": "Käsikirjan esimerkki: kun lämpötila on 85 °F ja kastepiste 71 °F, ero on 14 °F, 14 ÷ 4.4 = 3.18 ja pilvikorkeus on noin 3,180 ft AGL. Laskuri ei pyöristä osamäärää, joten se näyttää 3,182 ft.",
+			"p3": "Ero on lämpötilaero, joten se muunnetaan ilman 32°:n siirtymää: 10 °C:n ero on 18 °F. Tulos on sama kaikissa lämpötilayksiköissä."
+		},
+		"whenItApplies": {
+			"heading": "Milloin sääntö pätee",
+			"p1": "Sääntö arvioi konvektiopilvien (kumpupilvien) alarajan; ne muodostuvat nousevassa, epävakaassa ilmassa. Se ei koske sumupilviä, sumua tai rintamapilviä, jotka muodostuvat muilla tavoin. Nolla-ero tai vain muutaman asteen ero tarkoittaa, että sumu tai hyvin matalat pilvet ovat todennäköisiä."
+		},
+		"aglAndMsl": {
+			"heading": "AGL ja MSL",
+			"p1": "Sääntö antaa pilvikorkeuden maanpinnasta (AGL) mitattuna siitä paikasta, jossa lämpötila ja kastepiste ilmoitettiin. Kartoissa, korkeusmittareissa ja matkalentokorkeuksissa käytetään korkeuksia keskimerenpinnasta (MSL), joten kun kentän korkeus on annettu, laskuri lisää sen ja antaa pilvikorkeuden MSL-korkeutena."
+		}
+	},
+	"glideDistance": {
+		"title": "Miten liitomatka lasketaan?",
+		"p1": "Jos moottori pettää, lentokoneen liitomatka ratkaisee, mitkä laskeutumispaikat ovat ulottuvilla. Laskuri arvioi tämän matkan korkeudesta maaston yläpuolella ja liitosuhteesta sekä halutessasi vasta- tai myötätuulen vaikutuksen.",
+		"glideRatio": {
+			"heading": "Liitosuhde",
+			"p1": "Kuten FAA Airplane Flying Handbook -käsikirja selittää, liitosuhde on lentokoneen kulkema matka suhteessa sen menettämään korkeuteen: lentokoneen, joka kulkee 10,000 ft eteenpäin ja laskeutuu samalla 1,000 ft, liitosuhde on 10:1. Liitosuhde on paras parhaalla liitonopeudella, joka on annettu lentokäsikirjassa (POH), ja molemmat kannattaa ottaa sieltä.",
+			"p2": "Korkeus maaston yläpuolella on lentokorkeus miinus maaston korkeus. Tyynessä ilmassa liitomatka on tämä korkeus kerrottuna liitosuhteella ja muunnettuna jaloista meripeninkulmiksi (1 NM = 1,852 m = 6,076.12 ft)."
+		},
+		"wind": {
+			"heading": "Tuuli",
+			"p1": "Myötätuulessa lentokone liitää pidemmälle suuremman maanopeuden ansiosta, ja vastatuulessa se ei liidä yhtä pitkälle. FAA Glider Flying Handbook -käsikirjan esimerkissä purjelentokone lentää 60 solmun tosi ilmanopeudella: 25 solmun vastatuulessa sen maanopeus on vain 35 solmua, ja 25 solmun myötätuulessa se on 85 solmua.",
+			"p2": "Lentokone vajoaa samalla nopeudella tuulesta riippumatta, joten aika ilmassa on tyynen ilman liitomatka jaettuna tosi ilmanopeudella liidossa. Vajoamisnopeus on tosi ilmanopeus liidossa jaettuna liitosuhteella: Glider Flying Handbook -käsikirjan esimerkissä 50 solmun nopeudella lentävä purjelentokone vajoaa 2.1 solmun nopeudella, mikä vastaa noin liitosuhdetta 24:1. Tuuli muuttaa vain sitä, kuinka pitkälle lentokone etenee maan suhteen tuona aikana: liitomatka on tyynen ilman liitomatka kerrottuna maanopeudella ja jaettuna tosi ilmanopeudella. Siksi tuuli vaatii tosi ilmanopeuden liidossa, ja vastatuulen on oltava sitä pienempi. Tuulen nopeus 0 tarkoittaa tyyntä. Syötä vasta- tai myötätuulikomponentti; Sivutuulilaskuri laskee sen ilmoitetusta tuulesta.",
+			"p3": "Vastatuulessa ohjaajat lentävät hieman parasta liitonopeutta nopeammin päästäkseen mahdollisimman pitkälle (Airplane Flying Handbook; Glider Flying Handbook neuvoo lisäämään puolet vastatuulikomponentista). Tämä laskuri ei mallinna sitä: se pitää liitosuhteen ja tosi ilmanopeuden syötetyn mukaisina."
+		},
+		"notIncluded": {
+			"heading": "Mitä ei oteta huomioon",
+			"p1": "Kaarrot, ulos lasketut laskusiivekkeet tai laskuteline, tuulimyllynä pyörivä potkuri ja nouseva maasto lyhentävät kaikki liitoa. Tulos on suoraviivainen arvio tasaisen maaston yllä annetulla maaston korkeudella."
+		}
+	},
+	"turnPerformance": {
+		"title": "Miten kaarron suoritusarvot lasketaan?",
+		"p1": "Koordinoidussa vaakakaarrossa kallistuskulma ja tosi ilmanopeus ratkaisevat, kuinka nopeasti lentokone kääntyy, kuinka paljon tilaa kaarto vie ja kuinka suuren kuorman siivet kantavat. Laskuri käyttää kaarron tarkkaa fysiikkaa ja normaaliputoamiskiihtyvyyttä (g = 9.80665 m/s²); tuulta, nousuja, laskeutumisia ja koordinoimattomia kaartoja ei oteta huomioon.",
+		"rateAndRadius": {
+			"heading": "Kääntymisnopeus ja kaartosäde",
+			"p1": "FAA Pilot's Handbook of Aeronautical Knowledge (PHAK) -käsikirjan mukaan kääntymisnopeus on 1,091 kertaa kallistuskulman tangentti jaettuna tosi ilmanopeudella solmuina, ja kaartosäde on tosi ilmanopeuden neliö jaettuna 11.26 kertaa kallistuskulman tangentilla. 120 solmun nopeudella ja 30°:n kallistuksella sen esimerkit antavat 5.25° sekunnissa, 68.6 sekuntia täyteen ympyrään ja kaartosäteeksi 2,215 ft; 240 solmun nopeudella kääntymisnopeus puolittuu ja säde nelinkertaistuu.",
+			"p2": "Vakiot 1,091 ja 11.26 on pyöristetty; tarkat arvot normaaliputoamiskiihtyvyydellä ovat 1,092.2 ja 11.294. Siksi laskuri näyttää PHAK-esimerkille 5.25° sekunnissa, 1 min 9 s ja 2,208 ft. 360°:n kaarron aika on 360° jaettuna kääntymisnopeudella."
+		},
+		"standardRateTurn": {
+			"heading": "Vakiokaarto",
+			"p1": "Vakiokaarrossa kääntymisnopeus on 3° sekunnissa, joten täysi 360°:n kaarto kestää 2 minuuttia. Siihen tarvittava kallistuskulma kasvaa tosi ilmanopeuden mukana. Laskuri antaa tarkan arvon, ja lennolla sen voi arvioida nyrkkisäännöillä:",
+			"item1": "Aviation Formulary: tosi ilmanopeus solmuina jaettuna 7:llä, noin 1 asteen tarkkuudella alle 250 solmun nopeuksilla. 120 solmun nopeudella se on noin 17°.",
+			"item2": "FAA Instrument Flying Handbook (s. 4-11): jaa ilmanopeus kymmenellä ja lisää 7. 120 solmun nopeudella se on 19°.",
+			"item3": "FAA Instrument Flying Handbook (s. 7-19): 15 prosenttia tosi ilmanopeudesta. 120 solmun nopeudella se on 18°.",
+			"p2": "Tarkka arvo 120 solmun nopeudella on 18.2°."
+		},
+		"loadFactor": {
+			"heading": "Kuormitusmonikerta ja sakkausnopeus",
+			"p1": "Vaakakaarrossa siipien on kannettava enemmän kuin lentokoneen paino: kuormitusmonikerta on 1 jaettuna kallistuskulman kosinilla. PHAK toteaa, että kuormitusmonikerta 60°:n kallistuksessa on 2 G ja että sakkausnopeus kasvaa kuormitusmonikerran neliöjuuren mukaan, joten lentokone, joka sakkaa vaakalennossa 50 solmun nopeudella, voi sakata 100 solmun nopeudella 4 G:n kuormituksessa.",
+			"p2": "Syötä sakkausnopeus lentokäsikirjasta (POH), niin saat sakkausnopeuden kaarrossa. POH:n sakkausnopeudet ovat mittarinopeuksia tai kalibroituja ilmanopeuksia, joten vertaa kaarron sakkausnopeutta mittarinopeuteen, älä yllä syötettyyn tosi ilmanopeuteen: korkealla tosi ilmanopeus on suurempi kuin mittarinopeus, ja vertailu jättäisi sakkauksen huomaamatta."
+		}
+	},
+	"descentPlanning": {
+		"title": "Miten laskeutuminen suunnitellaan?",
+		"p1": "Saapuakseen tavoitekorkeuteen oikeassa paikassa ohjaaja selvittää, missä laskeutuminen aloitetaan (laskeutumisen aloituspiste), tai pystynopeuden, jolla korkeus menetetään annetulla matkalla. Laskuri käyttää menetettävää korkeutta, maanopeutta ja tasaista laskeutumista, ja se näyttää myös laskeutumisajan ja laskeutumisgradientin.",
+		"howItIsCalculated": {
+			"p1": "Kun menetettävä korkeus (Δh) on jalkoina, maanopeus (GS) solmuina ja pystynopeus (VS) jalkoina minuutissa:",
+			"item1": "Laskeutumisen aloituspiste pystynopeuden mukaan: matka = Δh × GS / (60 × VS).",
+			"item2": "Laskeutumisen aloituspiste kulman mukaan: gradientti jalkoina meripeninkulmaa kohden on kulman tangentti kertaa 6,076.12 ft (1 NM); matka = Δh / gradientti ja VS = gradientti × GS / 60.",
+			"item3": "Tarvittava pystynopeus: VS = Δh × GS / (60 × matka).",
+			"item4": "Laskeutumisaika = Δh / VS. Gradientti = Δh / matka, näytetään yksikössä ft/NM, prosentteina ja asteina.",
+			"p2": "Laskeutuminen käsitellään suorana viivana tasaisen maan yllä ilman hidastus- tai tasausvaiheita."
+		},
+		"examples": {
+			"heading": "Esimerkkejä FAA Instrument Procedures Handbook -käsikirjasta",
+			"item1": "6,000 ft:n menettäminen 120 solmun nopeudella ja 600 fpm:n pystynopeudella: aloita laskeutuminen 20 NM ennen kohdetta; laskeutuminen kestää 10 minuuttia (s. 3-4).",
+			"item2": "12,000 ft:stä 6,000 ft:iin 180 solmun nopeudella ja 500 fpm:n pystynopeudella: aloita laskeutuminen 36 NM ennen kohdetta (s. 3-20).",
+			"item3": "12,000 ft:stä 6,000 ft:iin 23 NM:n matkalla 180 solmun nopeudella: käsikirja pyöristää ajan ylöspäin 8 minuuttiin ja vaatii vähintään 750 fpm; tarkka arvo on 783 fpm 7.7 minuutissa (s. 3-20)."
+		},
+		"rulesOfThumb": {
+			"heading": "Nyrkkisääntöjä",
+			"item1": "Matka laskeutumisen aloitukseen: jaa menetettävä korkeus 300:lla. 6,000 ft ÷ 300 = 20 NM (s. 3-4).",
+			"item2": "Pystynopeus 3°:n liukupolulla: kerro maanopeus 5:llä. 120 solmua × 5 = 600 fpm (s. 3-4).",
+			"item3": "3°:n liukupolku on noin 318 ft/NM (s. 3-12).",
+			"p1": "Nämä ovat likiarvoja. Tarkka 3°:n liukupolku on 318.4 ft/NM, joten 6,000 ft:n menettäminen 120 solmun nopeudella 3°:n liukupolulla vie 18.84 NM 637 fpm:n pystynopeudella."
+		},
+		"groundspeed": {
+			"heading": "Maanopeus, ei ilmanopeus",
+			"p1": "Laskeutumisen aikana kuljettu matka riippuu maanopeudesta: tosi ilmanopeudesta tuulella korjattuna. Myötätuulessa laskeutuminen kattaa enemmän matkaa, joten se on aloitettava aiemmin tai käytettävä suurempaa pystynopeutta; vastatuulessa päinvastoin. Tuuli muuttuu usein laskeutumisen aikana, joten käytä odotettua keskimääräistä maanopeutta. <link>Aika-, nopeus- ja matkalaskuri</link> kertoo maanopeuden, matkan ja ajan välisen yhteyden."
+		}
+	},
+	"weightAndBalance": {
+		"title": "Mitä on massa ja painopiste?",
+		"p1": "Massa- ja painopistelaskelmalla tarkistetaan ennen lentoa, ettei ilma-alus ole liian raskas ja että sen painopiste (CG) on valmistajan asettamissa rajoissa. Ilma-alusta, joka on kuormattu yli suurimman massansa tai jonka CG on rajojen ulkopuolella, voi olla vaikea tai mahdoton hallita, ja sen suoritusarvot ovat huonommat kuin käsikirjassa.",
+		"keyTerms": {
+			"item1": "Vertailutaso on kuviteltu pystytaso, josta kaikki etäisyydet mitataan. Sen sijainnin määrää valmistaja, ja se ilmoitetaan ilma-aluksen asiakirjoissa.",
+			"item2": "Momenttivarsi on vaakasuora etäisyys vertailutasosta kuormaan. Vertailutason takana olevat momenttivarret ovat positiivisia ja sen edessä olevat negatiivisia (FAA Pilot's Handbook of Aeronautical Knowledge, FAA-H-8083-25C, s. 10-6).",
+			"item3": "Kuormauspaikka on ilma-aluksen kohta, jonka momenttivarsi määrää, esimerkiksi istuinrivi, matkatavaratila tai polttoainesäiliö.",
+			"item4": "Momentti on kuorman massa kerrottuna sen momenttivarrella. Momentti-indeksi on momentti jaettuna vakiolla, kuten 100 tai 1,000, mikä pitää luvut pieninä (s. 10-5). Laskuri näyttää kokonaismomentin jaettuna 1,000:lla."
+		},
+		"howItIsCalculated": {
+			"p1": "Kunkin kuormauspaikan momentti on sen massa kerrottuna sen momenttivarrella. Kokonaismassa on kuormauspaikkojen massojen summa, kokonaismomentti on kuormauspaikkojen momenttien summa, ja CG on kokonaismomentti jaettuna kokonaismassalla (s. 10-7).",
+			"p2": "Esimerkiksi käsikirjan laskentamenetelmässä (kuva 10-5, s. 10-7) ilma-aluksen massa on 3,320 lb ja kokonaismomentti 281,430 lb-in, kun tyhjämassa on 2,100 lb kohdassa 78.3 in, etuistuimilla on 340 lb kohdassa 85.0 in, takaistuimilla 350 lb kohdassa 121.0 in, AVGAS:ia 75 gallonaa (450 lb) kohdassa 75.0 in ja matkatavaroita 80 lb kohdassa 150.0 in. Sen CG on 281,430 ÷ 3,320 = 84.8 in. Nämä arvot ovat laskurin oletuskuormauspaikat."
+		},
+		"fuelAndStandardWeights": {
+			"heading": "Polttoaine ja vakiomassat",
+			"p1": "Polttoaineen kuormauspaikoille syötetään polttoaineen määrä polttoaineen yksikössä, ja se muunnetaan massaksi valitun polttoainetyypin tiheydellä: AVGAS:lle 6.0 lb US-gallonaa kohden ja Jet A:lle 6.68 lb US-gallonaa kohden (FAA Aircraft Weight and Balance Handbook, FAA-H-8083-1B). Pilot's Handbook of Aeronautical Knowledge -käsikirja ilmoittaa Jet A:n vakiomassaksi 6.8 lb US-gallonaa kohden (s. 10-5).",
+			"p2": "Käytä mahdollisuuksien mukaan henkilöiden ja matkatavaroiden todellisia massoja sekä tyhjämassaa, momenttivarsia ja polttoaineen tiheyksiä ilma-aluksen massa- ja painopisteasiakirjoista ja lentokäsikirjasta (AFM/POH). Ne ovat ensisijaisia tämän laskurin arvoihin nähden."
+		},
+		"cgLimits": {
+			"heading": "CG-rajojen tarkistus",
+			"p1": "Laskuri vertaa kokonaismassaa valinnaiseen suurimpaan sallittuun lentoonlähtömassaan, mutta se ei tarkista CG-rajoja. Monen ilma-aluksen CG-rajakaavio ei ole yksinkertainen väli: eturaja siirtyy usein taaksepäin suuremmilla massoilla, joten yksi etu- ja takarajan pari voisi näyttää kuormauksen olevan rajoissa, vaikka se ei ole. Vertaa kokonaismassaa CG:hen tai Momentti/1000-arvoon ilma-aluksesi lentokäsikirjan rajakaaviossa."
+		}
+	}
+}

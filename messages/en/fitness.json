@@ -1,0 +1,67 @@
+{
+	"options": {
+		"runningPaceSolveForOptions": {
+			"pace": "Pace",
+			"time": "Time",
+			"distance": "Distance"
+		},
+		"fitnessActivities": {
+			"walkingModerate": "Walking, 2.8 to 3.4 mph / 4.5–5.5 km/h, moderate pace",
+			"walkingBrisk": "Walking, 3.5 to 3.9 mph / 5.6–6.3 km/h, brisk, for exercise",
+			"hiking": "Hiking, normal pace, fields and hillsides, no load",
+			"runningSlow": "Running, 5.0 to 5.2 mph / 8.0–8.4 km/h (12 min/mile)",
+			"runningModerate": "Running, 6-6.3 mph / 9.7–10.1 km/h (10 min/mile)",
+			"runningFast": "Running, 7.5 mph / 12.1 km/h (8 min/mile)",
+			"cyclingLeisure": "Bicycling, <10 mph / <16.1 km/h, leisure",
+			"cyclingModerate": "Bicycling, 12-13.9 mph / 19.3–22.4 km/h, leisure, moderate effort",
+			"swimmingSlow": "Swimming laps, freestyle, slow, recreational",
+			"swimmingFast": "Swimming laps, freestyle, fast, vigorous effort",
+			"weightTraining": "Weight training, multiple exercises, 8–15 reps",
+			"weightTrainingVigorous": "Weight lifting, power lifting or body building, vigorous",
+			"ellipticalModerate": "Elliptical trainer, moderate effort",
+			"rowingMachineModerate": "Rowing, stationary ergometer, <100 W, moderate",
+			"yoga": "Yoga, general"
+		}
+	},
+	"oneRepMax": {
+		"weightLifted": "Weight Lifted",
+		"reps": "Reps",
+		"estimatedOneRepMaxEpley": "Estimated 1RM (Epley)",
+		"estimatedOneRepMaxBrzycki": "Estimated 1RM (Brzycki)",
+		"accuracy": "Accuracy",
+		"accuracyNote": "Above about 10 reps the formulas diverge greatly; the estimates are less reliable.",
+		"percentOfOneRepMax": "% of 1RM (Epley)",
+		"load": "Load"
+	},
+	"heartRateZones": {
+		"age": "Age",
+		"restingHeartRate": "Resting Heart Rate",
+		"restingHeartRateOptional": "Resting Heart Rate (optional)",
+		"maxHeartRateOptional": "Maximum Heart Rate (optional)",
+		"maxHeartRateMeasured": "Maximum Heart Rate (measured)",
+		"maxHeartRateEstimated": "Maximum Heart Rate (estimated)",
+		"method": "Method",
+		"methods": {
+			"heartRateReserve": "Heart rate reserve (Karvonen)",
+			"maxHeartRate": "Percentage of maximum heart rate"
+		},
+		"zone": "Zone",
+		"zoneNumber": "Zone {zone}",
+		"heartRateRange": "Heart Rate Range"
+	},
+	"caloriesBurned": {
+		"activity": "Activity",
+		"selectActivity": "Select an activity",
+		"bodyWeight": "Body Weight",
+		"duration": "Duration",
+		"met": "MET",
+		"metValue": "{met} MET, code {code}",
+		"caloriesBurned": "Calories Burned"
+	},
+	"runningPace": {
+		"solveFor": "Solve For",
+		"distance": "Distance",
+		"time": "Time",
+		"pace": "Pace"
+	}
+}

@@ -31,9 +31,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { RunningPaceCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import Info from './Info';
 import Report from './Report';
 
 export const runningPaceUnitFields: UnitFields<IRunningPaceFormData> = {
@@ -49,7 +49,12 @@ const defaultValues: IRunningPaceFormData = {
 	pace: null,
 };
 
-const Calculator = () => {
+interface CalculatorProps {
+	children: React.ReactNode;
+}
+
+const Calculator = ({ children }: CalculatorProps) => {
+	const t = useTranslations('fitness');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createRunningPaceFormDataSchema(units), [units]);
@@ -133,7 +138,7 @@ const Calculator = () => {
 							name="solveFor"
 							render={({ field }) => (
 								<FormItem className="w-full">
-									<FormLabel>Solve For</FormLabel>
+									<FormLabel>{t('runningPace.solveFor')}</FormLabel>
 									<FormControl>
 										<RadioGroup
 											ref={field.ref}
@@ -155,7 +160,9 @@ const Calculator = () => {
 														<RadioGroupItem value={option.value} />
 													</FormControl>
 													<FormLabel className="font-normal">
-														{option.label}
+														{t(
+															`options.runningPaceSolveForOptions.${option.value}`
+														)}
 													</FormLabel>
 												</FormItem>
 											))}
@@ -174,7 +181,7 @@ const Calculator = () => {
 									name="distance"
 									render={({ field }) => (
 										<FormItem className="w-full">
-											<FormLabel>Distance</FormLabel>
+											<FormLabel>{t('runningPace.distance')}</FormLabel>
 											<FormControl>
 												<NumberInputWithIcon
 													{...field}
@@ -201,7 +208,7 @@ const Calculator = () => {
 									name="time"
 									render={({ field }) => (
 										<FormItem className="w-full">
-											<FormLabel>Time</FormLabel>
+											<FormLabel>{t('runningPace.time')}</FormLabel>
 											<FormControl>
 												<HoursMinutesInput {...field} name="time" />
 											</FormControl>
@@ -218,7 +225,7 @@ const Calculator = () => {
 									name="pace"
 									render={({ field }) => (
 										<FormItem className="w-full">
-											<FormLabel>Pace</FormLabel>
+											<FormLabel>{t('runningPace.pace')}</FormLabel>
 											<FormControl>
 												<NumberInputWithIcon
 													{...field}
@@ -244,7 +251,7 @@ const Calculator = () => {
 
 			{report && <Report report={report} />}
 
-			<Info />
+			{children}
 		</>
 	);
 };

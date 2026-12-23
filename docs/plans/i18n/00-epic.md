@@ -94,7 +94,8 @@ route, and the `auth.test.ts` fixture.
   request), `components/Footer.tsx/index.tsx`, every calculator `page.tsx` (static `metadata` from
   `getCalculatorWithPathname`), `app/thank-you/page.tsx`, API routes.
 - **Client:** `CalculatorSearch.tsx`, every `Calculator.tsx` and `Report.tsx`, every `Info.tsx`
-  (no `'use client'`, but imported by its `Calculator.tsx`; found in 03), the rest of
+  (no `'use client'`, but imported by its `Calculator.tsx`; found in 03; on the server again since
+  08, passed from `page.tsx` to `Calculator` as `children`), the rest of
   `components/Nav/*`, `components/Modals/*`, `components/Form/*`, toasts.
 - **Validation messages** come from the shared zod schemas in `schemas/index.ts`. The client uses
   `create<X>FormDataSchema(units)`; API routes parse bodies with `<x>FormDataSchema` (built with
@@ -129,8 +130,8 @@ Each feature has its own plan file. Update this checklist in the feature's PR.
       `feature/i18n-landing-metadata`
 - [x] **05 Finance calculators** – `05-finance.md` – `feature/i18n-finance`
 - [x] **06 Aviation calculators** – `06-aviation.md` – `feature/i18n-aviation`
-- [ ] **07 Fitness calculators** – `07-fitness.md` – `feature/i18n-fitness`
-- [ ] **08 Info pages** – `08-info-pages.md` – three PRs: `feature/i18n-info-finance`,
+- [x] **07 Fitness calculators** – `07-fitness.md` – `feature/i18n-fitness`
+- [x] **08 Info pages** – `08-info-pages.md` – three PRs: `feature/i18n-info-finance`,
       `feature/i18n-info-aviation`, `feature/i18n-info-fitness`
 - [ ] **09 Validation messages and toasts** – `09-validation-and-toasts.md` –
       `feature/i18n-validation-and-toasts`

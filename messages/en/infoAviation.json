@@ -1,0 +1,256 @@
+{
+	"keyTerms": "Key Terms",
+	"howItIsCalculated": "How It Is Calculated",
+	"enteringTheInputs": "Entering the Inputs",
+	"crosswind": {
+		"title": "What Are Crosswind and Headwind Components?",
+		"p1": "Wind rarely blows straight down a runway. The crosswind component is the part of the wind blowing across the runway, and the headwind component is the part blowing along it, against the direction of travel. A negative headwind is a tailwind.",
+		"whyTheyMatter": {
+			"heading": "Why They Matter",
+			"item1": "Most aircraft have a maximum demonstrated crosswind component in their flight manual, and pilots have their own personal limits. The crosswind decides whether a runway is usable.",
+			"item2": "A headwind shortens the takeoff and landing distance, while a tailwind lengthens it considerably. This is why pilots usually take off and land into the wind.",
+			"item3": "Gusts make the wind stronger for short moments. The gust components show the crosswind and headwind at the gust speed, assuming the same wind direction."
+		},
+		"howItIsCalculated": {
+			"p1": "The wind angle is the difference between the wind direction and the runway heading. The components are then:",
+			"item1": "Crosswind = wind speed × sin(wind angle)",
+			"item2": "Headwind = wind speed × cos(wind angle)",
+			"p2": "This is the same vector decomposition that the crosswind component chart in the FAA Pilot's Handbook of Aeronautical Knowledge and the E6B flight computer solve graphically."
+		},
+		"enteringTheInputs": {
+			"item1": "The runway input is the runway heading, not the runway number. The runway number is roughly the magnetic heading divided by 10, so runway 09 is roughly 090°. The published runway heading is more precise.",
+			"item2": "The wind direction is the direction the wind blows from. North is entered as 360.",
+			"item3": "The wind direction and runway heading must both be magnetic. Winds from the tower and ATIS are magnetic, like runway headings. Winds in a METAR or TAF are true and must first be converted to magnetic with the local magnetic variation (subtract easterly variation, add westerly variation)."
+		}
+	},
+	"windTriangle": {
+		"title": "What Is the Wind Triangle?",
+		"p1": "An aircraft moves through the air, and the air itself moves with the wind. To fly a planned course over the ground, the pilot points the aircraft slightly into the wind. The wind triangle connects the three vectors involved: the aircraft's heading and true airspeed, the wind, and the resulting course and groundspeed.",
+		"keyTerms": {
+			"item1": "The true course is the planned path over the ground. The true heading is where the nose of the aircraft points to stay on that course.",
+			"item2": "The true airspeed (TAS) is the speed through the air. The groundspeed is the speed over the ground, which decides the time en route.",
+			"item3": "The wind correction angle (WCA) is the difference between the heading and the course. A wind from the right needs a correction to the right, and a wind from the left a correction to the left."
+		},
+		"howItIsCalculated": {
+			"p1": "The wind angle is the difference between the wind direction and the true course. Then:",
+			"item1": "WCA = asin(wind speed × sin(wind angle) / TAS)",
+			"item2": "True heading = true course + WCA",
+			"item3": "Groundspeed = TAS × cos(WCA) − wind speed × cos(wind angle)",
+			"p2": "This is the closed-form solution of the wind triangle that the wind side of the E6B flight computer solves graphically, as described in the Navigation chapter of the FAA Pilot's Handbook of Aeronautical Knowledge and in Ed Williams' Aviation Formulary.",
+			"p3": "If the wind blowing across the course is stronger than the true airspeed, no heading can hold the course. If the wind leaves no forward groundspeed, the aircraft can't make progress along the course. Both cases are shown as an error instead of a result."
+		},
+		"enteringTheInputs": {
+			"item1": "All directions are true. The true course is measured from the chart, and winds aloft forecasts give the wind direction as true, so the result is a true heading. Converting it to a magnetic heading with the local magnetic variation is up to the pilot.",
+			"item2": "The wind direction is the direction the wind blows from. North is entered as 360."
+		}
+	},
+	"densityAltitude": {
+		"title": "What Is Density Altitude?",
+		"p1": "Density altitude is the altitude in the standard atmosphere where the air has the same density as the air the aircraft is actually flying in. Wings, propellers and engines respond to air density, so the aircraft performs as if it were at its density altitude, not at the field elevation.",
+		"keyTerms": {
+			"item1": "The pressure altitude is the altitude shown by an altimeter set to the standard pressure of 1013.25 hPa (29.92 inHg). It equals the field elevation only when the QNH is standard.",
+			"item2": "The QNH, or altimeter setting, is the pressure setting that makes the altimeter read the field elevation on the ground.",
+			"item3": "The ISA temperature is the temperature of the International Standard Atmosphere at the pressure altitude: 15 °C at sea level, falling by 6.5 °C per 1,000 m (about 2 °C per 1,000 ft). The ISA deviation is the outside air temperature minus the ISA temperature."
+		},
+		"whyItMatters": {
+			"heading": "Why It Matters",
+			"p1": "As the FAA Pilot's Handbook of Aeronautical Knowledge explains, a high density altitude means thinner air: the engine produces less power, the propeller produces less thrust and the wing needs a higher true airspeed to produce the same lift. Takeoff runs get longer and climb rates get lower. High, hot and humid conditions are the most demanding."
+		},
+		"howItIsCalculated": {
+			"p1": "The calculator uses the exact formulas of the ICAO Standard Atmosphere for the troposphere:",
+			"item1": "The station pressure follows from the QNH and the field elevation, because an altimeter set to the QNH reads the field elevation.",
+			"item2": "The pressure altitude is the standard atmosphere altitude with that pressure.",
+			"item3": "The air density follows from the station pressure and the outside air temperature (ideal gas law), and the density altitude is the standard atmosphere altitude with that density.",
+			"p2": "A common rule of thumb is that the density altitude rises by about 120 ft for every 1 °C the temperature is above ISA, and falls when it is below. It is a useful mental check, but the calculator doesn't use it, so its results differ slightly from the rule of thumb.",
+			"p3": "The calculation assumes dry air. Humid air is less dense than dry air, so humidity raises the density altitude slightly above the calculated value."
+		}
+	},
+	"fuelPlanning": {
+		"title": "What Is Fuel Planning?",
+		"p1": "Fuel planning is working out, before a flight, how much fuel the aircraft needs to carry. The basic calculation is the same for every aircraft: the fuel used is the fuel burn rate multiplied by the time it is burned.",
+		"keyTerms": {
+			"item1": "The trip fuel is the fuel burned during the flight: the burn rate multiplied by the flight time.",
+			"item2": "The reserve fuel is the fuel for flying on for the reserve time at the same burn rate, for example when the destination is busy or the weather is worse than forecast.",
+			"item3": "The taxi fuel is the fuel used on the ground for starting, taxiing and run-ups before takeoff.",
+			"item4": "The extra fuel is any fuel added at the pilot's discretion, for example for an expected hold or a possible diversion.",
+			"p1": "The total fuel is the trip fuel, reserve fuel, taxi fuel and extra fuel."
+		},
+		"reserveFuel": {
+			"heading": "Reserve Fuel",
+			"p1": "Typical minimum reserves are 30 minutes for flights in daylight under visual flight rules and 45 minutes at night or under instrument flight rules. The required reserve depends on the country, the type of operation and the aircraft, so always check the rules that apply to your flight. The calculator doesn't check the reserve time against any regulation."
+		},
+		"volumeAndMass": {
+			"heading": "Volume and Mass",
+			"p1": "Fuel is loaded by volume, in litres or gallons, but weight and balance calculations need its mass. The calculator converts between them with the fuel density. It uses fixed weights from the FAA Aircraft Weight and Balance Handbook (FAA-H-8083-1B): 6.0 lb per US gallon (about 0.719 kg/L) for AVGAS, also used in the FAA Pilot's Handbook of Aeronautical Knowledge, and 6.68 lb per US gallon (about 0.800 kg/L) for Jet A, the handbook's value at 15 °C (59 °F). The Jet A value is often rounded to 6.7 lb per US gallon.",
+			"p2": "The actual density varies with temperature and with the fuel batch: cold fuel is denser than warm fuel, so the same volume weighs more. Use the aircraft's documents or the measured density when the exact mass matters.",
+			"p3": "When the fuel unit is a mass unit (kg or lb), the entered amounts are converted to volume with the density of the selected fuel type, so changing the fuel type keeps the entered masses and changes their volume."
+		}
+	},
+	"trueAirspeed": {
+		"title": "What Is True Airspeed?",
+		"p1": "True airspeed (TAS) is the speed of the aircraft relative to the air it is flying in. It is the speed used for flight planning. Because the air gets thinner with altitude, the airspeed indicator reads less than the true airspeed at altitude, and the difference grows the higher and warmer the air is.",
+		"keyTerms": {
+			"item1": "Indicated airspeed (IAS) is the speed shown on the airspeed indicator.",
+			"item2": "Calibrated airspeed (CAS) is IAS corrected for instrument and position errors. Find it in the airspeed calibration table in the aircraft's Pilot's Operating Handbook (POH). According to the FAA Pilot's Handbook of Aeronautical Knowledge, IAS and CAS are about the same at cruise speeds, but may differ by several knots at low speeds. Entering IAS instead of CAS is only an approximation.",
+			"item3": "The pressure altitude is the altitude shown by an altimeter set to 1013.25 hPa (29.92 inHg). If you don't know it, the <link>Density Altitude Calculator</link> calculates it from the field elevation and QNH.",
+			"item4": "The outside air temperature (OAT) is the static, or true, air temperature. At speed, the outside air temperature gauge reads high because the air heats up as it is compressed against the probe (ram rise). The Aviation Formulary gives the indicated temperature as about OAT + K × TAS² / 7592 (°C and kt), where the recovery factor K is usually 0.95 to 1.0."
+		},
+		"howItIsCalculated": {
+			"p1": "The calculator uses the exact compressible-flow formulas of the Aviation Formulary with the ICAO Standard Atmosphere:",
+			"item1": "The static pressure follows from the pressure altitude, and the impact pressure on the pitot tube follows from the CAS.",
+			"item2": "The Mach number follows from the ratio of these two pressures. Only subsonic speeds (below Mach 1) are supported.",
+			"item3": "The true airspeed is the Mach number times the speed of sound at the outside air temperature.",
+			"item4": "The density altitude is the standard atmosphere altitude with the same air density. It is not calculated above the tropopause (36,089 ft, or 11,000 m), where the troposphere formulas don't apply.",
+			"p2": "At low speeds (below about Mach 0.3), compressibility can be ignored and the true airspeed is approximately TAS = CAS × √(ρ₀ / ρ), where ρ is the air density and ρ₀ the standard sea level density.",
+			"p3": "Two rules of thumb give quick estimates: the FAA Pilot's Handbook of Aeronautical Knowledge suggests adding 2 % of the CAS for every 1,000 ft of altitude, and the Aviation Formulary says TAS increases roughly 1.5 % per 1,000 ft. They are useful mental checks, but the calculator doesn't use them, so its results differ from them."
+		}
+	},
+	"timeSpeedDistance": {
+		"title": "What Are Time, Speed and Distance Calculations?",
+		"p1": "Before a cross-country flight, a pilot works out how long each leg takes, how far the aircraft flies in a given time, or what groundspeed it makes. Distance, groundspeed and time are linked, so any two of them give the third.",
+		"howItIsCalculated": {
+			"p1": "The FAA Pilot's Handbook of Aeronautical Knowledge gives three relations, with the time (T) in hours, the distance (D) in nautical miles and the groundspeed (GS) in knots:",
+			"item1": "Time: T = D / GS. The time to fly 210 NM at a groundspeed of 140 knots is 210 ÷ 140 = 1.5 hours, or 1 h 30 min.",
+			"item2": "Distance: D = GS × T. The distance flown in 1 hour 45 minutes at a groundspeed of 120 knots is 120 × 1.75 = 210 NM.",
+			"item3": "Groundspeed: GS = D / T. If an aircraft flies 270 NM in 3 hours, its groundspeed is 270 ÷ 3 = 90 knots.",
+			"p2": "To use minutes in these formulas, divide them by 60 to get hours: 45 minutes is 45 ÷ 60 = 0.75 hours. The calculator does this for you and works the same in kilometres and statute miles, as long as the speed is in the matching unit."
+		},
+		"groundspeed": {
+			"heading": "Groundspeed",
+			"p1": "The groundspeed is the speed of the aircraft over the ground: the true airspeed corrected for the wind. A headwind makes it lower than the true airspeed and a tailwind higher. The <link>Wind Triangle Calculator</link> calculates the groundspeed from the true airspeed and the wind."
+		}
+	},
+	"heading": {
+		"title": "What Are True, Magnetic and Compass Headings?",
+		"p1": "Charts are drawn with meridians that point to the geographic North Pole, so a course measured on a chart is a true direction. The magnetic compass points to the magnetic North Pole, which is not in the same place, and it is also pulled off by magnetic fields inside the aircraft. To fly a true heading by the compass, a pilot converts it to a magnetic heading and then to a compass heading.",
+		"trueHeading": {
+			"heading": "Start With the True Heading",
+			"p1": "The true heading is the true course corrected for the wind. The <link>Wind Triangle Calculator</link> calculates it from the true course, the true airspeed and the wind."
+		},
+		"variation": {
+			"heading": "Variation: True to Magnetic",
+			"p1": "Variation is the angle between true north and magnetic north. Aeronautical charts show it with isogonic lines, which connect points of equal variation. Along the agonic line the variation is zero. Variation depends on where you are, not on the heading.",
+			"p2": "To get the magnetic heading, subtract an easterly variation and add a westerly one: \"east is least, west is best\". With a variation of 9° E, a true heading of 360° becomes a magnetic heading of 351°, 090° becomes 081°, 180° becomes 171° and 270° becomes 261°. Near Washington, D.C., where the variation is 10° W, a true heading of 180° becomes 190° magnetic."
+		},
+		"deviation": {
+			"heading": "Deviation: Magnetic to Compass",
+			"p1": "Deviation is the compass error caused by the aircraft itself: electrical equipment, radios and magnetized metal parts. Unlike variation, it changes with the heading. After the compass is checked on a compass rose, the remaining corrections are written on a compass card mounted near the compass, usually every 30°.",
+			"p2": "Enter the correction as it is printed on the card, with its sign, for the magnetic heading you are flying. It is added to the magnetic heading: a magnetic heading of 190° with a correction of -2° gives a compass heading of 188°. Without a correction the calculator gives the magnetic heading only."
+		},
+		"windDirection": {
+			"heading": "Wind Direction for Runways",
+			"p1": "Winds in METAR and TAF reports are given relative to true north, while runway numbers are magnetic. Converting a reported wind direction to magnetic here lets you use it in the <link>Crosswind Calculator</link>."
+		}
+	},
+	"cloudBase": {
+		"title": "How Is the Cloud Base Estimated?",
+		"p1": "When unsaturated air rises, it cools faster than its dew point falls. At the height where the temperature reaches the dew point, the air is saturated and clouds start to form. That height is the cloud base, and it can be estimated from the surface temperature and dew point reported in a METAR.",
+		"rule": {
+			"heading": "The Rule",
+			"p1": "As the FAA Pilot's Handbook of Aeronautical Knowledge explains, lifted unsaturated air cools at about 5.4 °F per 1,000 ft, while its dew point falls at about 1 °F per 1,000 ft. The two converge at 4.4 °F per 1,000 ft, so the cloud base above ground level is the temperature/dew point spread in °F divided by 4.4, times 1,000 ft.",
+			"p2": "The handbook's example: with a temperature of 85 °F and a dew point of 71 °F, the spread is 14 °F, 14 ÷ 4.4 = 3.18 and the cloud base is about 3,180 ft AGL. The calculator doesn't round the quotient, so it shows 3,182 ft.",
+			"p3": "The spread is a temperature difference, so it is converted without the 32° offset: a spread of 10 °C is 18 °F. The result is the same in every temperature unit."
+		},
+		"whenItApplies": {
+			"heading": "When It Applies",
+			"p1": "The rule estimates the base of convective (cumulus) clouds, which form in rising, unstable air. It doesn't apply to stratus, fog or frontal clouds, which form in other ways. A spread of zero or only a few degrees means fog or very low clouds are likely."
+		},
+		"aglAndMsl": {
+			"heading": "AGL and MSL",
+			"p1": "The rule gives the cloud base above ground level (AGL), measured from where the temperature and dew point were reported. Charts, altimeters and cruising altitudes use heights above mean sea level (MSL), so when a field elevation is given, the calculator adds it to give the cloud base MSL."
+		}
+	},
+	"glideDistance": {
+		"title": "How Is the Glide Distance Calculated?",
+		"p1": "If the engine fails, the distance an airplane can glide decides which landing sites are within reach. The calculator estimates that distance from the height above the terrain and the glide ratio, and optionally the effect of a headwind or tailwind.",
+		"glideRatio": {
+			"heading": "Glide Ratio",
+			"p1": "As the FAA Airplane Flying Handbook explains, the glide ratio is the distance an airplane travels in relation to the altitude it loses: an airplane that travels 10,000 ft forward while descending 1,000 ft has a glide ratio of 10:1. The glide ratio is best at the best glide speed, which is given in the Pilot's Operating Handbook (POH), and both should be taken from there.",
+			"p2": "The height is the altitude minus the terrain elevation. In still air, the glide distance is the height times the glide ratio, converted from feet to nautical miles (1 NM = 1,852 m = 6,076.12 ft)."
+		},
+		"wind": {
+			"heading": "Wind",
+			"p1": "With a tailwind the airplane glides farther because of the higher groundspeed, and with a headwind it doesn't glide as far. The FAA Glider Flying Handbook gives the example of a glider flying at 60 knots true airspeed: into a 25 knot headwind its groundspeed is only 35 knots, and with a 25 knot tailwind it is 85 knots.",
+			"p2": "The airplane descends at the same rate whatever the wind, so the time aloft is the still-air distance divided by the glide true airspeed. That descent rate is the glide true airspeed divided by the glide ratio: the Glider Flying Handbook gives a glider at 50 knots sinking at 2.1 knots, a glide ratio of about 24:1. The wind only changes how far the airplane moves over the ground in that time: the glide distance is the still-air distance times the groundspeed divided by the true airspeed. A wind therefore needs the glide true airspeed, and a headwind must be lower than it. A wind speed of 0 is the same as no wind. Enter the headwind or tailwind component; the Crosswind Calculator gives it from a reported wind.",
+			"p3": "In a headwind, pilots fly slightly faster than the best glide speed to get the most distance (Airplane Flying Handbook; the Glider Flying Handbook suggests adding half the headwind component). This calculator doesn't model that: it keeps the glide ratio and true airspeed as entered."
+		},
+		"notIncluded": {
+			"heading": "What Isn't Included",
+			"p1": "Turns, extended flaps or gear, a windmilling propeller and rising terrain all shorten the glide. The result is a straight-line estimate over flat terrain at the given elevation."
+		}
+	},
+	"turnPerformance": {
+		"title": "How Is the Turn Performance Calculated?",
+		"p1": "In a coordinated level turn, the bank angle and the true airspeed decide how fast the airplane turns, how much space the turn takes and how much load the wings carry. The calculator uses the exact physics of the turn with standard gravity (g = 9.80665 m/s²); wind, climbs, descents and uncoordinated turns aren't included.",
+		"rateAndRadius": {
+			"heading": "Rate and Radius of Turn",
+			"p1": "The FAA Pilot's Handbook of Aeronautical Knowledge (PHAK) gives the rate of turn as 1,091 times the tangent of the bank angle divided by the true airspeed in knots, and the radius as the true airspeed squared divided by 11.26 times the tangent of the bank angle. At 120 knots and 30° of bank, its examples give 5.25° per second, 68.6 seconds for a full circle and a radius of 2,215 ft; at 240 knots, the rate halves and the radius quadruples.",
+			"p2": "The constants 1,091 and 11.26 are rounded; the exact values with standard gravity are 1,092.2 and 11.294. The calculator therefore shows 5.25° per second, 1 min 9 s and 2,208 ft for the PHAK example. The time for 360° is 360° divided by the rate of turn."
+		},
+		"standardRateTurn": {
+			"heading": "Standard-Rate Turn",
+			"p1": "A standard-rate turn is 3° per second, so a full 360° turn takes 2 minutes. The bank angle it needs grows with the true airspeed. The calculator gives the exact value, and there are rules of thumb for estimating it in flight:",
+			"item1": "The Aviation Formulary: the true airspeed in knots divided by 7, \"accurate to ~1 degree for speeds less than 250 knots\". At 120 knots that is about 17°.",
+			"item2": "The FAA Instrument Flying Handbook (p. 4-11): \"divide the airspeed by ten and add 7\". At 120 knots that is 19°.",
+			"item3": "The FAA Instrument Flying Handbook (p. 7-19): \"15 percent of the true airspeed\". At 120 knots that is 18°.",
+			"p2": "The exact value at 120 knots is 18.2°."
+		},
+		"loadFactor": {
+			"heading": "Load Factor and Stall Speed",
+			"p1": "In a level turn the wings must carry more than the airplane's weight: the load factor is 1 divided by the cosine of the bank angle. The PHAK notes that the load factor at 60° of bank is 2 G, and that the stall speed increases with the square root of the load factor, so an airplane that stalls at 50 knots in level flight can be stalled at 100 knots at 4 G.",
+			"p2": "Enter the stall speed from the Pilot's Operating Handbook (POH) to get the stall speed in the turn. POH stall speeds are indicated or calibrated airspeeds, so compare the stall speed in the turn with the indicated airspeed, not with the true airspeed entered above: at altitude the true airspeed is higher than the indicated airspeed, and the comparison would miss a stall."
+		}
+	},
+	"descentPlanning": {
+		"title": "How Is the Descent Planned?",
+		"p1": "To arrive at a target altitude at the right place, a pilot works out where to start the descent (the top of descent) or the vertical speed needed to lose the altitude within a given distance. The calculator uses the altitude to lose, the groundspeed and a constant descent, and also shows the time to descend and the descent gradient.",
+		"howItIsCalculated": {
+			"p1": "With the altitude to lose (Δh) in feet, the groundspeed (GS) in knots and the vertical speed (VS) in feet per minute:",
+			"item1": "Top of descent by vertical speed: distance = Δh × GS / (60 × VS).",
+			"item2": "Top of descent by angle: the gradient in feet per nautical mile is the tangent of the angle times 6,076.12 ft (1 NM); distance = Δh / gradient and VS = gradient × GS / 60.",
+			"item3": "Required vertical speed: VS = Δh × GS / (60 × distance).",
+			"item4": "Time to descend = Δh / VS. Gradient = Δh / distance, shown in ft/NM, in percent and in degrees.",
+			"p2": "The descent is treated as a straight line over a flat earth, without deceleration or level-off segments."
+		},
+		"examples": {
+			"heading": "Examples From the FAA Instrument Procedures Handbook",
+			"item1": "Losing 6,000 ft at 120 knots and 600 fpm: start the descent 20 NM out; the descent takes 10 minutes (p. 3-4).",
+			"item2": "From 12,000 ft to 6,000 ft at 180 knots and 500 fpm: start the descent 36 NM out (p. 3-20).",
+			"item3": "From 12,000 ft to 6,000 ft within 23 NM at 180 knots: the handbook rounds the time up to 8 minutes and asks for at least 750 fpm; the exact value is 783 fpm in 7.7 minutes (p. 3-20)."
+		},
+		"rulesOfThumb": {
+			"heading": "Rules of Thumb",
+			"item1": "Distance to start the descent: divide the altitude to lose by 300. 6,000 ft ÷ 300 = 20 NM (p. 3-4).",
+			"item2": "Vertical speed for a 3° path: multiply the groundspeed by 5. 120 knots × 5 = 600 fpm (p. 3-4).",
+			"item3": "A 3° path is about 318 ft/NM (p. 3-12).",
+			"p1": "These are approximations. The exact 3° path is 318.4 ft/NM, so losing 6,000 ft at 120 knots on a 3° path takes 18.84 NM at 637 fpm."
+		},
+		"groundspeed": {
+			"heading": "Groundspeed, Not Airspeed",
+			"p1": "The distance covered during the descent depends on the groundspeed: the true airspeed corrected for the wind. A tailwind makes the descent cover more ground, so it must start earlier or use a higher vertical speed; a headwind does the opposite. The wind often changes during a descent, so use the expected average groundspeed. The <link>Time Speed Distance Calculator</link> relates the groundspeed, distance and time."
+		}
+	},
+	"weightAndBalance": {
+		"title": "What Is Weight and Balance?",
+		"p1": "Weight and balance is checking, before a flight, that the aircraft is not too heavy and that its center of gravity (CG) is within the limits set by the manufacturer. An aircraft loaded beyond its maximum weight or with its CG outside the limits may be hard or impossible to control and performs worse than its handbook shows.",
+		"keyTerms": {
+			"item1": "The datum is an imaginary vertical plane from which all distances are measured. Its location is set by the manufacturer and is given in the aircraft's documents.",
+			"item2": "The arm is the horizontal distance from the datum to an item. Arms aft of the datum are positive; arms forward of the datum are negative (FAA Pilot's Handbook of Aeronautical Knowledge, FAA-H-8083-25C, p. 10-6).",
+			"item3": "A station is a location in the aircraft given by its arm, such as a seat row, a baggage area or a fuel tank.",
+			"item4": "The moment is the weight of an item multiplied by its arm. A moment index is a moment divided by a constant such as 100 or 1,000, which keeps the numbers small (p. 10-5). The calculator shows the total moment divided by 1,000."
+		},
+		"howItIsCalculated": {
+			"p1": "Each station's moment is its weight multiplied by its arm. The total weight is the sum of the station weights, the total moment is the sum of the station moments, and the CG is the total moment divided by the total weight (p. 10-7).",
+			"p2": "For example, in the handbook's computational method (Figure 10-5, p. 10-7) an aircraft with an empty weight of 2,100 lb at 78.3 in, 340 lb of front seat occupants at 85.0 in, 350 lb of rear seat occupants at 121.0 in, 75 gallons of AVGAS (450 lb) at 75.0 in and 80 lb of baggage at 150.0 in weighs 3,320 lb, with a total moment of 281,430 lb-in. Its CG is 281,430 ÷ 3,320 = 84.8 in. These values are the calculator's default stations."
+		},
+		"fuelAndStandardWeights": {
+			"heading": "Fuel and Standard Weights",
+			"p1": "Fuel stations take the fuel quantity in the fuel unit, converted to weight with the density of the selected fuel type: 6.0 lb per US gallon for AVGAS and 6.68 lb per US gallon for Jet A (FAA Aircraft Weight and Balance Handbook, FAA-H-8083-1B). The Pilot's Handbook of Aeronautical Knowledge lists 6.8 lb per US gallon for Jet A as a standard weight (p. 10-5).",
+			"p2": "Use actual weights of people and baggage where possible, and the empty weight, arms and fuel densities from the aircraft's weight and balance records and its flight manual (AFM/POH). They take precedence over the values in this calculator."
+		},
+		"cgLimits": {
+			"heading": "Checking the CG Limits",
+			"p1": "The calculator checks the total weight against an optional maximum takeoff weight, but it doesn't check the CG limits. The CG envelope of many aircraft is not a simple range: the forward limit often moves aft at higher weights, so a single pair of forward and aft limits could show a loading as within limits when it is not. Compare the total weight with the CG, or with the moment/1000, on the envelope chart in your aircraft's flight manual."
+		}
+	}
+}

@@ -27,8 +27,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { HeartRateZonesCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
-import Info from './Info';
 import Report from './Report';
 
 const defaultValues: IHeartRateZonesFormData = {
@@ -37,7 +37,13 @@ const defaultValues: IHeartRateZonesFormData = {
 	maxHeartRate: null,
 };
 
-const Calculator = () => {
+interface CalculatorProps {
+	children: React.ReactNode;
+}
+
+const Calculator = ({ children }: CalculatorProps) => {
+	const t = useTranslations('fitness');
+
 	const form = useForm<IHeartRateZonesFormData>({
 		resolver: zodResolver(heartRateZonesFormDataSchema),
 		defaultValues,
@@ -118,7 +124,7 @@ const Calculator = () => {
 							name="age"
 							render={({ field }) => (
 								<FormItem className="w-full">
-									<FormLabel>Age</FormLabel>
+									<FormLabel>{t('heartRateZones.age')}</FormLabel>
 									<FormControl>
 										<Input
 											{...field}
@@ -141,7 +147,9 @@ const Calculator = () => {
 								name="restingHeartRate"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Resting Heart Rate (optional)</FormLabel>
+										<FormLabel>
+											{t('heartRateZones.restingHeartRateOptional')}
+										</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -163,7 +171,9 @@ const Calculator = () => {
 								name="maxHeartRate"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Maximum Heart Rate (optional)</FormLabel>
+										<FormLabel>
+											{t('heartRateZones.maxHeartRateOptional')}
+										</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -188,7 +198,7 @@ const Calculator = () => {
 
 			{report && <Report report={report} />}
 
-			<Info />
+			{children}
 		</>
 	);
 };

@@ -29,7 +29,6 @@ import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { ChangeEvent } from 'react';
 import { useForm } from 'react-hook-form';
-import Info from './Info';
 import Report from './Report';
 
 const defaultValues: IInvestmentTimeFormData = {
@@ -38,7 +37,11 @@ const defaultValues: IInvestmentTimeFormData = {
 	annualInterestRate: 0,
 };
 
-const Calculator = () => {
+interface CalculatorProps {
+	children: React.ReactNode;
+}
+
+const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
 
 	const form = useForm<IInvestmentTimeFormData>({
@@ -217,7 +220,7 @@ const Calculator = () => {
 
 			{report && <Report report={report} />}
 
-			<Info />
+			{children}
 		</>
 	);
 };

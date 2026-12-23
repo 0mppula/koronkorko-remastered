@@ -37,9 +37,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { CaloriesBurnedCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import Info from './Info';
 import Report from './Report';
 
 export const caloriesBurnedUnitFields: UnitFields<ICaloriesBurnedFormData> = {
@@ -53,7 +53,12 @@ const defaultValues: ICaloriesBurnedFormData = {
 	duration: 60,
 };
 
-const Calculator = () => {
+interface CalculatorProps {
+	children: React.ReactNode;
+}
+
+const Calculator = ({ children }: CalculatorProps) => {
+	const t = useTranslations('fitness');
 	const { units } = useUnitsStore();
 
 	const schema = useMemo(() => createCaloriesBurnedFormDataSchema(units), [units]);
@@ -140,12 +145,16 @@ const Calculator = () => {
 								name="activity"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Activity</FormLabel>
+										<FormLabel>{t('caloriesBurned.activity')}</FormLabel>
 
 										<Select onValueChange={field.onChange} value={field.value}>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select an activity" />
+													<SelectValue
+														placeholder={t(
+															'caloriesBurned.selectActivity'
+														)}
+													/>
 												</SelectTrigger>
 											</FormControl>
 
@@ -155,7 +164,9 @@ const Calculator = () => {
 														key={`activity-${activity.value}`}
 														value={activity.value}
 													>
-														{activity.label}
+														{t(
+															`options.fitnessActivities.${activity.value}`
+														)}
 													</SelectItem>
 												))}
 											</SelectContent>
@@ -173,7 +184,7 @@ const Calculator = () => {
 								name="bodyWeight"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Body Weight</FormLabel>
+										<FormLabel>{t('caloriesBurned.bodyWeight')}</FormLabel>
 										<FormControl>
 											<NumberInputWithIcon
 												{...field}
@@ -193,7 +204,7 @@ const Calculator = () => {
 								name="duration"
 								render={({ field }) => (
 									<FormItem className="w-full">
-										<FormLabel>Duration</FormLabel>
+										<FormLabel>{t('caloriesBurned.duration')}</FormLabel>
 										<FormControl>
 											<HoursMinutesInput {...field} name="duration" />
 										</FormControl>
@@ -211,7 +222,7 @@ const Calculator = () => {
 
 			{report && <Report report={report} />}
 
-			<Info />
+			{children}
 		</>
 	);
 };

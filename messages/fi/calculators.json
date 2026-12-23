@@ -102,7 +102,7 @@
 	},
 	"oneRepMax": {
 		"name": "Ykkösmaksimilaskuri",
-		"description": "Arvioi ykkösmaksimisi Epleyn ja Brzyckin kaavoilla ja katso harjoituskuormat sen prosenttiosuuksina nostetun painon ja toistomäärän perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Arvioi ykkösmaksimisi (1RM) Epleyn ja Brzyckin kaavoilla ja katso harjoituskuormat sen prosenttiosuuksina nostetun painon ja toistomäärän perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"heartRateZones": {
 		"name": "Sykealuelaskuri",

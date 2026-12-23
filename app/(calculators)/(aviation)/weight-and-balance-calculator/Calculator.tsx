@@ -51,7 +51,6 @@ import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
-import Info from './Info';
 import Report from './Report';
 
 const MAX_STATIONS = 20;
@@ -64,7 +63,11 @@ export const weightAndBalanceUnitFields: UnitFields<IWeightAndBalanceFormData> =
 const lb = (value: number) => value * POUND_IN_KILOGRAMS;
 const inches = (value: number) => value * INCH_IN_MILLIMETRES;
 
-const Calculator = () => {
+interface CalculatorProps {
+	children: React.ReactNode;
+}
+
+const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('aviation');
 	const { units } = useUnitsStore();
 
@@ -493,7 +496,7 @@ const Calculator = () => {
 
 			{report && <Report report={report} />}
 
-			<Info />
+			{children}
 		</>
 	);
 };

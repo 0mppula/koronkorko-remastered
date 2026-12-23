@@ -43,14 +43,14 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   and currency in the General tab, units in the Units tab),
   `Report/CalculatorDisclaimer.tsx`, `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys), `calculators.ts` (list + categories), `data.ts`
-  (currencies, limits, `calculatorDisclaimers` per category, option lists for selects and radio
-  groups such as `windTypes`, `descentSolveForOptions`)
+  (currencies, limits, option lists for selects and radio groups such as `windTypes`,
+  `descentSolveForOptions`)
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
   page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `db.ts`, `stripe.ts`, `queryFns/`
 - `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `messages.ts`
-  (`loadMessages`, `Messages` type) · `messages/<locale>/<namespace>.json` – translations
+  (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
 - `schemas/index.ts` – all zod schemas · `types/calculations.ts` – form/report/calculation types
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; aviation in
   `docs/plans/aviation/`, fitness in `docs/plans/fitness/`, i18n in `docs/plans/i18n/`, `00-epic.md` tracks status)
@@ -83,13 +83,17 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
 9. `app/api/<x>-calculations/route.ts` (`POST` with session + free-plan limit check, `GET`) and
    `[id]/route.ts` (`PUT`, `DELETE`, scoped by `userId`). Parse bodies with the zod schemas.
 10. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata` and an async
-    page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`),
-    `Calculator.tsx` (form + `useCalculator` + `useQuery(getCalculations)` + `FormControlsTop`),
-    `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
-    `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (static explanation, then
-    `<p>{calculatorDisclaimers.<category>}</p>`, then `ReportSource`). Finance and aviation form and
-    report texts go in `messages/<locale>/<category>.json` under `<id>`
-    (`useTranslations('finance')`, `useTranslations('aviation')`).
+    page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
+    rendering `<Calculator><Info /></Calculator>`), `Calculator.tsx` (form + `useCalculator` +
+    `useQuery(getCalculations)` + `FormControlsTop`; renders its `children`, the Info page, after
+    the report), `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
+    `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (server component: static
+    explanation, then the disclaimer paragraph, then `ReportSource`). Form and report texts go in
+    `messages/<locale>/<category>.json` under `<id>` (`useTranslations('finance')`,
+    `useTranslations('aviation')`, `useTranslations('fitness')`). Info texts go in
+    `messages/<locale>/info<Category>.json` under `<id>` (async `Info` with
+    `getTranslations('infoFinance')`, `getTranslations('infoAviation')` or
+    `getTranslations('infoFitness')`).
 
 ## Adding an aviation calculator
 
@@ -125,7 +129,8 @@ Follow "Adding a calculator" with these differences:
    API routes map rows explicitly so a `rowId` is never stored.
 6. `Report.tsx`: format unit values with `formatBaseValue` in the user's units, never
    `formatUnitValue` directly on base values; end with `<CalculatorDisclaimer category="aviation" />`.
-7. `Info.tsx`: explain the formula and sources, then `<p>{calculatorDisclaimers.aviation}</p>`,
+7. `Info.tsx`: explain the formula and sources (texts in `infoAviation.<id>`), then
+   `<p>{tCommon('disclaimers.aviation')}</p>`,
    then `ReportSource`.
 8. `constants/calculators.ts`: `category: 'aviation'`. Add the calculator to README's aviation
    section.
@@ -138,10 +143,10 @@ Follow "Adding a calculator" with these differences:
 Follow "Adding a calculator". Fields with a unit preference (weight, running distance, pace) follow steps 1–6 of "Adding
 an aviation calculator" (base units, `unitNumberFieldSchema`, module-level `unitFields`,
 `formatBaseValue`). Other values (reps, percentages) are formatted in fixed `en-US`, not
-`formatNumber`. Reports end with `<CalculatorDisclaimer category="fitness" />`; `Info.tsx` has
-`<p>{calculatorDisclaimers.fitness}</p>` before `ReportSource`. Sources, worked examples and
-expected test values follow the aviation pitfalls (only cite sources that were opened). Add the
-calculator to README's fitness section.
+`formatNumber`. Reports end with `<CalculatorDisclaimer category="fitness" />`; `Info.tsx` (texts in
+`infoFitness.<id>`) has `<p>{tCommon('disclaimers.fitness')}</p>` before `ReportSource`. Sources,
+worked examples and expected test values follow the aviation pitfalls (only cite sources that were
+opened). Add the calculator to README's fitness section.
 
 ## Pitfalls in aviation calculators
 
@@ -189,10 +194,10 @@ calculator to README's fitness section.
 - Format aviation values with `formatBaseValue(value, quantity, units[quantity])` from `lib/units`
   (`value` in base units); `units` from `useUnitsStore`.
 - Every calculator's `Report.tsx` ends with `<CalculatorDisclaimer category="<category>" />`, and
-  every `Info.tsx` includes `<p>{calculatorDisclaimers.<category>}</p>` before `ReportSource`.
-  Adding a category to `calculatorCategories` requires adding its text to `calculatorDisclaimers`
-  in `constants/data.ts` (a missing category is a type error) and to `common.disclaimers` in the
-  messages (`CalculatorDisclaimer` reads it; the Info pages read `calculatorDisclaimers` until 08).
+  every `Info.tsx` has `<p>{tCommon('disclaimers.<category>')}</p>` (`getTranslations('common')`)
+  before `ReportSource`. Adding a category to `calculatorCategories` requires adding its text to
+  `common.disclaimers` in `en`, `fi` and `sv` (a missing `en` text is a type error in
+  `CalculatorDisclaimer`).
 - `PUT /api/auth/preferences` replaces the whole preferences object: every
   `updateUserPreferences` call sends `theme`, `currency`, `locale` and `units`.
 - Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`) and
@@ -215,7 +220,8 @@ calculator to README's fitness section.
   `Messages` in `i18n/messages.ts` (checked by `i18n/messages.test.ts`).
 - `lib/` code doesn't call next-intl; components pass translated labels in. Constants and `lib/`
   keep values; labels come from messages by value (unit labels in `units.json`, currency names in
-  `common.currencies`, aviation option lists in `aviation.options.<list>.<value>`). Constants
+  `common.currencies`, aviation and fitness option lists in `aviation.options.<list>.<value>` and
+  `fitness.options.<list>.<value>`). Constants
   without a `value`, or whose values can't be keys (decimals such as `depositFrequencies` 91.25),
   get a camelCase `id` for the lookup (`calculators`, `featuredApps`, `footerLinks`,
   `footerSocialMedia`, `plans[].features`, the four finance option lists in `finance.options`);
@@ -226,6 +232,9 @@ calculator to README's fitness section.
 - International aviation abbreviations (TAS, CAS, IAS, QNH, QFE, ISA, AGL, MSL, METAR, CG) and E/W
   in `formatVariation` stay untranslated; an abbreviation used alone is still a key
   (`aviation.densityAltitude.qnh`). Product names (`fuelTypes`: AVGAS, Jet A) keep their `label`.
+- Fitness abbreviations (1RM, MET, bpm, kcal) and formula names (Epley, Brzycki, Tanaka, Karvonen)
+  stay untranslated. Compendium activity names are translated; their numbers and units stay as in
+  English (checked in `lib/utils.test.ts`).
 - Text default values (weight and balance station names) are built in the component from messages
   (`useMemo` on `t`). Saved values are never translated, and no logic may identify a row by its text.
 - Values inside a label are ICU arguments passed as already formatted strings (`{amount}/m`,
@@ -234,17 +243,24 @@ calculator to README's fitness section.
   (`lib/utils`), which fall back for values outside the lists.
 - A message key built from several values (`options.${quantity}.${unit}`) needs a cast to the
   key type (`Parameters<typeof t>[0]`) and a test that every combination has an `en` message.
-- Components without `'use client'` that are rendered from client components (e.g. `Info.tsx`
-  inside `Calculator.tsx`, `ReportSource`, `ReportSection`) use `useTranslations`; only components
-  rendered by server components may be async with `getTranslations` (`Nav`, `Footer`,
-  `BackButton`).
+- Components without `'use client'` that render on both sides (`ReportSection`, `ReportSource`:
+  server in Info pages, client in reports) or only inside client components use
+  `useTranslations`, which works in both; only components rendered by server components may be
+  async with `getTranslations` (`Nav`, `Footer`, `BackButton`, `Info`).
 - Number formatting doesn't change with the language (aviation/fitness fixed `en-US`, money by currency).
 - Landing page search (`filterCalculators`) matches the shown name and description and the English
   name (from `loadMessages('en')`), case- and accent-insensitively (`paa` finds `pää`).
 - Page metadata uses `generateMetadata` with `getTranslations`. `app/manifest.ts` stays English:
   browsers fetch it without cookies.
-- `NextIntlClientProvider` in `app/layout.tsx` sends all messages to the client. The Info pages
-  render on the client (see Code style), so their namespaces can't be left out of it as things are.
+- `NextIntlClientProvider` in `app/layout.tsx` sends every namespace except `info*` to the client
+  (`getClientMessages` in `i18n/messages.ts`, tested). Namespaces read only by the server-rendered
+  Info pages are named `info<Category>` (`infoFinance`, `infoAviation`, `infoFitness`); never use
+  them in client components.
+- Inline elements inside a sentence (calculator links in Info pages) use `t.rich` with a tag
+  (`<link>…</link>`) mapped to the component in the JSX; the link text stays in the message so it
+  can be inflected. Info messages keep numbers (en-US format), unit symbols, formulas,
+  abbreviations and source titles exactly as in English; unit words and "p." are translated, and
+  quotations from English sources are paraphrased without quotation marks.
 - `User.preferences.locale` is optional in Prisma (older users have none) but required by
   `userPreferencesSchema`. A missing stored locale must not trigger a preferences write.
 
@@ -276,7 +292,8 @@ calculator to README's fitness section.
   hooks `useX.ts`; lib/constants camelCase; shadcn files lowercase.
 - `page.tsx` and `layout.tsx` are server components; anything using hooks/state
   (`Calculator.tsx`, most `Report.tsx`, providers, Nav, Form) starts with `'use client';`.
-  `Info.tsx` has no `'use client'` but is imported by `Calculator.tsx`, so it renders on the client.
+  `Info.tsx` is a server component: `page.tsx` renders it and passes it to `Calculator` as
+  `children`. Don't import it in `Calculator.tsx`; it would render on the client.
 - Data: client calls `lib/queryFns/*` (axios) via TanStack Query; calculation mutations go through
   `useCalculator` → `useCalculationMutations` (toasts + query invalidation). Route handlers do
   the DB work via `db` from `lib/db`. Server actions are rare (`getUsersSubscriptionData`).

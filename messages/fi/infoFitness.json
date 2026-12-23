@@ -1,0 +1,76 @@
+{
+	"accuracy": "Tarkkuus",
+	"oneRepMax": {
+		"title": "Miten ykkösmaksimi lasketaan?",
+		"p1": "Ykkösmaksimi (1RM) on suurin paino, jonka jaksat nostaa liikkeessä yhden kerran. Suoran testaamisen sijaan sen voi arvioida kevyemmästä painosta, joka nostetaan useita toistoja. Laskuri käyttää kahta yleisintä kaavaa, Epleyn ja Brzyckin kaavaa, nostetun painon (w) ja toistomäärän (r) perusteella.",
+		"formulas": {
+			"heading": "Epleyn ja Brzyckin kaavat",
+			"item1": "Epley: 1RM = w × (1 + r / 30)",
+			"item2": "Brzycki: 1RM = w × 36 / (37 − r)",
+			"p1": "Epleyn kaava on tarkoitettu useammalle kuin yhdelle toistolle; yhdellä toistolla se antaisi hieman nostettua painoa suuremman tuloksen, joten laskuri näyttää silloin nostetun painon sellaisenaan. Brzyckin kaava antaa yhdellä toistolla nostetun painon. Kaavat antavat saman tuloksen 10 toistolla; 2–9 toistolla Epleyn arvio on hieman suurempi. Esimerkiksi 100 lb nostettuna 10 toistoa antaa molemmilla kaavoilla noin 133 lb, ja 100 lb 6 toistoa antaa Epleyn kaavalla noin 120 lb ja Brzyckin kaavalla 116 lb."
+		},
+		"trainingLoads": {
+			"heading": "Harjoituskuormat",
+			"p1": "Taulukko näyttää kuormat 95%:sta 50%:iin Epleyn arviosta 5%:n välein."
+		},
+		"accuracy": {
+			"p1": "Arvio on usein kohtuullinen, mutta se voi poiketa todellisesta 1RM:stä 10% tai enemmän. Laskuri hyväksyy 1–20 toistoa, mutta noin 10 toistoa suuremmilla toistomäärillä kaavojen tulokset eroavat selvästi, joten arviot ovat epäluotettavampia."
+		}
+	},
+	"heartRateZones": {
+		"title": "Miten sykealueet lasketaan?",
+		"p1": "Sykealueet jakavat maksimisykkeeseesi asti ulottuvan sykevälin viiteen harjoitustehoon. Laskuri käyttää mitattua maksimisykettäsi, jos annat sen; muuten se arvioi maksimisykkeen iästäsi.",
+		"maxHeartRate": {
+			"heading": "Maksimisyke",
+			"p1": "Arvio perustuu Tanakan, Monahanin ja Sealsin (2001) terveille aikuisille laatimaan kaavaan: HRmax = 208 − 0.7 × ikä. Esimerkiksi 40-vuotiaalle se antaa 180 bpm. Kaava ennustaa samanikäisten keskiarvon hyvin, mutta yksilöt vaihtelevat: tietyllä iällä keskihajonta on noin 12 bpm. Maksimaalisessa rasitustestissä mitattu maksimisyke on tarkempi kuin mikään arvio."
+		},
+		"zones": {
+			"heading": "Sykealueet",
+			"p1": "Viisi sykealuetta noudattavat Polarin jakoa: alue 1 (erittäin kevyt) on 50–60% maksimisykkeestä, alue 2 (kevyt) 60–70%, alue 3 (kohtalainen) 70–80%, alue 4 (raskas) 80–90% ja alue 5 (maksimaalinen) 90–100%. Kun maksimisyke on 180 bpm, alue 2 on 108–126 bpm."
+		},
+		"heartRateReserve": {
+			"heading": "Sykereservi (Karvosen menetelmä)",
+			"p1": "Jos annat leposykkeesi, samoja prosentteja sovelletaan sykereserviisi eli maksimisykkeen ja leposykkeen erotukseen: syke = leposyke + % × (maksimisyke − leposyke). Esimerkiksi kun maksimisyke on 180 bpm ja leposyke 70 bpm, 50% on 70 + 0.5 × 110 = 125 bpm. Ilman leposykettä sykealueet ovat prosentteja maksimisykkeestä.",
+			"p2": "Sykealueet pyöristetään kokonaisiin lyönteihin minuutissa, joten yhden alueen yläraja on seuraavan alueen alaraja."
+		}
+	},
+	"caloriesBurned": {
+		"title": "Miten kulutetut kalorit lasketaan?",
+		"p1": "Laskuri arvioi liikunnan energiankulutuksen lajin MET-arvon, kehonpainosi ja keston perusteella. MET-arvot ovat 2024 Adult Compendium of Physical Activities -julkaisusta, joka luettelee yli 1,100 liikuntamuodon energiankulutuksen.",
+		"whatIsAMet": {
+			"heading": "Mikä on MET?",
+			"p1": "MET (metabolinen ekvivalentti) on työn aikaisen aineenvaihdunnan ja lepoaineenvaihdunnan suhde. Compendium määrittelee yhden MET:n 1 kcal:ksi kehonpainokiloa kohden tunnissa, mikä vastaa suunnilleen hiljaa istumisen energiankulutusta. Liikunta, jonka arvo on 4 MET, kuluttaa noin neljä kertaa niin paljon energiaa kuin hiljaa istuminen."
+		},
+		"formula": {
+			"heading": "Kaava",
+			"p1": "Koska yksi MET on 1 kcal/kg/h, kulutetut kalorit saadaan kertomalla MET-arvo kehonpainolla kilogrammoina ja kestolla tunteina:",
+			"item1": "kcal = MET × kehonpaino (kg) × kesto (h)",
+			"item2": "Juoksu 6 mph:n vauhdilla (9.3 MET) 1 tunnin ajan 70 kg:n kehonpainolla: 9.3 × 70 × 1 = 651 kcal.",
+			"p2": "Paunoina annettu kehonpaino muunnetaan ensin kilogrammoiksi (1 lb = 0.45359237 kg). Tulos näytetään kokonaisina kilokaloreina."
+		},
+		"activities": {
+			"heading": "Lajit ja Compendium-koodit",
+			"p1": "Jokaisella lajilla on viisinumeroinen Compendium-koodi: kaksi ensimmäistä numeroa ovat pääluokka (esim. 17 kävelylle) ja kolme viimeistä yksittäinen laji. Nopeudet ilmoitetaan Compendiumin tapaan yksikössä mph, ja km/h-vastine on pyöristetty yhden desimaalin tarkkuuteen.",
+			"item": "{activity}: {met} MET (koodi {code})"
+		},
+		"accuracy": {
+			"p1": "2024 Adult Compendium on laadittu 19–59-vuotiaille aikuisille. Sen arvot perustuvat julkaistuihin mittauksiin; kaikki tässä olevat lajit käyttävät mitattuja, eivät arvioituja arvoja. MET-arvo kuvaa lajia, ei ihmistä, joten tulos on arvio: se ei ota huomioon ikää, sukupuolta, kuntoa eikä sitä, kuinka kovaa todellisuudessa ponnistelet."
+		}
+	},
+	"runningPace": {
+		"title": "Mikä on juoksuvauhti?",
+		"p1": "Juoksuvauhti on aika, joka kuluu yhden matkayksikön, kuten yhden kilometrin tai yhden mailin, juoksemiseen. Juoksijat käyttävät sitä kilpailun tai harjoituslenkin suunnitteluun: matka, aika ja vauhti liittyvät toisiinsa, joten mistä tahansa kahdesta saadaan kolmas.",
+		"howItIsCalculated": {
+			"heading": "Näin se lasketaan",
+			"p1": "Vauhti on aika jaettuna matkalla, joten kolme yhteyttä ovat:",
+			"item1": "Vauhti = aika ÷ matka. Kun 10 km juostaan 50 minuutissa, vauhti on 50 ÷ 10 = 5 minuuttia kilometrillä (5 min 0 s /km).",
+			"item2": "Aika = vauhti × matka. Kun 5 km juostaan vauhdilla 5 min 30 s kilometrillä, aika on 5.5 × 5 = 27.5 minuuttia (27 min 30 s).",
+			"item3": "Matka = aika ÷ vauhti. Kun juostaan 60 minuuttia vauhdilla 4 minuuttia kilometrillä, matka on 60 ÷ 4 = 15 km.",
+			"p2": "Vauhti syötetään desimaaliminuutteina: 5 min 30 s on 5.5 ja 5 min 15 s on 5.25 (sekunnit ÷ 60). Ajan sekunnit voi syöttää samalla tavalla minuuttikenttään."
+		},
+		"kilometresAndMiles": {
+			"heading": "Kilometrit ja mailit",
+			"p1": "Yksi maili on tasan 1.609344 km. Mailin juokseminen kestää samalla nopeudella 1.609344 kertaa niin kauan kuin kilometrin, joten vauhti 5 min 0 s /km on 5 × 1.609344 = 8.04672 minuuttia maililla eli 8 min 3 s /mi. Matkan ja vauhdin yksiköt voi valita erikseen yksikköasetuksissa."
+		}
+	}
+}
