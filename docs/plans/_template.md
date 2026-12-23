@@ -47,14 +47,16 @@ that was not opened as **not opened** and don't rely on it.
 
 ## Zod schema rules (`schemas/index.ts`)
 
-- `create<X>FormDataSchema(units)`: <field> (`unitNumberFieldSchema`, `min`, `max`), optional
+- `create<X>FormDataSchema(units, t)`: <field> (`unitNumberFieldSchema`, `min`, `max`), optional
   fields, enums (options in `constants/data.ts`, messages).
 - Cross-field (`superRefine`), each only when the involved fields passed their own checks:
     - <condition> → path `<field>`, `"<message>"`.
     - computed results (run `calculate<X>` on the base values, same tolerance as the unit limits):
       only the first exceeded one, path `<field>`, `"<message>"`.
 - `.transform`: <fields stored as `null`>.
-- Messages in the user's unit, rounded inwards: e.g. `"<message>"`.
+- Messages in the user's unit, rounded inwards: e.g. `"<message>"`. Field names go in
+  `validation.<x>.fields`, whole-sentence messages in `validation.<x>` of
+  `messages/{en,fi,sv}/validation.json`; generic predicates use `validation.generic`.
 
 ## UI
 
@@ -69,7 +71,7 @@ that was not opened as **not opened** and don't rely on it.
 
 1. `prisma/schema.prisma`: `type <X>CalculationFormData { ... }`, `model <X>Calculation`,
    `<X>Calculations <X>Calculation[]` on `User`. Run `npx prisma generate`.
-2. `schemas/index.ts` + test.
+2. `schemas/index.ts` + test; `messages/{en,fi,sv}/validation.json` (field names and messages).
 3. `types/calculations.ts`: `I<X>FormData`, `<X>ReportProps`, add to `CalculationType`.
 4. `lib/calculatorFns.ts` + test: `calculate<X>`.
 5. `constants/api.ts`: `<X>_CALCULATIONS_API_URL = '/api/<x>-calculations'`,

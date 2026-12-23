@@ -133,8 +133,8 @@ Each feature has its own plan file. Update this checklist in the feature's PR.
 - [x] **07 Fitness calculators** – `07-fitness.md` – `feature/i18n-fitness`
 - [ ] **08 Info pages** – `08-info-pages.md` – three PRs: `feature/i18n-info-finance` (done),
       `feature/i18n-info-aviation` (done), `feature/i18n-info-fitness`
-- [ ] **09 Validation messages and toasts** – `09-validation-and-toasts.md` –
-      `feature/i18n-validation-and-toasts`
+- [x] **09 Validation messages and toasts** – `09-validation-and-toasts.md` –
+      `feature/i18n-validation`
 
 Order: 01 → 02 → 03 → 04 → 05, 06, 07 (any order, independent) → 08 → 09. 01 must be first
 (library, message files, locale preference). 02 needs the locale preference (`useLanguage`). 03
@@ -188,7 +188,9 @@ to them as "Decided N".
    merges into `master`. Aviation terminology (abbreviations untranslated, official
    Traficom/Transportstyrelsen terms preferred) was decided in `06-aviation.md`.
 6. **Validation messages:** schemas take a translate function (`create<X>FormDataSchema(units, t)`);
-   the client passes its `t`, the API builds one from the locale cookie.
+   the client passes its `t`, the API builds one from the locale cookie (`getValidationTranslator`
+   in `i18n/server.ts`). Generic predicates are templates with an invariant `{field}` slot;
+   everything else is a whole sentence (09, Decided 1).
 7. **Preferences modal (02):** an error in the hidden tab switches to that tab.
 8. **Library:** next-intl **4.17.4**, used without i18n routing. Peer dependencies (`npm view
 next-intl@4.17.4 peerDependencies`): `next ^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0`,
