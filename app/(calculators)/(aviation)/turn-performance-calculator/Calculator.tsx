@@ -52,9 +52,13 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('aviation');
+	const tValidation = useTranslations('validation');
 	const { units } = useUnitsStore();
 
-	const schema = useMemo(() => createTurnPerformanceFormDataSchema(units), [units]);
+	const schema = useMemo(
+		() => createTurnPerformanceFormDataSchema(units, tValidation),
+		[units, tValidation]
+	);
 
 	const form = useForm<ITurnPerformanceFormData>({
 		resolver: zodResolver(schema),

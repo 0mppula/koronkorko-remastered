@@ -30,13 +30,14 @@ import { durationMultipliers } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
 import { calculateAnnualizedReturn } from '@/lib/calculatorFns';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { annualizedReturnFormDataSchema } from '@/schemas';
+import { createAnnualizedReturnFormDataSchema } from '@/schemas';
 import { AnnualizedReturnReportProps, IAnnualizedReturnFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AnnualizedReturnCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Report from './Report';
 
@@ -53,9 +54,12 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
+	const tValidation = useTranslations('validation');
+
+	const schema = useMemo(() => createAnnualizedReturnFormDataSchema(tValidation), [tValidation]);
 
 	const form = useForm<IAnnualizedReturnFormData>({
-		resolver: zodResolver(annualizedReturnFormDataSchema),
+		resolver: zodResolver(schema),
 		defaultValues,
 	});
 

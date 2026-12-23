@@ -17,13 +17,14 @@ import { MARKUP_CALCULATIONS_API_URL, MARKUP_CALCULATIONS_QUERY_KEY } from '@/co
 import useCalculator from '@/hooks/useCalculator';
 import { calculateMarkup } from '@/lib/calculatorFns';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { markupFormDataSchema } from '@/schemas';
+import { createMarkupFormDataSchema } from '@/schemas';
 import { IMarkupFormData, MarkupReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MarkupCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Report from './Report';
 
@@ -38,9 +39,12 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
+	const tValidation = useTranslations('validation');
+
+	const schema = useMemo(() => createMarkupFormDataSchema(tValidation), [tValidation]);
 
 	const form = useForm<IMarkupFormData>({
-		resolver: zodResolver(markupFormDataSchema),
+		resolver: zodResolver(schema),
 		defaultValues,
 	});
 

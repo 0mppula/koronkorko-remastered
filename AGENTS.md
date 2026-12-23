@@ -49,7 +49,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
   page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `db.ts`, `stripe.ts`, `queryFns/`
-- `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `messages.ts`
+- `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `server.ts`
+  (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
 - `schemas/index.ts` – all zod schemas · `types/calculations.ts` – form/report/calculation types
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; aviation in
@@ -69,23 +70,33 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
 
 1. `prisma/schema.prisma`: `type <X>CalculationFormData`, `model <X>Calculation` (id, userId,
    name, formData, createdAt, updatedAt, `user` relation), and a back-relation on `User`. Run `npx prisma generate`.
-2. `schemas/index.ts`: `<x>FormDataSchema` (use helpers like `positiveNumberFieldSchema`).
-3. `types/calculations.ts`: `I<X>FormData = z.infer<...>`, `<X>ReportProps`, add to `CalculationType`.
+2. `schemas/index.ts`: `create<X>FormDataSchema(t)` (use helpers like `positiveNumberFieldSchema(t, field)`).
+   `t` is a `ValidationTranslator`; field names go in `validation.<id>.fields` and custom
+   messages in `validation.<id>` of `messages/<locale>/validation.json` (see Translations).
+3. `types/calculations.ts`: `I<X>FormData = z.infer<ReturnType<typeof create<X>FormDataSchema>>`,
+   `<X>ReportProps`, add to `CalculationType`.
 4. `lib/calculatorFns.ts`: `calculate<X>(formData): <X>ReportProps`.
 5. `lib/calculatorFns.test.ts`: add a `describe` block with normal and edge cases. Expected values
    must come from standard formulas or worked examples, not from running the code.
 6. `schemas/index.test.ts`: add a `describe` block for `<x>FormDataSchema` (valid input, missing,
    negative and out-of-range values, coercion, and `BUG:` cases for inputs with no valid result).
+   The top of the file builds every schema with the English `t` under its old name
+   (`const <x>FormDataSchema = schemas.create<X>FormDataSchema(t)`); add yours there.
 7. `constants/api.ts`: `<X>_CALCULATIONS_API_URL` + `_QUERY_KEY`, added to `API_URLS` / `QUERY_KEYS`.
 8. `constants/calculators.ts`: `{ id, url, category }` (drives home page sections, search,
    metadata); `id` is the url without `-calculator` in camelCase. The name and description go in
    `messages/<locale>/calculators.json` under `<id>` (`name`, `description`) in `en`, `fi` and `sv`.
 9. `app/api/<x>-calculations/route.ts` (`POST` with session + free-plan limit check, `GET`) and
-   `[id]/route.ts` (`PUT`, `DELETE`, scoped by `userId`). Parse bodies with the zod schemas.
+   `[id]/route.ts` (`PUT`, `DELETE`, scoped by `userId`). Every handler starts with
+   `const t = await getValidationTranslator()` (`@/i18n/server`); parse bodies with
+   `create<X>FormDataSchema(t)` and `createCalculationNameStringSchema(t)`, and return
+   `t('notAuthorized')`, `t('calculationLimitReached')`, `t('somethingWentWrong')` as errors.
 10. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata` and an async
     page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
     rendering `<Calculator><Info /></Calculator>`), `Calculator.tsx` (form + `useCalculator` +
-    `useQuery(getCalculations)` + `FormControlsTop`; renders its `children`, the Info page, after
+    `useQuery(getCalculations)` + `FormControlsTop`; schema via
+    `useMemo(() => create<X>FormDataSchema(tValidation), [tValidation])` with
+    `const tValidation = useTranslations('validation')`; renders its `children`, the Info page, after
     the report), `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
     `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (server component: static
     explanation, then the disclaimer paragraph, then `ReportSource`). Form and report texts go in
@@ -103,21 +114,21 @@ Follow "Adding a calculator" with these differences:
    API bodies, `calculate<X>` input/output and stored values use base units and are never rounded.
 2. `lib/units.ts`: if the calculator needs a quantity that has no preference yet, add it to
    `unitQuantities`/`unitOptions` (exact conversion factors, cited) and `unitFractionDigits` (a
-   unit that needs other digits sets `fractionDigits` on its option), as an optional field on the Prisma `unitPreferences` type, to `unitPreferencesSchema`, and test it
+   unit that needs other digits sets `fractionDigits` on its option), as an optional field on the Prisma `unitPreferences` type, to `createUnitPreferencesSchema` (with its message in `validation.preferences.invalidUnit.<quantity>`), and test it
    in `lib/units.test.ts`. Add its labels in `en`, `fi` and `sv` to `messages/<locale>/units.json`
    (`quantities.<quantity>`, `options.<quantity>.<value>` as `"<name> ({symbol})"`; checked in
    `lib/units.test.ts`). The Units tab of the Preferences modal picks it up automatically.
-3. `schemas/index.ts`: `create<X>FormDataSchema(units)` using `unitNumberFieldSchema` with limits
-   in base units, plus `<x>FormDataSchema = create<X>FormDataSchema(BASE_UNITS)` for the API.
-   Infer `I<X>FormData` from `<x>FormDataSchema`. Limits are checked in base units (same on client
+3. `schemas/index.ts`: `create<X>FormDataSchema(units, t)` using `unitNumberFieldSchema` with limits
+   in base units; API routes build it with `create<X>FormDataSchema(BASE_UNITS, t)`.
+   Infer `I<X>FormData` from `ReturnType<typeof create<X>FormDataSchema>`. Limits are checked in base units (same on client
    and API); messages show them rounded inwards in the user's unit. Optional fields wrap
    `.nullish()` in `z.preprocess(emptyToUndefined, ...)`. A calculator without unit fields
-   (heading) uses a plain `<x>FormDataSchema` and no `unitFields`.
+   (heading) uses `create<X>FormDataSchema(t)` and no `unitFields`.
 4. `lib/calculatorFns.ts`: `calculate<X>` takes and returns base units. Cite the formula source in
    a one-line comment.
 5. `Calculator.tsx`: export a module-level `<x>UnitFields` map (`UnitFields<I<X>FormData>`, must
    be a stable reference), base-unit `defaultValues`, schema via
-   `useMemo(() => create<X>FormDataSchema(units), [units])`, pass `unitFields` to `useCalculator`,
+   `useMemo(() => create<X>FormDataSchema(units, tValidation), [units, tValidation])`, pass `unitFields` to `useCalculator`,
    and use `NumberInputWithIcon iconType="unit"` with `getUnitSymbol(...)` (`unitSymbol="°"` for
    directions; `min0={false}` for inputs that may be negative). Units with more than 2 display
    digits (arm in m) pass `fractionDigits={getUnitFractionDigits(...)}`; inputs show at least 2.
@@ -158,7 +169,7 @@ calculator to README's fitness section.
 - Optional fields parse `''`/`null` to `undefined` (`emptyToUndefined`), not `null`; schema tests expect `undefined`.
 - A value that means "none" (wind 0) requires no dependent fields; `.transform` clears them (`windType: null`).
 - Inputs that allow negative values need `min0={false}` (keypad with a minus key).
-- A new unit quantity also goes in `unitPreferencesSchema`, the Prisma `unitPreferences` type and every test fixture listing all units.
+- A new unit quantity also goes in `createUnitPreferencesSchema`, the Prisma `unitPreferences` type and every test fixture listing all units.
 - Untouched fields keep exact base values; never round stored values.
 - `xs` is generated after `sm` in the CSS: don't combine `xs:` and `sm:` on the same property.
 - Only cite a source as confirming a value if it was actually opened and checked; otherwise say so.
@@ -174,6 +185,7 @@ calculator to README's fitness section.
 - Outside a formula's valid range (Mach ≥ 1, above the tropopause), reject the input or return `null` with a report message; never extrapolate.
 - `POST` saves optional/`null` fields as `?? undefined`; `PUT` replaces the whole `formData`, so cleared optional values are removed.
 - `unitFields` and `getUnitContext` must be stable module-level references, or `useCalculator`'s unit-conversion effect reruns on every render.
+- Schemas are memoized on `[units, tValidation]` (`useTranslations` returns a stable `t` per locale); never build a schema in render without `useMemo`.
 - Aviation values are formatted in fixed `en-US` (dot decimals), not the browser locale (e.g. Mach `toFixed(3)`, not `formatNumber`).
 - Hidden inputs keep their form value: validate only the shown fields and clear form errors when switching which fields are shown.
 - "Solve for" fields are `z.unknown()`, validated in `superRefine` only when shown; `.transform` stores hidden fields as `null`.
@@ -202,16 +214,18 @@ calculator to README's fitness section.
   messages (`CalculatorDisclaimer` and the finance and aviation Info pages read it).
 - `PUT /api/auth/preferences` replaces the whole preferences object: every
   `updateUserPreferences` call sends `theme`, `currency`, `locale` and `units`.
-- Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`) and
-  server-side in every `POST` route.
+- Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`, which
+  throws the translated `limitMessage` passed by `useCalculator`) and server-side in every `POST`
+  route.
 - Use the `@/` import alias.
 - Route handlers must `return` their error responses in `catch` blocks: `400` with the first zod
-  issue message for a `ZodError`, `500` with `"Something went wrong"` for other errors.
+  issue message for a `ZodError`, `500` with `t('somethingWentWrong')` for other errors.
 
 ## Translations
 
 - Locales: `locales`, `Locale`, `defaultLocale` (`en`) in `constants/data.ts`. The server reads the
-  `NEXT_LOCALE` cookie in `i18n/request.ts` through `parseLocale` (anything invalid is `en`); the
+  `NEXT_LOCALE` cookie only in `getRequestLocale` (`i18n/server.ts`, used by `i18n/request.ts` and
+  `getValidationTranslator`) through `parseLocale` (anything invalid is `en`); the
   cookie is never trusted as is. First visits are English (no `Accept-Language` detection).
 - Server components: `getTranslations('<namespace>')` / `getLocale()` from `next-intl/server`.
   Client components: `useTranslations('<namespace>')`; the locale and `setLocale` (writes the
@@ -230,7 +244,18 @@ calculator to README's fitness section.
   remove English fields no longer read.
 - A word that depends on a value (side, direction, "remaining") is a whole-phrase key with the
   value as an argument (`{speed} from the right`, `{angle} left`); never concatenate translated
-  fragments. Conditional headers (headwind/tailwind) are separate keys.
+  fragments. Conditional headers (headwind/tailwind) are separate keys. The one exception is
+  the generic validation templates below.
+- Validation messages (`messages/<locale>/validation.json`): schema factories take a
+  `ValidationTranslator` (`create<X>FormDataSchema(units, t)`, `create<X>FormDataSchema(t)`);
+  clients pass `useTranslations('validation')`, route handlers `await getValidationTranslator()`.
+  Only generic predicates are templates, in `validation.generic`, with an invariant `{field}`
+  slot: fi `{field}: arvo …` and sv `{field}: värdet …`, so they read correctly with singular
+  and plural field names and nothing agrees with `{field}`. Field names are in
+  `validation.<id>.fields.<field>` (the form label, sentence case); everything else (cross-field,
+  computed-result and select messages) is a whole sentence in `validation.<id>`. Limits are
+  passed as formatted strings (`{limit}`: `200.00 kt`, `24 h`, `0°`).
+- Toasts are in `common` (`calculationCreated`, `calculationImported` with `{name}`, ...).
 - International aviation abbreviations (TAS, CAS, IAS, QNH, QFE, ISA, AGL, MSL, METAR, CG) and E/W
   in `formatVariation` stay untranslated; an abbreviation used alone is still a key
   (`aviation.densityAltitude.qnh`). Product names (`fuelTypes`: AVGAS, Jet A) keep their `label`.
@@ -264,7 +289,7 @@ calculator to README's fitness section.
   abbreviations and source titles exactly as in English; unit words and "p." are translated, and
   quotations from English sources are paraphrased without quotation marks.
 - `User.preferences.locale` is optional in Prisma (older users have none) but required by
-  `userPreferencesSchema`. A missing stored locale must not trigger a preferences write.
+  `createUserPreferencesSchema`. A missing stored locale must not trigger a preferences write.
 
 ## Testing
 
@@ -276,7 +301,8 @@ calculator to README's fitness section.
 - Vitest runs in a Node environment. Don't add React component tests or new test dependencies
   (jsdom, Testing Library, Playwright) without asking.
 - Mock external calls the way `lib/queryFns/calculations.test.ts` mocks axios. Never call the
-  real database, Stripe or auth providers in tests.
+  real database, Stripe or auth providers in tests. Route tests mock `next/headers` for the locale
+  cookie (`app/api/dividend-yield-calculations/route.test.ts`).
 - Stripe (checkout, webhook, customer portal) and auth flows are intentionally not tested. Don't
   add tests for them unless asked; mock subscription status where needed.
 - If you find a bug you aren't fixing in the current task, add an `it.fails` test named

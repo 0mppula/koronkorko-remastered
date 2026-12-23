@@ -50,9 +50,13 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('fitness');
+	const tValidation = useTranslations('validation');
 	const { units } = useUnitsStore();
 
-	const schema = useMemo(() => createOneRepMaxFormDataSchema(units), [units]);
+	const schema = useMemo(
+		() => createOneRepMaxFormDataSchema(units, tValidation),
+		[units, tValidation]
+	);
 
 	const form = useForm<IOneRepMaxFormData>({
 		resolver: zodResolver(schema),

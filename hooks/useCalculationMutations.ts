@@ -8,6 +8,7 @@ import {
 import { IHasFormDataAndName } from '@/types/calculations';
 import { MutationFunction, useMutation, useQueryClient } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
+import { useTranslations } from 'next-intl';
 import { Dispatch, SetStateAction } from 'react';
 import { FieldValues, UseFormReturn } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -55,6 +56,7 @@ const useCalculationMutations = <
 }: IUseCalculationMutations<TFormData, TReportProps, TCalculation>) => {
 	const queryClient = useQueryClient();
 	const { setIsGlobalLoading } = useLoadingStore();
+	const t = useTranslations('common');
 
 	const saveMutation = useMutation<TCalculation, unknown, ISaveCalculationParam<TFormData>>({
 		mutationKey: [SAVE_CALCULATION_MUTATION_KEY],
@@ -63,16 +65,12 @@ const useCalculationMutations = <
 			setIsGlobalLoading(true);
 		},
 		onSuccess: (calculation) => {
-			toast.success('Calculation created');
+			toast.success(t('calculationCreated'));
 			setActiveCalculation(calculation);
 			setSaveModalOpen(false);
 		},
 		onError: (err: any) => {
-			toast.error(
-				err?.response?.data?.error ||
-					err.message ||
-					'Something went wrong while saving your calculation.'
-			);
+			toast.error(err?.response?.data?.error || err.message || t('saveCalculationError'));
 		},
 		onSettled: () => {
 			setIsGlobalLoading(false);
@@ -94,7 +92,7 @@ const useCalculationMutations = <
 			return { prevCalculations };
 		},
 		onSuccess: (variables) => {
-			toast.success('Calculation deleted');
+			toast.success(t('calculationDeleted'));
 
 			if (activeCalculation?.id === variables.id) {
 				setActiveCalculation(null);
@@ -103,9 +101,7 @@ const useCalculationMutations = <
 			}
 		},
 		onError: () => {
-			toast.error(
-				'Something went wrong while deleting your calculation. Please try again later.'
-			);
+			toast.error(t('deleteCalculationError'));
 
 			queryClient.invalidateQueries({ queryKey: [queryKey] });
 		},
@@ -138,13 +134,13 @@ const useCalculationMutations = <
 			return { uneditedCalculation };
 		},
 		onSuccess: () => {
-			toast.success('Calculation renamed');
+			toast.success(t('calculationRenamed'));
 		},
 		onError: (err, _, context) => {
 			toast.error(
 				isAxiosError(err) && err.response?.status === 400
 					? err.response.data.error
-					: 'Something went wrong while renaming your calculation. Please try again later.'
+					: t('renameCalculationError')
 			);
 
 			setActiveCalculation(context?.uneditedCalculation || null);
@@ -180,13 +176,13 @@ const useCalculationMutations = <
 			return { uneditedCalculation };
 		},
 		onSuccess: () => {
-			toast.success('Calculation updated');
+			toast.success(t('calculationUpdated'));
 		},
 		onError: (err, _, context) => {
 			toast.error(
 				isAxiosError(err) && err.response?.status === 400
 					? err.response.data.error
-					: 'Something went wrong while saving your calculation. Please try again later.'
+					: t('updateCalculationError')
 			);
 
 			setActiveCalculation(context?.uneditedCalculation || null);

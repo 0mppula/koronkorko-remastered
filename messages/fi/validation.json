@@ -1,0 +1,274 @@
+{
+	"notAuthorized": "Ei käyttöoikeutta",
+	"calculationLimitReached": "Olet saavuttanut tilauksesi sallimien laskelmien enimmäismäärän.",
+	"somethingWentWrong": "Jokin meni vikaan",
+	"invalidRequestBody": "Virheellinen pyynnön sisältö",
+	"generic": {
+		"required": "{field}: arvo on pakollinen",
+		"notString": "{field}: arvon on oltava tekstiä",
+		"tooLong": "{field}: arvo voi olla enintään {max} merkkiä pitkä",
+		"notNumber": "{field}: arvon on oltava luku",
+		"notFinite": "{field}: arvon on oltava äärellinen luku",
+		"negative": "{field}: arvo ei voi olla negatiivinen",
+		"greaterThan": "{field}: arvon on oltava suurempi kuin {limit}",
+		"min": "{field}: arvo ei voi olla pienempi kuin {limit}",
+		"max": "{field}: arvo ei voi olla suurempi kuin {limit}",
+		"atLeast": "{field}: arvon on oltava vähintään {limit}",
+		"between": "{field}: arvon on oltava vähintään {min} ja enintään {max}",
+		"wholeNumber": "{field}: arvon on oltava kokonaisluku"
+	},
+	"calculationName": {
+		"fields": { "name": "Nimi" },
+		"empty": "Nimi ei voi olla tyhjä"
+	},
+	"preferences": {
+		"invalidTheme": "Virheellinen teema",
+		"invalidCurrency": "Virheellinen valuutta",
+		"invalidLanguage": "Virheellinen kieli",
+		"unitsRequired": "Yksikköasetukset ovat pakollisia",
+		"invalidUnit": {
+			"speed": "Virheellinen nopeuden yksikkö",
+			"altitude": "Virheellinen korkeuden yksikkö",
+			"temperature": "Virheellinen lämpötilan yksikkö",
+			"pressure": "Virheellinen paineen yksikkö",
+			"fuel": "Virheellinen polttoaineen yksikkö",
+			"distance": "Virheellinen etäisyyden yksikkö",
+			"verticalSpeed": "Virheellinen pystynopeuden yksikkö",
+			"weight": "Virheellinen painon yksikkö",
+			"arm": "Virheellinen momenttivarren yksikkö",
+			"runningDistance": "Virheellinen juoksumatkan yksikkö",
+			"pace": "Virheellinen vauhdin yksikkö"
+		}
+	},
+	"markup": {
+		"fields": { "cost": "Hankintahinta", "salesPrice": "Myyntihinta" }
+	},
+	"breakEvenPoint": {
+		"fields": {
+			"fixedCosts": "Kiinteät kustannukset",
+			"variableCostPerUnit": "Muuttuva kustannus / kpl",
+			"pricePerUnit": "Myyntihinta / kpl"
+		},
+		"priceNotAboveVariableCost": "Kappalekohtaisen myyntihinnan on oltava suurempi kuin kappalekohtainen muuttuva kustannus"
+	},
+	"investmentTime": {
+		"fields": {
+			"startingBalance": "Alkupääoma",
+			"endingBalance": "Loppupääoma",
+			"annualInterestRate": "Vuosikorko"
+		},
+		"endingNotAboveStarting": "Loppupääoman on oltava suurempi kuin alkupääoma",
+		"startingNotBelowEnding": "Alkupääoman on oltava pienempi kuin loppupääoma"
+	},
+	"presentValue": {
+		"fields": {
+			"startingBalance": "Tuleva arvo",
+			"duration": "Aika",
+			"durationMultiplier": "Ajan yksikkö",
+			"discountRate": "Diskonttauskorko"
+		}
+	},
+	"annualizedReturn": {
+		"fields": {
+			"startingBalance": "Alkuarvo",
+			"endingBalance": "Loppuarvo",
+			"duration": "Sijoitusaika",
+			"durationMultiplier": "Ajan yksikkö"
+		}
+	},
+	"compoundInterest": {
+		"fields": {
+			"startingBalance": "Alkupääoma",
+			"contribution": "Lisäsijoitukset",
+			"contributionMultiplier": "Lisäsijoitusten kerroin",
+			"contributionFrequency": "Lisäsijoitusten tiheys",
+			"interestRate": "Korko",
+			"compoundFrequency": "Pääomitusväli",
+			"duration": "Sijoitusaika",
+			"durationMultiplier": "Ajan yksikkö"
+		},
+		"invalidContributionMultiplier": "Lisäsijoitusten kertoimen on oltava joko -1 tai 1"
+	},
+	"eventProbability": {
+		"fields": {
+			"eventProbabilityPercent": "Tapahtuman todennäköisyys",
+			"eventTries": "Yritysten määrä"
+		}
+	},
+	"priceToEarningsRatio": {
+		"fields": { "sharePrice": "Osakekurssi", "earningsPerShare": "Osakekohtainen tulos" }
+	},
+	"dollarCostAverage": {
+		"fields": {
+			"initialInvestment": "Alkusijoitus",
+			"sharePrice": "Osakekurssi",
+			"deposit": "Talletus",
+			"depositFrequency": "Talletusten tiheys",
+			"interestRate": "Korko",
+			"compoundFrequency": "Pääomitusväli",
+			"duration": "Sijoitusaika",
+			"durationMultiplier": "Ajan yksikkö"
+		}
+	},
+	"enterpriseValue": {
+		"fields": {
+			"sharePrice": "Osakekurssi",
+			"sharesOutstanding": "Ulkona olevat osakkeet",
+			"cash": "Käteisvarat",
+			"debt": "Velat"
+		}
+	},
+	"liquidationPrice": {
+		"fields": { "entryPrice": "Ostohinta", "leverageRatio": "Vipukerroin" },
+		"leverageBelowOne": "Vipukerroin ei voi olla pienempi kuin 1"
+	},
+	"dividendYield": {
+		"fields": {
+			"dividendAmount": "Osingon määrä",
+			"distributionFrequency": "Maksutiheys",
+			"sharePrice": "Osakekurssi"
+		}
+	},
+	"crosswind": {
+		"fields": {
+			"runwayHeading": "Kiitotien suunta",
+			"windDirection": "Tuulen suunta",
+			"windSpeed": "Tuulen nopeus",
+			"gustSpeed": "Puuskanopeus"
+		},
+		"gustNotAboveWind": "Puuskanopeuden on oltava suurempi kuin tuulen nopeus"
+	},
+	"windTriangle": {
+		"fields": {
+			"trueCourse": "Tosi suunta",
+			"trueAirspeed": "Tosi ilmanopeus",
+			"windDirection": "Tuulen suunta",
+			"windSpeed": "Tuulen nopeus"
+		},
+		"crosswindExceedsTrueAirspeed": "Tuulen sivutuulikomponentti on suurempi kuin tosi ilmanopeus, joten tätä suuntaa ei voi lentää",
+		"groundspeedNotPositive": "Tuuli on liian voimakas: maanopeus olisi nolla tai negatiivinen"
+	},
+	"densityAltitude": {
+		"fields": {
+			"fieldElevation": "Kentän korkeus",
+			"qnh": "QNH",
+			"outsideAirTemperature": "Ulkoilman lämpötila"
+		}
+	},
+	"trueAirspeed": {
+		"fields": {
+			"calibratedAirspeed": "Kalibroitu ilmanopeus",
+			"pressureAltitude": "Painekorkeus",
+			"outsideAirTemperature": "Ulkoilman lämpötila"
+		},
+		"machOneOrMore": "Kalibroitu ilmanopeus vastaa tällä painekorkeudella Mach 1:tä tai enemmän; vain aliääninopeudet ovat tuettuja"
+	},
+	"fuelPlanning": {
+		"fields": {
+			"fuelBurnRate": "Polttoaineenkulutus",
+			"flightTime": "Lentoaika",
+			"reserveTime": "Varalentoaika",
+			"taxiFuel": "Rullauspolttoaine",
+			"extraFuel": "Lisäpolttoaine"
+		},
+		"invalidFuelType": "Polttoainetyypin on oltava AVGAS tai Jet A"
+	},
+	"timeSpeedDistance": {
+		"fields": { "distance": "Matka", "groundspeed": "Maanopeus", "time": "Aika" },
+		"invalidSolveFor": "Laskettavan suureen on oltava matka, maanopeus tai aika",
+		"resultingDistance": "Laskettu matka ylittäisi {limit}",
+		"resultingGroundspeed": "Laskettu maanopeus ylittäisi {limit}",
+		"resultingTime": "Laskettu aika ylittäisi {limit}"
+	},
+	"runningPace": {
+		"fields": { "distance": "Matka", "time": "Aika", "pace": "Vauhti" },
+		"invalidSolveFor": "Laskettavan suureen on oltava vauhti, aika tai matka",
+		"resultingDistance": "Laskettu matka ylittäisi {limit}",
+		"resultingTime": "Laskettu aika ylittäisi {limit}",
+		"resultingPaceFaster": "Laskettu vauhti olisi nopeampi kuin {limit}",
+		"resultingPaceSlower": "Laskettu vauhti olisi hitaampi kuin {limit}"
+	},
+	"heading": {
+		"fields": {
+			"trueHeading": "Tosi ohjaussuunta",
+			"variation": "Eranto",
+			"deviationCorrection": "Eksymäkorjaus"
+		},
+		"invalidVariationDirection": "Erannon suunnan on oltava itä tai länsi"
+	},
+	"cloudBase": {
+		"fields": {
+			"temperature": "Lämpötila",
+			"dewPoint": "Kastepiste",
+			"elevation": "Kentän korkeus"
+		},
+		"dewPointAboveTemperature": "Kastepiste ei voi olla lämpötilaa korkeampi",
+		"resultingCloudBase": "Laskettu pilvikorkeus ylittäisi {limit} MSL"
+	},
+	"glideDistance": {
+		"fields": {
+			"altitude": "Korkeus",
+			"terrainElevation": "Maaston korkeus",
+			"glideRatio": "Liitosuhde",
+			"glideTrueAirspeed": "Tosi ilmanopeus liidossa",
+			"windSpeed": "Tuulen nopeus"
+		},
+		"invalidWindType": "Valitse vasta- tai myötätuuli",
+		"altitudeNotAboveTerrain": "Korkeuden on oltava maaston korkeutta suurempi",
+		"trueAirspeedRequiredWithWind": "Tosi ilmanopeus liidossa on pakollinen, kun tuuli on annettu",
+		"headwindNotBelowTrueAirspeed": "Vastatuulen on oltava pienempi kuin tosi ilmanopeus liidossa"
+	},
+	"turnPerformance": {
+		"fields": {
+			"trueAirspeed": "Tosi ilmanopeus",
+			"bankAngle": "Kallistuskulma",
+			"stallSpeed": "Sakkausnopeus"
+		}
+	},
+	"descentPlanning": {
+		"fields": {
+			"currentAltitude": "Nykyinen korkeus",
+			"targetAltitude": "Tavoitekorkeus",
+			"groundspeed": "Maanopeus",
+			"verticalSpeed": "Pystynopeus",
+			"descentAngle": "Laskeutumiskulma",
+			"distance": "Etäisyys"
+		},
+		"invalidSolveFor": "Laskettavan suureen on oltava laskeutumisen aloituspiste tai tarvittava pystynopeus",
+		"invalidDescentInput": "Laskeutumistavan on oltava pystynopeus tai laskeutumiskulma",
+		"targetNotBelowCurrent": "Tavoitekorkeuden on oltava nykyistä korkeutta alempi",
+		"resultingDistance": "Laskettu etäisyys ylittäisi {limit}",
+		"resultingVerticalSpeed": "Laskettu pystynopeus ylittäisi {limit}",
+		"resultingDescentAngle": "Laskettu laskeutumiskulma ylittäisi {limit}"
+	},
+	"weightAndBalance": {
+		"fields": {
+			"stationName": "Kuormauspaikan nimi",
+			"weight": "Massa",
+			"fuel": "Polttoaine",
+			"arm": "Momenttivarsi",
+			"maxTakeoffWeight": "Suurin sallittu lentoonlähtömassa",
+			"fuelWeight": "Polttoaineen massa",
+			"totalWeight": "Kokonaismassa"
+		},
+		"invalidStationType": "Kuormauspaikan tyypin on oltava massa tai polttoaine",
+		"minStations": "Lisää vähintään yksi kuormauspaikka",
+		"maxStations": "Voit lisätä enintään {max} kuormauspaikkaa",
+		"invalidFuelType": "Polttoainetyypin on oltava AVGAS tai Jet A"
+	},
+	"oneRepMax": {
+		"fields": { "weight": "Nostettu paino", "reps": "Toistot" }
+	},
+	"heartRateZones": {
+		"fields": {
+			"age": "Ikä",
+			"restingHeartRate": "Leposyke",
+			"maxHeartRate": "Maksimisyke"
+		},
+		"restingNotBelowMax": "Leposykkeen on oltava maksimisykettä ({maxHeartRate}) pienempi"
+	},
+	"caloriesBurned": {
+		"fields": { "bodyWeight": "Kehonpaino", "duration": "Kesto" },
+		"invalidActivity": "Valitse laji listasta"
+	}
+}

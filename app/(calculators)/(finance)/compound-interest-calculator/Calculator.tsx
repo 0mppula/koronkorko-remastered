@@ -35,13 +35,14 @@ import {
 import useCalculator from '@/hooks/useCalculator';
 import { calcualteCoumpoundInterest } from '@/lib/calculatorFns';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { compoundInterestFormDataSchema } from '@/schemas';
+import { createCompoundInterestFormDataSchema } from '@/schemas';
 import { CompoundInterestReportProps, ICompoundInterestFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CompoundInterestCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Breakdown from './Breakdown';
 import Report from './Report';
@@ -67,9 +68,12 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
+	const tValidation = useTranslations('validation');
+
+	const schema = useMemo(() => createCompoundInterestFormDataSchema(tValidation), [tValidation]);
 
 	const form = useForm<ICompoundInterestFormData>({
-		resolver: zodResolver(compoundInterestFormDataSchema),
+		resolver: zodResolver(schema),
 		defaultValues,
 	});
 

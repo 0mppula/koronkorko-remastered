@@ -55,9 +55,13 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('fitness');
+	const tValidation = useTranslations('validation');
 	const { units } = useUnitsStore();
 
-	const schema = useMemo(() => createRunningPaceFormDataSchema(units), [units]);
+	const schema = useMemo(
+		() => createRunningPaceFormDataSchema(units, tValidation),
+		[units, tValidation]
+	);
 
 	const form = useForm<IRunningPaceFormData>({
 		resolver: zodResolver(schema),

@@ -12,6 +12,7 @@ import type enNav from '@/messages/en/nav.json';
 import type enPreferences from '@/messages/en/preferences.json';
 import type enPremium from '@/messages/en/premium.json';
 import type enUnits from '@/messages/en/units.json';
+import type enValidation from '@/messages/en/validation.json';
 
 export type Messages = {
 	aviation: typeof enAviation;
@@ -27,6 +28,7 @@ export type Messages = {
 	preferences: typeof enPreferences;
 	premium: typeof enPremium;
 	units: typeof enUnits;
+	validation: typeof enValidation;
 };
 
 export const loadMessages = async (locale: Locale): Promise<Messages> => ({
@@ -43,6 +45,7 @@ export const loadMessages = async (locale: Locale): Promise<Messages> => ({
 	preferences: (await import(`../messages/${locale}/preferences.json`)).default,
 	premium: (await import(`../messages/${locale}/premium.json`)).default,
 	units: (await import(`../messages/${locale}/units.json`)).default,
+	validation: (await import(`../messages/${locale}/validation.json`)).default,
 });
 
 type ServerOnlyNamespace = Extract<keyof Messages, `info${string}`>;

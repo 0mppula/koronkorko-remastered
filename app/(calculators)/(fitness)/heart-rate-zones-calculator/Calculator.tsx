@@ -21,13 +21,14 @@ import {
 import useCalculator from '@/hooks/useCalculator';
 import { calculateHeartRateZones } from '@/lib/calculatorFns';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { heartRateZonesFormDataSchema } from '@/schemas';
+import { createHeartRateZonesFormDataSchema } from '@/schemas';
 import { HeartRateZonesReportProps, IHeartRateZonesFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { HeartRateZonesCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Report from './Report';
 
@@ -43,9 +44,12 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('fitness');
+	const tValidation = useTranslations('validation');
+
+	const schema = useMemo(() => createHeartRateZonesFormDataSchema(tValidation), [tValidation]);
 
 	const form = useForm<IHeartRateZonesFormData>({
-		resolver: zodResolver(heartRateZonesFormDataSchema),
+		resolver: zodResolver(schema),
 		defaultValues,
 	});
 
