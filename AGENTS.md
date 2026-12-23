@@ -43,8 +43,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   and currency in the General tab, units in the Units tab),
   `Report/CalculatorDisclaimer.tsx`, `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys), `calculators.ts` (list + categories), `data.ts`
-  (currencies, limits, `calculatorDisclaimers` per category, option lists for selects and radio
-  groups such as `windTypes`, `descentSolveForOptions`)
+  (currencies, limits, option lists for selects and radio groups such as `windTypes`,
+  `descentSolveForOptions`)
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
@@ -90,10 +90,10 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
     `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (server component: static
     explanation, then the disclaimer paragraph, then `ReportSource`). Form and report texts go in
     `messages/<locale>/<category>.json` under `<id>` (`useTranslations('finance')`,
-    `useTranslations('aviation')`, `useTranslations('fitness')`). Finance and aviation Info texts go
-    in `messages/<locale>/info<Category>.json` under `<id>` (async `Info` with
-    `getTranslations('infoFinance')`/`getTranslations('infoAviation')`); fitness Info pages are
-    English until their 08 PR.
+    `useTranslations('aviation')`, `useTranslations('fitness')`). Info texts go in
+    `messages/<locale>/info<Category>.json` under `<id>` (async `Info` with
+    `getTranslations('infoFinance')`, `getTranslations('infoAviation')` or
+    `getTranslations('infoFitness')`).
 
 ## Adding an aviation calculator
 
@@ -143,10 +143,10 @@ Follow "Adding a calculator" with these differences:
 Follow "Adding a calculator". Fields with a unit preference (weight, running distance, pace) follow steps 1–6 of "Adding
 an aviation calculator" (base units, `unitNumberFieldSchema`, module-level `unitFields`,
 `formatBaseValue`). Other values (reps, percentages) are formatted in fixed `en-US`, not
-`formatNumber`. Reports end with `<CalculatorDisclaimer category="fitness" />`; `Info.tsx` has
-`<p>{calculatorDisclaimers.fitness}</p>` before `ReportSource`. Sources, worked examples and
-expected test values follow the aviation pitfalls (only cite sources that were opened). Add the
-calculator to README's fitness section.
+`formatNumber`. Reports end with `<CalculatorDisclaimer category="fitness" />`; `Info.tsx` (texts in
+`infoFitness.<id>`) has `<p>{tCommon('disclaimers.fitness')}</p>` before `ReportSource`. Sources,
+worked examples and expected test values follow the aviation pitfalls (only cite sources that were
+opened). Add the calculator to README's fitness section.
 
 ## Pitfalls in aviation calculators
 
@@ -194,12 +194,10 @@ calculator to README's fitness section.
 - Format aviation values with `formatBaseValue(value, quantity, units[quantity])` from `lib/units`
   (`value` in base units); `units` from `useUnitsStore`.
 - Every calculator's `Report.tsx` ends with `<CalculatorDisclaimer category="<category>" />`, and
-  every `Info.tsx` has the disclaimer paragraph before `ReportSource`: finance and aviation read
-  `common.disclaimers.<category>` (`getTranslations('common')`), fitness reads
-  `<p>{calculatorDisclaimers.fitness}</p>` until its 08 PR.
-  Adding a category to `calculatorCategories` requires adding its text to `calculatorDisclaimers`
-  in `constants/data.ts` (a missing category is a type error) and to `common.disclaimers` in the
-  messages (`CalculatorDisclaimer` and the finance and aviation Info pages read it).
+  every `Info.tsx` has `<p>{tCommon('disclaimers.<category>')}</p>` (`getTranslations('common')`)
+  before `ReportSource`. Adding a category to `calculatorCategories` requires adding its text to
+  `common.disclaimers` in `en`, `fi` and `sv` (a missing `en` text is a type error in
+  `CalculatorDisclaimer`).
 - `PUT /api/auth/preferences` replaces the whole preferences object: every
   `updateUserPreferences` call sends `theme`, `currency`, `locale` and `units`.
 - Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`) and
@@ -256,8 +254,8 @@ calculator to README's fitness section.
   browsers fetch it without cookies.
 - `NextIntlClientProvider` in `app/layout.tsx` sends every namespace except `info*` to the client
   (`getClientMessages` in `i18n/messages.ts`, tested). Namespaces read only by the server-rendered
-  Info pages are named `info<Category>` (`infoFinance`, `infoAviation`); never use them in client
-  components.
+  Info pages are named `info<Category>` (`infoFinance`, `infoAviation`, `infoFitness`); never use
+  them in client components.
 - Inline elements inside a sentence (calculator links in Info pages) use `t.rich` with a tag
   (`<link>…</link>`) mapped to the component in the JSX; the link text stays in the message so it
   can be inflected. Info messages keep numbers (en-US format), unit symbols, formulas,

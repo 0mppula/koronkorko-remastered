@@ -260,6 +260,89 @@ Magnetisk deviation, Pitot-rör, Tropopausen, Fartmätare (sv); Swedish "stall" 
   `sv` sentences and `infoAviation`); it is only in `.next/server`.
 - Manual check in `fi` and `sv` by the owner (no dev server was started).
 
+## Fitness PR (`feature/i18n-info-fitness`, done)
+
+Commits: the fitness translations, the cleanup, docs. Changed: the 4 fitness `Info.tsx`,
+`messages/{en,fi,sv}/infoFitness.json`, `i18n/messages.ts`; cleanup in `constants/data.ts` and
+`lib/utils.test.ts`; docs in `AGENTS.md`, `docs/adding-a-calculator.md`, `docs/plans/_template.md`.
+
+### Keys
+
+The shared "Accuracy" heading is `accuracy` at the root; per page `<id>.title`, `<id>.p1`, then one
+object per section in page order with `heading` (unless shared), `p1…` and `item1…`
+(`oneRepMax.formulas.item1`, `caloriesBurned.whatIsAMet.heading`). 42 keys per locale. No `t.rich`:
+the fitness pages have no links. The calories burned activity list maps `fitnessActivities` to
+`caloriesBurned.activities.item` (`{activity}: {met} METs (code {code})`): the name from
+`fitness.options.fitnessActivities.<value>` (`getTranslations('fitness')`), `met.toFixed(1)` and
+the code string.
+
+### English fixes
+
+`en` is the old JSX text verbatim except this owner-approved fix (a script compared the old JSX
+text with the `en` messages block by block, the activity list expanded to its 15 items: exactly 1
+of 65 blocks differs):
+
+- One-rep max: "below 10 reps, Epley gives a slightly higher estimate" → "from 2 to 9 reps, …" (at
+  1 rep the calculator shows the weight lifted for both formulas).
+
+Kept (owner decision): heart rate zones "divide the range up to your maximum heart rate" (the
+Zones section gives the exact percentages).
+
+### Translations
+
+The texts are in `messages/<locale>/infoFitness.json` (one-rep max shown to the owner as a sample;
+Swedish still needs the native review in Decided 5). Terms follow `fitness.json` (07),
+`units.json`, `calculators.json` and the aviation Info pages ("How It Is Calculated"). Terms new in
+the Info pages (⚑ = uncertain, for the owner and the native review):
+
+| en                                             | fi                                                              | sv                                                 |
+| ---------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------- |
+| one-rep max; number of reps                    | ykkösmaksimi (1RM); toistomäärä                                 | maxlyft (1RM) ⚑; antal repetitioner                |
+| heart rate zone; zone 1                        | sykealue; alue 1                                                | pulszon; zon 1                                     |
+| very light / light / moderate / hard / maximum | erittäin kevyt / kevyt / kohtalainen / raskas / maksimaalinen ⚑ | mycket lätt / lätt / måttlig / hård / maximal ⚑    |
+| heart rate reserve (Karvonen method)           | sykereservi (Karvosen menetelmä)                                | pulsreserv (Karvonens metod)                       |
+| standard deviation; maximal exercise test      | keskihajonta; maksimaalinen rasitustesti ⚑                      | standardavvikelse; maximalt arbetsprov ⚑           |
+| MET (metabolic equivalent)                     | MET (metabolinen ekvivalentti)                                  | MET (metabol ekvivalent) ⚑                         |
+| work / resting metabolic rate                  | työn aikainen aineenvaihdunta / lepoaineenvaihdunta ⚑           | ämnesomsättning under arbete / i vila ⚑            |
+| Compendium code; major heading                 | Compendium-koodi; pääluokka                                     | Compendium-kod; huvudkategori                      |
+| mile; minutes per mile                         | maili; minuuttia maililla                                       | engelsk mil; minuter per engelsk mil               |
+| decimal minutes; minutes box; unit preferences | desimaaliminuutit; minuuttikenttä; yksikköasetukset             | decimalminuter; minutfältet; enhetsinställningarna |
+
+Kept as they are: formulas, numbers (en-US), unit symbols, 1RM, MET, bpm, kcal, HRmax, the formula
+and author names (Epley, Brzycki, Tanaka, Monahan, Seals, Karvonen, Polar; Finnish inflects them
+as `calculators.json` does: Epleyn, Karvosen), the Compendium and its title, and the `ReportSource`
+titles. "METs" is "MET" in `fi`/`sv`. Wikipedia language links that were opened: fi "Metabolinen
+ekvivalentti"; the sv article on the one-rep max is titled "1RM" (the owner chose "maxlyft (1RM)").
+
+### Cleanup
+
+- `calculatorDisclaimers` removed from `constants/data.ts`. A missing `en` text in
+  `common.disclaimers` is a type error in `CalculatorDisclaimer` (checked by renaming the key).
+- `fitnessActivities[].label` removed. The `fitnessActivities` test keeps the English names and
+  checks them against `fitness.options.fitnessActivities` only.
+- Case-sensitive `grep` over `app components constants hooks i18n lib messages schemas types`:
+  no `calculatorDisclaimers`; `fitnessActivities`/`getFitnessActivity` only read `value`, `met` and
+  `compendiumCode`; `label` in `constants/data.ts` only in `fuelTypes`. In the docs, only earlier
+  plans (aviation, fitness, i18n 00/03/07/08) still mention `calculatorDisclaimers`, as history.
+
+### Completeness check results
+
+- `messages/messages.test.ts` and `i18n/messages.test.ts` pass (42 keys per locale).
+- Every message renders through use-intl's `createTranslator` exactly as written
+  (`caloriesBurned.activities.item` with sample arguments).
+- Case-sensitive `grep -E` on the 4 fitness `Info.tsx` files (finance patterns): no JSX text;
+  attributes only the 4 `ReportSource` titles (`Wikipedia` 2, `Compendium of Physical Activities`,
+  `NIST Guide to the SI, Appendix B.9`); prose-only lines only `return (` (4) and the ICU argument
+  lines `met: met.toFixed(1),` and `code: compendiumCode,`; no `&apos;`, `&quot;`,
+  `calculatorDisclaimers` or `label`.
+- Message values with digits: 21 in each locale. A script compared each `fi`/`sv` value with `en`:
+  the same number tokens, the same number + unit symbol tokens and the same abbreviations and names
+  (stems, so inflected names match): no differences (112 numbers, 50 number + unit tokens).
+- After `npm run build`, `.next/static` contains no fitness Info text (checked with `en`, `fi` and
+  `sv` sentences, `infoFitness`, the old "METs (code" text and an English activity label); it is only
+  in `.next/server`.
+- Manual check in `fi` and `sv` by the owner (no dev server was started).
+
 ## Acceptance criteria
 
 - Every Info page of the category renders in the selected language with the same structure,

@@ -90,6 +90,8 @@ Run `npm run dev` and check:
 - Optional and hidden fields: empty, cleared, switching modes clears the form errors.
 - Signed in: save, rename, update, import (also after switching units), delete, free-plan limit.
 - Light and dark mode, 320 px, 375 px and desktop. Report and `Info.tsx` end with the disclaimer.
+- Form, report and Info page in `fi` and `sv` (language in the Preferences modal): no English left
+  except abbreviations and proper names; `en` unchanged.
 
 If the dev overlay blocks clicks on the first compile, reload the page.
 
