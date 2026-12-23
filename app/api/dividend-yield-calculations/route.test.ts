@@ -3,9 +3,17 @@ import { describe, expect, it, vi } from 'vitest';
 import { FREE_PLAN_CALCULATION_LIMIT } from '@/constants/data';
 import { POST } from './route';
 
-const { stored, pendingCounts } = vi.hoisted(() => ({
+const { stored, pendingCounts, localeCookie } = vi.hoisted(() => ({
 	stored: [] as { userId: string }[],
 	pendingCounts: [] as (() => void)[],
+	localeCookie: { value: undefined as string | undefined },
+}));
+
+vi.mock('next/headers', () => ({
+	cookies: () => ({
+		get: (name: string) =>
+			localeCookie.value === undefined ? undefined : { name, value: localeCookie.value },
+	}),
 }));
 
 vi.mock('@/app/actions/auth', () => ({

@@ -53,9 +53,13 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('aviation');
+	const tValidation = useTranslations('validation');
 	const { units } = useUnitsStore();
 
-	const schema = useMemo(() => createDensityAltitudeFormDataSchema(units), [units]);
+	const schema = useMemo(
+		() => createDensityAltitudeFormDataSchema(units, tValidation),
+		[units, tValidation]
+	);
 
 	const form = useForm<IDensityAltitudeFormData>({
 		resolver: zodResolver(schema),

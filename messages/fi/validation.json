@@ -1,0 +1,6 @@
+{
+	"notAuthorized": "Ei käyttöoikeutta",
+	"calculationLimitReached": "Olet saavuttanut tilauksesi sallimien laskelmien enimmäismäärän.",
+	"somethingWentWrong": "Jokin meni vikaan",
+	"invalidRequestBody": "Virheellinen pyynnön sisältö"
+}

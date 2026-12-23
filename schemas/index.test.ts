@@ -1,58 +1,90 @@
+import { createTranslator } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
-import { BASE_UNITS, formDataFromBaseUnits, fromBaseUnit, toBaseUnit } from '@/lib/units';
-import { getFuelUnitContext } from '@/lib/utils';
+import type { Messages } from '@/i18n/messages';
 import {
-	annualizedReturnFormDataSchema,
-	breakEvenPointFormDataSchema,
-	calculationNameFormDataSchema,
-	calculationNameStringSchema,
-	caloriesBurnedFormDataSchema,
-	cloudBaseFormDataSchema,
-	compoundInterestFormDataSchema,
-	createCaloriesBurnedFormDataSchema,
-	createCloudBaseFormDataSchema,
-	createCrosswindFormDataSchema,
-	createDensityAltitudeFormDataSchema,
-	createDescentPlanningFormDataSchema,
-	createFuelPlanningFormDataSchema,
-	createGlideDistanceFormDataSchema,
-	createOneRepMaxFormDataSchema,
-	createRunningPaceFormDataSchema,
-	createTimeSpeedDistanceFormDataSchema,
-	createTrueAirspeedFormDataSchema,
-	createTurnPerformanceFormDataSchema,
-	createWeightAndBalanceFormDataSchema,
-	createWindTriangleFormDataSchema,
-	crosswindFormDataSchema,
-	densityAltitudeFormDataSchema,
-	descentPlanningFormDataSchema,
-	dividendYieldFormDataSchema,
-	dollarCostAverageFormDataSchema,
-	enterpriseValueFormDataSchema,
-	eventProbabilityFormDataSchema,
-	fuelPlanningFormDataSchema,
-	glideDistanceFormDataSchema,
-	headingFormDataSchema,
-	heartRateZonesFormDataSchema,
-	investmentTimeFormDataSchema,
-	liquidationPriceFormDataSchema,
-	markupFormDataSchema,
-	oneRepMaxFormDataSchema,
-	presentValueFormDataSchema,
-	preferencesFormSchema,
-	priceToEarningsRatioFormDataSchema,
-	runningPaceFormDataSchema,
-	timeSpeedDistanceFormDataSchema,
-	trueAirspeedFormDataSchema,
-	turnPerformanceFormDataSchema,
-	unitPreferencesSchema,
-	unitNumberFieldSchema,
-	userPreferencesSchema,
-	weightAndBalanceFormDataSchema,
-	windTriangleFormDataSchema,
-} from '@/schemas';
+	BASE_UNITS,
+	formDataFromBaseUnits,
+	fromBaseUnit,
+	toBaseUnit,
+	UnitPreferences,
+} from '@/lib/units';
+import { getFuelUnitContext } from '@/lib/utils';
+import enValidation from '@/messages/en/validation.json';
+import * as schemas from '@/schemas';
+import { unitNumberFieldSchema } from '@/schemas';
+
+// The tests check the English messages; the schemas are built as the client and API build them.
+const t = createTranslator({
+	locale: 'en',
+	messages: { validation: enValidation } as Messages,
+	namespace: 'validation',
+});
+
+const calculationNameStringSchema = schemas.createCalculationNameStringSchema(t);
+const calculationNameFormDataSchema = schemas.createCalculationNameFormDataSchema(t);
+const markupFormDataSchema = schemas.createMarkupFormDataSchema(t);
+const breakEvenPointFormDataSchema = schemas.createBreakEvenPointFormDataSchema(t);
+const investmentTimeFormDataSchema = schemas.createInvestmentTimeFormDataSchema(t);
+const presentValueFormDataSchema = schemas.createPresentValueFormDataSchema(t);
+const annualizedReturnFormDataSchema = schemas.createAnnualizedReturnFormDataSchema(t);
+const compoundInterestFormDataSchema = schemas.createCompoundInterestFormDataSchema(t);
+const eventProbabilityFormDataSchema = schemas.createEventProbabilityFormDataSchema(t);
+const priceToEarningsRatioFormDataSchema = schemas.createPriceToEarningsRatioFormDataSchema(t);
+const dollarCostAverageFormDataSchema = schemas.createDollarCostAverageFormDataSchema(t);
+const enterpriseValueFormDataSchema = schemas.createEnterpriseValueFormDataSchema(t);
+const liquidationPriceFormDataSchema = schemas.createLiquidationPriceFormDataSchema(t);
+const dividendYieldFormDataSchema = schemas.createDividendYieldFormDataSchema(t);
+const headingFormDataSchema = schemas.createHeadingFormDataSchema(t);
+const heartRateZonesFormDataSchema = schemas.createHeartRateZonesFormDataSchema(t);
+const unitPreferencesSchema = schemas.createUnitPreferencesSchema(t);
+const userPreferencesSchema = schemas.createUserPreferencesSchema(t);
+const preferencesFormSchema = schemas.createPreferencesFormSchema(t);
+
+const createCrosswindFormDataSchema = (units: UnitPreferences) =>
+	schemas.createCrosswindFormDataSchema(units, t);
+const createWindTriangleFormDataSchema = (units: UnitPreferences) =>
+	schemas.createWindTriangleFormDataSchema(units, t);
+const createDensityAltitudeFormDataSchema = (units: UnitPreferences) =>
+	schemas.createDensityAltitudeFormDataSchema(units, t);
+const createTrueAirspeedFormDataSchema = (units: UnitPreferences) =>
+	schemas.createTrueAirspeedFormDataSchema(units, t);
+const createFuelPlanningFormDataSchema = (units: UnitPreferences) =>
+	schemas.createFuelPlanningFormDataSchema(units, t);
+const createTimeSpeedDistanceFormDataSchema = (units: UnitPreferences) =>
+	schemas.createTimeSpeedDistanceFormDataSchema(units, t);
+const createRunningPaceFormDataSchema = (units: UnitPreferences) =>
+	schemas.createRunningPaceFormDataSchema(units, t);
+const createCloudBaseFormDataSchema = (units: UnitPreferences) =>
+	schemas.createCloudBaseFormDataSchema(units, t);
+const createGlideDistanceFormDataSchema = (units: UnitPreferences) =>
+	schemas.createGlideDistanceFormDataSchema(units, t);
+const createTurnPerformanceFormDataSchema = (units: UnitPreferences) =>
+	schemas.createTurnPerformanceFormDataSchema(units, t);
+const createDescentPlanningFormDataSchema = (units: UnitPreferences) =>
+	schemas.createDescentPlanningFormDataSchema(units, t);
+const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) =>
+	schemas.createWeightAndBalanceFormDataSchema(units, t);
+const createOneRepMaxFormDataSchema = (units: UnitPreferences) =>
+	schemas.createOneRepMaxFormDataSchema(units, t);
+const createCaloriesBurnedFormDataSchema = (units: UnitPreferences) =>
+	schemas.createCaloriesBurnedFormDataSchema(units, t);
+
+const crosswindFormDataSchema = createCrosswindFormDataSchema(BASE_UNITS);
+const windTriangleFormDataSchema = createWindTriangleFormDataSchema(BASE_UNITS);
+const densityAltitudeFormDataSchema = createDensityAltitudeFormDataSchema(BASE_UNITS);
+const trueAirspeedFormDataSchema = createTrueAirspeedFormDataSchema(BASE_UNITS);
+const fuelPlanningFormDataSchema = createFuelPlanningFormDataSchema(BASE_UNITS);
+const timeSpeedDistanceFormDataSchema = createTimeSpeedDistanceFormDataSchema(BASE_UNITS);
+const runningPaceFormDataSchema = createRunningPaceFormDataSchema(BASE_UNITS);
+const cloudBaseFormDataSchema = createCloudBaseFormDataSchema(BASE_UNITS);
+const glideDistanceFormDataSchema = createGlideDistanceFormDataSchema(BASE_UNITS);
+const turnPerformanceFormDataSchema = createTurnPerformanceFormDataSchema(BASE_UNITS);
+const descentPlanningFormDataSchema = createDescentPlanningFormDataSchema(BASE_UNITS);
+const weightAndBalanceFormDataSchema = createWeightAndBalanceFormDataSchema(BASE_UNITS);
+const oneRepMaxFormDataSchema = createOneRepMaxFormDataSchema(BASE_UNITS);
+const caloriesBurnedFormDataSchema = createCaloriesBurnedFormDataSchema(BASE_UNITS);
 
 // Expected behavior is based on what each calculator needs for a meaningful result.
 

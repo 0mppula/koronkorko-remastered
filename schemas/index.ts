@@ -12,6 +12,7 @@ import {
 	variationDirections,
 	windTypes,
 } from '@/constants/data';
+import type { Messages } from '@/i18n/messages';
 import {
 	calculateCloudBase,
 	calculateDescentPlanning,
@@ -22,7 +23,6 @@ import {
 	estimateMaxHeartRate,
 } from '@/lib/calculatorFns';
 import {
-	BASE_UNITS,
 	formatUnitValue,
 	fromBaseUnit,
 	getUnitFractionDigits,
@@ -37,24 +37,30 @@ import {
 	UnitValue,
 } from '@/lib/units';
 import { FitnessActivity, formatHeartRate, FuelType, getFuelDensity } from '@/lib/utils';
+import type { createTranslator } from 'next-intl';
 import { z } from 'zod';
 
-export const calculationNameStringSchema = z
-	.string({
-		required_error: 'Name is required',
-		invalid_type_error: 'Name is has to be a string',
-	})
-	.trim()
-	.min(1, {
-		message: 'Name cannot be empty',
-	})
-	.max(30, {
-		message: 'Name cannot be longer than 30 characters',
-	});
+// The same type as useTranslations('validation') returns.
+export type ValidationTranslator = ReturnType<typeof createTranslator<Messages, 'validation'>>;
 
-export const calculationNameFormDataSchema = z.object({
-	name: calculationNameStringSchema,
-});
+export const createCalculationNameStringSchema = (t: ValidationTranslator) =>
+	z
+		.string({
+			required_error: 'Name is required',
+			invalid_type_error: 'Name is has to be a string',
+		})
+		.trim()
+		.min(1, {
+			message: 'Name cannot be empty',
+		})
+		.max(30, {
+			message: 'Name cannot be longer than 30 characters',
+		});
+
+export const createCalculationNameFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		name: createCalculationNameStringSchema(t),
+	});
 
 const numberFieldSchema = (fieldName = 'Number') => {
 	return z.coerce
@@ -180,128 +186,140 @@ export const unitNumberFieldSchema = (
 	return schema;
 };
 
-export const markupFormDataSchema = z.object({
-	cost: positiveNumberFieldSchema('Cost'),
-	salesPrice: positiveNumberFieldSchema('Sales price'),
-});
-
-export const breakEvenPointFormDataSchema = z
-	.object({
-		fixedCosts: positiveNumberFieldSchema('Fixed costs'),
-		variableCostPerUnit: positiveNumberFieldSchema('Variable cost per unit'),
-		pricePerUnit: positiveNumberFieldSchema('Price per unit'),
-	})
-	.superRefine((data, ctx) => {
-		if (data.pricePerUnit <= data.variableCostPerUnit) {
-			ctx.addIssue({
-				message: 'Price per unit must be greater than variable cost per unit',
-				code: z.ZodIssueCode.custom,
-				path: ['pricePerUnit'],
-			});
-		}
+export const createMarkupFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		cost: positiveNumberFieldSchema('Cost'),
+		salesPrice: positiveNumberFieldSchema('Sales price'),
 	});
 
-export const investmentTimeFormDataSchema = z
-	.object({
-		startingBalance: positiveNumberFieldSchema('Initial value'),
-		endingBalance: positiveNumberFieldSchema('Ending value'),
-		annualInterestRate: positiveNumberFieldSchema('Annual interest rate'),
-	})
-	.superRefine((data, ctx) => {
-		if (
-			data.startingBalance >= data.endingBalance &&
-			data.endingBalance > 0 &&
-			data.startingBalance > 0
-		) {
-			ctx.addIssue({
-				message: 'Future value must be greater than starting value',
-				code: z.ZodIssueCode.custom,
-				path: ['endingBalance'],
-			});
-			ctx.addIssue({
-				message: 'Starting value must be less than future value',
-				code: z.ZodIssueCode.custom,
-				path: ['startingBalance'],
-			});
-		}
-	});
-
-export const presentValueFormDataSchema = z.object({
-	startingBalance: positiveNumberFieldSchema('Future value'),
-	duration: positiveNumberFieldSchemaWithMax('Duration', 200),
-	durationMultiplier: positiveNumberFieldSchema('Duration multiplier'),
-	discountRate: positiveNumberFieldSchema('Discount rate'),
-});
-
-export const annualizedReturnFormDataSchema = z.object({
-	startingBalance: greaterThanZeroNumberFieldSchema('Initial value'),
-	endingBalance: positiveNumberFieldSchema('Ending value'),
-	duration: greaterThanZeroNumberFieldSchema('Duration').max(200, {
-		message: 'Duration cannot be greater than 200',
-	}),
-	durationMultiplier: greaterThanZeroNumberFieldSchema('Duration multiplier'),
-});
-
-export const compoundInterestFormDataSchema = z.object({
-	startingBalance: positiveNumberFieldSchema('Initial value'),
-	contribution: positiveNumberFieldSchema('Contributions'),
-	contributionMultiplier: z.coerce
-		.number({
-			required_error: 'Contribution multiplier is required',
-			invalid_type_error: 'Contribution multiplier has to be a number',
+export const createBreakEvenPointFormDataSchema = (t: ValidationTranslator) =>
+	z
+		.object({
+			fixedCosts: positiveNumberFieldSchema('Fixed costs'),
+			variableCostPerUnit: positiveNumberFieldSchema('Variable cost per unit'),
+			pricePerUnit: positiveNumberFieldSchema('Price per unit'),
 		})
-		.refine((value) => value === -1 || value === 1, {
-			message: 'Contribution multiplier must be either -1 or 1',
+		.superRefine((data, ctx) => {
+			if (data.pricePerUnit <= data.variableCostPerUnit) {
+				ctx.addIssue({
+					message: 'Price per unit must be greater than variable cost per unit',
+					code: z.ZodIssueCode.custom,
+					path: ['pricePerUnit'],
+				});
+			}
+		});
+
+export const createInvestmentTimeFormDataSchema = (t: ValidationTranslator) =>
+	z
+		.object({
+			startingBalance: positiveNumberFieldSchema('Initial value'),
+			endingBalance: positiveNumberFieldSchema('Ending value'),
+			annualInterestRate: positiveNumberFieldSchema('Annual interest rate'),
+		})
+		.superRefine((data, ctx) => {
+			if (
+				data.startingBalance >= data.endingBalance &&
+				data.endingBalance > 0 &&
+				data.startingBalance > 0
+			) {
+				ctx.addIssue({
+					message: 'Future value must be greater than starting value',
+					code: z.ZodIssueCode.custom,
+					path: ['endingBalance'],
+				});
+				ctx.addIssue({
+					message: 'Starting value must be less than future value',
+					code: z.ZodIssueCode.custom,
+					path: ['startingBalance'],
+				});
+			}
+		});
+
+export const createPresentValueFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		startingBalance: positiveNumberFieldSchema('Future value'),
+		duration: positiveNumberFieldSchemaWithMax('Duration', 200),
+		durationMultiplier: positiveNumberFieldSchema('Duration multiplier'),
+		discountRate: positiveNumberFieldSchema('Discount rate'),
+	});
+
+export const createAnnualizedReturnFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		startingBalance: greaterThanZeroNumberFieldSchema('Initial value'),
+		endingBalance: positiveNumberFieldSchema('Ending value'),
+		duration: greaterThanZeroNumberFieldSchema('Duration').max(200, {
+			message: 'Duration cannot be greater than 200',
 		}),
-	contributionFrequency: positiveNumberFieldSchema('Contribution frequency'),
-	interestRate: positiveNumberFieldSchema('Interest rate'),
-	compoundFrequency: greaterThanZeroNumberFieldSchema('Compound frequency'),
-	duration: positiveNumberFieldSchemaWithMax('Duration', 200),
-	durationMultiplier: positiveNumberFieldSchema('Duration multiplier'),
-});
+		durationMultiplier: greaterThanZeroNumberFieldSchema('Duration multiplier'),
+	});
 
-export const eventProbabilityFormDataSchema = z.object({
-	eventProbabilityPercent: positiveNumberFieldSchema('Event probability').max(100, {
-		message: 'Event probability cannot be greater than 100',
-	}),
-	eventTries: positiveIntegerFieldSchema('Event tries'),
-});
+export const createCompoundInterestFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		startingBalance: positiveNumberFieldSchema('Initial value'),
+		contribution: positiveNumberFieldSchema('Contributions'),
+		contributionMultiplier: z.coerce
+			.number({
+				required_error: 'Contribution multiplier is required',
+				invalid_type_error: 'Contribution multiplier has to be a number',
+			})
+			.refine((value) => value === -1 || value === 1, {
+				message: 'Contribution multiplier must be either -1 or 1',
+			}),
+		contributionFrequency: positiveNumberFieldSchema('Contribution frequency'),
+		interestRate: positiveNumberFieldSchema('Interest rate'),
+		compoundFrequency: greaterThanZeroNumberFieldSchema('Compound frequency'),
+		duration: positiveNumberFieldSchemaWithMax('Duration', 200),
+		durationMultiplier: positiveNumberFieldSchema('Duration multiplier'),
+	});
 
-export const priceToEarningsRatioFormDataSchema = z.object({
-	sharePrice: positiveNumberFieldSchema('Share price'),
-	earningsPerShare: numberFieldSchema('Earnings per share'),
-});
+export const createEventProbabilityFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		eventProbabilityPercent: positiveNumberFieldSchema('Event probability').max(100, {
+			message: 'Event probability cannot be greater than 100',
+		}),
+		eventTries: positiveIntegerFieldSchema('Event tries'),
+	});
 
-export const dollarCostAverageFormDataSchema = z.object({
-	initialInvestment: positiveNumberFieldSchema('Initial investment'),
-	sharePrice: greaterThanZeroNumberFieldSchema('Share price'),
-	deposit: positiveNumberFieldSchema('Deposit'),
-	depositFrequency: greaterThanZeroNumberFieldSchema('Deposit frequency'),
-	interestRate: positiveNumberFieldSchema('Interest rate'),
-	compoundFrequency: greaterThanZeroNumberFieldSchema('Compound frequency'),
-	duration: positiveNumberFieldSchemaWithMax('Duration', 200),
-	durationMultiplier: positiveNumberFieldSchema('Duration multiplier'),
-});
+export const createPriceToEarningsRatioFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		sharePrice: positiveNumberFieldSchema('Share price'),
+		earningsPerShare: numberFieldSchema('Earnings per share'),
+	});
 
-export const enterpriseValueFormDataSchema = z.object({
-	sharePrice: positiveNumberFieldSchema('Share price'),
-	sharesOutstanding: positiveIntegerFieldSchema('Shares outstanding'),
-	cash: positiveNumberFieldSchema('Cash'),
-	debt: positiveNumberFieldSchema('Debt'),
-});
+export const createDollarCostAverageFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		initialInvestment: positiveNumberFieldSchema('Initial investment'),
+		sharePrice: greaterThanZeroNumberFieldSchema('Share price'),
+		deposit: positiveNumberFieldSchema('Deposit'),
+		depositFrequency: greaterThanZeroNumberFieldSchema('Deposit frequency'),
+		interestRate: positiveNumberFieldSchema('Interest rate'),
+		compoundFrequency: greaterThanZeroNumberFieldSchema('Compound frequency'),
+		duration: positiveNumberFieldSchemaWithMax('Duration', 200),
+		durationMultiplier: positiveNumberFieldSchema('Duration multiplier'),
+	});
 
-export const liquidationPriceFormDataSchema = z.object({
-	entryPrice: greaterThanZeroNumberFieldSchema('Entry price'),
-	leverageRatio: numberFieldSchema('Leverage').min(1, {
-		message: 'Leverage cannot be less than 1',
-	}),
-});
+export const createEnterpriseValueFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		sharePrice: positiveNumberFieldSchema('Share price'),
+		sharesOutstanding: positiveIntegerFieldSchema('Shares outstanding'),
+		cash: positiveNumberFieldSchema('Cash'),
+		debt: positiveNumberFieldSchema('Debt'),
+	});
 
-export const dividendYieldFormDataSchema = z.object({
-	dividendAmount: positiveNumberFieldSchema('Dividend amount'),
-	distributionFrequency: positiveNumberFieldSchema('Distribution frequency'),
-	sharePrice: greaterThanZeroNumberFieldSchema('Share price'),
-});
+export const createLiquidationPriceFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		entryPrice: greaterThanZeroNumberFieldSchema('Entry price'),
+		leverageRatio: numberFieldSchema('Leverage').min(1, {
+			message: 'Leverage cannot be less than 1',
+		}),
+	});
+
+export const createDividendYieldFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		dividendAmount: positiveNumberFieldSchema('Dividend amount'),
+		distributionFrequency: positiveNumberFieldSchema('Distribution frequency'),
+		sharePrice: greaterThanZeroNumberFieldSchema('Share price'),
+	});
 
 // North is 360, not 0.
 export const headingFieldSchema = (fieldName: string) =>
@@ -309,7 +327,7 @@ export const headingFieldSchema = (fieldName: string) =>
 		.min(1, { message: `${fieldName} must be between 1 and 360` })
 		.max(360, { message: `${fieldName} must be between 1 and 360` });
 
-export const createCrosswindFormDataSchema = (units: UnitPreferences) =>
+export const createCrosswindFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) =>
 	z
 		.object({
 			runwayHeading: headingFieldSchema('Runway heading'),
@@ -337,11 +355,9 @@ export const createCrosswindFormDataSchema = (units: UnitPreferences) =>
 			}
 		});
 
-export const crosswindFormDataSchema = createCrosswindFormDataSchema(BASE_UNITS);
-
 const GROUNDSPEED_TOLERANCE = 1e-9;
 
-export const createWindTriangleFormDataSchema = (units: UnitPreferences) =>
+export const createWindTriangleFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) =>
 	z
 		.object({
 			trueCourse: headingFieldSchema('True course'),
@@ -389,9 +405,10 @@ export const createWindTriangleFormDataSchema = (units: UnitPreferences) =>
 			}
 		});
 
-export const windTriangleFormDataSchema = createWindTriangleFormDataSchema(BASE_UNITS);
-
-export const createDensityAltitudeFormDataSchema = (units: UnitPreferences) =>
+export const createDensityAltitudeFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) =>
 	z.object({
 		fieldElevation: unitNumberFieldSchema('Field elevation', 'altitude', units.altitude, {
 			min: -1500,
@@ -406,12 +423,10 @@ export const createDensityAltitudeFormDataSchema = (units: UnitPreferences) =>
 		),
 	});
 
-export const densityAltitudeFormDataSchema = createDensityAltitudeFormDataSchema(BASE_UNITS);
-
 const TAS_CALIBRATED_AIRSPEED_LIMITS = { min: 0, minExclusive: true, max: 400 };
 const TAS_PRESSURE_ALTITUDE_LIMITS = { min: -1500, max: 36000 };
 
-export const createTrueAirspeedFormDataSchema = (units: UnitPreferences) =>
+export const createTrueAirspeedFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) =>
 	z
 		.object({
 			calibratedAirspeed: unitNumberFieldSchema(
@@ -465,8 +480,6 @@ export const createTrueAirspeedFormDataSchema = (units: UnitPreferences) =>
 			}
 		});
 
-export const trueAirspeedFormDataSchema = createTrueAirspeedFormDataSchema(BASE_UNITS);
-
 const FUEL_MAX_LITRES = 10000;
 
 // Nullish to match Prisma's optional field; empty input means none.
@@ -482,7 +495,7 @@ const fuelMaxFields = [
 	{ field: 'extraFuel', fieldName: 'Extra fuel', symbolSuffix: '' },
 ] as const;
 
-export const createFuelPlanningFormDataSchema = (units: UnitPreferences) =>
+export const createFuelPlanningFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) =>
 	z
 		.object({
 			fuelBurnRate: greaterThanZeroNumberFieldSchema('Fuel burn rate'),
@@ -494,7 +507,7 @@ export const createFuelPlanningFormDataSchema = (units: UnitPreferences) =>
 			}),
 			taxiFuel: optionalFuelAmountSchema('Taxi fuel'),
 			extraFuel: optionalFuelAmountSchema('Extra fuel'),
-			fuelType: z.enum(fuelTypes.map((t) => t.value) as [FuelType, ...FuelType[]], {
+			fuelType: z.enum(fuelTypes.map((type) => type.value) as [FuelType, ...FuelType[]], {
 				errorMap: () => ({ message: 'Fuel type must be AVGAS or Jet A' }),
 			}),
 		})
@@ -525,8 +538,6 @@ export const createFuelPlanningFormDataSchema = (units: UnitPreferences) =>
 			}
 		});
 
-export const fuelPlanningFormDataSchema = createFuelPlanningFormDataSchema(BASE_UNITS);
-
 type TimeSpeedDistanceSolveFor = (typeof timeSpeedDistanceSolveForOptions)[number]['value'];
 
 // Base units: NM, kt and minutes.
@@ -534,7 +545,10 @@ const TSD_LIMITS = { distance: 10000, groundspeed: 1000, time: 1440 } as const;
 
 const isEmptyValue = (value: unknown) => value === '' || value === null || value === undefined;
 
-export const createTimeSpeedDistanceFormDataSchema = (units: UnitPreferences) => {
+export const createTimeSpeedDistanceFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
 	const distanceLimits = createUnitLimits('distance', units.distance);
 	const speedLimits = createUnitLimits('speed', units.speed);
 
@@ -647,8 +661,6 @@ export const createTimeSpeedDistanceFormDataSchema = (units: UnitPreferences) =>
 	);
 };
 
-export const timeSpeedDistanceFormDataSchema = createTimeSpeedDistanceFormDataSchema(BASE_UNITS);
-
 type RunningPaceSolveFor = (typeof runningPaceSolveForOptions)[number]['value'];
 
 // Base units: km, minutes and min/km.
@@ -658,7 +670,10 @@ const RUNNING_PACE_LIMITS = {
 	pace: { min: 1, max: 30 },
 } as const;
 
-export const createRunningPaceFormDataSchema = (units: UnitPreferences) => {
+export const createRunningPaceFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
 	const distanceLimits = createUnitLimits('runningDistance', units.runningDistance);
 	const paceLimits = createUnitLimits('pace', units.pace);
 
@@ -783,34 +798,36 @@ export const createRunningPaceFormDataSchema = (units: UnitPreferences) => {
 	);
 };
 
-export const runningPaceFormDataSchema = createRunningPaceFormDataSchema(BASE_UNITS);
-
 type VariationDirection = (typeof variationDirections)[number]['value'];
 
-export const headingFormDataSchema = z.object({
-	trueHeading: headingFieldSchema('True heading'),
-	variation: numberFieldSchema('Variation')
-		.min(0, { message: 'Variation cannot be negative' })
-		.max(180, { message: 'Variation cannot be greater than 180°' }),
-	variationDirection: z.enum(
-		variationDirections.map((d) => d.value) as [VariationDirection, ...VariationDirection[]],
-		{ errorMap: () => ({ message: 'Variation must be East or West' }) }
-	),
-	// Nullish to match Prisma's optional field; empty input means no compass heading.
-	deviationCorrection: z.preprocess(
-		(value) => (value === '' || value === null ? undefined : value),
-		numberFieldSchema('Deviation correction')
-			.min(-20, { message: 'Deviation correction must be between -20° and +20°' })
-			.max(20, { message: 'Deviation correction must be between -20° and +20°' })
-			.nullish()
-	),
-});
+export const createHeadingFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		trueHeading: headingFieldSchema('True heading'),
+		variation: numberFieldSchema('Variation')
+			.min(0, { message: 'Variation cannot be negative' })
+			.max(180, { message: 'Variation cannot be greater than 180°' }),
+		variationDirection: z.enum(
+			variationDirections.map((d) => d.value) as [
+				VariationDirection,
+				...VariationDirection[],
+			],
+			{ errorMap: () => ({ message: 'Variation must be East or West' }) }
+		),
+		// Nullish to match Prisma's optional field; empty input means no compass heading.
+		deviationCorrection: z.preprocess(
+			(value) => (value === '' || value === null ? undefined : value),
+			numberFieldSchema('Deviation correction')
+				.min(-20, { message: 'Deviation correction must be between -20° and +20°' })
+				.max(20, { message: 'Deviation correction must be between -20° and +20°' })
+				.nullish()
+		),
+	});
 
 const CLOUD_BASE_TEMPERATURE_LIMITS = { min: -60, max: 60 };
 const CLOUD_BASE_ELEVATION_LIMITS = { min: -1500, max: 30000 };
 const CLOUD_BASE_MAX_MSL = 60000;
 
-export const createCloudBaseFormDataSchema = (units: UnitPreferences) =>
+export const createCloudBaseFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) =>
 	z
 		.object({
 			temperature: unitNumberFieldSchema(
@@ -887,8 +904,6 @@ export const createCloudBaseFormDataSchema = (units: UnitPreferences) =>
 			}
 		});
 
-export const cloudBaseFormDataSchema = createCloudBaseFormDataSchema(BASE_UNITS);
-
 type WindType = (typeof windTypes)[number]['value'];
 
 const GLIDE_ALTITUDE_LIMITS = { min: -1500, max: 60000 };
@@ -898,7 +913,10 @@ const GLIDE_WIND_SPEED_LIMITS = { min: 0, max: 200 };
 
 const emptyToUndefined = (value: unknown) => (value === '' || value === null ? undefined : value);
 
-export const createGlideDistanceFormDataSchema = (units: UnitPreferences) =>
+export const createGlideDistanceFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) =>
 	z
 		.object({
 			altitude: unitNumberFieldSchema(
@@ -936,7 +954,7 @@ export const createGlideDistanceFormDataSchema = (units: UnitPreferences) =>
 				).nullish()
 			),
 			windType: z
-				.enum(windTypes.map((t) => t.value) as [WindType, ...WindType[]], {
+				.enum(windTypes.map((type) => type.value) as [WindType, ...WindType[]], {
 					errorMap: () => ({ message: 'Choose headwind or tailwind' }),
 				})
 				.nullish(),
@@ -1012,9 +1030,10 @@ export const createGlideDistanceFormDataSchema = (units: UnitPreferences) =>
 			windType: data.windSpeed != null && data.windSpeed > 0 ? data.windType : null,
 		}));
 
-export const glideDistanceFormDataSchema = createGlideDistanceFormDataSchema(BASE_UNITS);
-
-export const createTurnPerformanceFormDataSchema = (units: UnitPreferences) =>
+export const createTurnPerformanceFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) =>
 	z.object({
 		trueAirspeed: unitNumberFieldSchema('True airspeed', 'speed', units.speed, {
 			min: 20,
@@ -1034,8 +1053,6 @@ export const createTurnPerformanceFormDataSchema = (units: UnitPreferences) =>
 		),
 	});
 
-export const turnPerformanceFormDataSchema = createTurnPerformanceFormDataSchema(BASE_UNITS);
-
 type DescentSolveFor = (typeof descentSolveForOptions)[number]['value'];
 type DescentInput = (typeof descentInputOptions)[number]['value'];
 type DescentGivenField = 'verticalSpeed' | 'descentAngle' | 'distance';
@@ -1053,7 +1070,10 @@ const getDescentGivenField = (
 	return descentInput === 'angle' ? 'descentAngle' : 'verticalSpeed';
 };
 
-export const createDescentPlanningFormDataSchema = (units: UnitPreferences) => {
+export const createDescentPlanningFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
 	const altitudeLimits = createUnitLimits('altitude', units.altitude);
 	const speedLimits = createUnitLimits('speed', units.speed);
 	const verticalSpeedLimits = createUnitLimits('verticalSpeed', units.verticalSpeed);
@@ -1245,8 +1265,6 @@ export const createDescentPlanningFormDataSchema = (units: UnitPreferences) => {
 	);
 };
 
-export const descentPlanningFormDataSchema = createDescentPlanningFormDataSchema(BASE_UNITS);
-
 type StationType = (typeof stationTypes)[number]['value'];
 type StationNumberField = 'weight' | 'fuel' | 'arm';
 
@@ -1262,7 +1280,10 @@ const stationNameSchema = z
 	.min(1, { message: 'Station name is required' })
 	.max(30, { message: 'Station name cannot be longer than 30 characters' });
 
-export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => {
+export const createWeightAndBalanceFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
 	const weightLimits = createUnitLimits('weight', units.weight);
 	const armLimits = createUnitLimits('arm', units.arm);
 	const maxWeight = WEIGHT_AND_BALANCE_LIMITS.weight;
@@ -1296,7 +1317,10 @@ export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => 
 							rowId: z.string().optional(),
 							name: stationNameSchema,
 							type: z.enum(
-								stationTypes.map((t) => t.value) as [StationType, ...StationType[]],
+								stationTypes.map((type) => type.value) as [
+									StationType,
+									...StationType[],
+								],
 								{
 									errorMap: () => ({
 										message: 'Station type must be weight or fuel',
@@ -1314,7 +1338,7 @@ export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => 
 					.max(WEIGHT_AND_BALANCE_LIMITS.stations, {
 						message: `You can add at most ${WEIGHT_AND_BALANCE_LIMITS.stations} stations`,
 					}),
-				fuelType: z.enum(fuelTypes.map((t) => t.value) as [FuelType, ...FuelType[]], {
+				fuelType: z.enum(fuelTypes.map((type) => type.value) as [FuelType, ...FuelType[]], {
 					errorMap: () => ({ message: 'Fuel type must be AVGAS or Jet A' }),
 				}),
 				// Nullish to match Prisma's optional field; empty input means no maximum.
@@ -1426,9 +1450,7 @@ export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => 
 	);
 };
 
-export const weightAndBalanceFormDataSchema = createWeightAndBalanceFormDataSchema(BASE_UNITS);
-
-export const createOneRepMaxFormDataSchema = (units: UnitPreferences) =>
+export const createOneRepMaxFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) =>
 	z.object({
 		weight: unitNumberFieldSchema('Weight', 'weight', units.weight, {
 			min: 0,
@@ -1440,8 +1462,6 @@ export const createOneRepMaxFormDataSchema = (units: UnitPreferences) =>
 			.min(1, { message: 'Reps must be at least 1' })
 			.max(20, { message: 'Reps cannot be greater than 20' }),
 	});
-
-export const oneRepMaxFormDataSchema = createOneRepMaxFormDataSchema(BASE_UNITS);
 
 const HEART_RATE_ZONES_LIMITS = {
 	age: { min: 18, max: 100 },
@@ -1465,55 +1485,60 @@ const isWholeNumberWithin = (
 ): value is number =>
 	typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
 
-export const heartRateZonesFormDataSchema = z
-	.object({
-		age: wholeNumberWithinFieldSchema('Age', HEART_RATE_ZONES_LIMITS.age),
-		// Nullish to match Prisma's optional fields; empty input means none.
-		restingHeartRate: z.preprocess(
-			emptyToUndefined,
-			wholeNumberWithinFieldSchema(
-				'Resting heart rate',
-				HEART_RATE_ZONES_LIMITS.restingHeartRate,
-				' bpm'
-			).nullish()
-		),
-		maxHeartRate: z.preprocess(
-			emptyToUndefined,
-			wholeNumberWithinFieldSchema(
-				'Maximum heart rate',
-				HEART_RATE_ZONES_LIMITS.maxHeartRate,
-				' bpm'
-			).nullish()
-		),
-	})
-	.superRefine(({ age, restingHeartRate, maxHeartRate }, ctx) => {
-		// Zod runs this even when a field failed its own checks; avoid duplicate issues.
-		if (!isWholeNumberWithin(restingHeartRate, HEART_RATE_ZONES_LIMITS.restingHeartRate)) {
-			return;
-		}
+export const createHeartRateZonesFormDataSchema = (t: ValidationTranslator) =>
+	z
+		.object({
+			age: wholeNumberWithinFieldSchema('Age', HEART_RATE_ZONES_LIMITS.age),
+			// Nullish to match Prisma's optional fields; empty input means none.
+			restingHeartRate: z.preprocess(
+				emptyToUndefined,
+				wholeNumberWithinFieldSchema(
+					'Resting heart rate',
+					HEART_RATE_ZONES_LIMITS.restingHeartRate,
+					' bpm'
+				).nullish()
+			),
+			maxHeartRate: z.preprocess(
+				emptyToUndefined,
+				wholeNumberWithinFieldSchema(
+					'Maximum heart rate',
+					HEART_RATE_ZONES_LIMITS.maxHeartRate,
+					' bpm'
+				).nullish()
+			),
+		})
+		.superRefine(({ age, restingHeartRate, maxHeartRate }, ctx) => {
+			// Zod runs this even when a field failed its own checks; avoid duplicate issues.
+			if (!isWholeNumberWithin(restingHeartRate, HEART_RATE_ZONES_LIMITS.restingHeartRate)) {
+				return;
+			}
 
-		let maxHeartRateUsed: number;
+			let maxHeartRateUsed: number;
 
-		if (maxHeartRate != null) {
-			if (!isWholeNumberWithin(maxHeartRate, HEART_RATE_ZONES_LIMITS.maxHeartRate)) return;
+			if (maxHeartRate != null) {
+				if (!isWholeNumberWithin(maxHeartRate, HEART_RATE_ZONES_LIMITS.maxHeartRate))
+					return;
 
-			maxHeartRateUsed = maxHeartRate;
-		} else {
-			if (!isWholeNumberWithin(age, HEART_RATE_ZONES_LIMITS.age)) return;
+				maxHeartRateUsed = maxHeartRate;
+			} else {
+				if (!isWholeNumberWithin(age, HEART_RATE_ZONES_LIMITS.age)) return;
 
-			maxHeartRateUsed = estimateMaxHeartRate(age);
-		}
+				maxHeartRateUsed = estimateMaxHeartRate(age);
+			}
 
-		if (restingHeartRate >= maxHeartRateUsed) {
-			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
-				path: ['restingHeartRate'],
-				message: `Resting heart rate must be lower than the maximum heart rate (${formatHeartRate(maxHeartRateUsed)})`,
-			});
-		}
-	});
+			if (restingHeartRate >= maxHeartRateUsed) {
+				ctx.addIssue({
+					code: z.ZodIssueCode.custom,
+					path: ['restingHeartRate'],
+					message: `Resting heart rate must be lower than the maximum heart rate (${formatHeartRate(maxHeartRateUsed)})`,
+				});
+			}
+		});
 
-export const createCaloriesBurnedFormDataSchema = (units: UnitPreferences) =>
+export const createCaloriesBurnedFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) =>
 	z.object({
 		activity: z.enum(
 			fitnessActivities.map((a) => a.value) as [FitnessActivity, ...FitnessActivity[]],
@@ -1529,8 +1554,6 @@ export const createCaloriesBurnedFormDataSchema = (units: UnitPreferences) =>
 		}),
 	});
 
-export const caloriesBurnedFormDataSchema = createCaloriesBurnedFormDataSchema(BASE_UNITS);
-
 const unitValueSchema = <Q extends UnitQuantity>(quantity: Q) => {
 	const values = getUnitOptions(quantity).map((o) => o.value);
 
@@ -1539,32 +1562,35 @@ const unitValueSchema = <Q extends UnitQuantity>(quantity: Q) => {
 	});
 };
 
-export const unitPreferencesSchema = z.object(
-	{
-		speed: unitValueSchema('speed'),
-		altitude: unitValueSchema('altitude'),
-		temperature: unitValueSchema('temperature'),
-		pressure: unitValueSchema('pressure'),
-		fuel: unitValueSchema('fuel'),
-		distance: unitValueSchema('distance'),
-		verticalSpeed: unitValueSchema('verticalSpeed'),
-		weight: unitValueSchema('weight'),
-		arm: unitValueSchema('arm'),
-		runningDistance: unitValueSchema('runningDistance'),
-		pace: unitValueSchema('pace'),
-	},
-	{ required_error: 'Unit preferences are required' }
-) satisfies z.ZodType<UnitPreferences>;
+export const createUnitPreferencesSchema = (t: ValidationTranslator) =>
+	z.object(
+		{
+			speed: unitValueSchema('speed'),
+			altitude: unitValueSchema('altitude'),
+			temperature: unitValueSchema('temperature'),
+			pressure: unitValueSchema('pressure'),
+			fuel: unitValueSchema('fuel'),
+			distance: unitValueSchema('distance'),
+			verticalSpeed: unitValueSchema('verticalSpeed'),
+			weight: unitValueSchema('weight'),
+			arm: unitValueSchema('arm'),
+			runningDistance: unitValueSchema('runningDistance'),
+			pace: unitValueSchema('pace'),
+		},
+		{ required_error: 'Unit preferences are required' }
+	) satisfies z.ZodType<UnitPreferences>;
 
 type CurrencyValue = (typeof currencies)[number]['value'];
 
-export const userPreferencesSchema = z.object({
-	theme: z.enum(themes, { errorMap: () => ({ message: 'Invalid theme' }) }),
-	currency: z.enum(currencies.map((c) => c.value) as [CurrencyValue, ...CurrencyValue[]], {
-		errorMap: () => ({ message: 'Invalid currency' }),
-	}),
-	locale: z.enum(locales, { errorMap: () => ({ message: 'Invalid language' }) }),
-	units: unitPreferencesSchema,
-});
+export const createUserPreferencesSchema = (t: ValidationTranslator) =>
+	z.object({
+		theme: z.enum(themes, { errorMap: () => ({ message: 'Invalid theme' }) }),
+		currency: z.enum(currencies.map((c) => c.value) as [CurrencyValue, ...CurrencyValue[]], {
+			errorMap: () => ({ message: 'Invalid currency' }),
+		}),
+		locale: z.enum(locales, { errorMap: () => ({ message: 'Invalid language' }) }),
+		units: createUnitPreferencesSchema(t),
+	});
 
-export const preferencesFormSchema = userPreferencesSchema.omit({ theme: true });
+export const createPreferencesFormSchema = (t: ValidationTranslator) =>
+	createUserPreferencesSchema(t).omit({ theme: true });

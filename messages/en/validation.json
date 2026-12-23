@@ -1,0 +1,6 @@
+{
+	"notAuthorized": "Not Authorized",
+	"calculationLimitReached": "You have reached the maximum number of calculations allowed for your plan.",
+	"somethingWentWrong": "Something went wrong",
+	"invalidRequestBody": "Invalid request body"
+}

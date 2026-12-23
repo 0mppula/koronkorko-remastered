@@ -1,0 +1,6 @@
+{
+	"notAuthorized": "Inte behörig",
+	"calculationLimitReached": "Du har nått det högsta antalet beräkningar som din plan tillåter.",
+	"somethingWentWrong": "Något gick fel",
+	"invalidRequestBody": "Ogiltigt innehåll i begäran"
+}

@@ -1,17 +1,19 @@
 import { getAuthSession } from '@/app/actions/auth';
 import { FREE_PLAN_CALCULATION_LIMIT } from '@/constants/data';
+import { getValidationTranslator } from '@/i18n/server';
 import db from '@/lib/db';
-import { calculationNameStringSchema, dividendYieldFormDataSchema } from '@/schemas';
+import { createCalculationNameStringSchema, createDividendYieldFormDataSchema } from '@/schemas';
 import { NextResponse } from 'next/server';
 import { ZodError } from 'zod';
 
 export async function POST(req: Request) {
 	const session = await getAuthSession();
 	const body = await req.json();
+	const t = await getValidationTranslator();
 
 	try {
 		if (!session) {
-			return NextResponse.json({ error: 'Not Authorized' }, { status: 401 });
+			return NextResponse.json({ error: t('notAuthorized') }, { status: 401 });
 		}
 
 		if (session?.user.plan === 'free') {
@@ -24,7 +26,7 @@ export async function POST(req: Request) {
 			if (calcCount >= FREE_PLAN_CALCULATION_LIMIT) {
 				return NextResponse.json(
 					{
-						error: 'You have reached the maximum number of calculations allowed for your plan.',
+						error: t('calculationLimitReached'),
 					},
 					{ status: 400 }
 				);
@@ -32,8 +34,8 @@ export async function POST(req: Request) {
 		}
 
 		const { distributionFrequency, dividendAmount, sharePrice } =
-			dividendYieldFormDataSchema.parse(body.formData);
-		const name = calculationNameStringSchema.parse(body.name);
+			createDividendYieldFormDataSchema(t).parse(body.formData);
+		const name = createCalculationNameStringSchema(t).parse(body.name);
 
 		const calculation = await db.dividendYieldCalculation.create({
 			data: {
@@ -53,16 +55,17 @@ export async function POST(req: Request) {
 			return NextResponse.json({ error: error.issues[0].message }, { status: 400 });
 		}
 
-		return NextResponse.json({ error: 'Something went wrong' }, { status: 500 });
+		return NextResponse.json({ error: t('somethingWentWrong') }, { status: 500 });
 	}
 }
 
 export async function GET() {
 	const session = await getAuthSession();
+	const t = await getValidationTranslator();
 
 	try {
 		if (!session) {
-			return NextResponse.json({ error: 'Not Authorized' }, { status: 401 });
+			return NextResponse.json({ error: t('notAuthorized') }, { status: 401 });
 		}
 
 		const calculations = await db.dividendYieldCalculation.findMany({
@@ -73,6 +76,6 @@ export async function GET() {
 
 		return NextResponse.json(calculations);
 	} catch (error) {
-		return NextResponse.json({ error: 'Something went wrong' }, { status: 500 });
+		return NextResponse.json({ error: t('somethingWentWrong') }, { status: 500 });
 	}
 }

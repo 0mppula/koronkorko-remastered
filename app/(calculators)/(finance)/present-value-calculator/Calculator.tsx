@@ -30,13 +30,14 @@ import { durationMultipliers } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
 import { calculatePresentValue } from '@/lib/calculatorFns';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { presentValueFormDataSchema } from '@/schemas';
+import { createPresentValueFormDataSchema } from '@/schemas';
 import { IPresentValueFormData, PresentValueReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { PresentValueCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Report from './Report';
 
@@ -53,9 +54,12 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
+	const tValidation = useTranslations('validation');
+
+	const schema = useMemo(() => createPresentValueFormDataSchema(tValidation), [tValidation]);
 
 	const form = useForm<IPresentValueFormData>({
-		resolver: zodResolver(presentValueFormDataSchema),
+		resolver: zodResolver(schema),
 		defaultValues,
 	});
 
