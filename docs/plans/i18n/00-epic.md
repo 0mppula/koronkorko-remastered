@@ -19,7 +19,10 @@ toasts, modals, auth and premium texts, and metadata.
    "Preferences" modal that replaces the units modal; the currency button moves into it too (02).
 4. **UI:** only existing components and patterns. The only new dependency is next-intl (Decided 8).
 
-## Inventory (verified against the code)
+## Inventory (before 01)
+
+The code as it was when the epic was planned. Current conventions are in `AGENTS.md`
+(Translations).
 
 ### Where user-visible strings live
 
@@ -151,11 +154,14 @@ every calculator uses (Decided 6).
   New calculators merged into `master` during the epic need their strings added in the matching
   category PR or a follow-up.
 - When all features are done, one final PR from `epic/i18n` into `master`.
+- The aviation PR (#48) and the fitness Info PR (#52) were merged into `master` by mistake, and
+  `master` was merged back into the epic, so `master` already has 01–08; the final epic PR brings
+  09 and the docs review.
 
 ## Definition of done
 
-- [ ] 01–09 are merged into `epic/i18n`.
-- [ ] `npm run lint`, `npm run typecheck`, `npm run format:check` and `npm test` pass on the epic,
+- [x] 01–09 are merged into `epic/i18n`.
+- [x] `npm run lint`, `npm run typecheck`, `npm run format:check` and `npm test` pass on the epic,
       including the message completeness test (01).
 - [ ] The epic's Vercel preview has been tested manually in `en`, `fi` and `sv`:
     - [ ] Nav at 320 px, 768 px and desktop; Preferences modal (both tabs, Save).
@@ -166,7 +172,8 @@ every calculator uses (Decided 6).
           thank-you page; page titles and descriptions.
     - [ ] No English left in `fi`/`sv` except the proper names in Decided 4.
     - [ ] `en` looks exactly as before.
-- [ ] Finnish is reviewed by the owner and Swedish by a native speaker (Decided 5).
+- [ ] Finnish is reviewed by the owner (Decided 5).
+- [ ] Swedish is reviewed by a native speaker (Decided 5).
 - [ ] The epic is merged into `master`.
 
 ## Decided
@@ -177,13 +184,14 @@ to them as "Decided N".
 1. **No locale in URLs:** cookie (`NEXT_LOCALE`) for guests + `User.preferences.locale` for
    signed-in users. Routes stay as they are; only English is indexed and a shared link opens in the
    reader's own language.
-2. **Numbers stay `en-US` in the first version:** formatting stays as today (aviation/fitness fixed
-   `en-US`, money by currency); no formatter or test changes. Unit inputs already accept a comma.
+2. **Number formatting stays as today in the first version:** aviation/fitness fixed `en-US`,
+   money by currency, other finance numbers and percentages in the browser locale; no formatter or
+   test changes. Unit inputs already accept a comma.
 3. **First visit is always English:** no `Accept-Language` detection and no `middleware.ts`
    (next-intl without i18n routing doesn't need one).
-4. **Proper names:** translate the activity labels in `fitnessActivities` (keep Compendium codes);
-   source titles (FAA/ICAO handbooks, Investopedia, Compendium) and formula names (Epley, Brzycki,
-   Tanaka, Karvonen) stay as they are.
+4. **Proper names:** translate the activity names (`fitness.options.fitnessActivities`; Compendium
+   codes, numbers and units stay); source titles (FAA/ICAO handbooks, Investopedia, Compendium) and
+   formula names (Epley, Brzycki, Tanaka, Karvonen) stay as they are.
 5. **Review:** Finnish is reviewed by the owner; Swedish needs a native review before the epic
    merges into `master`. Aviation terminology (abbreviations untranslated, official
    Traficom/Transportstyrelsen terms preferred) was decided in `06-aviation.md`.
