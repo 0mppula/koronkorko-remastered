@@ -22,6 +22,7 @@ import {
 import { ICalculationNameFormData, IHasFormDataAndName } from '@/types/calculations';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FieldValues, UseFormReturn } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -62,6 +63,8 @@ const useCalculator = <
 	const { status: sessionStatus } = useSession();
 	const { units } = useUnitsStore();
 	const queryClient = useQueryClient();
+	const t = useTranslations('common');
+	const tValidation = useTranslations('validation');
 
 	const isAuthenticated = sessionStatus === 'authenticated';
 
@@ -177,10 +180,10 @@ const useCalculator = <
 
 	const resetForm = useCallback(() => {
 		setReport(null);
-		toast.success('Calculator cleared');
+		toast.success(t('calculatorCleared'));
 
 		resetFormFromBase(defaultValues);
-	}, [setReport, resetFormFromBase, defaultValues]);
+	}, [setReport, resetFormFromBase, defaultValues, t]);
 
 	const handleSaveUpdateStart = useCallback(async () => {
 		const startIfFormIsValid = (_: TFormData) => {
@@ -198,7 +201,7 @@ const useCalculator = <
 						},
 					});
 				} else {
-					toast.success('Calculation updated');
+					toast.success(t('calculationUpdated'));
 				}
 			} else {
 				setSaveModalOpen(true);
@@ -207,9 +210,9 @@ const useCalculator = <
 
 		if (isAuthenticated) {
 			// Runs the body of the function only if the form is valid, else it will show errors.
-			form.handleSubmit(startIfFormIsValid, () => toast.error('Invalid field values'))();
+			form.handleSubmit(startIfFormIsValid, () => toast.error(t('invalidFieldValues')))();
 		} else {
-			toast.error('Please login to save calculation');
+			toast.error(t('logInToSave'));
 		}
 	}, [
 		activeCalculation,
@@ -221,6 +224,7 @@ const useCalculator = <
 		fromBaseUnits,
 		toBaseUnits,
 		stripRowIds,
+		t,
 	]);
 
 	const closeSaveModal = useCallback(() => {
@@ -246,9 +250,10 @@ const useCalculator = <
 				apiUrl,
 				name: data.name,
 				formData: stripRowIds(toBaseUnits(form.getValues())),
+				limitMessage: tValidation('calculationLimitReached'),
 			});
 		},
-		[saveMutate, apiUrl, form, toBaseUnits, stripRowIds, queryClient]
+		[saveMutate, apiUrl, form, toBaseUnits, stripRowIds, queryClient, tValidation]
 	);
 
 	const handleRename = useCallback(
@@ -271,8 +276,8 @@ const useCalculator = <
 		setActiveCalculation(null);
 		setReport(null);
 		resetFormFromBase(defaultValues);
-		toast.success('Calculation closed');
-	}, [setActiveCalculation, setReport, resetFormFromBase, defaultValues]);
+		toast.success(t('calculationClosed'));
+	}, [setActiveCalculation, setReport, resetFormFromBase, defaultValues, t]);
 
 	const handleDelete = useCallback(
 		(id: string) => {
@@ -292,23 +297,23 @@ const useCalculator = <
 			// Stored values may be invalid (e.g. saved before stricter validation), so only
 			// calculate if they pass the form schema. Otherwise show the field errors to fix.
 			if (await form.trigger()) {
-				toast.success(`${name} imported`);
+				toast.success(t('calculationImported', { name }));
 				setReport(calcFn(formData));
 			} else {
-				toast.error(`${name} has invalid values. Fix them and calculate again.`);
+				toast.error(t('calculationHasInvalidValues', { name }));
 				setReport(null);
 			}
 		},
-		[setActiveCalculation, setImportModalOpen, setReport, calcFn, form, resetFormFromBase]
+		[setActiveCalculation, setImportModalOpen, setReport, calcFn, form, resetFormFromBase, t]
 	);
 
 	const handleImportStart = useCallback(() => {
 		if (isAuthenticated) {
 			setImportModalOpen(true);
 		} else {
-			toast.error('Please login to import a calculation');
+			toast.error(t('logInToImport'));
 		}
-	}, [isAuthenticated, setImportModalOpen]);
+	}, [isAuthenticated, setImportModalOpen, t]);
 
 	const ifFieldIsEmpty = useCallback((e: React.FocusEvent<HTMLInputElement>) => {
 		return e.target.value === '';

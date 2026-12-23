@@ -23,6 +23,8 @@ The users of KoronKorko can select a preferred currency in which all the monetar
 
 Users can also choose their preferred units (speed, altitude, temperature, pressure, fuel, distance, vertical speed, weight, arm, running distance and pace) for the aviation and fitness calculators. The unit preferences are stored the same way as the preferred currency, and so is the preferred theme (light, dark or system).
 
+KoronKorko is available in English, Finnish and Swedish. The language, currency and units are chosen in the Preferences modal in the navigation bar. The preferred language is kept in a cookie and, for authenticated users, saved in their preferences. The first visit is in English, and the URLs are the same in every language.
+
 Every calculator shows a disclaimer: the finance calculators are for informational and educational purposes only and are not financial advice, and the aviation calculators are for training and educational use only and not for flight planning or navigation. The fitness calculators are for informational and educational purposes only and are not medical advice.
 
 Authenticated users can:
@@ -196,13 +198,19 @@ Calculators for training and exercise. Weights, running distances and paces can 
 
 Estimate the one-rep max with the Epley and Brzycki formulas, given the weight lifted and the number of reps (1 to 20), and see the training loads from 95% down to 50% of the Epley estimate.
 
+---
+
 ### [Heart Rate Zones Calculator][26]
 
 Calculate the maximum heart rate (measured, or estimated from the age with the Tanaka formula) and five training zones from 50% to 100% in whole bpm, given the age and optionally the resting heart rate (zones from the heart rate reserve, Karvonen method) and the measured maximum heart rate.
 
+---
+
 ### [Calories Burned Calculator][27]
 
 Estimate the calories burned during an activity (kcal = MET × body weight in kg × hours), given one of 15 walking, running, cycling, swimming, strength training and other activities with its MET value from the 2024 Adult Compendium of Physical Activities, the body weight and the duration.
+
+---
 
 ### [Running Pace Calculator][28]
 
@@ -322,6 +330,7 @@ The [CI workflow](.github/workflows/ci.yml) runs the same checks (after `npx pri
 - [Tailwind CSS](https://tailwindcss.com/) 3, [shadcn/ui](https://ui.shadcn.com/) (Radix UI), lucide-react, React Icons 5 and next-themes
 - [TanStack Query](https://tanstack.com/query) 5 and axios 1
 - [Zustand](https://zustand-demo.pmnd.rs/) 4
+- [next-intl](https://next-intl.dev/) 4 (English, Finnish and Swedish, without locale routing)
 - [React Hook Form](https://react-hook-form.com/) 7 and [Zod](https://zod.dev/) 3
 - [Stripe](https://stripe.com/) (stripe-node 16)
 - [Recharts](https://recharts.org/) 2, date-fns 3, json-as-xlsx 2 and Sonner 1

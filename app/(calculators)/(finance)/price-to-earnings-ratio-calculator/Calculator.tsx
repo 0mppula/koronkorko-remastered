@@ -21,7 +21,7 @@ import {
 import useCalculator from '@/hooks/useCalculator';
 import { calculateEarningsPerShare } from '@/lib/calculatorFns';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { priceToEarningsRatioFormDataSchema } from '@/schemas';
+import { createPriceToEarningsRatioFormDataSchema } from '@/schemas';
 import {
 	IPriceToEarningsRatioFormData,
 	PriceToEarningsRatioReportProps,
@@ -31,6 +31,7 @@ import { PriceToEarningsRatioCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Report from './Report';
 
@@ -45,9 +46,15 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
+	const tValidation = useTranslations('validation');
+
+	const schema = useMemo(
+		() => createPriceToEarningsRatioFormDataSchema(tValidation),
+		[tValidation]
+	);
 
 	const form = useForm<IPriceToEarningsRatioFormData>({
-		resolver: zodResolver(priceToEarningsRatioFormDataSchema),
+		resolver: zodResolver(schema),
 		defaultValues,
 	});
 

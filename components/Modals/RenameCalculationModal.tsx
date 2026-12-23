@@ -11,11 +11,12 @@ import {
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { calculationNameFormDataSchema } from '@/schemas';
+import { createCalculationNameFormDataSchema } from '@/schemas';
 import { CalculationType, ICalculationNameFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { SquarePen } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { Form } from '../ui/form';
 
@@ -35,8 +36,10 @@ const RenameCalculationModal = ({
 	renameStart,
 }: RenameCalculationModalProps) => {
 	const t = useTranslations('common');
+	const tValidation = useTranslations('validation');
+	const schema = useMemo(() => createCalculationNameFormDataSchema(tValidation), [tValidation]);
 	const form = useForm<ICalculationNameFormData>({
-		resolver: zodResolver(calculationNameFormDataSchema),
+		resolver: zodResolver(schema),
 		defaultValues: {
 			name: '',
 		},

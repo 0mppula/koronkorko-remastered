@@ -53,9 +53,13 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('aviation');
+	const tValidation = useTranslations('validation');
 	const { units } = useUnitsStore();
 
-	const schema = useMemo(() => createWindTriangleFormDataSchema(units), [units]);
+	const schema = useMemo(
+		() => createWindTriangleFormDataSchema(units, tValidation),
+		[units, tValidation]
+	);
 
 	const form = useForm<IWindTriangleFormData>({
 		resolver: zodResolver(schema),

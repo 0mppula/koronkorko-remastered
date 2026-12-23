@@ -35,7 +35,7 @@ import useUnitsStore from '@/hooks/useUnits';
 import { getPreferencesTab, PreferencesTab } from '@/lib/preferences';
 import { updateUserPreferences } from '@/lib/queryFns/auth';
 import { getUnitOptions, unitQuantities } from '@/lib/units';
-import { preferencesFormSchema } from '@/schemas';
+import { createPreferencesFormSchema } from '@/schemas';
 import { IPreferencesFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -43,7 +43,7 @@ import { SlidersHorizontal } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
@@ -57,14 +57,17 @@ const PreferencesModal = () => {
 	const tNav = useTranslations('nav');
 	const tCommon = useTranslations('common');
 	const tUnits = useTranslations('units');
+	const tValidation = useTranslations('validation');
 	type UnitOptionKey = Parameters<typeof tUnits>[0];
 	const queryClient = useQueryClient();
 	const { status: sessionStatus } = useSession();
 	const { resolvedTheme } = useTheme();
 	const { setIsGlobalLoading } = useLoadingStore();
 
+	const schema = useMemo(() => createPreferencesFormSchema(tValidation), [tValidation]);
+
 	const form = useForm<IPreferencesFormData>({
-		resolver: zodResolver(preferencesFormSchema),
+		resolver: zodResolver(schema),
 		defaultValues: { locale, currency, units },
 	});
 

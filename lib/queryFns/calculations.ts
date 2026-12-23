@@ -8,6 +8,8 @@ export interface ISaveCalculationParam<TFormData> {
 	apiUrl: (typeof API_URLS)[number];
 	name: string;
 	formData: TFormData;
+	// Translated by the caller; lib code doesn't call next-intl.
+	limitMessage: string;
 }
 
 export interface IDeleteCalculationParam {
@@ -27,6 +29,7 @@ export interface IUpdateCalculationParam<TFormData, TCalculation extends IHasFor
 
 export const checkCalculationLimit = async (
 	apiUrl: (typeof API_URLS)[number],
+	limitMessage: string,
 	limit = FREE_PLAN_CALCULATION_LIMIT
 ) => {
 	const session = await getSession();
@@ -35,9 +38,7 @@ export const checkCalculationLimit = async (
 		const calcCount = ((await getCalculations(apiUrl)) || []).length;
 
 		if (calcCount >= limit) {
-			throw new Error(
-				'You have reached the maximum number of calculations allowed for your plan.'
-			);
+			throw new Error(limitMessage);
 		}
 	}
 };
@@ -46,8 +47,9 @@ export const saveCalculation = async <TFormData>({
 	apiUrl,
 	name,
 	formData,
+	limitMessage,
 }: ISaveCalculationParam<TFormData>) => {
-	await checkCalculationLimit(apiUrl);
+	await checkCalculationLimit(apiUrl, limitMessage);
 
 	const response = await axios.post(`${apiUrl}`, { name, formData });
 

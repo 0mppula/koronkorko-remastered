@@ -2,9 +2,10 @@
 
 Branch: `feature/<kebab-case>` (from an up-to-date `master`).
 
-Follow "Adding a calculator" (and "Adding an aviation calculator" for aviation) in `AGENTS.md`.
-This plan only lists what is specific to this calculator; conventions are as in <closest existing
-plan>.
+Follow "Adding a calculator" (and "Adding an aviation calculator" or "Adding a fitness calculator")
+in `AGENTS.md`. This plan only lists what is specific to this calculator; conventions are as in
+<closest existing plan>. `<x>` is the kebab-case name (URLs, folders), `<id>` the camelCase id
+(messages, `constants/calculators.ts`, variables).
 
 ## Goal
 
@@ -19,6 +20,8 @@ it uses, or which new one it adds.>
 - **Limits (base units):** <field> <min> to <max>, ... **Computed results** must stay within
   <limits>, rejected on `<field>` (a field always involved).
 - **Rules of thumb** (`Info.tsx` only, from sources actually opened): <rule, source, page>.
+- **Terminology (fi/sv):** <main terms in `en`, `fi` and `sv`; aviation: official
+  Traficom/Transportstyrelsen terms, a source only if opened; uncertain terms flagged for review>.
 
 ## Scope
 
@@ -36,7 +39,7 @@ it uses, or which new one it adds.>
 | `<field>` (input) |           |            |       |
 | report `<field>`  |           |            |       |
 
-`<x>UnitFields`: `{ <field>: '<quantity>' }`.
+`<id>UnitFields`: `{ <field>: '<quantity>' }`.
 
 ## Formulas
 
@@ -47,41 +50,50 @@ that was not opened as **not opened** and don't rely on it.
 
 ## Zod schema rules (`schemas/index.ts`)
 
-- `create<X>FormDataSchema(units)`: <field> (`unitNumberFieldSchema`, `min`, `max`), optional
-  fields, enums (options in `constants/data.ts`, messages).
+- `create<X>FormDataSchema(units, t)` (`(t)` without unit fields): <field> (`unitNumberFieldSchema`,
+  `min`, `max`), optional fields, enums (options in `constants/data.ts`, messages).
 - Cross-field (`superRefine`), each only when the involved fields passed their own checks:
     - <condition> → path `<field>`, `"<message>"`.
     - computed results (run `calculate<X>` on the base values, same tolerance as the unit limits):
       only the first exceeded one, path `<field>`, `"<message>"`.
 - `.transform`: <fields stored as `null`>.
-- Messages in the user's unit, rounded inwards: e.g. `"<message>"`.
+- Messages in the user's unit, rounded inwards: e.g. `"<message>"`. Field names go in
+  `validation.<id>.fields`, whole-sentence messages in `validation.<id>` of
+  `messages/{en,fi,sv}/validation.json`; generic predicates use `validation.generic`.
 
 ## UI
 
 - `Calculator.tsx`: defaults (base units) `{ ... }` (<source>). Inputs: <label> (<unit symbol>,
-  `min0={false}` if negative allowed, optional/placeholder).
+  `min0={false}` if negative allowed, optional/placeholder). Options: values in `constants/data.ts`,
+  labels in `<category>.options.<list>.<value>`.
 - `Report.tsx`: inputs, `ReportDivider`, <outputs and formats>,
   `<CalculatorDisclaimer category="<category>" />`.
-- `Info.tsx` (texts in `messages/<locale>/info<Category>.json` under `<x>`): <formula, examples,
+- `Info.tsx` (texts in `messages/<locale>/info<Category>.json` under `<id>`): <formula, examples,
   applicability>, `<p>{tCommon('disclaimers.<category>')}</p>`, `ReportSource` to <page>.
 
 ## Files to create or change
 
 1. `prisma/schema.prisma`: `type <X>CalculationFormData { ... }`, `model <X>Calculation`,
    `<X>Calculations <X>Calculation[]` on `User`. Run `npx prisma generate`.
-2. `schemas/index.ts` + test.
+2. `schemas/index.ts` + test; `messages/{en,fi,sv}/validation.json` (field names and messages).
 3. `types/calculations.ts`: `I<X>FormData`, `<X>ReportProps`, add to `CalculationType`.
 4. `lib/calculatorFns.ts` + test: `calculate<X>`.
 5. `constants/api.ts`: `<X>_CALCULATIONS_API_URL = '/api/<x>-calculations'`,
    `<X>_CALCULATIONS_QUERY_KEY = '<x>-calculations'`.
-6. `constants/calculators.ts`: `{ id: '<x>', url: '<x>-calculator', category: '<category>' }` (`id`
-   is the url without `-calculator` in camelCase); `name: '<Name> Calculator'` and
-   `description: '<...> Additionally, logged in users can save their calculations.'` under
-   `<x>` in `messages/{en,fi,sv}/calculators.json`.
+6. `constants/calculators.ts`: `{ id: '<id>', url: '<x>-calculator', category: '<category>' }`
+   (`id` is the url without `-calculator` in camelCase); `"name": "<Name> Calculator"` and
+   `"description": "<...> Additionally, logged in users can save their calculations."` under
+   `<id>` in `messages/{en,fi,sv}/calculators.json`.
 7. `app/api/<x>-calculations/route.ts` and `[id]/route.ts`.
 8. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`, `Info.tsx`;
-   texts under `<x>` in `messages/{en,fi,sv}/<category>.json` and `info<Category>.json`.
-9. `README.md` entry; epic/status file (mark NN done).
+   texts under `<id>` in `messages/{en,fi,sv}/<category>.json` and `info<Category>.json`.
+9. (Select or radio options) `constants/data.ts` values, labels in
+   `messages/{en,fi,sv}/<category>.json` (`options.<list>`), the list in the
+   `<category> option messages` test in `lib/utils.test.ts`.
+10. (New unit quantity) `lib/units.ts` + test, Prisma `unitPreferences`,
+    `createUnitPreferencesSchema` (`validation.preferences.invalidUnit.<quantity>`),
+    `messages/{en,fi,sv}/units.json` ("Adding an aviation calculator" step 2).
+11. `README.md` entry; epic/status file (mark NN done).
 
 ## Test cases
 
@@ -107,6 +119,7 @@ already failed; numeric strings coerced; `BUG:` cases where applicable.
 - `/<x>-calculator` appears in its category section, the category filter and search.
 - Results match the source examples in every unit; storage uses base units.
 - Save, rename, update, import, delete and free-plan limit work. Disclaimer present.
+- Form, validation messages, report, Info page and page title in `fi` and `sv`; `en` unchanged.
 - Lint, typecheck, format check and tests pass.
 
 ## Open questions

@@ -21,13 +21,14 @@ import {
 import useCalculator from '@/hooks/useCalculator';
 import { calculateEventProbability } from '@/lib/calculatorFns';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { eventProbabilityFormDataSchema } from '@/schemas';
+import { createEventProbabilityFormDataSchema } from '@/schemas';
 import { EventProbabilityReportProps, IEventProbabilityFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EventProbabilityCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Report from './Report';
 
@@ -46,9 +47,12 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
+	const tValidation = useTranslations('validation');
+
+	const schema = useMemo(() => createEventProbabilityFormDataSchema(tValidation), [tValidation]);
 
 	const form = useForm<IEventProbabilityFormData>({
-		resolver: zodResolver(eventProbabilityFormDataSchema),
+		resolver: zodResolver(schema),
 		defaultValues,
 	});
 

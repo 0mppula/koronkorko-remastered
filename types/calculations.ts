@@ -1,35 +1,35 @@
 import {
-	annualizedReturnFormDataSchema,
-	breakEvenPointFormDataSchema,
-	calculationNameFormDataSchema,
-	calculationNameStringSchema,
-	caloriesBurnedFormDataSchema,
-	cloudBaseFormDataSchema,
-	compoundInterestFormDataSchema,
-	crosswindFormDataSchema,
-	densityAltitudeFormDataSchema,
-	descentPlanningFormDataSchema,
-	dividendYieldFormDataSchema,
-	dollarCostAverageFormDataSchema,
-	enterpriseValueFormDataSchema,
-	eventProbabilityFormDataSchema,
-	fuelPlanningFormDataSchema,
-	glideDistanceFormDataSchema,
-	headingFormDataSchema,
-	heartRateZonesFormDataSchema,
-	investmentTimeFormDataSchema,
-	liquidationPriceFormDataSchema,
-	markupFormDataSchema,
-	oneRepMaxFormDataSchema,
-	presentValueFormDataSchema,
-	preferencesFormSchema,
-	priceToEarningsRatioFormDataSchema,
-	runningPaceFormDataSchema,
-	timeSpeedDistanceFormDataSchema,
-	trueAirspeedFormDataSchema,
-	turnPerformanceFormDataSchema,
-	windTriangleFormDataSchema,
-	weightAndBalanceFormDataSchema,
+	createAnnualizedReturnFormDataSchema,
+	createBreakEvenPointFormDataSchema,
+	createCalculationNameFormDataSchema,
+	createCalculationNameStringSchema,
+	createCaloriesBurnedFormDataSchema,
+	createCloudBaseFormDataSchema,
+	createCompoundInterestFormDataSchema,
+	createCrosswindFormDataSchema,
+	createDensityAltitudeFormDataSchema,
+	createDescentPlanningFormDataSchema,
+	createDividendYieldFormDataSchema,
+	createDollarCostAverageFormDataSchema,
+	createEnterpriseValueFormDataSchema,
+	createEventProbabilityFormDataSchema,
+	createFuelPlanningFormDataSchema,
+	createGlideDistanceFormDataSchema,
+	createHeadingFormDataSchema,
+	createHeartRateZonesFormDataSchema,
+	createInvestmentTimeFormDataSchema,
+	createLiquidationPriceFormDataSchema,
+	createMarkupFormDataSchema,
+	createOneRepMaxFormDataSchema,
+	createPresentValueFormDataSchema,
+	createPreferencesFormSchema,
+	createPriceToEarningsRatioFormDataSchema,
+	createRunningPaceFormDataSchema,
+	createTimeSpeedDistanceFormDataSchema,
+	createTrueAirspeedFormDataSchema,
+	createTurnPerformanceFormDataSchema,
+	createWeightAndBalanceFormDataSchema,
+	createWindTriangleFormDataSchema,
 } from '@/schemas';
 import {
 	AnnualizedReturnCalculation,
@@ -77,14 +77,18 @@ export interface IHasFormData<TFormData> extends IHasId {
 
 export interface IHasFormDataAndName<TFormData> extends IHasFormData<TFormData>, IHasName {}
 
-export type ICalculationNameString = z.infer<typeof calculationNameStringSchema>;
+export type ICalculationNameString = z.infer<ReturnType<typeof createCalculationNameStringSchema>>;
 
-export type ICalculationNameFormData = z.infer<typeof calculationNameFormDataSchema>;
+export type ICalculationNameFormData = z.infer<
+	ReturnType<typeof createCalculationNameFormDataSchema>
+>;
 
-export type IPreferencesFormData = z.infer<typeof preferencesFormSchema>;
+export type IPreferencesFormData = z.infer<ReturnType<typeof createPreferencesFormSchema>>;
 
 // Break Even Point Calculator
-export type IBreakEvenPointFormData = z.infer<typeof breakEvenPointFormDataSchema>;
+export type IBreakEvenPointFormData = z.infer<
+	ReturnType<typeof createBreakEvenPointFormDataSchema>
+>;
 
 export interface BreakEvenPointReportProps extends IBreakEvenPointFormData {
 	breakEvenPointUnits: number;
@@ -94,7 +98,7 @@ export interface BreakEvenPointReportProps extends IBreakEvenPointFormData {
 }
 
 // Markup Calculator
-export type IMarkupFormData = z.infer<typeof markupFormDataSchema>;
+export type IMarkupFormData = z.infer<ReturnType<typeof createMarkupFormDataSchema>>;
 
 export interface MarkupReportProps extends IMarkupFormData {
 	profit: number;
@@ -102,7 +106,9 @@ export interface MarkupReportProps extends IMarkupFormData {
 }
 
 // Investment Time Calculation
-export type IInvestmentTimeFormData = z.infer<typeof investmentTimeFormDataSchema>;
+export type IInvestmentTimeFormData = z.infer<
+	ReturnType<typeof createInvestmentTimeFormDataSchema>
+>;
 
 export interface InvestmentTimeReportProps extends IInvestmentTimeFormData {
 	yearsRequired: number;
@@ -111,14 +117,16 @@ export interface InvestmentTimeReportProps extends IInvestmentTimeFormData {
 }
 
 // Present Value Calculation
-export type IPresentValueFormData = z.infer<typeof presentValueFormDataSchema>;
+export type IPresentValueFormData = z.infer<ReturnType<typeof createPresentValueFormDataSchema>>;
 
 export interface PresentValueReportProps extends IPresentValueFormData {
 	presentValue: number;
 }
 
 // Annualized Return Calculation
-export type IAnnualizedReturnFormData = z.infer<typeof annualizedReturnFormDataSchema>;
+export type IAnnualizedReturnFormData = z.infer<
+	ReturnType<typeof createAnnualizedReturnFormDataSchema>
+>;
 
 export interface AnnualizedReturnReportProps extends IAnnualizedReturnFormData {
 	annualizedReturn: number;
@@ -126,7 +134,9 @@ export interface AnnualizedReturnReportProps extends IAnnualizedReturnFormData {
 }
 
 // Compound Interest Calculation
-export type ICompoundInterestFormData = z.infer<typeof compoundInterestFormDataSchema>;
+export type ICompoundInterestFormData = z.infer<
+	ReturnType<typeof createCompoundInterestFormDataSchema>
+>;
 
 export interface CompoundInterestReportProps extends ICompoundInterestFormData {
 	totalContribution: number;
@@ -140,7 +150,9 @@ export interface CompoundInterestReportProps extends ICompoundInterestFormData {
 }
 
 // Event Probability Calculation
-export type IEventProbabilityFormData = z.infer<typeof eventProbabilityFormDataSchema>;
+export type IEventProbabilityFormData = z.infer<
+	ReturnType<typeof createEventProbabilityFormDataSchema>
+>;
 
 export interface EventProbabilityReportProps extends IEventProbabilityFormData {
 	atLeastOnceProbabilityPercent: number;
@@ -150,14 +162,18 @@ export interface EventProbabilityReportProps extends IEventProbabilityFormData {
 }
 
 // Price to Earnings Ratio Calculation
-export type IPriceToEarningsRatioFormData = z.infer<typeof priceToEarningsRatioFormDataSchema>;
+export type IPriceToEarningsRatioFormData = z.infer<
+	ReturnType<typeof createPriceToEarningsRatioFormDataSchema>
+>;
 
 export interface PriceToEarningsRatioReportProps extends IPriceToEarningsRatioFormData {
 	peRatio: number;
 }
 
 // Dollar Cost Average Calculation
-export type IDollarCostAverageFormData = z.infer<typeof dollarCostAverageFormDataSchema>;
+export type IDollarCostAverageFormData = z.infer<
+	ReturnType<typeof createDollarCostAverageFormDataSchema>
+>;
 
 export interface DollarCostAverageReportProps extends IDollarCostAverageFormData {
 	newSharePrice: number;
@@ -171,7 +187,9 @@ export interface DollarCostAverageReportProps extends IDollarCostAverageFormData
 }
 
 // Enterprise Value Calculation
-export type IEnterpriseValueFormData = z.infer<typeof enterpriseValueFormDataSchema>;
+export type IEnterpriseValueFormData = z.infer<
+	ReturnType<typeof createEnterpriseValueFormDataSchema>
+>;
 
 export interface EnterpriseValueReportProps extends IEnterpriseValueFormData {
 	marketCap: number;
@@ -179,7 +197,9 @@ export interface EnterpriseValueReportProps extends IEnterpriseValueFormData {
 }
 
 // Liquidation Price Calculation
-export type ILiquidationPriceFormData = z.infer<typeof liquidationPriceFormDataSchema>;
+export type ILiquidationPriceFormData = z.infer<
+	ReturnType<typeof createLiquidationPriceFormDataSchema>
+>;
 
 export interface LiquidationPriceReportProps extends ILiquidationPriceFormData {
 	liquidationPrice: number;
@@ -187,7 +207,7 @@ export interface LiquidationPriceReportProps extends ILiquidationPriceFormData {
 }
 
 // Dividend Yield Calculation
-export type IDividendYieldFormData = z.infer<typeof dividendYieldFormDataSchema>;
+export type IDividendYieldFormData = z.infer<ReturnType<typeof createDividendYieldFormDataSchema>>;
 
 export interface DividendYieldReportProps extends IDividendYieldFormData {
 	annualizedDividend: number;
@@ -195,7 +215,7 @@ export interface DividendYieldReportProps extends IDividendYieldFormData {
 }
 
 // Crosswind Calculation
-export type ICrosswindFormData = z.infer<typeof crosswindFormDataSchema>;
+export type ICrosswindFormData = z.infer<ReturnType<typeof createCrosswindFormDataSchema>>;
 
 export interface CrosswindReportProps extends ICrosswindFormData {
 	windAngle: number;
@@ -206,7 +226,7 @@ export interface CrosswindReportProps extends ICrosswindFormData {
 }
 
 // Wind Triangle Calculation
-export type IWindTriangleFormData = z.infer<typeof windTriangleFormDataSchema>;
+export type IWindTriangleFormData = z.infer<ReturnType<typeof createWindTriangleFormDataSchema>>;
 
 export interface WindTriangleReportProps extends IWindTriangleFormData {
 	windCorrectionAngle: number;
@@ -215,7 +235,9 @@ export interface WindTriangleReportProps extends IWindTriangleFormData {
 }
 
 // Density Altitude Calculation
-export type IDensityAltitudeFormData = z.infer<typeof densityAltitudeFormDataSchema>;
+export type IDensityAltitudeFormData = z.infer<
+	ReturnType<typeof createDensityAltitudeFormDataSchema>
+>;
 
 export interface DensityAltitudeReportProps extends IDensityAltitudeFormData {
 	pressureAltitude: number;
@@ -225,7 +247,7 @@ export interface DensityAltitudeReportProps extends IDensityAltitudeFormData {
 }
 
 // Fuel Planning Calculation
-export type IFuelPlanningFormData = z.infer<typeof fuelPlanningFormDataSchema>;
+export type IFuelPlanningFormData = z.infer<ReturnType<typeof createFuelPlanningFormDataSchema>>;
 
 export interface FuelPlanningReportProps extends IFuelPlanningFormData {
 	fuelDensity: number;
@@ -236,7 +258,7 @@ export interface FuelPlanningReportProps extends IFuelPlanningFormData {
 }
 
 // True Airspeed Calculation
-export type ITrueAirspeedFormData = z.infer<typeof trueAirspeedFormDataSchema>;
+export type ITrueAirspeedFormData = z.infer<ReturnType<typeof createTrueAirspeedFormDataSchema>>;
 
 export interface TrueAirspeedReportProps extends ITrueAirspeedFormData {
 	mach: number;
@@ -246,7 +268,9 @@ export interface TrueAirspeedReportProps extends ITrueAirspeedFormData {
 }
 
 // Time Speed Distance Calculation
-export type ITimeSpeedDistanceFormData = z.infer<typeof timeSpeedDistanceFormDataSchema>;
+export type ITimeSpeedDistanceFormData = z.infer<
+	ReturnType<typeof createTimeSpeedDistanceFormDataSchema>
+>;
 
 export interface TimeSpeedDistanceReportProps {
 	solveFor: ITimeSpeedDistanceFormData['solveFor'];
@@ -256,7 +280,7 @@ export interface TimeSpeedDistanceReportProps {
 }
 
 // Heading Calculation
-export type IHeadingFormData = z.infer<typeof headingFormDataSchema>;
+export type IHeadingFormData = z.infer<ReturnType<typeof createHeadingFormDataSchema>>;
 
 export interface HeadingReportProps extends IHeadingFormData {
 	magneticHeading: number;
@@ -265,7 +289,7 @@ export interface HeadingReportProps extends IHeadingFormData {
 }
 
 // Cloud Base Calculation
-export type ICloudBaseFormData = z.infer<typeof cloudBaseFormDataSchema>;
+export type ICloudBaseFormData = z.infer<ReturnType<typeof createCloudBaseFormDataSchema>>;
 
 export interface CloudBaseReportProps extends ICloudBaseFormData {
 	spread: number;
@@ -275,7 +299,7 @@ export interface CloudBaseReportProps extends ICloudBaseFormData {
 }
 
 // Glide Distance Calculation
-export type IGlideDistanceFormData = z.infer<typeof glideDistanceFormDataSchema>;
+export type IGlideDistanceFormData = z.infer<ReturnType<typeof createGlideDistanceFormDataSchema>>;
 
 export interface GlideDistanceReportProps extends IGlideDistanceFormData {
 	height: number;
@@ -288,7 +312,9 @@ export interface GlideDistanceReportProps extends IGlideDistanceFormData {
 }
 
 // Turn Performance Calculation
-export type ITurnPerformanceFormData = z.infer<typeof turnPerformanceFormDataSchema>;
+export type ITurnPerformanceFormData = z.infer<
+	ReturnType<typeof createTurnPerformanceFormDataSchema>
+>;
 
 export interface TurnPerformanceReportProps extends ITurnPerformanceFormData {
 	rateOfTurn: number;
@@ -301,7 +327,9 @@ export interface TurnPerformanceReportProps extends ITurnPerformanceFormData {
 }
 
 // Descent Planning Calculation
-export type IDescentPlanningFormData = z.infer<typeof descentPlanningFormDataSchema>;
+export type IDescentPlanningFormData = z.infer<
+	ReturnType<typeof createDescentPlanningFormDataSchema>
+>;
 
 export interface DescentPlanningReportProps extends Omit<
 	IDescentPlanningFormData,
@@ -316,7 +344,9 @@ export interface DescentPlanningReportProps extends Omit<
 }
 
 // Weight and Balance Calculation
-export type IWeightAndBalanceFormData = z.infer<typeof weightAndBalanceFormDataSchema>;
+export type IWeightAndBalanceFormData = z.infer<
+	ReturnType<typeof createWeightAndBalanceFormDataSchema>
+>;
 
 export interface WeightAndBalanceStationResult {
 	name: string;
@@ -343,7 +373,7 @@ export interface WeightAndBalanceReportProps extends IWeightAndBalanceFormData {
 }
 
 // One-Rep Max Calculation
-export type IOneRepMaxFormData = z.infer<typeof oneRepMaxFormDataSchema>;
+export type IOneRepMaxFormData = z.infer<ReturnType<typeof createOneRepMaxFormDataSchema>>;
 
 export interface OneRepMaxPercentageRow {
 	percentage: number;
@@ -359,7 +389,9 @@ export interface OneRepMaxReportProps extends IOneRepMaxFormData {
 }
 
 // Heart Rate Zones Calculation
-export type IHeartRateZonesFormData = z.infer<typeof heartRateZonesFormDataSchema>;
+export type IHeartRateZonesFormData = z.infer<
+	ReturnType<typeof createHeartRateZonesFormDataSchema>
+>;
 
 export interface HeartRateZoneRow {
 	zone: number;
@@ -379,7 +411,9 @@ export interface HeartRateZonesReportProps extends IHeartRateZonesFormData {
 }
 
 // Calories Burned Calculation
-export type ICaloriesBurnedFormData = z.infer<typeof caloriesBurnedFormDataSchema>;
+export type ICaloriesBurnedFormData = z.infer<
+	ReturnType<typeof createCaloriesBurnedFormDataSchema>
+>;
 
 export interface CaloriesBurnedReportProps extends ICaloriesBurnedFormData {
 	met: number;
@@ -388,7 +422,7 @@ export interface CaloriesBurnedReportProps extends ICaloriesBurnedFormData {
 }
 
 // Running Pace Calculation
-export type IRunningPaceFormData = z.infer<typeof runningPaceFormDataSchema>;
+export type IRunningPaceFormData = z.infer<ReturnType<typeof createRunningPaceFormDataSchema>>;
 
 // Base units: km, minutes and min/km.
 export interface RunningPaceReportProps {

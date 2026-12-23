@@ -69,6 +69,7 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('aviation');
+	const tValidation = useTranslations('validation');
 	const { units } = useUnitsStore();
 
 	// Base units: kg, L and mm. FAA PHAK Fig. 10-5 (p. 10-7), front seat occupants split in two.
@@ -130,7 +131,10 @@ const Calculator = ({ children }: CalculatorProps) => {
 		[defaultValues]
 	);
 
-	const schema = useMemo(() => createWeightAndBalanceFormDataSchema(units), [units]);
+	const schema = useMemo(
+		() => createWeightAndBalanceFormDataSchema(units, tValidation),
+		[units, tValidation]
+	);
 
 	const form = useForm<IWeightAndBalanceFormData>({
 		resolver: zodResolver(schema),

@@ -50,9 +50,13 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('aviation');
+	const tValidation = useTranslations('validation');
 	const { units } = useUnitsStore();
 
-	const schema = useMemo(() => createCrosswindFormDataSchema(units), [units]);
+	const schema = useMemo(
+		() => createCrosswindFormDataSchema(units, tValidation),
+		[units, tValidation]
+	);
 
 	const form = useForm<ICrosswindFormData>({
 		resolver: zodResolver(schema),

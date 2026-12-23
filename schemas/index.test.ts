@@ -1,58 +1,98 @@
+import { createTranslator } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
-import { BASE_UNITS, formDataFromBaseUnits, fromBaseUnit, toBaseUnit } from '@/lib/units';
-import { getFuelUnitContext } from '@/lib/utils';
+import type { Messages } from '@/i18n/messages';
 import {
-	annualizedReturnFormDataSchema,
-	breakEvenPointFormDataSchema,
-	calculationNameFormDataSchema,
-	calculationNameStringSchema,
-	caloriesBurnedFormDataSchema,
-	cloudBaseFormDataSchema,
-	compoundInterestFormDataSchema,
-	createCaloriesBurnedFormDataSchema,
-	createCloudBaseFormDataSchema,
-	createCrosswindFormDataSchema,
-	createDensityAltitudeFormDataSchema,
-	createDescentPlanningFormDataSchema,
-	createFuelPlanningFormDataSchema,
-	createGlideDistanceFormDataSchema,
-	createOneRepMaxFormDataSchema,
-	createRunningPaceFormDataSchema,
-	createTimeSpeedDistanceFormDataSchema,
-	createTrueAirspeedFormDataSchema,
-	createTurnPerformanceFormDataSchema,
-	createWeightAndBalanceFormDataSchema,
-	createWindTriangleFormDataSchema,
-	crosswindFormDataSchema,
-	densityAltitudeFormDataSchema,
-	descentPlanningFormDataSchema,
-	dividendYieldFormDataSchema,
-	dollarCostAverageFormDataSchema,
-	enterpriseValueFormDataSchema,
-	eventProbabilityFormDataSchema,
-	fuelPlanningFormDataSchema,
-	glideDistanceFormDataSchema,
-	headingFormDataSchema,
-	heartRateZonesFormDataSchema,
-	investmentTimeFormDataSchema,
-	liquidationPriceFormDataSchema,
-	markupFormDataSchema,
-	oneRepMaxFormDataSchema,
-	presentValueFormDataSchema,
-	preferencesFormSchema,
-	priceToEarningsRatioFormDataSchema,
-	runningPaceFormDataSchema,
-	timeSpeedDistanceFormDataSchema,
-	trueAirspeedFormDataSchema,
-	turnPerformanceFormDataSchema,
-	unitPreferencesSchema,
-	unitNumberFieldSchema,
-	userPreferencesSchema,
-	weightAndBalanceFormDataSchema,
-	windTriangleFormDataSchema,
-} from '@/schemas';
+	BASE_UNITS,
+	formDataFromBaseUnits,
+	fromBaseUnit,
+	toBaseUnit,
+	UnitPreferences,
+	UnitQuantity,
+} from '@/lib/units';
+import { getFuelUnitContext } from '@/lib/utils';
+import enValidation from '@/messages/en/validation.json';
+import fiValidation from '@/messages/fi/validation.json';
+import * as schemas from '@/schemas';
+
+// The tests check the English messages; the schemas are built as the client and API build them.
+const t = createTranslator({
+	locale: 'en',
+	messages: { validation: enValidation } as Messages,
+	namespace: 'validation',
+});
+
+const unitNumberFieldSchema = (
+	field: string,
+	quantity: UnitQuantity,
+	unit: string,
+	limits: Parameters<typeof schemas.unitNumberFieldSchema>[4]
+) => schemas.unitNumberFieldSchema(t, field, quantity, unit, limits);
+
+const calculationNameStringSchema = schemas.createCalculationNameStringSchema(t);
+const calculationNameFormDataSchema = schemas.createCalculationNameFormDataSchema(t);
+const markupFormDataSchema = schemas.createMarkupFormDataSchema(t);
+const breakEvenPointFormDataSchema = schemas.createBreakEvenPointFormDataSchema(t);
+const investmentTimeFormDataSchema = schemas.createInvestmentTimeFormDataSchema(t);
+const presentValueFormDataSchema = schemas.createPresentValueFormDataSchema(t);
+const annualizedReturnFormDataSchema = schemas.createAnnualizedReturnFormDataSchema(t);
+const compoundInterestFormDataSchema = schemas.createCompoundInterestFormDataSchema(t);
+const eventProbabilityFormDataSchema = schemas.createEventProbabilityFormDataSchema(t);
+const priceToEarningsRatioFormDataSchema = schemas.createPriceToEarningsRatioFormDataSchema(t);
+const dollarCostAverageFormDataSchema = schemas.createDollarCostAverageFormDataSchema(t);
+const enterpriseValueFormDataSchema = schemas.createEnterpriseValueFormDataSchema(t);
+const liquidationPriceFormDataSchema = schemas.createLiquidationPriceFormDataSchema(t);
+const dividendYieldFormDataSchema = schemas.createDividendYieldFormDataSchema(t);
+const headingFormDataSchema = schemas.createHeadingFormDataSchema(t);
+const heartRateZonesFormDataSchema = schemas.createHeartRateZonesFormDataSchema(t);
+const unitPreferencesSchema = schemas.createUnitPreferencesSchema(t);
+const userPreferencesSchema = schemas.createUserPreferencesSchema(t);
+const preferencesFormSchema = schemas.createPreferencesFormSchema(t);
+
+const createCrosswindFormDataSchema = (units: UnitPreferences) =>
+	schemas.createCrosswindFormDataSchema(units, t);
+const createWindTriangleFormDataSchema = (units: UnitPreferences) =>
+	schemas.createWindTriangleFormDataSchema(units, t);
+const createDensityAltitudeFormDataSchema = (units: UnitPreferences) =>
+	schemas.createDensityAltitudeFormDataSchema(units, t);
+const createTrueAirspeedFormDataSchema = (units: UnitPreferences) =>
+	schemas.createTrueAirspeedFormDataSchema(units, t);
+const createFuelPlanningFormDataSchema = (units: UnitPreferences) =>
+	schemas.createFuelPlanningFormDataSchema(units, t);
+const createTimeSpeedDistanceFormDataSchema = (units: UnitPreferences) =>
+	schemas.createTimeSpeedDistanceFormDataSchema(units, t);
+const createRunningPaceFormDataSchema = (units: UnitPreferences) =>
+	schemas.createRunningPaceFormDataSchema(units, t);
+const createCloudBaseFormDataSchema = (units: UnitPreferences) =>
+	schemas.createCloudBaseFormDataSchema(units, t);
+const createGlideDistanceFormDataSchema = (units: UnitPreferences) =>
+	schemas.createGlideDistanceFormDataSchema(units, t);
+const createTurnPerformanceFormDataSchema = (units: UnitPreferences) =>
+	schemas.createTurnPerformanceFormDataSchema(units, t);
+const createDescentPlanningFormDataSchema = (units: UnitPreferences) =>
+	schemas.createDescentPlanningFormDataSchema(units, t);
+const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) =>
+	schemas.createWeightAndBalanceFormDataSchema(units, t);
+const createOneRepMaxFormDataSchema = (units: UnitPreferences) =>
+	schemas.createOneRepMaxFormDataSchema(units, t);
+const createCaloriesBurnedFormDataSchema = (units: UnitPreferences) =>
+	schemas.createCaloriesBurnedFormDataSchema(units, t);
+
+const crosswindFormDataSchema = createCrosswindFormDataSchema(BASE_UNITS);
+const windTriangleFormDataSchema = createWindTriangleFormDataSchema(BASE_UNITS);
+const densityAltitudeFormDataSchema = createDensityAltitudeFormDataSchema(BASE_UNITS);
+const trueAirspeedFormDataSchema = createTrueAirspeedFormDataSchema(BASE_UNITS);
+const fuelPlanningFormDataSchema = createFuelPlanningFormDataSchema(BASE_UNITS);
+const timeSpeedDistanceFormDataSchema = createTimeSpeedDistanceFormDataSchema(BASE_UNITS);
+const runningPaceFormDataSchema = createRunningPaceFormDataSchema(BASE_UNITS);
+const cloudBaseFormDataSchema = createCloudBaseFormDataSchema(BASE_UNITS);
+const glideDistanceFormDataSchema = createGlideDistanceFormDataSchema(BASE_UNITS);
+const turnPerformanceFormDataSchema = createTurnPerformanceFormDataSchema(BASE_UNITS);
+const descentPlanningFormDataSchema = createDescentPlanningFormDataSchema(BASE_UNITS);
+const weightAndBalanceFormDataSchema = createWeightAndBalanceFormDataSchema(BASE_UNITS);
+const oneRepMaxFormDataSchema = createOneRepMaxFormDataSchema(BASE_UNITS);
+const caloriesBurnedFormDataSchema = createCaloriesBurnedFormDataSchema(BASE_UNITS);
 
 // Expected behavior is based on what each calculator needs for a meaningful result.
 
@@ -120,6 +160,12 @@ describe('calculationNameStringSchema', () => {
 
 	it('does not coerce numbers', () => {
 		expect(calculationNameStringSchema.safeParse(123).success).toBe(false);
+	});
+
+	it('rejects a non-string name', () => {
+		expect(issueMessages(calculationNameStringSchema.safeParse(123))).toEqual([
+			'Name has to be a string',
+		]);
 	});
 });
 
@@ -524,6 +570,12 @@ describe('eventProbabilityFormDataSchema', () => {
 		);
 	});
 
+	it('rejects fractional tries with the whole number message', () => {
+		const result = eventProbabilityFormDataSchema.safeParse({ ...base, eventTries: 1.5 });
+
+		expect(issueMessages(result)).toEqual(['Event tries must be a whole number']);
+	});
+
 	itRejectsMissingFields(eventProbabilityFormDataSchema, base);
 	itRejectsNegativeFields(eventProbabilityFormDataSchema, base, Object.keys(base));
 });
@@ -646,6 +698,12 @@ describe('enterpriseValueFormDataSchema', () => {
 		expect(
 			enterpriseValueFormDataSchema.safeParse({ ...base, sharesOutstanding: 1.5 }).success
 		).toBe(false);
+	});
+
+	it('rejects fractional shares outstanding with the whole number message', () => {
+		const result = enterpriseValueFormDataSchema.safeParse({ ...base, sharesOutstanding: 1.5 });
+
+		expect(issueMessages(result)).toEqual(['Shares outstanding must be a whole number']);
 	});
 
 	itRejectsMissingFields(enterpriseValueFormDataSchema, base);
@@ -3573,7 +3631,7 @@ describe('unitPreferencesSchema', () => {
 		let result = unitPreferencesSchema.safeParse({ ...base, runningDistance: 'nm' });
 
 		expect(issueFields(result)).toEqual(['runningDistance']);
-		expect(issueMessages(result)).toEqual(['Invalid runningDistance unit']);
+		expect(issueMessages(result)).toEqual(['Invalid running distance unit']);
 
 		result = unitPreferencesSchema.safeParse({ ...base, pace: 'kmh' });
 
@@ -3619,7 +3677,7 @@ describe('unitPreferencesSchema', () => {
 		const result = unitPreferencesSchema.safeParse({ ...base, verticalSpeed: 'kt' });
 
 		expect(issueFields(result)).toEqual(['verticalSpeed']);
-		expect(issueMessages(result)).toEqual(['Invalid verticalSpeed unit']);
+		expect(issueMessages(result)).toEqual(['Invalid vertical speed unit']);
 	});
 
 	it('accepts every distance unit', () => {
@@ -3905,5 +3963,87 @@ describe('unitNumberFieldSchema', () => {
 		} finally {
 			vi.unstubAllGlobals();
 		}
+	});
+});
+
+// Expected texts are the reviewed messages in messages/fi/validation.json.
+describe('Finnish messages', () => {
+	const tFi = createTranslator({
+		locale: 'fi',
+		messages: { validation: fiValidation } as Messages,
+		namespace: 'validation',
+	});
+	const crosswind = { runwayHeading: 60, windDirection: 90, windSpeed: 20 };
+
+	it('inserts the field name into the generic messages', () => {
+		const markup = schemas.createMarkupFormDataSchema(tFi);
+
+		expect(issueMessages(markup.safeParse({ cost: 'abc', salesPrice: 1 }))).toEqual([
+			'Hankintahinta: arvon on oltava luku',
+		]);
+		expect(issueMessages(markup.safeParse({ cost: -1, salesPrice: 1 }))).toEqual([
+			'Hankintahinta: arvo ei voi olla negatiivinen',
+		]);
+		expect(
+			issueMessages(
+				schemas
+					.createEventProbabilityFormDataSchema(tFi)
+					.safeParse({ eventProbabilityPercent: 50, eventTries: 1.5 })
+			)
+		).toEqual(['Yritysten määrä: arvon on oltava kokonaisluku']);
+		expect(
+			issueMessages(schemas.createCalculationNameStringSchema(tFi).safeParse('a'.repeat(31)))
+		).toEqual(['Nimi: arvo voi olla enintään 30 merkkiä pitkä']);
+	});
+
+	it('inserts the limits into the generic messages', () => {
+		const dividendYield = schemas.createDividendYieldFormDataSchema(tFi);
+		const crosswindKt = schemas.createCrosswindFormDataSchema(BASE_UNITS, tFi);
+		const crosswindKmh = schemas.createCrosswindFormDataSchema(
+			{ ...BASE_UNITS, speed: 'kmh' },
+			tFi
+		);
+
+		expect(
+			issueMessages(
+				dividendYield.safeParse({
+					dividendAmount: 1,
+					distributionFrequency: 4,
+					sharePrice: 0,
+				})
+			)
+		).toEqual(['Osakekurssi: arvon on oltava suurempi kuin 0']);
+		expect(issueMessages(crosswindKt.safeParse({ ...crosswind, windSpeed: -1 }))).toEqual([
+			'Tuulen nopeus: arvo ei voi olla pienempi kuin 0.00 kt',
+		]);
+		expect(issueMessages(crosswindKmh.safeParse({ ...crosswind, windSpeed: 371 }))).toEqual([
+			'Tuulen nopeus: arvo ei voi olla suurempi kuin 370.40 km/h',
+		]);
+		expect(issueMessages(crosswindKt.safeParse({ ...crosswind, runwayHeading: 0 }))).toEqual([
+			'Kiitotien suunta: arvon on oltava vähintään 1 ja enintään 360',
+		]);
+		expect(
+			issueMessages(
+				schemas
+					.createHeartRateZonesFormDataSchema(tFi)
+					.safeParse({ age: 17, restingHeartRate: null, maxHeartRate: null })
+			)
+		).toEqual(['Ikä: arvon on oltava vähintään 18']);
+	});
+
+	it('uses the required message for an empty given field', () => {
+		const result = schemas
+			.createTimeSpeedDistanceFormDataSchema(BASE_UNITS, tFi)
+			.safeParse({ solveFor: 'time', distance: '', groundspeed: 140 });
+
+		expect(issueMessages(result)).toEqual(['Matka: arvo on pakollinen']);
+	});
+
+	it('uses whole sentences for cross-field messages', () => {
+		const crosswindKt = schemas.createCrosswindFormDataSchema(BASE_UNITS, tFi);
+
+		expect(issueMessages(crosswindKt.safeParse({ ...crosswind, gustSpeed: 15 }))).toEqual([
+			'Puuskanopeuden on oltava suurempi kuin tuulen nopeus',
+		]);
 	});
 });

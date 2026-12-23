@@ -26,13 +26,14 @@ import { variationDirections } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
 import { calculateHeading } from '@/lib/calculatorFns';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { headingFormDataSchema } from '@/schemas';
+import { createHeadingFormDataSchema } from '@/schemas';
 import { HeadingReportProps, IHeadingFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { HeadingCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Report from './Report';
 
@@ -50,9 +51,12 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('aviation');
+	const tValidation = useTranslations('validation');
+
+	const schema = useMemo(() => createHeadingFormDataSchema(tValidation), [tValidation]);
 
 	const form = useForm<IHeadingFormData>({
-		resolver: zodResolver(headingFormDataSchema),
+		resolver: zodResolver(schema),
 		defaultValues,
 	});
 

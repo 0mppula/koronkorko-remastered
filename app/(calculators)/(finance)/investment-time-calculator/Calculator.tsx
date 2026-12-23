@@ -20,14 +20,14 @@ import {
 import useCalculator from '@/hooks/useCalculator';
 import { calculateInvestmentTime } from '@/lib/calculatorFns';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { investmentTimeFormDataSchema } from '@/schemas';
+import { createInvestmentTimeFormDataSchema } from '@/schemas';
 import { IInvestmentTimeFormData, InvestmentTimeReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { InvestmentTimeCalculation } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import Report from './Report';
 
@@ -43,9 +43,12 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('finance');
+	const tValidation = useTranslations('validation');
+
+	const schema = useMemo(() => createInvestmentTimeFormDataSchema(tValidation), [tValidation]);
 
 	const form = useForm<IInvestmentTimeFormData>({
-		resolver: zodResolver(investmentTimeFormDataSchema),
+		resolver: zodResolver(schema),
 		defaultValues,
 	});
 

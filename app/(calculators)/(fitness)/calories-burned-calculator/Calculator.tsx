@@ -59,9 +59,13 @@ interface CalculatorProps {
 
 const Calculator = ({ children }: CalculatorProps) => {
 	const t = useTranslations('fitness');
+	const tValidation = useTranslations('validation');
 	const { units } = useUnitsStore();
 
-	const schema = useMemo(() => createCaloriesBurnedFormDataSchema(units), [units]);
+	const schema = useMemo(
+		() => createCaloriesBurnedFormDataSchema(units, tValidation),
+		[units, tValidation]
+	);
 
 	const form = useForm<ICaloriesBurnedFormData>({
 		resolver: zodResolver(schema),

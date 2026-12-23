@@ -12,6 +12,7 @@ import {
 	variationDirections,
 	windTypes,
 } from '@/constants/data';
+import type { Messages } from '@/i18n/messages';
 import {
 	calculateCloudBase,
 	calculateDescentPlanning,
@@ -22,7 +23,6 @@ import {
 	estimateMaxHeartRate,
 } from '@/lib/calculatorFns';
 import {
-	BASE_UNITS,
 	formatUnitValue,
 	fromBaseUnit,
 	getUnitFractionDigits,
@@ -37,71 +37,75 @@ import {
 	UnitValue,
 } from '@/lib/units';
 import { FitnessActivity, formatHeartRate, FuelType, getFuelDensity } from '@/lib/utils';
+import type { createTranslator } from 'next-intl';
 import { z } from 'zod';
 
-export const calculationNameStringSchema = z
-	.string({
-		required_error: 'Name is required',
-		invalid_type_error: 'Name is has to be a string',
-	})
-	.trim()
-	.min(1, {
-		message: 'Name cannot be empty',
-	})
-	.max(30, {
-		message: 'Name cannot be longer than 30 characters',
+// The same type as useTranslations('validation') returns.
+export type ValidationTranslator = ReturnType<typeof createTranslator<Messages, 'validation'>>;
+
+export const createCalculationNameStringSchema = (t: ValidationTranslator) => {
+	const field = t('calculationName.fields.name');
+
+	return z
+		.string({
+			required_error: t('generic.required', { field }),
+			invalid_type_error: t('generic.notString', { field }),
+		})
+		.trim()
+		.min(1, {
+			message: t('calculationName.empty'),
+		})
+		.max(30, {
+			message: t('generic.tooLong', { field, max: '30' }),
+		});
+};
+
+export const createCalculationNameFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		name: createCalculationNameStringSchema(t),
 	});
 
-export const calculationNameFormDataSchema = z.object({
-	name: calculationNameStringSchema,
-});
-
-const numberFieldSchema = (fieldName = 'Number') => {
+// field is the translated field name, inserted into the generic messages.
+const numberFieldSchema = (t: ValidationTranslator, field: string) => {
 	return z.coerce
 		.number({
-			required_error: `${fieldName} is required`,
-			invalid_type_error: `${fieldName} has to be a number`,
+			required_error: t('generic.required', { field }),
+			invalid_type_error: t('generic.notNumber', { field }),
 		})
 		.finite({
-			message: `${fieldName} has to be a finite number`,
+			message: t('generic.notFinite', { field }),
 		});
 };
 
-const positiveNumberFieldSchema = (fieldName = 'Number') => {
-	return z.coerce
-		.number({
-			required_error: `${fieldName} is required`,
-			invalid_type_error: `${fieldName} has to be a number`,
-		})
-		.finite({
-			message: `${fieldName} has to be a finite number`,
-		})
-		.min(0, {
-			message: `${fieldName} cannot be negative`,
-		});
-};
-
-const positiveIntegerFieldSchema = (fieldName = 'Number') => {
-	return z.coerce
-		.number({
-			required_error: `${fieldName} is required`,
-			invalid_type_error: `${fieldName} has to be a number`,
-		})
-		.int()
-		.min(0, {
-			message: `${fieldName} cannot be negative`,
-		});
-};
-
-const greaterThanZeroNumberFieldSchema = (fieldName = 'Number') => {
-	return numberFieldSchema(fieldName).gt(0, {
-		message: `${fieldName} must be greater than 0`,
+const positiveNumberFieldSchema = (t: ValidationTranslator, field: string) => {
+	return numberFieldSchema(t, field).min(0, {
+		message: t('generic.negative', { field }),
 	});
 };
 
-const positiveNumberFieldSchemaWithMax = (fieldName = 'Number', max: number) => {
-	return positiveNumberFieldSchema(fieldName).max(max, {
-		message: `${fieldName} cannot be greater than ${max}`,
+const positiveIntegerFieldSchema = (t: ValidationTranslator, field: string) => {
+	return z.coerce
+		.number({
+			required_error: t('generic.required', { field }),
+			invalid_type_error: t('generic.notNumber', { field }),
+		})
+		.int({
+			message: t('generic.wholeNumber', { field }),
+		})
+		.min(0, {
+			message: t('generic.negative', { field }),
+		});
+};
+
+const greaterThanZeroNumberFieldSchema = (t: ValidationTranslator, field: string) => {
+	return numberFieldSchema(t, field).gt(0, {
+		message: t('generic.greaterThan', { field, limit: '0' }),
+	});
+};
+
+const positiveNumberFieldSchemaWithMax = (t: ValidationTranslator, field: string, max: number) => {
+	return positiveNumberFieldSchema(t, field).max(max, {
+		message: t('generic.max', { field, limit: String(max) }),
 	});
 };
 
@@ -146,7 +150,8 @@ const createUnitLimits = (
 };
 
 export const unitNumberFieldSchema = (
-	fieldName: string,
+	t: ValidationTranslator,
+	field: string,
 	quantity: UnitQuantity,
 	unit: string,
 	limits: { min?: number; max?: number; minExclusive?: boolean }
@@ -155,173 +160,241 @@ export const unitNumberFieldSchema = (
 	const { toBase, tolerance, isAtLeast, isAtMost, formatShownMin, formatShownMax } =
 		createUnitLimits(quantity, unit);
 
-	let schema: z.ZodType<number, z.ZodTypeDef, number> = numberFieldSchema(fieldName);
+	let schema: z.ZodType<number, z.ZodTypeDef, number> = numberFieldSchema(t, field);
 
 	if (min !== undefined) {
-		const shownMin = formatShownMin(min);
+		const limit = formatShownMin(min);
 
 		schema = minExclusive
 			? schema.refine((value) => toBase(value) > min + tolerance(min), {
-					message: `${fieldName} must be greater than ${shownMin}`,
+					message: t('generic.greaterThan', { field, limit }),
 				})
 			: schema.refine(isAtLeast(min), {
-					message: `${fieldName} cannot be lower than ${shownMin}`,
+					message: t('generic.min', { field, limit }),
 				});
 	}
 
 	if (max !== undefined) {
-		const shownMax = formatShownMax(max);
-
 		schema = schema.refine(isAtMost(max), {
-			message: `${fieldName} cannot be greater than ${shownMax}`,
+			message: t('generic.max', { field, limit: formatShownMax(max) }),
 		});
 	}
 
 	return schema;
 };
 
-export const markupFormDataSchema = z.object({
-	cost: positiveNumberFieldSchema('Cost'),
-	salesPrice: positiveNumberFieldSchema('Sales price'),
-});
-
-export const breakEvenPointFormDataSchema = z
-	.object({
-		fixedCosts: positiveNumberFieldSchema('Fixed costs'),
-		variableCostPerUnit: positiveNumberFieldSchema('Variable cost per unit'),
-		pricePerUnit: positiveNumberFieldSchema('Price per unit'),
-	})
-	.superRefine((data, ctx) => {
-		if (data.pricePerUnit <= data.variableCostPerUnit) {
-			ctx.addIssue({
-				message: 'Price per unit must be greater than variable cost per unit',
-				code: z.ZodIssueCode.custom,
-				path: ['pricePerUnit'],
-			});
-		}
+export const createMarkupFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		cost: positiveNumberFieldSchema(t, t('markup.fields.cost')),
+		salesPrice: positiveNumberFieldSchema(t, t('markup.fields.salesPrice')),
 	});
 
-export const investmentTimeFormDataSchema = z
-	.object({
-		startingBalance: positiveNumberFieldSchema('Initial value'),
-		endingBalance: positiveNumberFieldSchema('Ending value'),
-		annualInterestRate: positiveNumberFieldSchema('Annual interest rate'),
-	})
-	.superRefine((data, ctx) => {
-		if (
-			data.startingBalance >= data.endingBalance &&
-			data.endingBalance > 0 &&
-			data.startingBalance > 0
-		) {
-			ctx.addIssue({
-				message: 'Future value must be greater than starting value',
-				code: z.ZodIssueCode.custom,
-				path: ['endingBalance'],
-			});
-			ctx.addIssue({
-				message: 'Starting value must be less than future value',
-				code: z.ZodIssueCode.custom,
-				path: ['startingBalance'],
-			});
-		}
-	});
-
-export const presentValueFormDataSchema = z.object({
-	startingBalance: positiveNumberFieldSchema('Future value'),
-	duration: positiveNumberFieldSchemaWithMax('Duration', 200),
-	durationMultiplier: positiveNumberFieldSchema('Duration multiplier'),
-	discountRate: positiveNumberFieldSchema('Discount rate'),
-});
-
-export const annualizedReturnFormDataSchema = z.object({
-	startingBalance: greaterThanZeroNumberFieldSchema('Initial value'),
-	endingBalance: positiveNumberFieldSchema('Ending value'),
-	duration: greaterThanZeroNumberFieldSchema('Duration').max(200, {
-		message: 'Duration cannot be greater than 200',
-	}),
-	durationMultiplier: greaterThanZeroNumberFieldSchema('Duration multiplier'),
-});
-
-export const compoundInterestFormDataSchema = z.object({
-	startingBalance: positiveNumberFieldSchema('Initial value'),
-	contribution: positiveNumberFieldSchema('Contributions'),
-	contributionMultiplier: z.coerce
-		.number({
-			required_error: 'Contribution multiplier is required',
-			invalid_type_error: 'Contribution multiplier has to be a number',
-		})
-		.refine((value) => value === -1 || value === 1, {
-			message: 'Contribution multiplier must be either -1 or 1',
-		}),
-	contributionFrequency: positiveNumberFieldSchema('Contribution frequency'),
-	interestRate: positiveNumberFieldSchema('Interest rate'),
-	compoundFrequency: greaterThanZeroNumberFieldSchema('Compound frequency'),
-	duration: positiveNumberFieldSchemaWithMax('Duration', 200),
-	durationMultiplier: positiveNumberFieldSchema('Duration multiplier'),
-});
-
-export const eventProbabilityFormDataSchema = z.object({
-	eventProbabilityPercent: positiveNumberFieldSchema('Event probability').max(100, {
-		message: 'Event probability cannot be greater than 100',
-	}),
-	eventTries: positiveIntegerFieldSchema('Event tries'),
-});
-
-export const priceToEarningsRatioFormDataSchema = z.object({
-	sharePrice: positiveNumberFieldSchema('Share price'),
-	earningsPerShare: numberFieldSchema('Earnings per share'),
-});
-
-export const dollarCostAverageFormDataSchema = z.object({
-	initialInvestment: positiveNumberFieldSchema('Initial investment'),
-	sharePrice: greaterThanZeroNumberFieldSchema('Share price'),
-	deposit: positiveNumberFieldSchema('Deposit'),
-	depositFrequency: greaterThanZeroNumberFieldSchema('Deposit frequency'),
-	interestRate: positiveNumberFieldSchema('Interest rate'),
-	compoundFrequency: greaterThanZeroNumberFieldSchema('Compound frequency'),
-	duration: positiveNumberFieldSchemaWithMax('Duration', 200),
-	durationMultiplier: positiveNumberFieldSchema('Duration multiplier'),
-});
-
-export const enterpriseValueFormDataSchema = z.object({
-	sharePrice: positiveNumberFieldSchema('Share price'),
-	sharesOutstanding: positiveIntegerFieldSchema('Shares outstanding'),
-	cash: positiveNumberFieldSchema('Cash'),
-	debt: positiveNumberFieldSchema('Debt'),
-});
-
-export const liquidationPriceFormDataSchema = z.object({
-	entryPrice: greaterThanZeroNumberFieldSchema('Entry price'),
-	leverageRatio: numberFieldSchema('Leverage').min(1, {
-		message: 'Leverage cannot be less than 1',
-	}),
-});
-
-export const dividendYieldFormDataSchema = z.object({
-	dividendAmount: positiveNumberFieldSchema('Dividend amount'),
-	distributionFrequency: positiveNumberFieldSchema('Distribution frequency'),
-	sharePrice: greaterThanZeroNumberFieldSchema('Share price'),
-});
-
-// North is 360, not 0.
-export const headingFieldSchema = (fieldName: string) =>
-	numberFieldSchema(fieldName)
-		.min(1, { message: `${fieldName} must be between 1 and 360` })
-		.max(360, { message: `${fieldName} must be between 1 and 360` });
-
-export const createCrosswindFormDataSchema = (units: UnitPreferences) =>
+export const createBreakEvenPointFormDataSchema = (t: ValidationTranslator) =>
 	z
 		.object({
-			runwayHeading: headingFieldSchema('Runway heading'),
-			windDirection: headingFieldSchema('Wind direction'),
-			windSpeed: unitNumberFieldSchema('Wind speed', 'speed', units.speed, {
-				min: 0,
-				max: 200,
+			fixedCosts: positiveNumberFieldSchema(t, t('breakEvenPoint.fields.fixedCosts')),
+			variableCostPerUnit: positiveNumberFieldSchema(
+				t,
+				t('breakEvenPoint.fields.variableCostPerUnit')
+			),
+			pricePerUnit: positiveNumberFieldSchema(t, t('breakEvenPoint.fields.pricePerUnit')),
+		})
+		.superRefine((data, ctx) => {
+			if (data.pricePerUnit <= data.variableCostPerUnit) {
+				ctx.addIssue({
+					message: t('breakEvenPoint.priceNotAboveVariableCost'),
+					code: z.ZodIssueCode.custom,
+					path: ['pricePerUnit'],
+				});
+			}
+		});
+
+export const createInvestmentTimeFormDataSchema = (t: ValidationTranslator) =>
+	z
+		.object({
+			startingBalance: positiveNumberFieldSchema(
+				t,
+				t('investmentTime.fields.startingBalance')
+			),
+			endingBalance: positiveNumberFieldSchema(t, t('investmentTime.fields.endingBalance')),
+			annualInterestRate: positiveNumberFieldSchema(
+				t,
+				t('investmentTime.fields.annualInterestRate')
+			),
+		})
+		.superRefine((data, ctx) => {
+			if (
+				data.startingBalance >= data.endingBalance &&
+				data.endingBalance > 0 &&
+				data.startingBalance > 0
+			) {
+				ctx.addIssue({
+					message: t('investmentTime.endingNotAboveStarting'),
+					code: z.ZodIssueCode.custom,
+					path: ['endingBalance'],
+				});
+				ctx.addIssue({
+					message: t('investmentTime.startingNotBelowEnding'),
+					code: z.ZodIssueCode.custom,
+					path: ['startingBalance'],
+				});
+			}
+		});
+
+export const createPresentValueFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		startingBalance: positiveNumberFieldSchema(t, t('presentValue.fields.startingBalance')),
+		duration: positiveNumberFieldSchemaWithMax(t, t('presentValue.fields.duration'), 200),
+		durationMultiplier: positiveNumberFieldSchema(
+			t,
+			t('presentValue.fields.durationMultiplier')
+		),
+		discountRate: positiveNumberFieldSchema(t, t('presentValue.fields.discountRate')),
+	});
+
+export const createAnnualizedReturnFormDataSchema = (t: ValidationTranslator) => {
+	const duration = t('annualizedReturn.fields.duration');
+
+	return z.object({
+		startingBalance: greaterThanZeroNumberFieldSchema(
+			t,
+			t('annualizedReturn.fields.startingBalance')
+		),
+		endingBalance: positiveNumberFieldSchema(t, t('annualizedReturn.fields.endingBalance')),
+		duration: greaterThanZeroNumberFieldSchema(t, duration).max(200, {
+			message: t('generic.max', { field: duration, limit: '200' }),
+		}),
+		durationMultiplier: greaterThanZeroNumberFieldSchema(
+			t,
+			t('annualizedReturn.fields.durationMultiplier')
+		),
+	});
+};
+
+export const createCompoundInterestFormDataSchema = (t: ValidationTranslator) => {
+	const contributionMultiplier = t('compoundInterest.fields.contributionMultiplier');
+
+	return z.object({
+		startingBalance: positiveNumberFieldSchema(t, t('compoundInterest.fields.startingBalance')),
+		contribution: positiveNumberFieldSchema(t, t('compoundInterest.fields.contribution')),
+		contributionMultiplier: z.coerce
+			.number({
+				required_error: t('generic.required', { field: contributionMultiplier }),
+				invalid_type_error: t('generic.notNumber', { field: contributionMultiplier }),
+			})
+			.refine((value) => value === -1 || value === 1, {
+				message: t('compoundInterest.invalidContributionMultiplier'),
 			}),
+		contributionFrequency: positiveNumberFieldSchema(
+			t,
+			t('compoundInterest.fields.contributionFrequency')
+		),
+		interestRate: positiveNumberFieldSchema(t, t('compoundInterest.fields.interestRate')),
+		compoundFrequency: greaterThanZeroNumberFieldSchema(
+			t,
+			t('compoundInterest.fields.compoundFrequency')
+		),
+		duration: positiveNumberFieldSchemaWithMax(t, t('compoundInterest.fields.duration'), 200),
+		durationMultiplier: positiveNumberFieldSchema(
+			t,
+			t('compoundInterest.fields.durationMultiplier')
+		),
+	});
+};
+
+export const createEventProbabilityFormDataSchema = (t: ValidationTranslator) => {
+	const eventProbability = t('eventProbability.fields.eventProbabilityPercent');
+
+	return z.object({
+		eventProbabilityPercent: positiveNumberFieldSchema(t, eventProbability).max(100, {
+			message: t('generic.max', { field: eventProbability, limit: '100' }),
+		}),
+		eventTries: positiveIntegerFieldSchema(t, t('eventProbability.fields.eventTries')),
+	});
+};
+
+export const createPriceToEarningsRatioFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		sharePrice: positiveNumberFieldSchema(t, t('priceToEarningsRatio.fields.sharePrice')),
+		earningsPerShare: numberFieldSchema(t, t('priceToEarningsRatio.fields.earningsPerShare')),
+	});
+
+export const createDollarCostAverageFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		initialInvestment: positiveNumberFieldSchema(
+			t,
+			t('dollarCostAverage.fields.initialInvestment')
+		),
+		sharePrice: greaterThanZeroNumberFieldSchema(t, t('dollarCostAverage.fields.sharePrice')),
+		deposit: positiveNumberFieldSchema(t, t('dollarCostAverage.fields.deposit')),
+		depositFrequency: greaterThanZeroNumberFieldSchema(
+			t,
+			t('dollarCostAverage.fields.depositFrequency')
+		),
+		interestRate: positiveNumberFieldSchema(t, t('dollarCostAverage.fields.interestRate')),
+		compoundFrequency: greaterThanZeroNumberFieldSchema(
+			t,
+			t('dollarCostAverage.fields.compoundFrequency')
+		),
+		duration: positiveNumberFieldSchemaWithMax(t, t('dollarCostAverage.fields.duration'), 200),
+		durationMultiplier: positiveNumberFieldSchema(
+			t,
+			t('dollarCostAverage.fields.durationMultiplier')
+		),
+	});
+
+export const createEnterpriseValueFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		sharePrice: positiveNumberFieldSchema(t, t('enterpriseValue.fields.sharePrice')),
+		sharesOutstanding: positiveIntegerFieldSchema(
+			t,
+			t('enterpriseValue.fields.sharesOutstanding')
+		),
+		cash: positiveNumberFieldSchema(t, t('enterpriseValue.fields.cash')),
+		debt: positiveNumberFieldSchema(t, t('enterpriseValue.fields.debt')),
+	});
+
+export const createLiquidationPriceFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		entryPrice: greaterThanZeroNumberFieldSchema(t, t('liquidationPrice.fields.entryPrice')),
+		leverageRatio: numberFieldSchema(t, t('liquidationPrice.fields.leverageRatio')).min(1, {
+			message: t('liquidationPrice.leverageBelowOne'),
+		}),
+	});
+
+export const createDividendYieldFormDataSchema = (t: ValidationTranslator) =>
+	z.object({
+		dividendAmount: positiveNumberFieldSchema(t, t('dividendYield.fields.dividendAmount')),
+		distributionFrequency: positiveNumberFieldSchema(
+			t,
+			t('dividendYield.fields.distributionFrequency')
+		),
+		sharePrice: greaterThanZeroNumberFieldSchema(t, t('dividendYield.fields.sharePrice')),
+	});
+
+// North is 360, not 0.
+export const headingFieldSchema = (t: ValidationTranslator, field: string) => {
+	const message = t('generic.between', { field, min: '1', max: '360' });
+
+	return numberFieldSchema(t, field).min(1, { message }).max(360, { message });
+};
+
+export const createCrosswindFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) =>
+	z
+		.object({
+			runwayHeading: headingFieldSchema(t, t('crosswind.fields.runwayHeading')),
+			windDirection: headingFieldSchema(t, t('crosswind.fields.windDirection')),
+			windSpeed: unitNumberFieldSchema(
+				t,
+				t('crosswind.fields.windSpeed'),
+				'speed',
+				units.speed,
+				{ min: 0, max: 200 }
+			),
 			// Nullish to match Prisma's optional field; empty input means no gust.
 			gustSpeed: z.preprocess(
 				(value) => (value === '' || value === null ? undefined : value),
-				unitNumberFieldSchema('Gust speed', 'speed', units.speed, {
+				unitNumberFieldSchema(t, t('crosswind.fields.gustSpeed'), 'speed', units.speed, {
 					min: 0,
 					max: 200,
 				}).nullish()
@@ -332,29 +405,32 @@ export const createCrosswindFormDataSchema = (units: UnitPreferences) =>
 				ctx.addIssue({
 					code: z.ZodIssueCode.custom,
 					path: ['gustSpeed'],
-					message: 'Gust speed must be greater than wind speed',
+					message: t('crosswind.gustNotAboveWind'),
 				});
 			}
 		});
 
-export const crosswindFormDataSchema = createCrosswindFormDataSchema(BASE_UNITS);
-
 const GROUNDSPEED_TOLERANCE = 1e-9;
 
-export const createWindTriangleFormDataSchema = (units: UnitPreferences) =>
+export const createWindTriangleFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) =>
 	z
 		.object({
-			trueCourse: headingFieldSchema('True course'),
-			trueAirspeed: unitNumberFieldSchema('True airspeed', 'speed', units.speed, {
-				min: 0,
-				minExclusive: true,
-				max: 600,
-			}),
-			windDirection: headingFieldSchema('Wind direction'),
-			windSpeed: unitNumberFieldSchema('Wind speed', 'speed', units.speed, {
-				min: 0,
-				max: 200,
-			}),
+			trueCourse: headingFieldSchema(t, t('windTriangle.fields.trueCourse')),
+			trueAirspeed: unitNumberFieldSchema(
+				t,
+				t('windTriangle.fields.trueAirspeed'),
+				'speed',
+				units.speed,
+				{ min: 0, minExclusive: true, max: 600 }
+			),
+			windDirection: headingFieldSchema(t, t('windTriangle.fields.windDirection')),
+			windSpeed: unitNumberFieldSchema(
+				t,
+				t('windTriangle.fields.windSpeed'),
+				'speed',
+				units.speed,
+				{ min: 0, max: 200 }
+			),
 		})
 		.superRefine((data, ctx) => {
 			const { trueCourse, trueAirspeed, windDirection, windSpeed } = data;
@@ -370,8 +446,7 @@ export const createWindTriangleFormDataSchema = (units: UnitPreferences) =>
 				ctx.addIssue({
 					code: z.ZodIssueCode.custom,
 					path: ['windSpeed'],
-					message:
-						"The wind's crosswind component exceeds the true airspeed, so this course can't be flown",
+					message: t('windTriangle.crosswindExceedsTrueAirspeed'),
 				});
 
 				return;
@@ -384,50 +459,59 @@ export const createWindTriangleFormDataSchema = (units: UnitPreferences) =>
 				ctx.addIssue({
 					code: z.ZodIssueCode.custom,
 					path: ['windSpeed'],
-					message: 'The wind is too strong: groundspeed would be zero or negative',
+					message: t('windTriangle.groundspeedNotPositive'),
 				});
 			}
 		});
 
-export const windTriangleFormDataSchema = createWindTriangleFormDataSchema(BASE_UNITS);
-
-export const createDensityAltitudeFormDataSchema = (units: UnitPreferences) =>
+export const createDensityAltitudeFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) =>
 	z.object({
-		fieldElevation: unitNumberFieldSchema('Field elevation', 'altitude', units.altitude, {
-			min: -1500,
-			max: 20000,
+		fieldElevation: unitNumberFieldSchema(
+			t,
+			t('densityAltitude.fields.fieldElevation'),
+			'altitude',
+			units.altitude,
+			{ min: -1500, max: 20000 }
+		),
+		qnh: unitNumberFieldSchema(t, t('densityAltitude.fields.qnh'), 'pressure', units.pressure, {
+			min: 900,
+			max: 1100,
 		}),
-		qnh: unitNumberFieldSchema('QNH', 'pressure', units.pressure, { min: 900, max: 1100 }),
 		outsideAirTemperature: unitNumberFieldSchema(
-			'Outside air temperature',
+			t,
+			t('densityAltitude.fields.outsideAirTemperature'),
 			'temperature',
 			units.temperature,
 			{ min: -60, max: 60 }
 		),
 	});
 
-export const densityAltitudeFormDataSchema = createDensityAltitudeFormDataSchema(BASE_UNITS);
-
 const TAS_CALIBRATED_AIRSPEED_LIMITS = { min: 0, minExclusive: true, max: 400 };
 const TAS_PRESSURE_ALTITUDE_LIMITS = { min: -1500, max: 36000 };
 
-export const createTrueAirspeedFormDataSchema = (units: UnitPreferences) =>
+export const createTrueAirspeedFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) =>
 	z
 		.object({
 			calibratedAirspeed: unitNumberFieldSchema(
-				'Calibrated airspeed',
+				t,
+				t('trueAirspeed.fields.calibratedAirspeed'),
 				'speed',
 				units.speed,
 				TAS_CALIBRATED_AIRSPEED_LIMITS
 			),
 			pressureAltitude: unitNumberFieldSchema(
-				'Pressure altitude',
+				t,
+				t('trueAirspeed.fields.pressureAltitude'),
 				'altitude',
 				units.altitude,
 				TAS_PRESSURE_ALTITUDE_LIMITS
 			),
 			outsideAirTemperature: unitNumberFieldSchema(
-				'Outside air temperature',
+				t,
+				t('trueAirspeed.fields.outsideAirTemperature'),
 				'temperature',
 				units.temperature,
 				{ min: -70, max: 60 }
@@ -459,73 +543,85 @@ export const createTrueAirspeedFormDataSchema = (units: UnitPreferences) =>
 				ctx.addIssue({
 					code: z.ZodIssueCode.custom,
 					path: ['calibratedAirspeed'],
-					message:
-						'Calibrated airspeed gives Mach 1 or more at this pressure altitude; only subsonic speeds are supported',
+					message: t('trueAirspeed.machOneOrMore'),
 				});
 			}
 		});
-
-export const trueAirspeedFormDataSchema = createTrueAirspeedFormDataSchema(BASE_UNITS);
 
 const FUEL_MAX_LITRES = 10000;
 
 // Nullish to match Prisma's optional field; empty input means none.
-const optionalFuelAmountSchema = (fieldName: string) =>
+const optionalFuelAmountSchema = (t: ValidationTranslator, field: string) =>
 	z.preprocess(
 		(value) => (value === '' || value === null ? undefined : value),
-		positiveNumberFieldSchema(fieldName).nullish()
+		positiveNumberFieldSchema(t, field).nullish()
 	);
 
 const fuelMaxFields = [
-	{ field: 'fuelBurnRate', fieldName: 'Fuel burn rate', symbolSuffix: '/h' },
-	{ field: 'taxiFuel', fieldName: 'Taxi fuel', symbolSuffix: '' },
-	{ field: 'extraFuel', fieldName: 'Extra fuel', symbolSuffix: '' },
+	{ field: 'fuelBurnRate', symbolSuffix: '/h' },
+	{ field: 'taxiFuel', symbolSuffix: '' },
+	{ field: 'extraFuel', symbolSuffix: '' },
 ] as const;
 
-export const createFuelPlanningFormDataSchema = (units: UnitPreferences) =>
-	z
-		.object({
-			fuelBurnRate: greaterThanZeroNumberFieldSchema('Fuel burn rate'),
-			flightTime: positiveNumberFieldSchema('Flight time').max(1440, {
-				message: 'Flight time cannot be greater than 24 h',
-			}),
-			reserveTime: positiveNumberFieldSchema('Reserve time').max(180, {
-				message: 'Reserve time cannot be greater than 180 min',
-			}),
-			taxiFuel: optionalFuelAmountSchema('Taxi fuel'),
-			extraFuel: optionalFuelAmountSchema('Extra fuel'),
-			fuelType: z.enum(fuelTypes.map((t) => t.value) as [FuelType, ...FuelType[]], {
-				errorMap: () => ({ message: 'Fuel type must be AVGAS or Jet A' }),
-			}),
-		})
-		// Mass units convert through the fuel type's density, so the maxima are checked here.
-		.superRefine((data, ctx) => {
-			const density = getFuelDensity(data.fuelType);
+export const createFuelPlanningFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
+	const names = {
+		fuelBurnRate: t('fuelPlanning.fields.fuelBurnRate'),
+		flightTime: t('fuelPlanning.fields.flightTime'),
+		reserveTime: t('fuelPlanning.fields.reserveTime'),
+		taxiFuel: t('fuelPlanning.fields.taxiFuel'),
+		extraFuel: t('fuelPlanning.fields.extraFuel'),
+	};
 
-			if (density === undefined) return;
+	return (
+		z
+			.object({
+				fuelBurnRate: greaterThanZeroNumberFieldSchema(t, names.fuelBurnRate),
+				flightTime: positiveNumberFieldSchema(t, names.flightTime).max(1440, {
+					message: t('generic.max', { field: names.flightTime, limit: '24 h' }),
+				}),
+				reserveTime: positiveNumberFieldSchema(t, names.reserveTime).max(180, {
+					message: t('generic.max', { field: names.reserveTime, limit: '180 min' }),
+				}),
+				taxiFuel: optionalFuelAmountSchema(t, names.taxiFuel),
+				extraFuel: optionalFuelAmountSchema(t, names.extraFuel),
+				fuelType: z.enum(fuelTypes.map((type) => type.value) as [FuelType, ...FuelType[]], {
+					errorMap: () => ({ message: t('fuelPlanning.invalidFuelType') }),
+				}),
+			})
+			// Mass units convert through the fuel type's density, so the maxima are checked here.
+			.superRefine((data, ctx) => {
+				const density = getFuelDensity(data.fuelType);
 
-			for (const { field, fieldName, symbolSuffix } of fuelMaxFields) {
-				const value = data[field];
+				if (density === undefined) return;
 
-				// Zod runs this even when a field failed its own checks; avoid duplicate issues.
-				if (value == null || !Number.isFinite(value)) continue;
+				for (const { field, symbolSuffix } of fuelMaxFields) {
+					const value = data[field];
 
-				const { isAtMost, formatShownMax } = createUnitLimits('fuel', units.fuel, {
-					context: { fuelDensityKgPerL: density },
-					symbolSuffix,
-				});
+					// Zod runs this even when a field failed its own checks; avoid duplicate issues.
+					if (value == null || !Number.isFinite(value)) continue;
 
-				if (!isAtMost(FUEL_MAX_LITRES)(value)) {
-					ctx.addIssue({
-						code: z.ZodIssueCode.custom,
-						path: [field],
-						message: `${fieldName} cannot be greater than ${formatShownMax(FUEL_MAX_LITRES)}`,
+					const { isAtMost, formatShownMax } = createUnitLimits('fuel', units.fuel, {
+						context: { fuelDensityKgPerL: density },
+						symbolSuffix,
 					});
-				}
-			}
-		});
 
-export const fuelPlanningFormDataSchema = createFuelPlanningFormDataSchema(BASE_UNITS);
+					if (!isAtMost(FUEL_MAX_LITRES)(value)) {
+						ctx.addIssue({
+							code: z.ZodIssueCode.custom,
+							path: [field],
+							message: t('generic.max', {
+								field: names[field],
+								limit: formatShownMax(FUEL_MAX_LITRES),
+							}),
+						});
+					}
+				}
+			})
+	);
+};
 
 type TimeSpeedDistanceSolveFor = (typeof timeSpeedDistanceSolveForOptions)[number]['value'];
 
@@ -534,38 +630,49 @@ const TSD_LIMITS = { distance: 10000, groundspeed: 1000, time: 1440 } as const;
 
 const isEmptyValue = (value: unknown) => value === '' || value === null || value === undefined;
 
-export const createTimeSpeedDistanceFormDataSchema = (units: UnitPreferences) => {
+export const createTimeSpeedDistanceFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
 	const distanceLimits = createUnitLimits('distance', units.distance);
 	const speedLimits = createUnitLimits('speed', units.speed);
+	const names = {
+		distance: t('timeSpeedDistance.fields.distance'),
+		groundspeed: t('timeSpeedDistance.fields.groundspeed'),
+		time: t('timeSpeedDistance.fields.time'),
+	};
 
 	const fields = {
 		distance: {
-			name: 'Distance',
-			schema: unitNumberFieldSchema('Distance', 'distance', units.distance, {
+			schema: unitNumberFieldSchema(t, names.distance, 'distance', units.distance, {
 				min: 0,
 				minExclusive: true,
 				max: TSD_LIMITS.distance,
 			}),
 			toBase: distanceLimits.toBase,
-			shownMax: distanceLimits.formatShownMax(TSD_LIMITS.distance),
+			exceededMessage: t('timeSpeedDistance.resultingDistance', {
+				limit: distanceLimits.formatShownMax(TSD_LIMITS.distance),
+			}),
 		},
 		groundspeed: {
-			name: 'Groundspeed',
-			schema: unitNumberFieldSchema('Groundspeed', 'speed', units.speed, {
+			schema: unitNumberFieldSchema(t, names.groundspeed, 'speed', units.speed, {
 				min: 0,
 				minExclusive: true,
 				max: TSD_LIMITS.groundspeed,
 			}),
 			toBase: speedLimits.toBase,
-			shownMax: speedLimits.formatShownMax(TSD_LIMITS.groundspeed),
+			exceededMessage: t('timeSpeedDistance.resultingGroundspeed', {
+				limit: speedLimits.formatShownMax(TSD_LIMITS.groundspeed),
+			}),
 		},
 		time: {
-			name: 'Time',
-			schema: numberFieldSchema('Time')
-				.gt(0, { message: 'Time must be greater than 0' })
-				.max(TSD_LIMITS.time, { message: 'Time cannot be greater than 24 h' }),
+			schema: numberFieldSchema(t, names.time)
+				.gt(0, { message: t('generic.greaterThan', { field: names.time, limit: '0' }) })
+				.max(TSD_LIMITS.time, {
+					message: t('generic.max', { field: names.time, limit: '24 h' }),
+				}),
 			toBase: (value: number) => value,
-			shownMax: '24 h',
+			exceededMessage: t('timeSpeedDistance.resultingTime', { limit: '24 h' }),
 		},
 	} as const;
 
@@ -578,9 +685,7 @@ export const createTimeSpeedDistanceFormDataSchema = (units: UnitPreferences) =>
 		z
 			.object({
 				solveFor: z.enum(solveForValues, {
-					errorMap: () => ({
-						message: 'Solve for must be distance, groundspeed or time',
-					}),
+					errorMap: () => ({ message: t('timeSpeedDistance.invalidSolveFor') }),
 				}),
 				// Checked below, only when given: the solved field may hold any hidden form value.
 				distance: z.unknown(),
@@ -602,7 +707,7 @@ export const createTimeSpeedDistanceFormDataSchema = (units: UnitPreferences) =>
 				for (const field of solveForValues) {
 					if (field === solveFor) continue;
 
-					const { name, schema, toBase } = fields[field];
+					const { schema, toBase } = fields[field];
 					const value = data[field];
 					const result = isEmptyValue(value) ? null : schema.safeParse(value);
 
@@ -611,7 +716,9 @@ export const createTimeSpeedDistanceFormDataSchema = (units: UnitPreferences) =>
 						ctx.addIssue({
 							code: z.ZodIssueCode.custom,
 							path: [field],
-							message: result?.error.issues[0].message ?? `${name} is required`,
+							message:
+								result?.error.issues[0].message ??
+								t('generic.required', { field: names[field] }),
 						});
 						continue;
 					}
@@ -628,7 +735,7 @@ export const createTimeSpeedDistanceFormDataSchema = (units: UnitPreferences) =>
 					ctx.addIssue({
 						code: z.ZodIssueCode.custom,
 						path: ['solveFor'],
-						message: `The resulting ${solveFor} would exceed ${fields[solveFor].shownMax}`,
+						message: fields[solveFor].exceededMessage,
 					});
 				}
 			})
@@ -647,8 +754,6 @@ export const createTimeSpeedDistanceFormDataSchema = (units: UnitPreferences) =>
 	);
 };
 
-export const timeSpeedDistanceFormDataSchema = createTimeSpeedDistanceFormDataSchema(BASE_UNITS);
-
 type RunningPaceSolveFor = (typeof runningPaceSolveForOptions)[number]['value'];
 
 // Base units: km, minutes and min/km.
@@ -658,30 +763,45 @@ const RUNNING_PACE_LIMITS = {
 	pace: { min: 1, max: 30 },
 } as const;
 
-export const createRunningPaceFormDataSchema = (units: UnitPreferences) => {
+export const createRunningPaceFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
 	const distanceLimits = createUnitLimits('runningDistance', units.runningDistance);
 	const paceLimits = createUnitLimits('pace', units.pace);
+	const names = {
+		distance: t('runningPace.fields.distance'),
+		time: t('runningPace.fields.time'),
+		pace: t('runningPace.fields.pace'),
+	};
 
 	const fields = {
 		distance: {
-			name: 'Distance',
-			schema: unitNumberFieldSchema('Distance', 'runningDistance', units.runningDistance, {
-				min: 0,
-				minExclusive: true,
-				max: RUNNING_PACE_LIMITS.distance.max,
-			}),
+			schema: unitNumberFieldSchema(
+				t,
+				names.distance,
+				'runningDistance',
+				units.runningDistance,
+				{ min: 0, minExclusive: true, max: RUNNING_PACE_LIMITS.distance.max }
+			),
 			toBase: distanceLimits.toBase,
 		},
 		time: {
-			name: 'Time',
-			schema: numberFieldSchema('Time')
-				.gt(0, { message: 'Time must be greater than 0' })
-				.max(RUNNING_PACE_LIMITS.time.max, { message: 'Time cannot be greater than 24 h' }),
+			schema: numberFieldSchema(t, names.time)
+				.gt(0, { message: t('generic.greaterThan', { field: names.time, limit: '0' }) })
+				.max(RUNNING_PACE_LIMITS.time.max, {
+					message: t('generic.max', { field: names.time, limit: '24 h' }),
+				}),
 			toBase: (value: number) => value,
 		},
 		pace: {
-			name: 'Pace',
-			schema: unitNumberFieldSchema('Pace', 'pace', units.pace, RUNNING_PACE_LIMITS.pace),
+			schema: unitNumberFieldSchema(
+				t,
+				names.pace,
+				'pace',
+				units.pace,
+				RUNNING_PACE_LIMITS.pace
+			),
 			toBase: paceLimits.toBase,
 		},
 	} as const;
@@ -693,19 +813,25 @@ export const createRunningPaceFormDataSchema = (units: UnitPreferences) => {
 		switch (field) {
 			case 'distance':
 				return exceedsMax(value, RUNNING_PACE_LIMITS.distance.max)
-					? `The resulting distance would exceed ${distanceLimits.formatShownMax(RUNNING_PACE_LIMITS.distance.max)}`
+					? t('runningPace.resultingDistance', {
+							limit: distanceLimits.formatShownMax(RUNNING_PACE_LIMITS.distance.max),
+						})
 					: null;
 			case 'time':
 				return exceedsMax(value, RUNNING_PACE_LIMITS.time.max)
-					? 'The resulting time would exceed 24 h'
+					? t('runningPace.resultingTime', { limit: '24 h' })
 					: null;
 			case 'pace':
 				if (belowMin(value, RUNNING_PACE_LIMITS.pace.min)) {
-					return `The resulting pace would be faster than ${paceLimits.formatShownMin(RUNNING_PACE_LIMITS.pace.min)}`;
+					return t('runningPace.resultingPaceFaster', {
+						limit: paceLimits.formatShownMin(RUNNING_PACE_LIMITS.pace.min),
+					});
 				}
 
 				return exceedsMax(value, RUNNING_PACE_LIMITS.pace.max)
-					? `The resulting pace would be slower than ${paceLimits.formatShownMax(RUNNING_PACE_LIMITS.pace.max)}`
+					? t('runningPace.resultingPaceSlower', {
+							limit: paceLimits.formatShownMax(RUNNING_PACE_LIMITS.pace.max),
+						})
 					: null;
 		}
 	};
@@ -719,7 +845,7 @@ export const createRunningPaceFormDataSchema = (units: UnitPreferences) => {
 		z
 			.object({
 				solveFor: z.enum(solveForValues, {
-					errorMap: () => ({ message: 'Solve for must be pace, time or distance' }),
+					errorMap: () => ({ message: t('runningPace.invalidSolveFor') }),
 				}),
 				// Checked below, only when given: the solved field may hold any hidden form value.
 				distance: z.unknown(),
@@ -742,7 +868,7 @@ export const createRunningPaceFormDataSchema = (units: UnitPreferences) => {
 				for (const field of Object.keys(fields) as RunningPaceSolveFor[]) {
 					if (field === solveFor) continue;
 
-					const { name, schema, toBase } = fields[field];
+					const { schema, toBase } = fields[field];
 					const value = data[field];
 					const result = isEmptyValue(value) ? null : schema.safeParse(value);
 
@@ -751,7 +877,9 @@ export const createRunningPaceFormDataSchema = (units: UnitPreferences) => {
 						ctx.addIssue({
 							code: z.ZodIssueCode.custom,
 							path: [field],
-							message: result?.error.issues[0].message ?? `${name} is required`,
+							message:
+								result?.error.issues[0].message ??
+								t('generic.required', { field: names[field] }),
 						});
 						continue;
 					}
@@ -783,44 +911,57 @@ export const createRunningPaceFormDataSchema = (units: UnitPreferences) => {
 	);
 };
 
-export const runningPaceFormDataSchema = createRunningPaceFormDataSchema(BASE_UNITS);
-
 type VariationDirection = (typeof variationDirections)[number]['value'];
 
-export const headingFormDataSchema = z.object({
-	trueHeading: headingFieldSchema('True heading'),
-	variation: numberFieldSchema('Variation')
-		.min(0, { message: 'Variation cannot be negative' })
-		.max(180, { message: 'Variation cannot be greater than 180°' }),
-	variationDirection: z.enum(
-		variationDirections.map((d) => d.value) as [VariationDirection, ...VariationDirection[]],
-		{ errorMap: () => ({ message: 'Variation must be East or West' }) }
-	),
-	// Nullish to match Prisma's optional field; empty input means no compass heading.
-	deviationCorrection: z.preprocess(
-		(value) => (value === '' || value === null ? undefined : value),
-		numberFieldSchema('Deviation correction')
-			.min(-20, { message: 'Deviation correction must be between -20° and +20°' })
-			.max(20, { message: 'Deviation correction must be between -20° and +20°' })
-			.nullish()
-	),
-});
+export const createHeadingFormDataSchema = (t: ValidationTranslator) => {
+	const variation = t('heading.fields.variation');
+	const deviationCorrection = t('heading.fields.deviationCorrection');
+	const deviationMessage = t('generic.between', {
+		field: deviationCorrection,
+		min: '-20°',
+		max: '+20°',
+	});
+
+	return z.object({
+		trueHeading: headingFieldSchema(t, t('heading.fields.trueHeading')),
+		variation: numberFieldSchema(t, variation)
+			.min(0, { message: t('generic.negative', { field: variation }) })
+			.max(180, { message: t('generic.max', { field: variation, limit: '180°' }) }),
+		variationDirection: z.enum(
+			variationDirections.map((d) => d.value) as [
+				VariationDirection,
+				...VariationDirection[],
+			],
+			{ errorMap: () => ({ message: t('heading.invalidVariationDirection') }) }
+		),
+		// Nullish to match Prisma's optional field; empty input means no compass heading.
+		deviationCorrection: z.preprocess(
+			(value) => (value === '' || value === null ? undefined : value),
+			numberFieldSchema(t, deviationCorrection)
+				.min(-20, { message: deviationMessage })
+				.max(20, { message: deviationMessage })
+				.nullish()
+		),
+	});
+};
 
 const CLOUD_BASE_TEMPERATURE_LIMITS = { min: -60, max: 60 };
 const CLOUD_BASE_ELEVATION_LIMITS = { min: -1500, max: 30000 };
 const CLOUD_BASE_MAX_MSL = 60000;
 
-export const createCloudBaseFormDataSchema = (units: UnitPreferences) =>
+export const createCloudBaseFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) =>
 	z
 		.object({
 			temperature: unitNumberFieldSchema(
-				'Temperature',
+				t,
+				t('cloudBase.fields.temperature'),
 				'temperature',
 				units.temperature,
 				CLOUD_BASE_TEMPERATURE_LIMITS
 			),
 			dewPoint: unitNumberFieldSchema(
-				'Dew point',
+				t,
+				t('cloudBase.fields.dewPoint'),
 				'temperature',
 				units.temperature,
 				CLOUD_BASE_TEMPERATURE_LIMITS
@@ -829,7 +970,8 @@ export const createCloudBaseFormDataSchema = (units: UnitPreferences) =>
 			elevation: z.preprocess(
 				(value) => (value === '' || value === null ? undefined : value),
 				unitNumberFieldSchema(
-					'Elevation',
+					t,
+					t('cloudBase.fields.elevation'),
 					'altitude',
 					units.altitude,
 					CLOUD_BASE_ELEVATION_LIMITS
@@ -854,7 +996,7 @@ export const createCloudBaseFormDataSchema = (units: UnitPreferences) =>
 				ctx.addIssue({
 					code: z.ZodIssueCode.custom,
 					path: ['dewPoint'],
-					message: 'Dew point cannot be higher than the temperature',
+					message: t('cloudBase.dewPointAboveTemperature'),
 				});
 
 				return;
@@ -882,12 +1024,12 @@ export const createCloudBaseFormDataSchema = (units: UnitPreferences) =>
 				ctx.addIssue({
 					code: z.ZodIssueCode.custom,
 					path: ['elevation'],
-					message: `The resulting cloud base would exceed ${altitudeLimits.formatShownMax(CLOUD_BASE_MAX_MSL)} MSL`,
+					message: t('cloudBase.resultingCloudBase', {
+						limit: altitudeLimits.formatShownMax(CLOUD_BASE_MAX_MSL),
+					}),
 				});
 			}
 		});
-
-export const cloudBaseFormDataSchema = createCloudBaseFormDataSchema(BASE_UNITS);
 
 type WindType = (typeof windTypes)[number]['value'];
 
@@ -898,143 +1040,163 @@ const GLIDE_WIND_SPEED_LIMITS = { min: 0, max: 200 };
 
 const emptyToUndefined = (value: unknown) => (value === '' || value === null ? undefined : value);
 
-export const createGlideDistanceFormDataSchema = (units: UnitPreferences) =>
-	z
-		.object({
-			altitude: unitNumberFieldSchema(
-				'Altitude',
-				'altitude',
-				units.altitude,
-				GLIDE_ALTITUDE_LIMITS
-			),
-			terrainElevation: unitNumberFieldSchema(
-				'Terrain elevation',
-				'altitude',
-				units.altitude,
-				GLIDE_TERRAIN_ELEVATION_LIMITS
-			),
-			glideRatio: greaterThanZeroNumberFieldSchema('Glide ratio').max(70, {
-				message: 'Glide ratio cannot be greater than 70',
-			}),
-			// Nullish to match Prisma's optional fields; empty input means none.
-			glideTrueAirspeed: z.preprocess(
-				emptyToUndefined,
-				unitNumberFieldSchema(
-					'Glide true airspeed',
-					'speed',
-					units.speed,
-					GLIDE_TRUE_AIRSPEED_LIMITS
-				).nullish()
-			),
-			windSpeed: z.preprocess(
-				emptyToUndefined,
-				unitNumberFieldSchema(
-					'Wind speed',
-					'speed',
-					units.speed,
-					GLIDE_WIND_SPEED_LIMITS
-				).nullish()
-			),
-			windType: z
-				.enum(windTypes.map((t) => t.value) as [WindType, ...WindType[]], {
-					errorMap: () => ({ message: 'Choose headwind or tailwind' }),
-				})
-				.nullish(),
-		})
-		.superRefine((data, ctx) => {
-			const altitudeLimits = createUnitLimits('altitude', units.altitude);
-			const speedLimits = createUnitLimits('speed', units.speed);
-			const isWithin =
-				(
-					limits: ReturnType<typeof createUnitLimits>,
-					{ min, max }: { min: number; max: number }
-				) =>
-				(value: unknown): value is number =>
-					typeof value === 'number' &&
-					Number.isFinite(value) &&
-					limits.isAtLeast(min)(value) &&
-					limits.isAtMost(max)(value);
-			const { altitude, terrainElevation, glideTrueAirspeed, windSpeed, windType } = data;
+export const createGlideDistanceFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
+	const glideRatio = t('glideDistance.fields.glideRatio');
 
-			// Zod runs this even when a field failed its own checks; avoid duplicate issues.
-			if (
-				isWithin(altitudeLimits, GLIDE_ALTITUDE_LIMITS)(altitude) &&
-				isWithin(altitudeLimits, GLIDE_TERRAIN_ELEVATION_LIMITS)(terrainElevation) &&
-				altitude <= terrainElevation
-			) {
-				ctx.addIssue({
-					code: z.ZodIssueCode.custom,
-					path: ['altitude'],
-					message: 'Altitude must be above the terrain elevation',
-				});
-			}
+	return (
+		z
+			.object({
+				altitude: unitNumberFieldSchema(
+					t,
+					t('glideDistance.fields.altitude'),
+					'altitude',
+					units.altitude,
+					GLIDE_ALTITUDE_LIMITS
+				),
+				terrainElevation: unitNumberFieldSchema(
+					t,
+					t('glideDistance.fields.terrainElevation'),
+					'altitude',
+					units.altitude,
+					GLIDE_TERRAIN_ELEVATION_LIMITS
+				),
+				glideRatio: greaterThanZeroNumberFieldSchema(t, glideRatio).max(70, {
+					message: t('generic.max', { field: glideRatio, limit: '70' }),
+				}),
+				// Nullish to match Prisma's optional fields; empty input means none.
+				glideTrueAirspeed: z.preprocess(
+					emptyToUndefined,
+					unitNumberFieldSchema(
+						t,
+						t('glideDistance.fields.glideTrueAirspeed'),
+						'speed',
+						units.speed,
+						GLIDE_TRUE_AIRSPEED_LIMITS
+					).nullish()
+				),
+				windSpeed: z.preprocess(
+					emptyToUndefined,
+					unitNumberFieldSchema(
+						t,
+						t('glideDistance.fields.windSpeed'),
+						'speed',
+						units.speed,
+						GLIDE_WIND_SPEED_LIMITS
+					).nullish()
+				),
+				windType: z
+					.enum(windTypes.map((type) => type.value) as [WindType, ...WindType[]], {
+						errorMap: () => ({ message: t('glideDistance.invalidWindType') }),
+					})
+					.nullish(),
+			})
+			.superRefine((data, ctx) => {
+				const altitudeLimits = createUnitLimits('altitude', units.altitude);
+				const speedLimits = createUnitLimits('speed', units.speed);
+				const isWithin =
+					(
+						limits: ReturnType<typeof createUnitLimits>,
+						{ min, max }: { min: number; max: number }
+					) =>
+					(value: unknown): value is number =>
+						typeof value === 'number' &&
+						Number.isFinite(value) &&
+						limits.isAtLeast(min)(value) &&
+						limits.isAtMost(max)(value);
+				const { altitude, terrainElevation, glideTrueAirspeed, windSpeed, windType } = data;
 
-			// A wind speed of 0 is no wind.
-			if (!isWithin(speedLimits, GLIDE_WIND_SPEED_LIMITS)(windSpeed) || !(windSpeed > 0)) {
-				return;
-			}
+				// Zod runs this even when a field failed its own checks; avoid duplicate issues.
+				if (
+					isWithin(altitudeLimits, GLIDE_ALTITUDE_LIMITS)(altitude) &&
+					isWithin(altitudeLimits, GLIDE_TERRAIN_ELEVATION_LIMITS)(terrainElevation) &&
+					altitude <= terrainElevation
+				) {
+					ctx.addIssue({
+						code: z.ZodIssueCode.custom,
+						path: ['altitude'],
+						message: t('glideDistance.altitudeNotAboveTerrain'),
+					});
+				}
 
-			if (windType == null) {
-				ctx.addIssue({
-					code: z.ZodIssueCode.custom,
-					path: ['windType'],
-					message: 'Choose headwind or tailwind',
-				});
-			}
+				// A wind speed of 0 is no wind.
+				if (
+					!isWithin(speedLimits, GLIDE_WIND_SPEED_LIMITS)(windSpeed) ||
+					!(windSpeed > 0)
+				) {
+					return;
+				}
 
-			if (glideTrueAirspeed == null) {
-				ctx.addIssue({
-					code: z.ZodIssueCode.custom,
-					path: ['glideTrueAirspeed'],
-					message: 'Glide true airspeed is required when a wind is entered',
-				});
+				if (windType == null) {
+					ctx.addIssue({
+						code: z.ZodIssueCode.custom,
+						path: ['windType'],
+						message: t('glideDistance.invalidWindType'),
+					});
+				}
 
-				return;
-			}
+				if (glideTrueAirspeed == null) {
+					ctx.addIssue({
+						code: z.ZodIssueCode.custom,
+						path: ['glideTrueAirspeed'],
+						message: t('glideDistance.trueAirspeedRequiredWithWind'),
+					});
 
-			if (!isWithin(speedLimits, GLIDE_TRUE_AIRSPEED_LIMITS)(glideTrueAirspeed)) return;
+					return;
+				}
 
-			// Both speeds are in the same unit, so this check holds in any unit.
-			if (
-				windType === 'headwind' &&
-				glideTrueAirspeed - windSpeed <= glideTrueAirspeed * GROUNDSPEED_TOLERANCE
-			) {
-				ctx.addIssue({
-					code: z.ZodIssueCode.custom,
-					path: ['windSpeed'],
-					message: 'The headwind must be lower than the glide true airspeed',
-				});
-			}
-		})
-		// Saved calculations store no wind type without a wind.
-		.transform((data) => ({
-			...data,
-			windType: data.windSpeed != null && data.windSpeed > 0 ? data.windType : null,
-		}));
+				if (!isWithin(speedLimits, GLIDE_TRUE_AIRSPEED_LIMITS)(glideTrueAirspeed)) return;
 
-export const glideDistanceFormDataSchema = createGlideDistanceFormDataSchema(BASE_UNITS);
+				// Both speeds are in the same unit, so this check holds in any unit.
+				if (
+					windType === 'headwind' &&
+					glideTrueAirspeed - windSpeed <= glideTrueAirspeed * GROUNDSPEED_TOLERANCE
+				) {
+					ctx.addIssue({
+						code: z.ZodIssueCode.custom,
+						path: ['windSpeed'],
+						message: t('glideDistance.headwindNotBelowTrueAirspeed'),
+					});
+				}
+			})
+			// Saved calculations store no wind type without a wind.
+			.transform((data) => ({
+				...data,
+				windType: data.windSpeed != null && data.windSpeed > 0 ? data.windType : null,
+			}))
+	);
+};
 
-export const createTurnPerformanceFormDataSchema = (units: UnitPreferences) =>
-	z.object({
-		trueAirspeed: unitNumberFieldSchema('True airspeed', 'speed', units.speed, {
-			min: 20,
-			max: 400,
-		}),
-		bankAngle: numberFieldSchema('Bank angle')
-			.gt(0, { message: 'Bank angle must be greater than 0°' })
-			.max(75, { message: 'Bank angle cannot be greater than 75°' }),
+export const createTurnPerformanceFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
+	const bankAngle = t('turnPerformance.fields.bankAngle');
+
+	return z.object({
+		trueAirspeed: unitNumberFieldSchema(
+			t,
+			t('turnPerformance.fields.trueAirspeed'),
+			'speed',
+			units.speed,
+			{ min: 20, max: 400 }
+		),
+		bankAngle: numberFieldSchema(t, bankAngle)
+			.gt(0, { message: t('generic.greaterThan', { field: bankAngle, limit: '0°' }) })
+			.max(75, { message: t('generic.max', { field: bankAngle, limit: '75°' }) }),
 		// Nullish to match Prisma's optional field; empty input means no stall speed.
 		stallSpeed: z.preprocess(
 			emptyToUndefined,
-			unitNumberFieldSchema('Stall speed', 'speed', units.speed, {
+			unitNumberFieldSchema(t, t('turnPerformance.fields.stallSpeed'), 'speed', units.speed, {
 				min: 0,
 				minExclusive: true,
 				max: 200,
 			}).nullish()
 		),
 	});
-
-export const turnPerformanceFormDataSchema = createTurnPerformanceFormDataSchema(BASE_UNITS);
+};
 
 type DescentSolveFor = (typeof descentSolveForOptions)[number]['value'];
 type DescentInput = (typeof descentInputOptions)[number]['value'];
@@ -1053,34 +1215,43 @@ const getDescentGivenField = (
 	return descentInput === 'angle' ? 'descentAngle' : 'verticalSpeed';
 };
 
-export const createDescentPlanningFormDataSchema = (units: UnitPreferences) => {
+export const createDescentPlanningFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
 	const altitudeLimits = createUnitLimits('altitude', units.altitude);
 	const speedLimits = createUnitLimits('speed', units.speed);
 	const verticalSpeedLimits = createUnitLimits('verticalSpeed', units.verticalSpeed);
 	const distanceLimits = createUnitLimits('distance', units.distance);
+	const names = {
+		verticalSpeed: t('descentPlanning.fields.verticalSpeed'),
+		descentAngle: t('descentPlanning.fields.descentAngle'),
+		distance: t('descentPlanning.fields.distance'),
+	};
 
 	const givenFields = {
 		verticalSpeed: {
-			name: 'Vertical speed',
-			schema: unitNumberFieldSchema('Vertical speed', 'verticalSpeed', units.verticalSpeed, {
-				min: 0,
-				minExclusive: true,
-				max: DESCENT_LIMITS.verticalSpeed,
-			}),
+			schema: unitNumberFieldSchema(
+				t,
+				names.verticalSpeed,
+				'verticalSpeed',
+				units.verticalSpeed,
+				{ min: 0, minExclusive: true, max: DESCENT_LIMITS.verticalSpeed }
+			),
 			toBase: verticalSpeedLimits.toBase,
 		},
 		descentAngle: {
-			name: 'Descent angle',
-			schema: numberFieldSchema('Descent angle')
-				.gt(0, { message: 'Descent angle must be greater than 0°' })
+			schema: numberFieldSchema(t, names.descentAngle)
+				.gt(0, {
+					message: t('generic.greaterThan', { field: names.descentAngle, limit: '0°' }),
+				})
 				.max(DESCENT_LIMITS.descentAngle, {
-					message: 'Descent angle cannot be greater than 10°',
+					message: t('generic.max', { field: names.descentAngle, limit: '10°' }),
 				}),
 			toBase: (value: number) => value,
 		},
 		distance: {
-			name: 'Distance',
-			schema: unitNumberFieldSchema('Distance', 'distance', units.distance, {
+			schema: unitNumberFieldSchema(t, names.distance, 'distance', units.distance, {
 				min: 0,
 				minExclusive: true,
 				max: DESCENT_LIMITS.distance,
@@ -1113,29 +1284,28 @@ export const createDescentPlanningFormDataSchema = (units: UnitPreferences) => {
 		z
 			.object({
 				solveFor: z.enum(solveForValues, {
-					errorMap: () => ({
-						message: 'Solve for must be top of descent or required vertical speed',
-					}),
+					errorMap: () => ({ message: t('descentPlanning.invalidSolveFor') }),
 				}),
 				descentInput: z.enum(descentInputValues, {
-					errorMap: () => ({
-						message: 'Descent by must be vertical speed or descent angle',
-					}),
+					errorMap: () => ({ message: t('descentPlanning.invalidDescentInput') }),
 				}),
 				currentAltitude: unitNumberFieldSchema(
-					'Current altitude',
+					t,
+					t('descentPlanning.fields.currentAltitude'),
 					'altitude',
 					units.altitude,
 					DESCENT_ALTITUDE_LIMITS
 				),
 				targetAltitude: unitNumberFieldSchema(
-					'Target altitude',
+					t,
+					t('descentPlanning.fields.targetAltitude'),
 					'altitude',
 					units.altitude,
 					DESCENT_ALTITUDE_LIMITS
 				),
 				groundspeed: unitNumberFieldSchema(
-					'Groundspeed',
+					t,
+					t('descentPlanning.fields.groundspeed'),
 					'speed',
 					units.speed,
 					DESCENT_GROUNDSPEED_LIMITS
@@ -1164,12 +1334,12 @@ export const createDescentPlanningFormDataSchema = (units: UnitPreferences) => {
 					ctx.addIssue({
 						code: z.ZodIssueCode.custom,
 						path: ['targetAltitude'],
-						message: 'Target altitude must be below the current altitude',
+						message: t('descentPlanning.targetNotBelowCurrent'),
 					});
 				}
 
 				const givenField = getDescentGivenField(solveFor, descentInput);
-				const { name, schema, toBase } = givenFields[givenField];
+				const { schema, toBase } = givenFields[givenField];
 				const value = data[givenField];
 				const result = isEmptyValue(value) ? null : schema.safeParse(value);
 
@@ -1177,7 +1347,9 @@ export const createDescentPlanningFormDataSchema = (units: UnitPreferences) => {
 					ctx.addIssue({
 						code: z.ZodIssueCode.custom,
 						path: [givenField],
-						message: result?.error.issues[0].message ?? `${name} is required`,
+						message:
+							result?.error.issues[0].message ??
+							t('generic.required', { field: names[givenField] }),
 					});
 
 					return;
@@ -1207,17 +1379,21 @@ export const createDescentPlanningFormDataSchema = (units: UnitPreferences) => {
 					{
 						value: report.distance,
 						limit: DESCENT_LIMITS.distance,
-						message: `The resulting distance would exceed ${distanceLimits.formatShownMax(DESCENT_LIMITS.distance)}`,
+						message: t('descentPlanning.resultingDistance', {
+							limit: distanceLimits.formatShownMax(DESCENT_LIMITS.distance),
+						}),
 					},
 					{
 						value: report.verticalSpeed,
 						limit: DESCENT_LIMITS.verticalSpeed,
-						message: `The resulting vertical speed would exceed ${verticalSpeedLimits.formatShownMax(DESCENT_LIMITS.verticalSpeed)}`,
+						message: t('descentPlanning.resultingVerticalSpeed', {
+							limit: verticalSpeedLimits.formatShownMax(DESCENT_LIMITS.verticalSpeed),
+						}),
 					},
 					{
 						value: report.descentAngle,
 						limit: DESCENT_LIMITS.descentAngle,
-						message: 'The resulting descent angle would exceed 10°',
+						message: t('descentPlanning.resultingDescentAngle', { limit: '10°' }),
 					},
 				].find(({ value, limit }) => value > limit + UNIT_LIMIT_TOLERANCE * limit);
 
@@ -1245,45 +1421,51 @@ export const createDescentPlanningFormDataSchema = (units: UnitPreferences) => {
 	);
 };
 
-export const descentPlanningFormDataSchema = createDescentPlanningFormDataSchema(BASE_UNITS);
-
 type StationType = (typeof stationTypes)[number]['value'];
 type StationNumberField = 'weight' | 'fuel' | 'arm';
 
 // Base units: kg and mm.
 const WEIGHT_AND_BALANCE_LIMITS = { weight: 10000, arm: 20000, stations: 20 } as const;
 
-const stationNameSchema = z
-	.string({
-		required_error: 'Station name is required',
-		invalid_type_error: 'Station name has to be a string',
-	})
-	.trim()
-	.min(1, { message: 'Station name is required' })
-	.max(30, { message: 'Station name cannot be longer than 30 characters' });
+const createStationNameSchema = (t: ValidationTranslator) => {
+	const field = t('weightAndBalance.fields.stationName');
+	const required = t('generic.required', { field });
 
-export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => {
+	return z
+		.string({
+			required_error: required,
+			invalid_type_error: t('generic.notString', { field }),
+		})
+		.trim()
+		.min(1, { message: required })
+		.max(30, { message: t('generic.tooLong', { field, max: '30' }) });
+};
+
+export const createWeightAndBalanceFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
 	const weightLimits = createUnitLimits('weight', units.weight);
 	const armLimits = createUnitLimits('arm', units.arm);
 	const maxWeight = WEIGHT_AND_BALANCE_LIMITS.weight;
+	const stationNameSchema = createStationNameSchema(t);
+	const names = {
+		weight: t('weightAndBalance.fields.weight'),
+		fuel: t('weightAndBalance.fields.fuel'),
+		arm: t('weightAndBalance.fields.arm'),
+	};
 
 	const stationFields = {
-		weight: {
-			name: 'Weight',
-			schema: unitNumberFieldSchema('Weight', 'weight', units.weight, {
-				min: 0,
-				max: maxWeight,
-			}),
-		},
+		weight: unitNumberFieldSchema(t, names.weight, 'weight', units.weight, {
+			min: 0,
+			max: maxWeight,
+		}),
 		// Fuel masses convert with the fuel type's density, so the maximum is checked below.
-		fuel: { name: 'Fuel', schema: positiveNumberFieldSchema('Fuel') },
-		arm: {
-			name: 'Arm',
-			schema: unitNumberFieldSchema('Arm', 'arm', units.arm, {
-				min: -WEIGHT_AND_BALANCE_LIMITS.arm,
-				max: WEIGHT_AND_BALANCE_LIMITS.arm,
-			}),
-		},
+		fuel: positiveNumberFieldSchema(t, names.fuel),
+		arm: unitNumberFieldSchema(t, names.arm, 'arm', units.arm, {
+			min: -WEIGHT_AND_BALANCE_LIMITS.arm,
+			max: WEIGHT_AND_BALANCE_LIMITS.arm,
+		}),
 	} as const;
 
 	return (
@@ -1296,10 +1478,13 @@ export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => 
 							rowId: z.string().optional(),
 							name: stationNameSchema,
 							type: z.enum(
-								stationTypes.map((t) => t.value) as [StationType, ...StationType[]],
+								stationTypes.map((type) => type.value) as [
+									StationType,
+									...StationType[],
+								],
 								{
 									errorMap: () => ({
-										message: 'Station type must be weight or fuel',
+										message: t('weightAndBalance.invalidStationType'),
 									}),
 								}
 							),
@@ -1310,21 +1495,25 @@ export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => 
 							arm: z.unknown(),
 						})
 					)
-					.min(1, { message: 'Add at least one station' })
+					.min(1, { message: t('weightAndBalance.minStations') })
 					.max(WEIGHT_AND_BALANCE_LIMITS.stations, {
-						message: `You can add at most ${WEIGHT_AND_BALANCE_LIMITS.stations} stations`,
+						message: t('weightAndBalance.maxStations', {
+							max: String(WEIGHT_AND_BALANCE_LIMITS.stations),
+						}),
 					}),
-				fuelType: z.enum(fuelTypes.map((t) => t.value) as [FuelType, ...FuelType[]], {
-					errorMap: () => ({ message: 'Fuel type must be AVGAS or Jet A' }),
+				fuelType: z.enum(fuelTypes.map((type) => type.value) as [FuelType, ...FuelType[]], {
+					errorMap: () => ({ message: t('weightAndBalance.invalidFuelType') }),
 				}),
 				// Nullish to match Prisma's optional field; empty input means no maximum.
 				maxTakeoffWeight: z.preprocess(
 					emptyToUndefined,
-					unitNumberFieldSchema('Maximum takeoff weight', 'weight', units.weight, {
-						min: 0,
-						minExclusive: true,
-						max: maxWeight,
-					}).nullish()
+					unitNumberFieldSchema(
+						t,
+						t('weightAndBalance.fields.maxTakeoffWeight'),
+						'weight',
+						units.weight,
+						{ min: 0, minExclusive: true, max: maxWeight }
+					).nullish()
 				),
 			})
 			.superRefine((data, ctx) => {
@@ -1340,15 +1529,18 @@ export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => 
 
 				const baseStations = stations.map((station, index) => {
 					const parseField = (field: StationNumberField) => {
-						const { name, schema } = stationFields[field];
 						const value = station[field];
-						const result = isEmptyValue(value) ? null : schema.safeParse(value);
+						const result = isEmptyValue(value)
+							? null
+							: stationFields[field].safeParse(value);
 
 						if (!result?.success) {
 							ctx.addIssue({
 								code: z.ZodIssueCode.custom,
 								path: ['stations', index, field],
-								message: result?.error.issues[0].message ?? `${name} is required`,
+								message:
+									result?.error.issues[0].message ??
+									t('generic.required', { field: names[field] }),
 							});
 
 							return null;
@@ -1386,7 +1578,10 @@ export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => 
 						ctx.addIssue({
 							code: z.ZodIssueCode.custom,
 							path: ['stations', index, 'fuel'],
-							message: `Fuel weight cannot be greater than ${weightLimits.formatShownMax(maxWeight)}`,
+							message: t('generic.max', {
+								field: t('weightAndBalance.fields.fuelWeight'),
+								limit: weightLimits.formatShownMax(maxWeight),
+							}),
 						});
 
 						return null;
@@ -1409,7 +1604,10 @@ export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => 
 					ctx.addIssue({
 						code: z.ZodIssueCode.custom,
 						path: ['stations'],
-						message: 'Total weight must be greater than 0',
+						message: t('generic.greaterThan', {
+							field: t('weightAndBalance.fields.totalWeight'),
+							limit: '0',
+						}),
 					});
 				}
 			})
@@ -1426,22 +1624,21 @@ export const createWeightAndBalanceFormDataSchema = (units: UnitPreferences) => 
 	);
 };
 
-export const weightAndBalanceFormDataSchema = createWeightAndBalanceFormDataSchema(BASE_UNITS);
+export const createOneRepMaxFormDataSchema = (units: UnitPreferences, t: ValidationTranslator) => {
+	const reps = t('oneRepMax.fields.reps');
 
-export const createOneRepMaxFormDataSchema = (units: UnitPreferences) =>
-	z.object({
-		weight: unitNumberFieldSchema('Weight', 'weight', units.weight, {
+	return z.object({
+		weight: unitNumberFieldSchema(t, t('oneRepMax.fields.weight'), 'weight', units.weight, {
 			min: 0,
 			minExclusive: true,
 			max: 1000,
 		}),
-		reps: numberFieldSchema('Reps')
-			.int({ message: 'Reps must be a whole number' })
-			.min(1, { message: 'Reps must be at least 1' })
-			.max(20, { message: 'Reps cannot be greater than 20' }),
+		reps: numberFieldSchema(t, reps)
+			.int({ message: t('generic.wholeNumber', { field: reps }) })
+			.min(1, { message: t('generic.atLeast', { field: reps, limit: '1' }) })
+			.max(20, { message: t('generic.max', { field: reps, limit: '20' }) }),
 	});
-
-export const oneRepMaxFormDataSchema = createOneRepMaxFormDataSchema(BASE_UNITS);
+};
 
 const HEART_RATE_ZONES_LIMITS = {
 	age: { min: 18, max: 100 },
@@ -1450,14 +1647,15 @@ const HEART_RATE_ZONES_LIMITS = {
 } as const;
 
 const wholeNumberWithinFieldSchema = (
-	fieldName: string,
+	t: ValidationTranslator,
+	field: string,
 	{ min, max }: { min: number; max: number },
 	unit = ''
 ) =>
-	numberFieldSchema(fieldName)
-		.int({ message: `${fieldName} must be a whole number` })
-		.min(min, { message: `${fieldName} must be at least ${min}${unit}` })
-		.max(max, { message: `${fieldName} cannot be greater than ${max}${unit}` });
+	numberFieldSchema(t, field)
+		.int({ message: t('generic.wholeNumber', { field }) })
+		.min(min, { message: t('generic.atLeast', { field, limit: `${min}${unit}` }) })
+		.max(max, { message: t('generic.max', { field, limit: `${max}${unit}` }) });
 
 const isWholeNumberWithin = (
 	value: unknown,
@@ -1465,106 +1663,128 @@ const isWholeNumberWithin = (
 ): value is number =>
 	typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
 
-export const heartRateZonesFormDataSchema = z
-	.object({
-		age: wholeNumberWithinFieldSchema('Age', HEART_RATE_ZONES_LIMITS.age),
-		// Nullish to match Prisma's optional fields; empty input means none.
-		restingHeartRate: z.preprocess(
-			emptyToUndefined,
-			wholeNumberWithinFieldSchema(
-				'Resting heart rate',
-				HEART_RATE_ZONES_LIMITS.restingHeartRate,
-				' bpm'
-			).nullish()
-		),
-		maxHeartRate: z.preprocess(
-			emptyToUndefined,
-			wholeNumberWithinFieldSchema(
-				'Maximum heart rate',
-				HEART_RATE_ZONES_LIMITS.maxHeartRate,
-				' bpm'
-			).nullish()
-		),
-	})
-	.superRefine(({ age, restingHeartRate, maxHeartRate }, ctx) => {
-		// Zod runs this even when a field failed its own checks; avoid duplicate issues.
-		if (!isWholeNumberWithin(restingHeartRate, HEART_RATE_ZONES_LIMITS.restingHeartRate)) {
-			return;
-		}
+export const createHeartRateZonesFormDataSchema = (t: ValidationTranslator) =>
+	z
+		.object({
+			age: wholeNumberWithinFieldSchema(
+				t,
+				t('heartRateZones.fields.age'),
+				HEART_RATE_ZONES_LIMITS.age
+			),
+			// Nullish to match Prisma's optional fields; empty input means none.
+			restingHeartRate: z.preprocess(
+				emptyToUndefined,
+				wholeNumberWithinFieldSchema(
+					t,
+					t('heartRateZones.fields.restingHeartRate'),
+					HEART_RATE_ZONES_LIMITS.restingHeartRate,
+					' bpm'
+				).nullish()
+			),
+			maxHeartRate: z.preprocess(
+				emptyToUndefined,
+				wholeNumberWithinFieldSchema(
+					t,
+					t('heartRateZones.fields.maxHeartRate'),
+					HEART_RATE_ZONES_LIMITS.maxHeartRate,
+					' bpm'
+				).nullish()
+			),
+		})
+		.superRefine(({ age, restingHeartRate, maxHeartRate }, ctx) => {
+			// Zod runs this even when a field failed its own checks; avoid duplicate issues.
+			if (!isWholeNumberWithin(restingHeartRate, HEART_RATE_ZONES_LIMITS.restingHeartRate)) {
+				return;
+			}
 
-		let maxHeartRateUsed: number;
+			let maxHeartRateUsed: number;
 
-		if (maxHeartRate != null) {
-			if (!isWholeNumberWithin(maxHeartRate, HEART_RATE_ZONES_LIMITS.maxHeartRate)) return;
+			if (maxHeartRate != null) {
+				if (!isWholeNumberWithin(maxHeartRate, HEART_RATE_ZONES_LIMITS.maxHeartRate))
+					return;
 
-			maxHeartRateUsed = maxHeartRate;
-		} else {
-			if (!isWholeNumberWithin(age, HEART_RATE_ZONES_LIMITS.age)) return;
+				maxHeartRateUsed = maxHeartRate;
+			} else {
+				if (!isWholeNumberWithin(age, HEART_RATE_ZONES_LIMITS.age)) return;
 
-			maxHeartRateUsed = estimateMaxHeartRate(age);
-		}
+				maxHeartRateUsed = estimateMaxHeartRate(age);
+			}
 
-		if (restingHeartRate >= maxHeartRateUsed) {
-			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
-				path: ['restingHeartRate'],
-				message: `Resting heart rate must be lower than the maximum heart rate (${formatHeartRate(maxHeartRateUsed)})`,
-			});
-		}
-	});
+			if (restingHeartRate >= maxHeartRateUsed) {
+				ctx.addIssue({
+					code: z.ZodIssueCode.custom,
+					path: ['restingHeartRate'],
+					message: t('heartRateZones.restingNotBelowMax', {
+						maxHeartRate: formatHeartRate(maxHeartRateUsed),
+					}),
+				});
+			}
+		});
 
-export const createCaloriesBurnedFormDataSchema = (units: UnitPreferences) =>
-	z.object({
+export const createCaloriesBurnedFormDataSchema = (
+	units: UnitPreferences,
+	t: ValidationTranslator
+) => {
+	const duration = t('caloriesBurned.fields.duration');
+
+	return z.object({
 		activity: z.enum(
 			fitnessActivities.map((a) => a.value) as [FitnessActivity, ...FitnessActivity[]],
-			{ errorMap: () => ({ message: 'Choose an activity from the list' }) }
+			{ errorMap: () => ({ message: t('caloriesBurned.invalidActivity') }) }
 		),
-		bodyWeight: unitNumberFieldSchema('Body weight', 'weight', units.weight, {
-			min: 0,
-			minExclusive: true,
-			max: 500,
+		bodyWeight: unitNumberFieldSchema(
+			t,
+			t('caloriesBurned.fields.bodyWeight'),
+			'weight',
+			units.weight,
+			{ min: 0, minExclusive: true, max: 500 }
+		),
+		duration: greaterThanZeroNumberFieldSchema(t, duration).max(1440, {
+			message: t('generic.max', { field: duration, limit: '24 h' }),
 		}),
-		duration: greaterThanZeroNumberFieldSchema('Duration').max(1440, {
-			message: 'Duration cannot be greater than 24 h',
-		}),
-	});
-
-export const caloriesBurnedFormDataSchema = createCaloriesBurnedFormDataSchema(BASE_UNITS);
-
-const unitValueSchema = <Q extends UnitQuantity>(quantity: Q) => {
-	const values = getUnitOptions(quantity).map((o) => o.value);
-
-	return z.enum(values as unknown as [UnitValue<Q>, ...UnitValue<Q>[]], {
-		errorMap: () => ({ message: `Invalid ${quantity} unit` }),
 	});
 };
 
-export const unitPreferencesSchema = z.object(
-	{
-		speed: unitValueSchema('speed'),
-		altitude: unitValueSchema('altitude'),
-		temperature: unitValueSchema('temperature'),
-		pressure: unitValueSchema('pressure'),
-		fuel: unitValueSchema('fuel'),
-		distance: unitValueSchema('distance'),
-		verticalSpeed: unitValueSchema('verticalSpeed'),
-		weight: unitValueSchema('weight'),
-		arm: unitValueSchema('arm'),
-		runningDistance: unitValueSchema('runningDistance'),
-		pace: unitValueSchema('pace'),
-	},
-	{ required_error: 'Unit preferences are required' }
-) satisfies z.ZodType<UnitPreferences>;
+const unitValueSchema = <Q extends UnitQuantity>(t: ValidationTranslator, quantity: Q) => {
+	const values = getUnitOptions(quantity).map((o) => o.value);
+	const key: UnitQuantity = quantity;
+
+	return z.enum(values as unknown as [UnitValue<Q>, ...UnitValue<Q>[]], {
+		errorMap: () => ({ message: t(`preferences.invalidUnit.${key}`) }),
+	});
+};
+
+export const createUnitPreferencesSchema = (t: ValidationTranslator) =>
+	z.object(
+		{
+			speed: unitValueSchema(t, 'speed'),
+			altitude: unitValueSchema(t, 'altitude'),
+			temperature: unitValueSchema(t, 'temperature'),
+			pressure: unitValueSchema(t, 'pressure'),
+			fuel: unitValueSchema(t, 'fuel'),
+			distance: unitValueSchema(t, 'distance'),
+			verticalSpeed: unitValueSchema(t, 'verticalSpeed'),
+			weight: unitValueSchema(t, 'weight'),
+			arm: unitValueSchema(t, 'arm'),
+			runningDistance: unitValueSchema(t, 'runningDistance'),
+			pace: unitValueSchema(t, 'pace'),
+		},
+		{ required_error: t('preferences.unitsRequired') }
+	) satisfies z.ZodType<UnitPreferences>;
 
 type CurrencyValue = (typeof currencies)[number]['value'];
 
-export const userPreferencesSchema = z.object({
-	theme: z.enum(themes, { errorMap: () => ({ message: 'Invalid theme' }) }),
-	currency: z.enum(currencies.map((c) => c.value) as [CurrencyValue, ...CurrencyValue[]], {
-		errorMap: () => ({ message: 'Invalid currency' }),
-	}),
-	locale: z.enum(locales, { errorMap: () => ({ message: 'Invalid language' }) }),
-	units: unitPreferencesSchema,
-});
+export const createUserPreferencesSchema = (t: ValidationTranslator) =>
+	z.object({
+		theme: z.enum(themes, { errorMap: () => ({ message: t('preferences.invalidTheme') }) }),
+		currency: z.enum(currencies.map((c) => c.value) as [CurrencyValue, ...CurrencyValue[]], {
+			errorMap: () => ({ message: t('preferences.invalidCurrency') }),
+		}),
+		locale: z.enum(locales, {
+			errorMap: () => ({ message: t('preferences.invalidLanguage') }),
+		}),
+		units: createUnitPreferencesSchema(t),
+	});
 
-export const preferencesFormSchema = userPreferencesSchema.omit({ theme: true });
+export const createPreferencesFormSchema = (t: ValidationTranslator) =>
+	createUserPreferencesSchema(t).omit({ theme: true });
