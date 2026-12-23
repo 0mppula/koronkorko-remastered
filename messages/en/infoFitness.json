@@ -1,0 +1,76 @@
+{
+	"accuracy": "Accuracy",
+	"oneRepMax": {
+		"title": "How Is the One-Rep Max Calculated?",
+		"p1": "The one-rep max (1RM) is the most weight you can lift for one repetition of an exercise. Instead of testing it directly, it can be estimated from a lighter weight lifted for several reps. The calculator uses the two most common formulas, Epley and Brzycki, with the weight lifted (w) and the number of reps (r).",
+		"formulas": {
+			"heading": "Epley and Brzycki Formulas",
+			"item1": "Epley: 1RM = w × (1 + r / 30)",
+			"item2": "Brzycki: 1RM = w × 36 / (37 − r)",
+			"p1": "The Epley formula applies to more than one rep; for a single rep it would give slightly more than the weight lifted, so the calculator shows the weight lifted itself. Brzycki gives the weight lifted for one rep. Both formulas give the same result at 10 reps; from 2 to 9 reps, Epley gives a slightly higher estimate. For example, 100 lb lifted for 10 reps gives about 133 lb with both formulas, and 100 lb for 6 reps gives about 120 lb with Epley and 116 lb with Brzycki."
+		},
+		"trainingLoads": {
+			"heading": "Training Loads",
+			"p1": "The table shows the loads from 95% down to 50% of the Epley estimate, in 5% steps."
+		},
+		"accuracy": {
+			"p1": "An estimate is often reasonable, but it may differ from the actual 1RM by 10% or more. The calculator accepts 1 to 20 reps, but above about 10 reps the formulas diverge greatly, so the estimates become less reliable."
+		}
+	},
+	"heartRateZones": {
+		"title": "How Are the Heart Rate Zones Calculated?",
+		"p1": "Heart rate zones divide the range up to your maximum heart rate into five training intensities. The calculator uses your measured maximum heart rate if you enter one; otherwise it estimates it from your age.",
+		"maxHeartRate": {
+			"heading": "Maximum Heart Rate",
+			"p1": "The estimate uses the formula of Tanaka, Monahan and Seals (2001) for healthy adults: HRmax = 208 − 0.7 × age. For example, at age 40 it gives 180 bpm. The formula predicts the average of people of the same age well, but individuals vary: for a given age, the standard deviation is about 12 bpm. A maximum heart rate measured in a maximal exercise test is more accurate than any estimate."
+		},
+		"zones": {
+			"heading": "Zones",
+			"p1": "The five zones follow Polar's split: zone 1 (very light) is 50–60% of the maximum heart rate, zone 2 (light) 60–70%, zone 3 (moderate) 70–80%, zone 4 (hard) 80–90% and zone 5 (maximum) 90–100%. With a maximum heart rate of 180 bpm, zone 2 is 108–126 bpm."
+		},
+		"heartRateReserve": {
+			"heading": "Heart Rate Reserve (Karvonen Method)",
+			"p1": "If you enter your resting heart rate, the same percentages are applied to your heart rate reserve, the difference between the maximum and resting heart rate: heart rate = resting + % × (maximum − resting). For example, with a maximum heart rate of 180 bpm and a resting heart rate of 70 bpm, 50% is 70 + 0.5 × 110 = 125 bpm. Without a resting heart rate, the zones are percentages of the maximum heart rate.",
+			"p2": "The zones are rounded to whole beats per minute, so the upper limit of one zone is the lower limit of the next."
+		}
+	},
+	"caloriesBurned": {
+		"title": "How Are the Calories Burned Calculated?",
+		"p1": "The calculator estimates the energy used by an activity from its MET value, your body weight and the duration. The MET values come from the 2024 Adult Compendium of Physical Activities, which lists the energy cost of over 1,100 activities.",
+		"whatIsAMet": {
+			"heading": "What Is a MET?",
+			"p1": "A MET (metabolic equivalent) is the ratio of the work metabolic rate to the resting metabolic rate. The Compendium defines one MET as 1 kcal per kg of body weight per hour, roughly the energy cost of sitting quietly. An activity of 4 METs uses about four times as much energy as sitting quietly."
+		},
+		"formula": {
+			"heading": "The Formula",
+			"p1": "Because one MET is 1 kcal/kg/h, the calories burned are the MET value multiplied by the body weight in kilograms and the duration in hours:",
+			"item1": "kcal = MET × body weight (kg) × duration (h)",
+			"item2": "Running at 6 mph (9.3 METs) for 1 hour with a body weight of 70 kg: 9.3 × 70 × 1 = 651 kcal.",
+			"p2": "A body weight in pounds is converted to kilograms first (1 lb = 0.45359237 kg). The result is shown in whole kilocalories."
+		},
+		"activities": {
+			"heading": "Activities and Compendium Codes",
+			"p1": "Each activity has a five-digit Compendium code: the first two digits are the major heading (e.g. 17 for walking) and the last three the specific activity. Speeds are given in mph as in the Compendium, with the km/h equivalent rounded to one decimal.",
+			"item": "{activity}: {met} METs (code {code})"
+		},
+		"accuracy": {
+			"p1": "The 2024 Adult Compendium was tailored for adults aged 19 to 59. Its values come from published measurements; all the activities here use measured values, not estimated ones. The MET value describes an activity, not a person, so the result is an estimate: it doesn't account for age, sex, fitness or how hard you actually work."
+		}
+	},
+	"runningPace": {
+		"title": "What Is Running Pace?",
+		"p1": "Running pace is the time it takes to cover one unit of distance, such as one kilometre or one mile. Runners use it to plan a race or a training run: distance, time and pace are linked, so any two of them give the third.",
+		"howItIsCalculated": {
+			"heading": "How It Is Calculated",
+			"p1": "Pace is time divided by distance, so the three relations are:",
+			"item1": "Pace = time ÷ distance. Running 10 km in 50 minutes is a pace of 50 ÷ 10 = 5 minutes per kilometre (5 min 0 s /km).",
+			"item2": "Time = pace × distance. Running 5 km at 5 min 30 s per kilometre takes 5.5 × 5 = 27.5 minutes (27 min 30 s).",
+			"item3": "Distance = time ÷ pace. Running for 60 minutes at 4 minutes per kilometre covers 60 ÷ 4 = 15 km.",
+			"p2": "The pace is entered in decimal minutes: 5 min 30 s is 5.5 and 5 min 15 s is 5.25 (seconds ÷ 60). Seconds of the time can be entered the same way in the minutes box."
+		},
+		"kilometresAndMiles": {
+			"heading": "Kilometres and Miles",
+			"p1": "One mile is exactly 1.609344 km. A mile takes 1.609344 times as long as a kilometre at the same speed, so a pace of 5 min 0 s /km is 5 × 1.609344 = 8.04672 minutes per mile, or 8 min 3 s /mi. The distance and pace units can be chosen separately in the unit preferences."
+		}
+	}
+}

@@ -1,0 +1,76 @@
+{
+	"accuracy": "Noggrannhet",
+	"oneRepMax": {
+		"title": "Hur beräknas maxlyftet?",
+		"p1": "Maxlyftet (1RM) är den största vikt du kan lyfta en gång i en övning. I stället för att testa det direkt kan man uppskatta det utifrån en lättare vikt som lyfts flera repetitioner. Kalkylatorn använder de två vanligaste formlerna, Epleys och Brzyckis, med lyft vikt (w) och antal repetitioner (r).",
+		"formulas": {
+			"heading": "Epleys och Brzyckis formler",
+			"item1": "Epley: 1RM = w × (1 + r / 30)",
+			"item2": "Brzycki: 1RM = w × 36 / (37 − r)",
+			"p1": "Epleys formel gäller för fler än en repetition; för en enda repetition skulle den ge något mer än den lyfta vikten, så kalkylatorn visar då den lyfta vikten som den är. Brzyckis formel ger den lyfta vikten för en repetition. Båda formlerna ger samma resultat vid 10 repetitioner; vid 2–9 repetitioner ger Epleys formel en något högre uppskattning. Till exempel ger 100 lb lyft i 10 repetitioner ungefär 133 lb med båda formlerna, och 100 lb i 6 repetitioner ger ungefär 120 lb med Epleys formel och 116 lb med Brzyckis."
+		},
+		"trainingLoads": {
+			"heading": "Träningsvikter",
+			"p1": "Tabellen visar träningsvikterna från 95% ned till 50% av Epleys uppskattning, i steg om 5%."
+		},
+		"accuracy": {
+			"p1": "En uppskattning är ofta rimlig, men den kan avvika från det verkliga 1RM med 10% eller mer. Kalkylatorn godtar 1–20 repetitioner, men över ungefär 10 repetitioner skiljer sig formlerna kraftigt åt, så uppskattningarna blir mindre tillförlitliga."
+		}
+	},
+	"heartRateZones": {
+		"title": "Hur beräknas pulszonerna?",
+		"p1": "Pulszonerna delar in intervallet upp till din maxpuls i fem träningsintensiteter. Kalkylatorn använder din uppmätta maxpuls om du anger den; annars uppskattas den utifrån din ålder.",
+		"maxHeartRate": {
+			"heading": "Maxpuls",
+			"p1": "Uppskattningen använder formeln av Tanaka, Monahan och Seals (2001) för friska vuxna: HRmax = 208 − 0.7 × ålder. Till exempel ger den 180 bpm vid 40 års ålder. Formeln förutsäger genomsnittet för personer i samma ålder väl, men individer varierar: för en given ålder är standardavvikelsen ungefär 12 bpm. En maxpuls som mätts i ett maximalt arbetsprov är noggrannare än någon uppskattning."
+		},
+		"zones": {
+			"heading": "Zoner",
+			"p1": "De fem zonerna följer Polars indelning: zon 1 (mycket lätt) är 50–60% av maxpulsen, zon 2 (lätt) 60–70%, zon 3 (måttlig) 70–80%, zon 4 (hård) 80–90% och zon 5 (maximal) 90–100%. Med en maxpuls på 180 bpm är zon 2 108–126 bpm."
+		},
+		"heartRateReserve": {
+			"heading": "Pulsreserv (Karvonens metod)",
+			"p1": "Om du anger din vilopuls tillämpas samma procentsatser på din pulsreserv, skillnaden mellan maxpuls och vilopuls: puls = vilopuls + % × (maxpuls − vilopuls). Till exempel, med en maxpuls på 180 bpm och en vilopuls på 70 bpm är 50% 70 + 0.5 × 110 = 125 bpm. Utan vilopuls är zonerna procent av maxpulsen.",
+			"p2": "Zonerna avrundas till hela slag per minut, så den övre gränsen för en zon är den nedre gränsen för nästa."
+		}
+	},
+	"caloriesBurned": {
+		"title": "Hur beräknas förbrända kalorier?",
+		"p1": "Kalkylatorn uppskattar den energi en aktivitet förbrukar utifrån dess MET-värde, din kroppsvikt och tiden. MET-värdena kommer från 2024 Adult Compendium of Physical Activities, som anger energiåtgången för över 1,100 aktiviteter.",
+		"whatIsAMet": {
+			"heading": "Vad är MET?",
+			"p1": "MET (metabol ekvivalent) är kvoten mellan ämnesomsättningen under arbete och ämnesomsättningen i vila. Compendium definierar en MET som 1 kcal per kg kroppsvikt och timme, ungefär energiåtgången när man sitter still. En aktivitet på 4 MET förbrukar ungefär fyra gånger så mycket energi som att sitta still."
+		},
+		"formula": {
+			"heading": "Formeln",
+			"p1": "Eftersom en MET är 1 kcal/kg/h är de förbrända kalorierna MET-värdet multiplicerat med kroppsvikten i kilogram och tiden i timmar:",
+			"item1": "kcal = MET × kroppsvikt (kg) × tid (h)",
+			"item2": "Löpning i 6 mph (9.3 MET) i 1 timme med en kroppsvikt på 70 kg: 9.3 × 70 × 1 = 651 kcal.",
+			"p2": "En kroppsvikt i pund räknas först om till kilogram (1 lb = 0.45359237 kg). Resultatet visas i hela kilokalorier."
+		},
+		"activities": {
+			"heading": "Aktiviteter och Compendium-koder",
+			"p1": "Varje aktivitet har en femsiffrig Compendium-kod: de två första siffrorna är huvudkategorin (t.ex. 17 för gång) och de tre sista den specifika aktiviteten. Hastigheter anges i mph som i Compendium, med motsvarande km/h avrundat till en decimal.",
+			"item": "{activity}: {met} MET (kod {code})"
+		},
+		"accuracy": {
+			"p1": "2024 Adult Compendium är anpassat för vuxna i åldern 19–59 år. Dess värden kommer från publicerade mätningar; alla aktiviteter här använder uppmätta värden, inte uppskattade. MET-värdet beskriver en aktivitet, inte en person, så resultatet är en uppskattning: det tar inte hänsyn till ålder, kön, kondition eller hur hårt du faktiskt anstränger dig."
+		}
+	},
+	"runningPace": {
+		"title": "Vad är löptempo?",
+		"p1": "Löptempo är den tid det tar att springa en sträckenhet, till exempel en kilometer eller en engelsk mil. Löpare använder det för att planera ett lopp eller ett träningspass: sträcka, tid och tempo hänger ihop, så två av dem ger den tredje.",
+		"howItIsCalculated": {
+			"heading": "Så beräknas det",
+			"p1": "Tempo är tid delat med sträcka, så de tre sambanden är:",
+			"item1": "Tempo = tid ÷ sträcka. Att springa 10 km på 50 minuter är ett tempo på 50 ÷ 10 = 5 minuter per kilometer (5 min 0 s /km).",
+			"item2": "Tid = tempo × sträcka. Att springa 5 km i ett tempo på 5 min 30 s per kilometer tar 5.5 × 5 = 27.5 minuter (27 min 30 s).",
+			"item3": "Sträcka = tid ÷ tempo. Att springa i 60 minuter i ett tempo på 4 minuter per kilometer ger 60 ÷ 4 = 15 km.",
+			"p2": "Tempot anges i decimalminuter: 5 min 30 s är 5.5 och 5 min 15 s är 5.25 (sekunder ÷ 60). Sekunderna i tiden kan anges på samma sätt i minutfältet."
+		},
+		"kilometresAndMiles": {
+			"heading": "Kilometer och engelska mil",
+			"p1": "En engelsk mil är exakt 1.609344 km. En engelsk mil tar 1.609344 gånger så lång tid som en kilometer i samma fart, så ett tempo på 5 min 0 s /km är 5 × 1.609344 = 8.04672 minuter per engelsk mil, eller 8 min 3 s /mi. Sträck- och tempoenheterna kan väljas separat i enhetsinställningarna."
+		}
+	}
+}
