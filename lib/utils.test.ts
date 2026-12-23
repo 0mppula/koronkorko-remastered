@@ -332,7 +332,7 @@ describe('formatHeartRateRange', () => {
 
 // Codes and METs copied from the 2024 Adult Compendium pages on pacompendium.com (opened 2026-12-02),
 // all measured values (not marked red). km/h = mph × 1.609344 rounded half up to 1 decimal, computed
-// with Python decimal (/tmp/calories_burned.py).
+// with Python decimal (/tmp/calories_burned.py). The last column is the English label in fitness.json.
 describe('fitnessActivities', () => {
 	it.each([
 		// /walking/
@@ -371,7 +371,7 @@ describe('fitnessActivities', () => {
 		['rowingMachineModerate', '02071', 5.0, 'Rowing, stationary ergometer, <100 W, moderate'],
 		['yoga', '02175', 2.3, 'Yoga, general'],
 	] as const)('%s is Compendium code %s, %d MET', (value, compendiumCode, met, label) => {
-		expect(getFitnessActivity(value)).toEqual({ value, label, met, compendiumCode });
+		expect(getFitnessActivity(value)).toEqual({ value, met, compendiumCode });
 		expect(enFitness.options.fitnessActivities[value]).toBe(label);
 	});
 

@@ -64,8 +64,8 @@ that was not opened as **not opened** and don't rely on it.
   `min0={false}` if negative allowed, optional/placeholder).
 - `Report.tsx`: inputs, `ReportDivider`, <outputs and formats>,
   `<CalculatorDisclaimer category="<category>" />`.
-- `Info.tsx`: <formula, examples, applicability>, `<p>{calculatorDisclaimers.<category>}</p>`,
-  `ReportSource` to <page>.
+- `Info.tsx` (texts in `messages/<locale>/info<Category>.json` under `<x>`): <formula, examples,
+  applicability>, `<p>{tCommon('disclaimers.<category>')}</p>`, `ReportSource` to <page>.
 
 ## Files to create or change
 
@@ -81,7 +81,8 @@ that was not opened as **not opened** and don't rely on it.
    `description: '<...> Additionally, logged in users can save their calculations.'` under
    `<x>` in `messages/{en,fi,sv}/calculators.json`.
 7. `app/api/<x>-calculations/route.ts` and `[id]/route.ts`.
-8. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`, `Info.tsx`.
+8. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`, `Info.tsx`;
+   texts under `<x>` in `messages/{en,fi,sv}/<category>.json` and `info<Category>.json`.
 9. `README.md` entry; epic/status file (mark NN done).
 
 ## Test cases
