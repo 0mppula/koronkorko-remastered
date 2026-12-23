@@ -5,6 +5,7 @@ import type enCommon from '@/messages/en/common.json';
 import type enFinance from '@/messages/en/finance.json';
 import type enFitness from '@/messages/en/fitness.json';
 import type enFooter from '@/messages/en/footer.json';
+import type enInfoAviation from '@/messages/en/infoAviation.json';
 import type enInfoFinance from '@/messages/en/infoFinance.json';
 import type enLanding from '@/messages/en/landing.json';
 import type enNav from '@/messages/en/nav.json';
@@ -19,6 +20,7 @@ export type Messages = {
 	finance: typeof enFinance;
 	fitness: typeof enFitness;
 	footer: typeof enFooter;
+	infoAviation: typeof enInfoAviation;
 	infoFinance: typeof enInfoFinance;
 	landing: typeof enLanding;
 	nav: typeof enNav;
@@ -34,6 +36,7 @@ export const loadMessages = async (locale: Locale): Promise<Messages> => ({
 	finance: (await import(`../messages/${locale}/finance.json`)).default,
 	fitness: (await import(`../messages/${locale}/fitness.json`)).default,
 	footer: (await import(`../messages/${locale}/footer.json`)).default,
+	infoAviation: (await import(`../messages/${locale}/infoAviation.json`)).default,
 	infoFinance: (await import(`../messages/${locale}/infoFinance.json`)).default,
 	landing: (await import(`../messages/${locale}/landing.json`)).default,
 	nav: (await import(`../messages/${locale}/nav.json`)).default,
