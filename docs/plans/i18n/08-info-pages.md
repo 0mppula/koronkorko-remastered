@@ -55,8 +55,8 @@ messages`), so either all client messages are sent twice or `Calculator` merges 
   off the client.
 
 The structural change (a) was made for all 28 calculators in the finance PR; aviation and
-fitness Info pages stay English (with `calculatorDisclaimers`) until their PRs, which only change
-`Info.tsx`, the messages and `i18n/messages.ts`.
+fitness Info pages stayed English (with `calculatorDisclaimers`) until their PRs, which only change
+`Info.tsx`, the messages and `i18n/messages.ts`. Fitness is the last one.
 
 ## Options (message format)
 
@@ -77,14 +77,16 @@ fitness Info pages stay English (with `calculatorDisclaimers`) until their PRs, 
   `infoFinance.keyTakeaways` at the namespace root.
 - `Info.tsx` is async: `getTranslations('info<Category>')` for its text and
   `getTranslations('common')` for `disclaimers.<category>`. Plain text uses `t`; `t.rich` only where
-  a paragraph has inline elements (none in finance).
-- Numbers inside prose (`3,180 ft`, `5.4 °F`) are written in the message as text in the
-  translation's own style or as arguments, following Decided 2 in `00-epic.md`. Values that
-  the calculator outputs are quoted exactly as in English (they come from verified sources and
-  tests); only their number format may change.
-- Source titles, page numbers and quoted text from sources follow Decided 4 in `00-epic.md`.
-  Translations must not change what a source is cited as saying; when a rule of thumb is
-  paraphrased, the cited value and page stay the same.
+  a paragraph has inline elements (none in finance; calculator links in aviation, `<link>…</link>`
+  mapped to `next/link` with the existing classes, link text inflected in the message).
+- Numbers inside prose (`3,180 ft`, `5.4 °F`) stay exactly as in English, in the en-US format the
+  reports use (Decided 2 in `00-epic.md`); so do unit symbols, formulas, variable symbols,
+  abbreviations and quoted calculator output (`1 h 30 min`). Spelled-out unit words (knots, hours)
+  and "p." ("s.") are translated; Finnish case endings follow a colon (`1,000 ft:n`, `QNH:sta`).
+- Source titles and page numbers follow Decided 4 in `00-epic.md` (Finnish inflects a title with a
+  generic word: "FAA Pilot's Handbook of Aeronautical Knowledge -käsikirjan mukaan"). Quotations
+  from English sources are paraphrased without quotation marks in `fi`/`sv`. Translations must not
+  change what a source is cited as saying; the cited value and page stay the same.
 - English messages are copied verbatim, so `en` renders exactly as before (compare the rendered
   text before and after in the PR).
 
@@ -98,8 +100,8 @@ fitness Info pages stay English (with `calculatorDisclaimers`) until their PRs, 
    `fitness.options.fitnessActivities.<value>` (07); then remove `fitnessActivities[].label` (kept
    only for this page) and its assertion in `lib/utils.test.ts`.
 5. Last of the three PRs: remove `calculatorDisclaimers` from `constants/data.ts` once no Info page
-   reads it, and update `AGENTS.md` (Conventions, aviation step 7, fitness section) and
-   `docs/plans/_template.md`.
+   reads it, and update `AGENTS.md` (Conventions, fitness section; the finance and aviation lines
+   were updated in their PRs) and `docs/plans/_template.md`.
 
 ## Completeness check
 
@@ -178,6 +180,84 @@ development company. Finnish and Swedish use ”…” quotation marks.
 - Message values with digits: 0 in `en`, `fi` and `sv` (finance Info prose has no numbers).
 - After `npm run build`, `.next/static` contains no Info text (checked with a compound interest,
   a Finnish and a crosswind sentence); it is only in `.next/server`.
+- Manual check in `fi` and `sv` by the owner (no dev server was started).
+
+## Aviation PR (`feature/i18n-info-aviation`, done)
+
+Commits: the aviation translations, docs. Changed: the 12 aviation `Info.tsx`,
+`messages/{en,fi,sv}/infoAviation.json`, `i18n/messages.ts`.
+
+### Keys
+
+Shared headings at the root (`keyTerms`, `howItIsCalculated`, `enteringTheInputs`); per page
+`<id>.title`, `<id>.p1`, then one object per section in page order with `heading` (unless shared),
+`p1…` and `item1…` (`crosswind.whyTheyMatter.item1`, `descentPlanning.examples.heading`). 156
+keys per locale. Five messages use `t.rich` with a `<link>` tag: `trueAirspeed.keyTerms.item3`,
+`timeSpeedDistance.groundspeed.p1`, `heading.trueHeading.p1`, `heading.windDirection.p1`,
+`descentPlanning.groundspeed.p1`.
+
+### English fixes
+
+`en` is the old JSX text verbatim except these owner-approved fixes (a script compared the old
+JSX text with the `en` messages block by block: exactly these 2 of 191 differ):
+
+- Crosswind: "Every aircraft has a maximum demonstrated crosswind component" → "Most aircraft have
+  a maximum demonstrated crosswind component in their flight manual".
+- Density altitude: "the wing produces less lift at the same indicated airspeed" → "the wing needs
+  a higher true airspeed to produce the same lift" (at the same IAS the lift is the same). Checked
+  in the PHAK (FAA-H-8083-25C): p. 4-4 lists less lift in thin air, p. 11-16 says the aircraft
+  takes off at the same IAS as at sea level but at a greater TAS.
+
+### Translations
+
+The texts are in `messages/<locale>/infoAviation.json` (true airspeed reviewed by the owner as a
+sample; Swedish still needs the native review in Decided 5). Terms follow `aviation.json` (06),
+`units.json` and `calculators.json`; the owner changed IAS to "mittarinopeus". Terms new in the
+Info pages (⚑ = uncertain, for the owner and the native review):
+
+| en                                                   | fi                                                                  | sv                                                              |
+| ---------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Key Terms; How It Is Calculated; Entering the Inputs | Keskeiset käsitteet; Näin se lasketaan; Arvojen syöttäminen         | Viktiga begrepp; Så beräknas det; Att ange värdena              |
+| aircraft / airplane / glider                         | ilma-alus / lentokone / purjelentokone                              | luftfartyg / flygplan / segelflygplan                           |
+| crosswind / headwind component                       | sivutuulikomponentti / vastatuulikomponentti                        | sidvindskomponent / motvindskomponent                           |
+| maximum demonstrated crosswind component             | suurin osoitettu sivutuulikomponentti                               | högsta demonstrerade sidvindskomponent                          |
+| wind angle; E6B flight computer ⚑                    | tuulikulma; E6B-navigointilaskin                                    | vindvinkel; E6B-navigationsräknare                              |
+| true / magnetic north                                | maantieteellinen / magneettinen pohjoinen                           | rättvisande / magnetisk nord                                    |
+| isogonic lines / agonic line ⚑; compass rose         | isogonit / agoni; kompassiruusu                                     | isogoner / agonen; kompassros                                   |
+| indicated airspeed; airspeed indicator               | mittarinopeus; ilmanopeusmittari                                    | indikerad flyghastighet; fartmätare                             |
+| position error; POH; AFM/POH                         | asennusvirhe; lentokäsikirja (POH); (AFM/POH)                       | installationsfel; flyghandbok (POH); (AFM/POH)                  |
+| impact pressure ⚑; recovery factor ⚑; ram rise       | patopaine; palautumiskerroin; (engl. ram rise)                      | stautryck; återvinningsfaktor; (eng. ram rise)                  |
+| ICAO / International Standard Atmosphere             | ICAO:n / kansainvälinen standardi-ilmakehä                          | ICAO:s / internationella standardatmosfären                     |
+| station pressure; ideal gas law; tropopause          | asemapaine; ideaalikaasun tilanyhtälö; tropopaussi                  | stationstryck; allmänna gaslagen; tropopausen                   |
+| visual / instrument flight rules; run-ups            | näkölentosäännöt / mittarilentosäännöt; koekäyttö                   | visuellflygregler / instrumentflygregler; motorprov             |
+| (un)saturated; cumulus; stratus; frontal clouds      | kyllästymätön / kyllästynyt; kumpupilvet; sumupilvet; rintamapilvet | omättad / mättad; cumulusmoln; stratusmoln; frontmoln           |
+| best glide speed; windmilling propeller ⚑            | paras liitonopeus; tuulimyllynä pyörivä potkuri                     | bästa glidfart; väderkvarnande propeller                        |
+| coordinated level turn; standard gravity             | koordinoitu vaakakaarto; normaaliputoamiskiihtyvyys                 | koordinerad sväng i horisontalplanet; standardtyngdacceleration |
+| datum ⚑; moment index; empty weight; CG envelope     | vertailutaso; momentti-indeksi; tyhjämassa; CG-rajakaavio           | referensplan; momentindex; tomvikt; CG-diagram                  |
+| cross-country flight / leg; rule of thumb; 3° path   | matkalento / osuus; nyrkkisääntö; 3°:n liukupolku                   | navigationsflygning / etapp; tumregel; 3°-glidbana              |
+
+Kept as they are: source titles (FAA handbooks, Aviation Formulary), abbreviations (also CG where
+`en` uses it, "Mach"), the mnemonic "east is least, west is best" (introduced as an English
+mnemonic in ”…”). The three turn performance quotes are paraphrased in `fi`/`sv`. Wikipedia
+language links that were opened support Kumpupilvi, Kansainvälinen standardi-ilmakehä, Eranto,
+Eksymä, Pitot-putki, Tropopaussi (fi) and Kompassros, Standardatmosfär, Glidtal, Lastfaktor,
+Magnetisk deviation, Pitot-rör, Tropopausen, Fartmätare (sv); Swedish "stall" follows
+`aviation.json`.
+
+### Completeness check results
+
+- `messages/messages.test.ts` and `i18n/messages.test.ts` pass (156 keys per locale).
+- Every message renders through use-intl's `createTranslator` (`t`, or `t.markup` for the five
+  `<link>` messages) exactly as written; the five rich messages also render with React
+  (`renderToStaticMarkup`) with the link text inside the link and no warnings.
+- Case-sensitive `grep -E` on the 12 aviation `Info.tsx` files (finance patterns): no JSX text;
+  attributes only the 12 `ReportSource` titles (`text="FAA …"`); prose-only lines only `return (`
+  (12); no `&apos;`, `&quot;` or `calculatorDisclaimers`.
+- Message values with digits: 55 in each locale. A script compared each `fi`/`sv` value with `en`:
+  the same number tokens (separators included), the same number + unit symbol tokens and the same
+  set of abbreviations: no differences (252 numbers, 127 number + unit tokens).
+- After `npm run build`, `.next/static` contains no aviation Info text (checked with `en`, `fi` and
+  `sv` sentences and `infoAviation`); it is only in `.next/server`.
 - Manual check in `fi` and `sv` by the owner (no dev server was started).
 
 ## Acceptance criteria
