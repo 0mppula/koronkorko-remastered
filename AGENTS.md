@@ -251,7 +251,7 @@ opened).
   Info pages are named `info<Category>` (`infoFinance`, `infoAviation`, `infoFitness`); never use
   them in client components.
 - Page metadata uses `generateMetadata` with `getTranslations`. `app/manifest.ts` stays English:
-  browsers fetch it without cookies.
+  it is prerendered at build time, the same for everyone.
 
 ### Namespaces and keys
 
