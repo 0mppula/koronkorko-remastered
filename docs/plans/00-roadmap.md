@@ -157,7 +157,7 @@ After each of the stages 4 to 6: one round of fixes only.
    corrects the plan and the shared design where the code became different.
 
 Nothing is live before the epic itself is merged into `master`. That happens once, when every plan is
-done.
+done. Only platform/02 also has a pull request of its own into `master`.
 
 An L plan has an order of commits or parts. If a session gets long, finish a part, commit, and go on
 in a new session with "Parts 1 to 3 are committed; continue with part 4".
@@ -194,10 +194,10 @@ You check every pull request by hand, so two or three at once is a sensible limi
 ## What only you can do
 
 - [x] Check and merge pull request #59 (platform/01). It is live, so these plans can be pushed.
-- [ ] Merge `epic/super-app` into `master` once, when every plan is done. Until then the live version
-      stays on Next.js 14, and signing in with GitHub probably fails there
-      ([platform/02](platform/02-next-16-upgrade.md) says why). If that takes too long, platform/02
-      can go into `master` on its own.
+- [ ] Merge both pull requests of platform/02: into `epic/super-app`, and into `master`. The second
+      one updates the live version, where signing in with GitHub probably fails today. Do the check
+      of `NEXTAUTH_URL` first ([platform/02](platform/02-next-16-upgrade.md), manual steps).
+- [ ] Merge `epic/super-app` into `master` once, when every plan is done.
 - [ ] Find out which database the Vercel previews use. If it is the real one, don't test saving
       there, and give the previews their own.
 - [ ] Fill in the facts for the privacy page: who is responsible, a contact address, where the

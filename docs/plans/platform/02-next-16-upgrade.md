@@ -1,6 +1,7 @@
 # 02 Next.js 16 and React 19
 
-- Branch: `chore/next-16-upgrade` (from an up-to-date `epic/super-app`, PR into it) · Size: L
+- Branch: `chore/next-16-upgrade` (from an up-to-date `epic/super-app`, one PR into it and one into
+  `master`) · Size: L
 - Depends on: 01 · Can run alongside: 03
 - Status: done on 2026-12-28, not live yet. The steps for the owner below are open
 
