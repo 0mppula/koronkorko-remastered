@@ -8,11 +8,11 @@ import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import Image, { StaticImageData } from 'next/image';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import logo_dark from '../../public/assets/images/logo_dark.png';
 import logo_light from '../../public/assets/images/logo_light.png';
 import { Skeleton } from '../ui/skeleton';
+import HomeLink from './HomeLink';
 
 const Logo = () => {
 	const [src, setSrc] = useState<null | StaticImageData>(null);
@@ -35,10 +35,7 @@ const Logo = () => {
 
 	return (
 		<div>
-			<Link
-				href="/"
-				className="gap-2 items-center justify-center flex ring-offset-background focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-ring rounded-md p-1"
-			>
+			<HomeLink className="gap-2 items-center justify-center flex ring-offset-background focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-ring rounded-md p-1">
 				{src ? (
 					<Image
 						src={src}
@@ -52,7 +49,7 @@ const Logo = () => {
 				<p aria-hidden className="font-bold text-2xl hidden xs:block">
 					{userData?.plan === 'premium' ? tNav('premium') : 'KoronKorko'}
 				</p>
-			</Link>
+			</HomeLink>
 		</div>
 	);
 };

@@ -19,12 +19,12 @@ import usePremiumModal from '@/hooks/usePremiumModal';
 import { LogIn, Menu } from 'lucide-react';
 import { signIn } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { useState } from 'react';
 import { FaGithub, FaGoogle } from 'react-icons/fa';
 import { toast } from 'sonner';
 import { ButtonWithIcon } from '../ButtonWithIcon';
 import { Button } from '../ui/button';
+import HomeLink from './HomeLink';
 
 const LoginModal = () => {
 	const [googleIsLoading, setGoogleIsLoading] = useState(false);
@@ -82,7 +82,7 @@ const LoginModal = () => {
 
 					<DropdownMenuContent>
 						<DropdownMenuItem asChild>
-							<Link href="/">{t('calculators')}</Link>
+							<HomeLink>{t('calculators')}</HomeLink>
 						</DropdownMenuItem>
 
 						<DropdownMenuItem
