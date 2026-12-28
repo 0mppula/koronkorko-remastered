@@ -1,6 +1,39 @@
-# Epic: Finnish and Swedish (i18n)
+# Epic: Languages (i18n)
 
-Branch: `epic/i18n` (from an up-to-date `master`) · Plans: `docs/plans/i18n/`
+Plans: `docs/plans/i18n/` · [Roadmap](../00-roadmap.md) · First wave (01–09, Finnish and Swedish):
+branch `epic/i18n`, merged into `master` in December 2026. Second wave (10–16): see below.
+
+## Second wave: addresses per language, Spanish, Chinese and Arabic
+
+**Goal:** every language can be found by search engines and shared as a link, and the app also
+speaks Spanish, Chinese and Arabic.
+
+Decided by the owner on 2026-12-27. These points replace Decided 1, 3 and 5 below:
+
+- **The language goes into the address** (`/fi/…`, `/sv/…`). English keeps its addresses without a
+  prefix. This comes first, because until then only English can be found.
+- **A language model translates the new languages, and nobody reviews them by hand.** Quality comes
+  from the process of 12: a glossary first, one agent that translates, a second agent that checks
+  without seeing the first one's reasoning, and tests that compare numbers, units and formulas with
+  English in every text. 12 also closes the open terms in Finnish and Swedish, so the reviews listed
+  under "Definition of done" are no longer waited for.
+- **Arabic comes last**, because the layout has to work from right to left first (15).
+
+Variants: Simplified Chinese (`zh`), neutral Spanish with "tú" (`es`), Modern Standard Arabic with
+the digits 0–9 (`ar`).
+
+- [ ] **[10 Search basics](10-search-basics.md)** (M)
+- [ ] **[11 Language in the address](11-language-urls.md)** (L)
+- [ ] **[12 Translation checks](12-translation-checks.md)** (M)
+- [ ] **[13 Spanish](13-spanish.md)** (L)
+- [ ] **[14 Chinese](14-chinese.md)** (L)
+- [ ] **[15 Right-to-left layout](15-right-to-left-layout.md)** (L)
+- [ ] **[16 Arabic](16-arabic.md)** (L)
+
+Order: 10 → 11 → 12 → 13 and 14 side by side → 15 → 16. While 13, 14 or 16 is open, no other branch
+should add texts.
+
+The rest of this file describes the first wave.
 
 ## Goal
 
@@ -174,25 +207,25 @@ every calculator uses (Decided 6).
     - [ ] `en` looks exactly as before.
 - [ ] Finnish is reviewed by the owner (Decided 5).
 - [ ] Swedish is reviewed by a native speaker (Decided 5).
-- [ ] The epic is merged into `master`.
+- [x] The epic is merged into `master` (58419d6).
 
 ## Decided
 
 The former open questions, decided before 01. Items 1–6 keep their old numbers; other plans refer
 to them as "Decided N".
 
-1. **No locale in URLs:** cookie (`NEXT_LOCALE`) for guests + `User.preferences.locale` for
+1. (Replaced by the second wave.) **No locale in URLs:** cookie (`NEXT_LOCALE`) for guests + `User.preferences.locale` for
    signed-in users. Routes stay as they are; only English is indexed and a shared link opens in the
    reader's own language.
 2. **Number formatting stays as today in the first version:** aviation/fitness fixed `en-US`,
    money by currency, other finance numbers and percentages in the browser locale; no formatter or
    test changes. Unit inputs already accept a comma.
-3. **First visit is always English:** no `Accept-Language` detection and no `middleware.ts`
+3. (Replaced by the second wave.) **First visit is always English:** no `Accept-Language` detection and no `middleware.ts`
    (next-intl without i18n routing doesn't need one).
 4. **Proper names:** translate the activity names (`fitness.options.fitnessActivities`; Compendium
    codes, numbers and units stay); source titles (FAA/ICAO handbooks, Investopedia, Compendium) and
    formula names (Epley, Brzycki, Tanaka, Karvonen) stay as they are.
-5. **Review:** Finnish is reviewed by the owner; Swedish needs a native review before the epic
+5. (Replaced by the second wave.) **Review:** Finnish is reviewed by the owner; Swedish needs a native review before the epic
    merges into `master`. Aviation terminology (abbreviations untranslated, official
    Traficom/Transportstyrelsen terms preferred) was decided in `06-aviation.md`.
 6. **Validation messages:** schemas take a translate function (`create<X>FormDataSchema(units, t)`);

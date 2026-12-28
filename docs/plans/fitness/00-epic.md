@@ -1,6 +1,7 @@
 # Epic: Fitness Calculators
 
-Branch: `epic/fitness-calculators` (from an up-to-date `master`) · Plans: `docs/plans/fitness/`
+Plans: `docs/plans/fitness/` · First wave (01–05): branch `epic/fitness-calculators`, merged into
+`master`. Second wave (06–11): see below.
 
 ## Goal
 
@@ -8,6 +9,30 @@ Add a third calculator category, **Fitness**, with four calculators: one-rep max
 zones, calories burned and running pace. They work like the finance and aviation calculators:
 anyone can use them, signed-in users can save, rename, update, import and delete calculations, and
 free-plan users are limited to `FREE_PLAN_CALCULATION_LIMIT` saves per calculator.
+
+## Second wave: from calculators to training
+
+[Roadmap](../00-roadmap.md) · [Shared design](../platform/00-epic.md)
+
+**Goal:** someone who trains can log lifts and runs, see their progress, predict a race and load the
+bar, and enters their own body values only once.
+
+- **New UI is allowed now.** The consistency rule below was written for the first four calculators.
+  The log and the charts have no older example to copy; they still use the existing components.
+- **Health-related data needs consent** before it is saved
+  ([platform/07](../platform/07-account-and-consent.md)): the log, the body profile, heart rate
+  zones, calories burned and energy needs. Calculating without saving never does.
+- **Not a coach.** No weight-loss targets, no body mass index, no "ideal" values, no exercise library,
+  no social feed and no sync with watches. Other apps do those well.
+
+- [ ] **[06 Race predictor](06-race-predictor.md)** (M)
+- [ ] **[07 Training log](07-training-log.md)** (L)
+- [ ] **[08 Progress charts](08-progress-charts.md)** (M)
+- [ ] **[09 Energy needs calculator](09-energy-needs-calculator.md)** (M)
+- [ ] **[10 Body profile](10-body-profile.md)** (M)
+- [ ] **[11 Plate loading calculator](11-plate-loading-calculator.md)** (M)
+
+After 11: one round of fixes only. The rest of this file describes the first wave.
 
 ## Consistency rule
 
@@ -132,7 +157,7 @@ category. 03 and 04 depend only on 01. 05 is last because it may extend `lib/uni
     - [ ] The fitness disclaimer appears under every fitness report and in every fitness
           `Info.tsx`.
     - [ ] Finance and aviation calculators behave exactly as before.
-- [ ] The epic is merged into `master`.
+- [x] The epic is merged into `master`.
 
 ## Decided questions
 

@@ -77,8 +77,8 @@ other to avoid conflicts in `lib/units.ts`, `prisma/schema.prisma` and the units
 
 ## Branching
 
-Historical: this is how the epic was run. The epic is closed; new aviation work branches from an
-up-to-date `master` (see 06 and 07).
+Historical: this is how the epic was run. The epic is closed; the fourth wave below branches from
+`epic/super-app` ([shared design](../platform/00-epic.md), D5).
 
 - Feature branches are created from an up-to-date `epic/aviation-calculators` (not `master`),
   named `feature/<kebab-case>` as listed above.
@@ -116,7 +116,7 @@ Follow-ups found during the epic (not part of it):
 - A zod `preprocess` quirk, documented as a `BUG:` test.
 - An `<a>` inside a `<button>` in the nav (invalid HTML).
 - The not-signed-in check in `getUsersSubscriptionData` is a no-op (`null;` instead of
-  returning).
+  returning). Solved by [platform/01](../platform/01-next-security-patch.md).
 - A second wave of aviation calculators: true airspeed and time-speed-distance are planned in
   `06-true-airspeed-calculator.md` and `07-time-speed-distance-calculator.md` (one branch,
   `feature/tas-and-tsd-calculators`, from `master`); both are done.
@@ -130,6 +130,35 @@ Follow-ups found during the epic (not part of it):
 - `13-weight-and-balance-calculator.md` on `feature/weight-and-balance-calculator` (from
   `master`): adds the weight and arm units, rows with stable row ids (`useFieldArray`) and a list
   of composite types in Prisma. Done (Part A foundation, Part B calculator).
+
+## Fourth wave: from calculators to a training tool
+
+[Roadmap](../00-roadmap.md) · [Shared design](../platform/00-epic.md)
+
+**Goal:** a student pilot can work through a whole practice flight in one place: one aircraft, a
+navigation log, weight and balance, runway distance and weather, with the working shown, and can
+train with generated problems.
+
+- **It stays a training tool.** Decision 7 above does not change. New tools show the notice above the
+  form as well, print it, and never say "go" or "no go".
+- These plans replace the "out of scope" notes about saved aircraft, the balance envelope, landing
+  balance (13), several legs (07) and reading METAR (09, 02). Those notes described the single
+  calculators.
+- Free tools for navigation logs exist, and few of the new ones find users. That is why the log is
+  built as practice with visible working, and not as a planner that competes with them.
+
+- [ ] **[14 Practice navigation log](14-practice-navigation-log.md)** (L)
+- [ ] **[15 Aircraft stations](15-aircraft-stations.md)** (M)
+- [ ] **[16 Balance envelope](16-cg-envelope.md)** (M)
+- [ ] **[17 Takeoff and landing balance](17-takeoff-and-landing-cg.md)** (M)
+- [ ] **[18 Practice problems](18-practice-problems.md)** (L)
+- [ ] **[19 Runway distance calculator](19-runway-distance-calculator.md)** (M)
+- [ ] **[20 Fill from METAR](20-metar-fill.md)** (L)
+- [ ] **[21 Climb gradient calculator](21-climb-gradient-calculator.md)** (M)
+- [ ] **[22 Climb and descent legs](22-climb-and-descent-legs.md)** (M)
+
+[platform/12](../platform/12-profiles.md) (saved aircraft) comes before 14. After 22: one round of
+fixes only.
 
 ## Preview database
 

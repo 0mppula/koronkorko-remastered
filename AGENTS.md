@@ -55,8 +55,9 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
 - `schemas/index.ts` – all zod schemas · `types/calculations.ts` – form/report/calculation types
-- `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; aviation in
-  `docs/plans/aviation/`, fitness in `docs/plans/fitness/`, i18n in `docs/plans/i18n/`, `00-epic.md` tracks status)
+- `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; `00-roadmap.md`
+  has the order, `platform/00-epic.md` the design shared by all areas; one folder per area, whose
+  `00-epic.md` tracks status)
 
 ## Environment (names only)
 
