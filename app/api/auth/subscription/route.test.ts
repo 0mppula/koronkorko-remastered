@@ -9,7 +9,7 @@ const { localeCookie } = vi.hoisted(() => ({
 }));
 
 vi.mock('next/headers', () => ({
-	cookies: () => ({
+	cookies: async () => ({
 		get: (name: string) =>
 			localeCookie.value === undefined ? undefined : { name, value: localeCookie.value },
 	}),
