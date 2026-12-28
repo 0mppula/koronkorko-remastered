@@ -158,6 +158,11 @@ describe('getDepositFrequency', () => {
 	it('falls back to yearly for an unknown value', () => {
 		expect(getDepositFrequency(10).id).toBe('yearly');
 	});
+
+	// Prisma stores 30.416666666666668 in MongoDB as 30.41666666666667.
+	it.fails('BUG: finds the monthly option for a value read back from the database', () => {
+		expect(getDepositFrequency(30.41666666666667).id).toBe('monthly');
+	});
 });
 
 // Reports and selects look labels up by id, so a missing message only shows at runtime.
