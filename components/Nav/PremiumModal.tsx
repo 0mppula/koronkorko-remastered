@@ -1,6 +1,5 @@
 'use client';
 
-import { getUsersSubscriptionData } from '@/app/actions/subscription';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import {
 	Dialog,
@@ -13,7 +12,7 @@ import { SUBSCRIPTION_QUERY_KEY } from '@/constants/api';
 import { plans } from '@/constants/data';
 import useLoginModal from '@/hooks/useLoginModal';
 import usePremiumModal from '@/hooks/usePremiumModal';
-import { Subscription } from '@prisma/client';
+import { getSubscription, type UserSubscription } from '@/lib/queryFns/auth';
 import { useQuery } from '@tanstack/react-query';
 import { CircleCheck } from 'lucide-react';
 import { useSession } from 'next-auth/react';
@@ -30,9 +29,9 @@ const PremiumModal = () => {
 	const t = useTranslations('premium');
 	const tNav = useTranslations('nav');
 
-	const { data: subData } = useQuery<Subscription | null>({
+	const { data: subData } = useQuery<UserSubscription | null>({
 		queryKey: [SUBSCRIPTION_QUERY_KEY, { sessionStatus }],
-		queryFn: () => getUsersSubscriptionData(),
+		queryFn: () => getSubscription(sessionStatus),
 		enabled: sessionStatus === 'authenticated',
 		refetchOnWindowFocus: false,
 	});

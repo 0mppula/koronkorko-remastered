@@ -1,9 +1,9 @@
 import axios from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { updateUserPreferences } from '@/lib/queryFns/auth';
+import { getSubscription, updateUserPreferences } from '@/lib/queryFns/auth';
 
-vi.mock('axios', () => ({ default: { put: vi.fn() } }));
+vi.mock('axios', () => ({ default: { get: vi.fn(), put: vi.fn() } }));
 
 const units = {
 	speed: 'kmh',
@@ -18,6 +18,30 @@ const units = {
 	runningDistance: 'mi',
 	pace: 'minmi',
 } as const;
+
+describe('getSubscription', () => {
+	beforeEach(() => {
+		vi.mocked(axios.get).mockReset();
+	});
+
+	it("returns the signed-in user's subscription", async () => {
+		const subscription = { plan: 'premium', period: 'monthly' };
+		const get = vi.mocked(axios.get).mockResolvedValue({ data: { data: subscription } });
+
+		const result = await getSubscription('authenticated');
+
+		expect(get).toHaveBeenCalledWith('/api/auth/subscription', expect.anything());
+		expect(result).toEqual(subscription);
+	});
+
+	it.each(['unauthenticated', 'loading'] as const)(
+		'returns null without a request when %s',
+		async (sessionStatus) => {
+			expect(await getSubscription(sessionStatus)).toBeNull();
+			expect(axios.get).not.toHaveBeenCalled();
+		}
+	);
+});
 
 describe('updateUserPreferences', () => {
 	beforeEach(() => {
