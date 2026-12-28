@@ -35,7 +35,7 @@ const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps
 		const originalConsoleError = console.error;
 
 		console.error = (...args: any[]) => {
-			const rechartsWarning = /Warning: Cannot update a component/.test(args[0]);
+			const rechartsWarning = /Cannot update a component/.test(args[0]);
 
 			if ((typeof args[0] === 'string' && /defaultProps/.test(args[0])) || rechartsWarning) {
 				return;
