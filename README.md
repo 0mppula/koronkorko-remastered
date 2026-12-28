@@ -296,8 +296,8 @@ The app runs at [http://localhost:3000](http://localhost:3000).
 | `npm run dev`          | Start the development server                            |
 | `npm run build`        | Generate the Prisma client and build for production     |
 | `npm run start`        | Start the production server (after `npm run build`)     |
-| `npm run lint`         | Lint the code with ESLint (`next lint`)                 |
-| `npm run typecheck`    | Type-check the project with TypeScript (`tsc --noEmit`) |
+| `npm run lint`         | Lint the code with ESLint                               |
+| `npm run typecheck`    | Generate the Next.js types and run the TypeScript check |
 | `npm run format`       | Format all files with Prettier                          |
 | `npm run format:check` | Check that all files are formatted with Prettier        |
 | `npm test`             | Run the tests once with Vitest                          |
@@ -324,7 +324,7 @@ The [CI workflow](.github/workflows/ci.yml) runs the same checks (after `npx pri
 
 ## Tech stack
 
-- [Next.js](https://nextjs.org/) 14 (App Router), [React](https://react.dev/) 18 and [TypeScript](https://www.typescriptlang.org/) 5
+- [Next.js](https://nextjs.org/) 16 (App Router), [React](https://react.dev/) 19 and [TypeScript](https://www.typescriptlang.org/) 5
 - [Prisma](https://www.prisma.io/) 5 with [MongoDB](https://www.mongodb.com/)
 - [NextAuth.js](https://next-auth.js.org/) 4 (GitHub and Google, JWT sessions) with the Prisma adapter
 - [Tailwind CSS](https://tailwindcss.com/) 3, [shadcn/ui](https://ui.shadcn.com/) (Radix UI), lucide-react, React Icons 5 and next-themes
@@ -335,7 +335,7 @@ The [CI workflow](.github/workflows/ci.yml) runs the same checks (after `npx pri
 - [Stripe](https://stripe.com/) (stripe-node 16)
 - [Recharts](https://recharts.org/) 2, date-fns 3, json-as-xlsx 2 and Sonner 1
 - [Vercel Analytics](https://vercel.com/analytics) 1
-- [Vitest](https://vitest.dev/) 5, ESLint 8 and Prettier 3
+- [Vitest](https://vitest.dev/) 5, ESLint 9 and Prettier 3
 
 [dev]: https://github.com/0mppula
 [site]: https://www.koronkorko.com/

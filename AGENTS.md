@@ -16,7 +16,7 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 
 ## Stack
 
-- Next.js 14 (App Router), React 18, TypeScript (strict)
+- Next.js 16 (App Router), React 19, TypeScript (strict)
 - Prisma 5 with MongoDB; NextAuth v4 (GitHub + Google, JWT sessions) with `@auth/prisma-adapter`
 - Tailwind CSS + shadcn/ui (Radix, `components.json`), lucide-react / react-icons, next-themes
 - TanStack Query v5 + axios (server state), Zustand (client state)
@@ -28,7 +28,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 ## Commands
 
 - Install `npm install` · Dev `npm run dev` · Build `npm run build` (runs `prisma generate` first)
-- Lint `npm run lint` (`next/core-web-vitals`) · Typecheck `npm run typecheck`
+- Lint `npm run lint` (ESLint 9; `eslint.config.mjs` takes `eslint-config-next/core-web-vitals`
+  without the React Compiler rules) · Typecheck `npm run typecheck` (runs `next typegen` first)
 - Format `npm run format` · Check formatting `npm run format:check` (Prettier)
 - Prisma client `npx prisma generate` · Schema sync (no migrations) `npx prisma db push`
 - Test `npm test` (Vitest, single run) · Watch `npm run test:watch`
@@ -225,6 +226,7 @@ opened).
 - Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`, which
   throws the translated `limitMessage` passed by `useCalculator`) and server-side in every `POST`
   route.
+- `params`, `searchParams`, `cookies()` and `headers()` are promises: await them.
 - Use the `@/` import alias.
 - Route handlers must `return` their error responses in `catch` blocks: `400` with the first zod
   issue message for a `ZodError`, `500` with `t('somethingWentWrong')` for other errors.
