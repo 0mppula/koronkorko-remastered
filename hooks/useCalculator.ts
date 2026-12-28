@@ -32,7 +32,7 @@ import useUnitsStore from './useUnits';
 interface IUseCalculator<TFormData extends FieldValues, TReportProps> {
 	calcFn: (formData: TFormData) => TReportProps;
 	defaultValues: TFormData;
-	form: UseFormReturn<TFormData, any, undefined>;
+	form: UseFormReturn<TFormData>;
 	apiUrl: (typeof API_URLS)[number];
 	queryKey: (typeof QUERY_KEYS)[number];
 	// Fields entered in the user's units; defaultValues, calcFn and saved data use base units.

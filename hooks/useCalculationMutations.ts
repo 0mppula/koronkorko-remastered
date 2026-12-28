@@ -32,7 +32,7 @@ interface IUseCalculationMutations<
 		TCalculation,
 		IUpdateCalculationParam<TFormData, TCalculation>
 	>;
-	form: UseFormReturn<TFormData, any, undefined>;
+	form: UseFormReturn<TFormData>;
 	defaultValues: TFormData;
 }
 
