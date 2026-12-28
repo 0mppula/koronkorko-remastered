@@ -23,7 +23,8 @@ the file.
 - O3 The language goes in the URL first, then the languages are added, Arabic last because of its
   layout. This replaces Decided 1, 3 and 5 of the i18n epic.
 - O4 A plan file for every feature, so that agents can implement them one by one.
-- O5 One epic branch for all of them: `epic/super-app`, created from `master` on 2026-12-28.
+- O5 One epic branch for all of them: `epic/super-app`, created from `master` on 2026-12-28. It is
+  merged into `master` once, when every plan is done.
 
 ## Defaults (the owner can change them)
 
@@ -38,10 +39,10 @@ the file.
   Modern Standard Arabic (`ar`) with Western digits (0-9), because values are typed and formatted
   that way.
 - D5 Every plan is one branch from the up-to-date epic with a PR into the epic. (A plan may say "one
-  PR per area" when it is split.) The epic goes into `master`, and with that live, by a PR of its
-  own: first right after platform/02, which closes security holes of the live version, then at the
-  end of every stage of the roadmap. So every merged plan leaves the epic ready to ship. When
-  `master` changes, bring the epic up to date (ask before merging or rebasing).
+  PR per area" when it is split.) Nothing from the plans goes live before the end (O5). If the live
+  version needs a fix earlier, that is a small `fix/` branch from `master` with a PR into `master`.
+  Then bring the epic up to date (ask before merging or rebasing). Every merged plan leaves the epic
+  working, so that the last merge holds no surprises.
 - D6 One area at a time: finance, then aviation, then fitness. Areas don't touch each other's files,
   so they can run side by side, but the owner has to check every PR by hand.
 - D7 A first-time visitor to a calculator sees only the form, the result and the explanation. Extras
