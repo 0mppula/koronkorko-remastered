@@ -32,11 +32,10 @@ const SectionHeading = ({ children }: { children: React.ReactNode }) => {
 	);
 };
 
-export default async function page({
-	searchParams,
-}: {
-	searchParams: { q?: string; category?: string };
+export default async function page(props: {
+	searchParams: Promise<{ q?: string; category?: string }>;
 }) {
+	const searchParams = await props.searchParams;
 	const t = await getTranslations('landing');
 	const tCalculators = await getTranslations('calculators');
 	const { calculators: englishCalculators } = await loadMessages('en');

@@ -4,7 +4,7 @@ import { getRequestConfig } from 'next-intl/server';
 
 // Without i18n routing: the locale comes only from the cookie, never from the URL.
 export default getRequestConfig(async () => {
-	const locale = getRequestLocale();
+	const locale = await getRequestLocale();
 
 	return {
 		locale,

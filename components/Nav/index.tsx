@@ -2,6 +2,7 @@ import { getAuthSession } from '@/app/actions/auth';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Button } from '../ui/button';
+import HomeLink from './HomeLink';
 import LoginModal from './LoginModal';
 import Logo from './Logo';
 import PreferencesModal from './PreferencesModal';
@@ -19,7 +20,7 @@ const Nav = async () => {
 
 				<div className="gap-2 hidden md:flex">
 					<Button variant="link" className="px-2 lg:px-4">
-						<Link href="/">{t('calculators')}</Link>
+						<HomeLink>{t('calculators')}</HomeLink>
 					</Button>
 
 					<PremiumModal />

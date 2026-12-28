@@ -9,7 +9,8 @@ import { ICalculationNameString, IPriceToEarningsRatioFormData } from '@/types/c
 import { NextResponse } from 'next/server';
 import { ZodError } from 'zod';
 
-export const PUT = async (req: Request, { params }: { params: { id: string } }) => {
+export const PUT = async (req: Request, props: { params: Promise<{ id: string }> }) => {
+	const params = await props.params;
 	const session = await getAuthSession();
 	const body = await req.json();
 	const calculationId = params.id;
@@ -49,7 +50,8 @@ export const PUT = async (req: Request, { params }: { params: { id: string } }) 
 	}
 };
 
-export const DELETE = async (_: Request, { params }: { params: { id: string } }) => {
+export const DELETE = async (_: Request, props: { params: Promise<{ id: string }> }) => {
+	const params = await props.params;
 	const session = await getAuthSession();
 	const calculationId = params.id;
 	const t = await getValidationTranslator();
