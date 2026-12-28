@@ -36,8 +36,9 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 ## Structure
 
 - `app/(calculators)/(<category>)/<name>-calculator/` – one route per calculator
-- `app/api/<name>-calculations/` – calculation CRUD; `app/api/auth/` – user + preferences
-- `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`), `subscription.ts` (server action)
+- `app/api/<name>-calculations/` – calculation CRUD; `app/api/auth/` – user, preferences,
+  subscription
+- `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
   shadcn/ui in `components/ui/`. `Nav/PreferencesModal.tsx` (Preferences button + modal: language,
   currency and theme in the General tab, units in the Units tab),
@@ -48,7 +49,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
-  page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts` (`parseTheme`), `db.ts`, `stripe.ts`, `queryFns/`
+  page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts`
+  (`parseTheme`), `paymentLinks.ts` (`createPaymentUrl`), `db.ts`, `stripe.ts`, `queryFns/`
 - `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `server.ts`
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
@@ -251,7 +253,7 @@ opened).
   Info pages are named `info<Category>` (`infoFinance`, `infoAviation`, `infoFitness`); never use
   them in client components.
 - Page metadata uses `generateMetadata` with `getTranslations`. `app/manifest.ts` stays English:
-  browsers fetch it without cookies.
+  it is prerendered at build time, the same for everyone.
 
 ### Namespaces and keys
 
@@ -374,13 +376,12 @@ opened).
   `children`. Don't import it in `Calculator.tsx`; it would render on the client.
 - Data: client calls `lib/queryFns/*` (axios) via TanStack Query; calculation mutations go through
   `useCalculator` → `useCalculationMutations` (toasts + query invalidation). Route handlers do
-  the DB work via `db` from `lib/db`. Server actions are rare (`getUsersSubscriptionData`).
+  the DB work via `db` from `lib/db`. There are no server actions; use a route handler.
 - Zustand: one store per file in `hooks/` (`useCurrency`, `useUnits`, `useLoadingStore`,
   `useLoginModal`, `usePremiumModal`), `create<Interface>()((set) => ...)`, default-exported; `persist` only for currency and units.
 
 ## Known issues (don't copy these patterns)
 
-- In `getUsersSubscriptionData`, the not-signed-in check has a no-op `null;` instead of returning.
 - Misspelled names: `ENTERPRICE_VALUE_*` constants and `lib/createCounpoundInterestChartData.ts`.
   Use correct spelling in new code; don't rename existing ones unless asked.
 - The folder `components/Footer.tsx/` has `.tsx` in its name.

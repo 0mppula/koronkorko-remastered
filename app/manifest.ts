@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-// English only: without crossorigin="use-credentials", browsers fetch it without the locale cookie.
+// English only: prerendered at build time, the same for everyone.
 export default function manifest(): MetadataRoute.Manifest {
 	return {
 		name: 'KoronKorko',
