@@ -49,7 +49,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
-  page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts` (`parseTheme`), `db.ts`, `stripe.ts`, `queryFns/`
+  page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts`
+  (`parseTheme`), `paymentLinks.ts` (`createPaymentUrl`), `db.ts`, `stripe.ts`, `queryFns/`
 - `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `server.ts`
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations

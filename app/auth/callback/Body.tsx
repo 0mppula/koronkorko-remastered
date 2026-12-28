@@ -2,6 +2,7 @@
 import ReportSpinner from '@/components/Spinners/ReportSpinner';
 import { USER_QUERY_KEY } from '@/constants/api';
 import useLoadingStore from '@/hooks/useLoadingStore';
+import { createPaymentUrl } from '@/lib/paymentLinks';
 import { getUser } from '@/lib/queryFns/auth';
 import { User } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
@@ -18,6 +19,7 @@ const Body = () => {
 
 	const {
 		data: userData,
+		isPending,
 		isLoading,
 		isFetching,
 	} = useQuery<User | null>({
@@ -28,14 +30,15 @@ const Body = () => {
 	});
 
 	useEffect(() => {
-		if (sessionStatus === 'authenticated' && callbackUrl !== null && userData?.email) {
-			router.replace(callbackUrl + `?prefilled_email=${userData.email}`);
-		}
 		// Check if the user is already a premium user or not authenticated.
-		else if (sessionStatus === 'unauthenticated' || sessionData?.user?.plan === 'premium') {
+		if (sessionStatus === 'unauthenticated' || sessionData?.user?.plan === 'premium') {
 			router.replace('/');
 		}
-	}, [sessionStatus, userData, callbackUrl, isLoading, sessionData]);
+		// Wait for the email. Unlike isLoading, isPending stays true while the request is paused.
+		else if (sessionStatus === 'authenticated' && !isPending) {
+			router.replace(createPaymentUrl(callbackUrl, userData?.email) ?? '/');
+		}
+	}, [sessionStatus, userData, callbackUrl, isPending, sessionData]);
 
 	return (
 		<div>

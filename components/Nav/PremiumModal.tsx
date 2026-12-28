@@ -12,6 +12,7 @@ import { SUBSCRIPTION_QUERY_KEY } from '@/constants/api';
 import { plans } from '@/constants/data';
 import useLoginModal from '@/hooks/useLoginModal';
 import usePremiumModal from '@/hooks/usePremiumModal';
+import { createPaymentUrl } from '@/lib/paymentLinks';
 import { getSubscription, type UserSubscription } from '@/lib/queryFns/auth';
 import { useQuery } from '@tanstack/react-query';
 import { CircleCheck } from 'lucide-react';
@@ -98,9 +99,10 @@ const PremiumModal = () => {
 														sessionData?.user.plan === 'premium'
 															? process.env
 																	.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL!
-															: plan.paymentLink
-																? `${plan.paymentLink}?prefilled_email=${sessionData.user.email}`
-																: '#'
+															: (createPaymentUrl(
+																	plan.paymentLink,
+																	sessionData?.user.email
+																) ?? '#')
 													}
 												>
 													{sessionData?.user.plan === 'premium'
