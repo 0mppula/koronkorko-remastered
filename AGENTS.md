@@ -41,7 +41,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   subscription
 - `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
-  shadcn/ui in `components/ui/`. `Nav/PreferencesModal.tsx` (Preferences button + modal: language,
+  shadcn/ui in `components/ui/`. `Nav/HomeLink.tsx` (every link to `/` in the nav; it also scrolls up
+  on the front page), `Nav/PreferencesModal.tsx` (Preferences button + modal: language,
   currency and theme in the General tab, units in the Units tab),
   `Report/CalculatorDisclaimer.tsx`, `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys), `calculators.ts` (ids, urls, categories; names

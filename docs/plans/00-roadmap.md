@@ -114,7 +114,7 @@ languages at once, and nothing has to be translated later.
   [everyday/03](everyday/03-vat-calculator.md) VAT (S).
 - After platform/05: [platform/16](platform/16-usage-report.md) usage report (S). Early is better,
   because it shows what people use.
-- Four older problems, found while checking platform/01. Each is one small pull request:
+- Six older problems, found while checking platform/01 and 02. Each is one small pull request:
     - **Paying with another email.** Someone who pays with a different email than the one of their
       account is charged and stays on the free plan, because the webhook finds people only by email.
       Proposal: send the user id along as `client_reference_id`, look for it first in the webhook,
@@ -126,6 +126,14 @@ languages at once, and nothing has to be translated later.
     - **Error on the front page** when a search parameter appears twice (`/?q=a&q=b`).
     - **Two Node versions.** CI uses 24, the owner's computer 22. An `.nvmrc` that CI reads too keeps
       the lockfile stable.
+    - **A changed calculation, opened again.** Change a saved calculation, save it, and open it again
+      from the list without reloading: the page gets the typed text instead of numbers. Heart rate
+      zones crashes, and wind triangle shows a true heading of 350° instead of 359°. In
+      `hooks/useCalculationMutations.ts`, put the server's answer into the list after an update.
+    - **Monthly deposits, opened again.** The database returns the number for "monthly" slightly
+      rounded. A reopened dollar cost average calculation then shows no frequency, says "/y" and
+      counts one deposit too few. Two `BUG:` tests describe it (`lib/utils.test.ts`,
+      `lib/calculatorFns.test.ts`).
 
 After each of the stages 4 to 6: one round of fixes only, then look at the numbers under "Check the
 direction".
