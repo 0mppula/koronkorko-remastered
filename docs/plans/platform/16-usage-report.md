@@ -69,8 +69,8 @@ A number from fewer than 5 users is shown as "<5".
 
 ## Manual steps for the owner
 
-Run it after the release of each area, and note the date and the numbers. The roadmap says which
-numbers matter.
+Run it now and again after the epic is live, and note the date and the numbers. The roadmap says
+which numbers matter.
 
 ## Open questions
 

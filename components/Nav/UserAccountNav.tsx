@@ -17,6 +17,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { Button } from '../ui/button';
+import HomeLink from './HomeLink';
 
 interface UserAccountNavProps {
 	user: Pick<User, 'name' | 'image' | 'email'>;
@@ -70,7 +71,7 @@ const UserAccountNav = ({ user }: UserAccountNavProps) => {
 				<DropdownMenuSeparator className="md:hidden" />
 
 				<DropdownMenuItem className="md:hidden" asChild>
-					<Link href="/">{t('calculators')}</Link>
+					<HomeLink>{t('calculators')}</HomeLink>
 				</DropdownMenuItem>
 
 				<DropdownMenuItem className="md:hidden" onClick={() => setIsOpen(true)}>

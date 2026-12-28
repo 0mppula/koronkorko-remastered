@@ -545,6 +545,17 @@ describe('calculateDollarCostAverage', () => {
 		expect(result.dollarCostAverage).toBeCloseTo(10, 10);
 	});
 
+	// Prisma stores 30.416666666666668 in MongoDB as 30.41666666666667.
+	it.fails('BUG: makes 12 monthly deposits with a value read back from the database', () => {
+		const result = calculateDollarCostAverage({
+			...base,
+			depositFrequency: 30.41666666666667,
+			duration: 1,
+		});
+
+		expect(result.totalShares).toBeCloseTo(220, 10);
+	});
+
 	it('makes no deposits with a zero duration', () => {
 		const result = calculateDollarCostAverage({ ...base, interestRate: 10, duration: 0 });
 

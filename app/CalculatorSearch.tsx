@@ -32,7 +32,7 @@ const CalculatorSearch = ({ filteredCound }: CalculatorSearchProps) => {
 
 	const [internalQuery, setInternalQuery] = useState(searchParams.get('q') || '');
 	const [category, setCategory] = useState(parseCategory(searchParams.get('category')));
-	const queryTimer = useRef<ReturnType<typeof setTimeout>>();
+	const queryTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
 	// Follow URL changes made elsewhere (e.g. a link to /), unless a query update is pending.
 	useEffect(() => {

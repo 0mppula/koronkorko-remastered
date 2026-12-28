@@ -114,7 +114,7 @@ languages at once, and nothing has to be translated later.
   [everyday/03](everyday/03-vat-calculator.md) VAT (S).
 - After platform/05: [platform/16](platform/16-usage-report.md) usage report (S). Early is better,
   because it shows what people use.
-- Four older problems, found while checking platform/01. Each is one small pull request:
+- Six older problems, found while checking platform/01 and 02. Each is one small pull request:
     - **Paying with another email.** Someone who pays with a different email than the one of their
       account is charged and stays on the free plan, because the webhook finds people only by email.
       Proposal: send the user id along as `client_reference_id`, look for it first in the webhook,
@@ -126,9 +126,16 @@ languages at once, and nothing has to be translated later.
     - **Error on the front page** when a search parameter appears twice (`/?q=a&q=b`).
     - **Two Node versions.** CI uses 24, the owner's computer 22. An `.nvmrc` that CI reads too keeps
       the lockfile stable.
+    - **A changed calculation, opened again.** Change a saved calculation, save it, and open it again
+      from the list without reloading: the page gets the typed text instead of numbers. Heart rate
+      zones crashes, and wind triangle shows a true heading of 350° instead of 359°. In
+      `hooks/useCalculationMutations.ts`, put the server's answer into the list after an update.
+    - **Monthly deposits, opened again.** The database returns the number for "monthly" slightly
+      rounded. A reopened dollar cost average calculation then shows no frequency, says "/y" and
+      counts one deposit too few. Two `BUG:` tests describe it (`lib/utils.test.ts`,
+      `lib/calculatorFns.test.ts`).
 
-After each of the stages 4 to 6: one round of fixes only, then look at the numbers under "Check the
-direction".
+After each of the stages 4 to 6: one round of fixes only.
 
 ## How to run a plan
 
@@ -149,8 +156,8 @@ direction".
 6. The pull request also sets the plan's Status line to `done`, ticks the list in its epic, and
    corrects the plan and the shared design where the code became different.
 
-Nothing is live before the epic itself is merged into `master`: right after platform/02, then at the
-end of every stage.
+Nothing is live before the epic itself is merged into `master`. That happens once, when every plan is
+done. Only platform/02 also has a pull request of its own into `master`.
 
 An L plan has an order of commits or parts. If a session gets long, finish a part, commit, and go on
 in a new session with "Parts 1 to 3 are committed; continue with part 4".
@@ -187,8 +194,10 @@ You check every pull request by hand, so two or three at once is a sensible limi
 ## What only you can do
 
 - [x] Check and merge pull request #59 (platform/01). It is live, so these plans can be pushed.
-- [ ] Merge `epic/super-app` into `master` right after platform/02, and then at the end of every
-      stage. Until 02 is live, the live version has 26 open advisories.
+- [ ] Merge both pull requests of platform/02: into `epic/super-app`, and into `master`. The second
+      one updates the live version, where signing in with GitHub probably fails today. Do the check
+      of `NEXTAUTH_URL` first ([platform/02](platform/02-next-16-upgrade.md), manual steps).
+- [ ] Merge `epic/super-app` into `master` once, when every plan is done.
 - [ ] Find out which database the Vercel previews use. If it is the real one, don't test saving
       there, and give the previews their own.
 - [ ] Fill in the facts for the privacy page: who is responsible, a contact address, where the
@@ -199,10 +208,10 @@ You check every pull request by hand, so two or three at once is a sensible limi
       accounts without an email address are mixed up.
 - [ ] Approve `@radix-ui/react-direction` as a direct dependency (i18n/15). It is already installed
       as a part of other packages.
-- [ ] Run `npx prisma db push` for the new indexes after platform/05, 07, 12 and fitness/07.
-      Everything works without it, only slower with much data.
+- [ ] Run `npx prisma db push` when the epic goes live, for the new indexes of platform/05, 07, 12
+      and fitness/07. Everything works without it, only slower with much data.
 - [ ] Test signing in, paying and cancelling after platform/02. Agents can't.
-- [ ] Submit the sitemap in Google Search Console after i18n/10 and 11.
+- [ ] Submit the sitemap in Google Search Console when the epic is live (i18n/10 and 11).
 
 ## Decisions made for you
 
@@ -218,13 +227,16 @@ the plans that use them start. The ones with the largest effect:
 
 ## Check the direction
 
-| When                             | Look at                                                                     | What it can change                                             |
-| -------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| now, and after each stage        | the usage report (platform/16) and Vercel Analytics; write down the numbers | the order of finance, aviation and fitness                     |
-| 2 to 3 months after i18n/11      | Search Console: Finnish and Swedish pages and searches                      | how much more to invest in new languages and small calculators |
-| 6 months after i18n/11           | visits of the everyday area                                                 | no noticeable visits: add nothing more to it                   |
-| after finance/03                 | how many people save a financial plan and open it again                     | whether deeper tools or more calculators bring people back     |
-| after aviation/14 and fitness/07 | the same for aircraft and log entries                                       | stop or go on with the rest of that area                       |
+New features can only be measured once the epic is live. Until then the numbers show how people use
+the current version.
+
+| When                            | Look at                                                                     | What it can change                                             |
+| ------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| now, and after the release      | the usage report (platform/16) and Vercel Analytics; write down the numbers | the order of finance, aviation and fitness                     |
+| 2 to 3 months after the release | Search Console: Finnish and Swedish pages and searches                      | how much more to invest in new languages and small calculators |
+| 6 months after the release      | visits of the everyday area                                                 | no noticeable visits: add nothing more to it                   |
+| after the release               | how many people save a financial plan and open it again                     | whether deeper tools or more calculators bring people back     |
+| after the release               | the same for aircraft and log entries                                       | stop or go on with the rest of that area                       |
 
 What we know today: large calculator sites get about three quarters of their visits from search,
 while planning tools live from people who come back. Google can build simple calculators inside its
