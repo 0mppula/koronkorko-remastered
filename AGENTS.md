@@ -67,7 +67,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 `GOOGLE_CLIENT_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
 `STRIPE_{WEEKLY,MONTHLY,YEARLY}_PREMIUM_PRICE_ID`, `NEXT_PUBLIC_STRIPE_{WEEKLY,MONTHLY,YEARLY}_PREMIUM_LINK`,
 `NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL`. `NEXTAUTH_URL` is read automatically by NextAuth:
-`http://localhost:3000` for local development, not needed on Vercel.
+`http://localhost:3000` for local development. Never set it on Vercel: it would replace the real
+address and break signing in.
 
 ## Adding a calculator (mirror `dividend-yield-calculator`)
 

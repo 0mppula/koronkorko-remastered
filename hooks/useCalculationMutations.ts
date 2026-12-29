@@ -14,6 +14,9 @@ import { FieldValues, UseFormReturn } from 'react-hook-form';
 import { toast } from 'sonner';
 import useLoadingStore from './useLoadingStore';
 
+// Changes are sent one after another, so that a slow request can't bring back an older value.
+const CHANGE_SCOPE = { id: 'changeCalculation' };
+
 interface IUseCalculationMutations<
 	TFormData extends FieldValues,
 	TReportProps,
@@ -80,6 +83,7 @@ const useCalculationMutations = <
 
 	const deleteMutation = useMutation<TCalculation, unknown, IDeleteCalculationParam>({
 		mutationFn: deleteMutationFn,
+		scope: CHANGE_SCOPE,
 		onMutate: (params) => {
 			const prevCalculations: TCalculation[] | undefined = queryClient.getQueryData([
 				queryKey,
@@ -109,6 +113,7 @@ const useCalculationMutations = <
 
 	const renameMutation = useMutation({
 		mutationFn: renameMutationFn,
+		scope: CHANGE_SCOPE,
 		onMutate(params) {
 			const prevCalculations: TCalculation[] | undefined = queryClient.getQueryData([
 				queryKey,
@@ -152,6 +157,7 @@ const useCalculationMutations = <
 
 	const updateMutation = useMutation({
 		mutationFn: updateMutationFn,
+		scope: CHANGE_SCOPE,
 		onMutate(params) {
 			const prevCalculations: TCalculation[] | undefined = queryClient.getQueryData([
 				queryKey,

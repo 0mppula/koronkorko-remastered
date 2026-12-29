@@ -30,14 +30,12 @@ const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps
 	const t = useTranslations('finance');
 	const { currency } = useCurrencyStore();
 
-	// Suppress the warning about defaultProps
+	// Suppress the warning about setting the tick width while the axis renders
 	useEffect(() => {
 		const originalConsoleError = console.error;
 
 		console.error = (...args: any[]) => {
-			const rechartsWarning = /Cannot update a component/.test(args[0]);
-
-			if ((typeof args[0] === 'string' && /defaultProps/.test(args[0])) || rechartsWarning) {
+			if (/Cannot update a component/.test(args[0])) {
 				return;
 			}
 
