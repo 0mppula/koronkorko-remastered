@@ -41,7 +41,8 @@ import {
 	withRowIds,
 } from '@/lib/units';
 import { getFuelUnitContext } from '@/lib/utils';
-import { createWeightAndBalanceFormDataSchema } from '@/schemas/aviation';
+import { createWeightAndBalanceFormDataSchema, StationType } from '@/schemas/aviation';
+import { isEmptyValue } from '@/schemas/shared';
 import { IWeightAndBalanceFormData, WeightAndBalanceReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { WeightAndBalanceCalculation } from '@prisma/client';
@@ -80,41 +81,42 @@ const Calculator = ({ children }: CalculatorProps) => {
 					name: t('weightAndBalance.defaultStations.emptyAircraft'),
 					type: 'weight',
 					weight: lb(2100),
-					fuel: null,
+					fuel: 0,
 					arm: inches(78.3),
 				},
 				{
 					name: t('weightAndBalance.defaultStations.pilot'),
 					type: 'weight',
 					weight: lb(170),
-					fuel: null,
+					fuel: 0,
 					arm: inches(85),
 				},
 				{
 					name: t('weightAndBalance.defaultStations.frontPassenger'),
 					type: 'weight',
 					weight: lb(170),
-					fuel: null,
+					fuel: 0,
 					arm: inches(85),
 				},
 				{
 					name: t('weightAndBalance.defaultStations.rearPassengers'),
 					type: 'weight',
 					weight: lb(350),
-					fuel: null,
+					fuel: 0,
 					arm: inches(121),
 				},
 				{
 					name: t('weightAndBalance.defaultStations.baggage'),
 					type: 'weight',
 					weight: lb(80),
-					fuel: null,
+					fuel: 0,
 					arm: inches(150),
 				},
 				{
 					name: t('weightAndBalance.defaultStations.fuel'),
 					type: 'fuel',
-					weight: null,
+					// 75 gal of AVGAS, as in the figure.
+					weight: lb(450),
 					fuel: 75 * US_GALLON_IN_LITRES,
 					arm: inches(75),
 				},
@@ -204,7 +206,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 			name: t('weightAndBalance.stationNumber', { number: String(fields.length + 1) }),
 			type: 'weight',
 			weight: 0,
-			fuel: null,
+			fuel: 0,
 			arm: 0,
 		});
 	};
@@ -299,10 +301,22 @@ const Calculator = ({ children }: CalculatorProps) => {
 													</FormLabel>
 
 													<Select
-														onValueChange={(value) => {
+														onValueChange={(value: StationType) => {
+															const shownField =
+																`stations.${index}.${value}` as const;
+
 															// Errors of the hidden field would show stale when it's shown again.
 															form.clearErrors();
 															field.onChange(value);
+
+															// An opened calculation has no value for it.
+															if (
+																isEmptyValue(
+																	form.getValues(shownField)
+																)
+															) {
+																form.setValue(shownField, 0);
+															}
 														}}
 														value={field.value}
 													>

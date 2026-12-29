@@ -339,15 +339,17 @@ weight', 'weight', units.weight, { min: 0, minExclusive: true, max: 10000 }).nul
   written as exact expressions with `POUND_IN_KILOGRAMS`, `INCH_IN_MILLIMETRES`,
   `US_GALLON_IN_LITRES`: Empty aircraft 2,100 lb at 78.3 in; Pilot 170 lb at 85.0 in; Front
   passenger 170 lb at 85.0 in; Rear passengers 350 lb at 121.0 in; Baggage 80 lb at 150.0 in; Fuel
-  (fuel row) 75 US gal at 75.0 in; `fuelType: 'avgas'`; `maxTakeoffWeight` 3,400 lb. Each row is
+  (fuel row) 75 US gal at 75.0 in, or 450 lb as a weight row; the fuel
+  of the other rows is 0; `fuelType: 'avgas'`; `maxTakeoffWeight` 3,400 lb. Each row is
   a bordered group ("Station n" and a "Remove" `ButtonWithIcon` with lucide `Trash2`,
   `aria-label="Remove station n"`): name `Input`, type `Select`, Weight or Fuel
   (`NumberInputWithIcon iconType="unit"`, weight or fuel symbol, empty placeholder), Arm (arm
   symbol, `min0={false}`, `fractionDigits={getUnitFractionDigits('arm', units.arm)}`). Below:
   the array-level error (`errors.stations.root`), "Add station" (`Plus`) appends
-  `{ rowId: createRowId(), name: 'Station <n>', type: 'weight', weight: 0, fuel: null, arm: 0 }`;
+  `{ rowId: createRowId(), name: 'Station <n>', type: 'weight', weight: 0, fuel: 0, arm: 0 }`;
   Fuel Type select only when a fuel row exists; "Maximum Takeoff Weight (optional)". Changing a
-  row type clears the form errors; empty fields are never set to 0. Rows stack on mobile (320 px)
+  row type clears the form errors and sets the field that it shows to 0 if it is empty (after opening
+  a saved calculation); a field that someone empties is never set to 0. Rows stack on mobile (320 px)
   and use a two-column grid from `sm:`; don't combine `xs:` and `sm:` on one property.
 - `Report.tsx`: a shadcn `Table` (Station | Weight | Arm | Moment; fuel rows `75.00 US gal
 (450.00 lb)`, the weight once when the fuel unit equals the weight unit), `ReportDivider`,

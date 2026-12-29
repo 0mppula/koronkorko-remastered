@@ -17,6 +17,7 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { getCalculationsApiUrl, getCalculationsQueryKey } from '@/constants/api';
 import { percentageKinds } from '@/constants/data';
+import { percentageDefaultValues as defaultValues } from '@/constants/defaultInputs';
 import useCalculator from '@/hooks/useCalculator';
 import { calculatePercentage, getPercentageFields } from '@/lib/calculatorFns/everyday';
 import { getCalculations } from '@/lib/queryFns/calculations';
@@ -24,6 +25,7 @@ import { createPercentageFormDataSchema } from '@/schemas/everyday';
 import {
 	IPercentageFormData,
 	PercentageCalculation,
+	PercentageKind,
 	PercentageReportProps,
 } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -37,14 +39,7 @@ import Report from './Report';
 const apiUrl = getCalculationsApiUrl('percentage');
 const queryKey = getCalculationsQueryKey('percentage');
 
-const defaultValues: IPercentageFormData = {
-	kind: 'percentOf',
-	percentage: 15,
-	part: null,
-	total: 80,
-	from: null,
-	to: null,
-};
+const getFieldNames = (kind: PercentageKind) => getPercentageFields(kind).map(({ name }) => name);
 
 interface CalculatorProps {
 	children: React.ReactNode;
@@ -71,6 +66,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 		handleClose,
 		handleDelete,
 		handleImport,
+		fillEmptyFields,
 		report,
 		saveModalOpen,
 		importModalOpen,
@@ -140,10 +136,16 @@ const Calculator = ({ children }: CalculatorProps) => {
 											ref={field.ref}
 											name={field.name}
 											value={field.value}
-											onValueChange={(value) => {
+											onValueChange={(value: PercentageKind) => {
 												// Errors of a hidden field would show stale when it's shown again.
 												form.clearErrors();
 												field.onChange(value);
+												fillEmptyFields(
+													getFieldNames(value).filter(
+														(name) =>
+															!getFieldNames(kind).includes(name)
+													)
+												);
 											}}
 											className="pt-1"
 										>

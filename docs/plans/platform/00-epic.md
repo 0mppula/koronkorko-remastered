@@ -152,7 +152,9 @@ be bypassed; that is accepted.
    before; one that can't needs a tested upgrade function, and only then a version field.
 10. New schemas: every number, text and list has a maximum, and selects accept only listed values
     (`z.enum`, or a check against the list). Optional fields are `.nullish()` and never transformed
-    into a required `null`; code checks them with `== null` or `??`. Dates inside `Json` data are
+    into a required `null`; code checks them with `== null` or `??`. A required field always has a
+    default, also when it is hidden at first (`constants/defaultInputs.ts`, `fillEmptyFields`). Dates
+    inside `Json` data are
     strings checked by zod: a `Date` object would be stored as `{}` without an error. Numbers come
     back rounded to 16 digits, so a select with values such as 30.416666666666668 saves a text id.
     Reports are calculated from the parsed values, not from the raw stored ones.

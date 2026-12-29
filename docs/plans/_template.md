@@ -63,7 +63,8 @@ that was not opened as **not opened** and don't rely on it.
 
 ## UI
 
-- `Calculator.tsx`: defaults (base units) `{ ... }` (<source>). Inputs: <label> (<unit symbol>,
+- `Calculator.tsx`: defaults (base units) `{ ... }` (<source>), a value for every required field, also
+  the hidden ones. Inputs: <label> (<unit symbol>,
   `min0={false}` if negative allowed, optional/placeholder). Options: values in `constants/data.ts`,
   labels in `<category>.options.<list>.<value>`.
 - `get<X>Rows`: inputs, then the outputs with `startsGroup` on the first: <row ids, formats, texts

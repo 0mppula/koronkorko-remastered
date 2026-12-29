@@ -110,7 +110,7 @@ than 0"` / `"Time cannot be greater than 24 h"`, and its first issue is reported
 ## UI
 
 - `Calculator.tsx`: defaults (base units) `{ solveFor: 'time', distance: 210, groundspeed: 140,
-time: null }` (PHAK example, 1 h 30 min). "Solve for" `RadioGroup` at the top; the solved input is
+time: 90 }` (PHAK example, 1 h 30 min). "Solve for" `RadioGroup` at the top; the solved input is
   not rendered (react-hook-form keeps its value). Changing "Solve for" clears the form errors, so a
   hidden field's error doesn't show stale when it's shown again. Inputs: "Distance" (distance
   symbol), "Groundspeed" (speed symbol), both empty for `null`, and "Time"

@@ -20,6 +20,7 @@ import {
 	RUNNING_PACE_CALCULATIONS_QUERY_KEY,
 } from '@/constants/api';
 import { runningPaceSolveForOptions } from '@/constants/data';
+import { runningPaceDefaultValues as defaultValues } from '@/constants/defaultInputs';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
 import { calculateRunningPace } from '@/lib/calculatorFns/fitness';
@@ -39,14 +40,6 @@ import Report from './Report';
 export const runningPaceUnitFields: UnitFields<IRunningPaceFormData> = {
 	distance: 'runningDistance',
 	pace: 'pace',
-};
-
-// Base units: km, minutes and min/km.
-const defaultValues: IRunningPaceFormData = {
-	solveFor: 'pace',
-	distance: 10,
-	time: 50,
-	pace: null,
 };
 
 interface CalculatorProps {
@@ -78,6 +71,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 		handleClose,
 		handleDelete,
 		handleImport,
+		fillEmptyFields,
 		report,
 		saveModalOpen,
 		importModalOpen,
@@ -152,6 +146,8 @@ const Calculator = ({ children }: CalculatorProps) => {
 												// Errors of the hidden field would show stale when it's shown again.
 												form.clearErrors();
 												field.onChange(value);
+												// The field solved for until now is asked for next.
+												fillEmptyFields([solveFor]);
 											}}
 											className="flex flex-wrap gap-x-6 gap-y-2 pt-1"
 										>

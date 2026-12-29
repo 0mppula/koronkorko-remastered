@@ -85,6 +85,8 @@ Before saying "go", check that it:
 - Adds no Prisma model, route file or API constant, only a `sharedEntry` in the registry, and gives
   the report as rows (`lib/reportRows/`).
 - Names where each error message appears (field path) and how hidden or optional fields are stored.
+- Gives every required field a default value, also the hidden ones, so that all questions show the
+  same example.
 - Computes expected test values independently, not by running the new code.
 - Lists the message keys it adds in every language (`calculators`, `<category>` including
   option labels, `info<Category>`, `validation`, and `units` for a new quantity).
@@ -106,6 +108,8 @@ Run `npm run dev` and check:
   press Save; values convert without drift).
 - Every limit message, including computed-result limits, at and beyond the limit.
 - Optional and hidden fields: empty, cleared, switching modes clears the form errors.
+- No required field is empty, whatever is selected, also after opening a saved calculation and
+  choosing another question.
 - Signed in: save, rename, update, import (also after switching units), delete, free-plan limit.
 - Signed in: save with the optional fields empty, reload the page and open it. They are still empty,
   and saving again without a change sends no request (Network tab of the browser).
