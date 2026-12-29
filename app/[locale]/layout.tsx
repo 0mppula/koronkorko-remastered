@@ -6,12 +6,14 @@ import Providers from '@/components/providers';
 import { Toaster } from '@/components/ui/sonner';
 import { siteUrl } from '@/constants/data';
 import { getClientMessages } from '@/i18n/messages';
+import { isLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import { Analytics } from '@vercel/analytics/react';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { Poppins } from 'next/font/google';
+import { notFound } from 'next/navigation';
 import '../globals.css';
 
 const poppins = Poppins({
@@ -25,10 +27,19 @@ export const metadata: Metadata = { metadataBase: new URL(siteUrl) };
 
 export default async function RootLayout({
 	children,
+	params,
 }: Readonly<{
 	children: React.ReactNode;
+	params: Promise<{ locale: string }>;
 }>) {
-	const locale = await getLocale();
+	const { locale } = await params;
+
+	// Only addresses that proxy.ts skips, such as `/missing.txt`, get here without a language.
+	if (!isLocale(locale)) notFound();
+
+	// For the others that it skips, such as `/fi/missing.txt`.
+	setRequestLocale(locale);
+
 	const messages = getClientMessages(await getMessages());
 
 	return (

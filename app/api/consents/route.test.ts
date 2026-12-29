@@ -5,8 +5,9 @@ import { CONSENT_TEXT_VERSION } from '@/constants/consent';
 import { createMemoryDb } from '@/lib/memoryDb';
 import { DELETE, POST } from './route';
 
-const { localeCookie, memory } = vi.hoisted(() => ({
+const { localeCookie, localeHeader, memory } = vi.hoisted(() => ({
 	localeCookie: { value: undefined as string | undefined },
+	localeHeader: { value: undefined as string | undefined },
 	memory: {} as ReturnType<typeof createMemoryDb>,
 }));
 
@@ -15,6 +16,8 @@ vi.mock('next/headers', () => ({
 		get: (name: string) =>
 			localeCookie.value === undefined ? undefined : { name, value: localeCookie.value },
 	}),
+	headers: async () =>
+		new Headers(localeHeader.value === undefined ? {} : { 'X-Locale': localeHeader.value }),
 }));
 
 vi.mock('@/app/actions/auth', () => ({ getAuthSession: vi.fn() }));
@@ -39,12 +42,15 @@ const withdraw = (body: unknown = { kind: 'body' }) => DELETE(createRequest(body
 beforeEach(() => {
 	Object.assign(memory.state, { records: {}, queries: [], transactions: [], lastId: 0 });
 	localeCookie.value = undefined;
+	localeHeader.value = undefined;
 	vi.mocked(getAuthSession).mockResolvedValue({ user: { id: USER_ID } } as Session);
 });
 
 describe('POST /api/consents', () => {
 	it('stores the version, the language and an empty withdrawal', async () => {
-		localeCookie.value = 'fi';
+		// The page was in Finnish, so that is the text the user agreed to.
+		localeHeader.value = 'fi';
+		localeCookie.value = 'sv';
 
 		const response = await give({ kind: 'body', userId: OTHER_USER_ID, textVersion: 99 });
 

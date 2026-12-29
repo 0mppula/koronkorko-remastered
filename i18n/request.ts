@@ -1,10 +1,10 @@
 import { loadMessages } from '@/i18n/messages';
-import { getRequestLocale } from '@/i18n/server';
+import { parseLocale } from '@/lib/locale';
 import { getRequestConfig } from 'next-intl/server';
 
-// Without i18n routing: the locale comes only from the cookie, never from the URL.
-export default getRequestConfig(async () => {
-	const locale = await getRequestLocale();
+// The language of a page comes only from its address, never from the cookie.
+export default getRequestConfig(async ({ requestLocale }) => {
+	const locale = parseLocale(await requestLocale);
 
 	return {
 		locale,

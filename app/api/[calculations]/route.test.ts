@@ -4,8 +4,9 @@ import { getAuthSession } from '@/app/actions/auth';
 import db from '@/lib/db';
 import { GET, POST } from './route';
 
-const { localeCookie } = vi.hoisted(() => ({
+const { localeCookie, localeHeader } = vi.hoisted(() => ({
 	localeCookie: { value: undefined as string | undefined },
+	localeHeader: { value: undefined as string | undefined },
 }));
 
 vi.mock('next/headers', () => ({
@@ -13,6 +14,8 @@ vi.mock('next/headers', () => ({
 		get: (name: string) =>
 			localeCookie.value === undefined ? undefined : { name, value: localeCookie.value },
 	}),
+	headers: async () =>
+		new Headers(localeHeader.value === undefined ? {} : { 'X-Locale': localeHeader.value }),
 }));
 
 vi.mock('@/app/actions/auth', () => ({ getAuthSession: vi.fn() }));
@@ -47,6 +50,7 @@ const get = (collection = 'dividend-yield-calculations') =>
 beforeEach(() => {
 	vi.resetAllMocks();
 	localeCookie.value = undefined;
+	localeHeader.value = undefined;
 	vi.mocked(getAuthSession).mockResolvedValue({
 		user: { id: USER_ID, plan: 'premium' },
 	} as Session);
@@ -95,6 +99,18 @@ describe('POST /api/[calculations] error messages', () => {
 		expect(await response.json()).toEqual({
 			error: 'Osakekurssi: arvon on oltava suurempi kuin 0',
 		});
+	});
+
+	it.each([
+		['sv', 'Aktiekurs: värdet måste vara större än 0'],
+		['en', 'Share price must be greater than 0'],
+		// An unknown language doesn't count: the cookie decides.
+		['xx', 'Osakekurssi: arvon on oltava suurempi kuin 0'],
+	])('answers a page in %s in its language, whatever the cookie says', async (locale, error) => {
+		localeHeader.value = locale;
+		localeCookie.value = 'fi';
+
+		expect(await (await post(0)).json()).toEqual({ error });
 	});
 
 	it('returns English for an invalid cookie', async () => {

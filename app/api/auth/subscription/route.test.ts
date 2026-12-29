@@ -13,6 +13,7 @@ vi.mock('next/headers', () => ({
 		get: (name: string) =>
 			localeCookie.value === undefined ? undefined : { name, value: localeCookie.value },
 	}),
+	headers: async () => new Headers(),
 }));
 
 vi.mock('@/app/actions/auth', () => ({ getAuthSession: vi.fn() }));

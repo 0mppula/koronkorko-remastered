@@ -4,7 +4,10 @@ import { getAuthSession } from '@/app/actions/auth';
 import db from '@/lib/db';
 import { GET } from './route';
 
-vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => undefined }) }));
+vi.mock('next/headers', () => ({
+	cookies: async () => ({ get: () => undefined }),
+	headers: async () => new Headers(),
+}));
 
 vi.mock('@/app/actions/auth', () => ({ getAuthSession: vi.fn() }));
 
