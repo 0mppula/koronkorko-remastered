@@ -15,7 +15,7 @@ import { createPageMetadata, websiteStructuredData } from '@/lib/pageMetadata';
 import { cn } from '@/lib/utils';
 import { Coins, Dumbbell, ExternalLink, Percent, Plane, type LucideIcon } from 'lucide-react';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import CalculatorSearch from './CalculatorSearch';
 
 const categoryIcons: Record<CalculatorCategory, LucideIcon> = {
@@ -40,6 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 	return createPageMetadata({
 		path: '/',
+		locale: await getLocale(),
 		title: t('homeTitle'),
 		description: t('description'),
 	});

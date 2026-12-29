@@ -4,7 +4,7 @@ import TypographyH1 from '@/components/TypographyH1';
 import { createPageMetadata } from '@/lib/pageMetadata';
 import { getCalculatorWithPathname } from '@/lib/utils';
 import { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import Calculator from './Calculator';
 import Info from './Info';
 
@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 	return createPageMetadata({
 		path: `/${calculator.url}`,
+		locale: await getLocale(),
 		title: t(`${calculator.id}.name`),
 		description: t(`${calculator.id}.description`),
 	});

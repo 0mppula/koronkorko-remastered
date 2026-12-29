@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import { calculators } from '@/constants/calculators';
+import { locales } from '@/constants/data';
 import { createPageMetadata } from '@/lib/pageMetadata';
 
 const pagesFolder = join(__dirname, '../app/[locale]');
@@ -21,46 +22,75 @@ const pages = readdirSync(pagesFolder, { recursive: true, encoding: 'utf8' })
 		source: readFileSync(join(pagesFolder, file), 'utf8'),
 	}));
 
-describe('createPageMetadata', () => {
-	it('gives a listed page its own address and Open Graph data', () => {
-		const metadata = createPageMetadata({
-			path: '/crosswind-calculator',
-			title: 'Crosswind Calculator',
-			description: 'Wind components.',
-		});
+const picture = { url: '/opengraph-image', width: 1200, height: 630, alt: 'KoronKorko' };
 
-		expect(metadata).toEqual({
-			title: 'Crosswind Calculator - KoronKorko',
-			description: 'Wind components.',
-			alternates: { canonical: '/crosswind-calculator' },
-			openGraph: {
-				type: 'website',
-				siteName: 'KoronKorko',
+describe('createPageMetadata', () => {
+	it.each([
+		['en', '/crosswind-calculator'],
+		['fi', '/fi/crosswind-calculator'],
+		['sv', '/sv/crosswind-calculator'],
+	] as const)(
+		'gives a listed page in %s its own address and all languages',
+		(locale, address) => {
+			const metadata = createPageMetadata({
+				path: '/crosswind-calculator',
+				locale,
+				title: 'Crosswind Calculator',
+				description: 'Wind components.',
+			});
+
+			expect(metadata).toEqual({
 				title: 'Crosswind Calculator - KoronKorko',
 				description: 'Wind components.',
-				url: '/crosswind-calculator',
-				images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'KoronKorko' }],
-			},
-		});
-	});
-
-	it.each(['/thank-you', '/auth/callback', '/account'])('keeps %s out of search', (path) => {
-		const metadata = createPageMetadata({ path, title: 'Title', description: 'Text.' });
-
-		expect(metadata).toEqual({
-			title: 'Title - KoronKorko',
-			description: 'Text.',
-			robots: { index: false },
-		});
-	});
-
-	it('lists the landing page and the privacy page', () => {
-		for (const path of ['/', '/privacy']) {
-			const metadata = createPageMetadata({ path, title: 'Title' });
-
-			expect(metadata.alternates).toEqual({ canonical: path });
-			expect(metadata.robots).toBeUndefined();
+				alternates: {
+					canonical: address,
+					languages: {
+						en: 'https://www.koronkorko.com/crosswind-calculator',
+						fi: 'https://www.koronkorko.com/fi/crosswind-calculator',
+						sv: 'https://www.koronkorko.com/sv/crosswind-calculator',
+						'x-default': 'https://www.koronkorko.com/crosswind-calculator',
+					},
+				},
+				openGraph: {
+					type: 'website',
+					siteName: 'KoronKorko',
+					title: 'Crosswind Calculator - KoronKorko',
+					description: 'Wind components.',
+					url: address,
+					images: [picture],
+				},
+			});
 		}
+	);
+
+	it.each(['/thank-you', '/auth/callback', '/account', '/[...rest]'])(
+		'keeps %s out of search',
+		(path) => {
+			const metadata = createPageMetadata({
+				path,
+				locale: 'fi',
+				title: 'Title',
+				description: 'Text.',
+			});
+
+			expect(metadata).toEqual({
+				title: 'Title - KoronKorko',
+				description: 'Text.',
+				robots: { index: false },
+				openGraph: { images: [picture] },
+			});
+		}
+	);
+
+	it.each([
+		['/', 'en', '/'],
+		['/', 'fi', '/fi'],
+		['/privacy', 'sv', '/sv/privacy'],
+	] as const)('lists %s in %s', (path, locale, address) => {
+		const metadata = createPageMetadata({ path, locale, title: 'Title' });
+
+		expect(metadata.alternates?.canonical).toBe(address);
+		expect(metadata.robots).toBeUndefined();
 	});
 });
 
@@ -73,6 +103,7 @@ describe('pages', () => {
 
 	it.each(pages)('$path passes its own address to createPageMetadata', (page) => {
 		expect(page.source).toContain('return createPageMetadata({');
+		expect(page.source).toContain('locale: await getLocale(),');
 		expect(page.source).toContain(
 			page.isCalculator
 				? `getCalculatorWithPathname('${page.path.slice(1)}')`
@@ -82,13 +113,34 @@ describe('pages', () => {
 });
 
 describe('sitemap', () => {
-	it('has the landing page, the privacy page and every calculator once, and no other page', () => {
-		expect(sitemap().map(({ url }) => url)).toEqual([
-			'https://www.koronkorko.com/',
-			'https://www.koronkorko.com/privacy',
-			...calculators.map(({ url }) => `https://www.koronkorko.com/${url}`),
-		]);
-		expect(new Set(calculators.map(({ url }) => url)).size).toBe(calculators.length);
+	const paths = ['/', '/privacy', ...calculators.map(({ url }) => `/${url}`)];
+
+	it('has the landing page, the privacy page and every calculator once per language', () => {
+		const site = 'https://www.koronkorko.com';
+
+		expect(sitemap().map(({ url }) => url)).toEqual(
+			paths.flatMap((path) => [
+				`${site}${path}`,
+				`${site}/fi${path === '/' ? '' : path}`,
+				`${site}/sv${path === '/' ? '' : path}`,
+			])
+		);
+		expect(new Set(paths).size).toBe(paths.length);
+	});
+
+	it('names the same addresses in every language of a page, its own too', () => {
+		const entries = sitemap();
+
+		paths.forEach((_, index) => {
+			const versions = entries.slice(index * locales.length, (index + 1) * locales.length);
+			const [first, ...others] = versions.map(({ alternates }) => alternates?.languages);
+
+			expect(first).toEqual({
+				...Object.fromEntries(versions.map(({ url }, i) => [locales[i], url])),
+				'x-default': versions[0].url,
+			});
+			others.forEach((languages) => expect(languages).toEqual(first));
+		});
 	});
 });
 

@@ -3,7 +3,7 @@ import CalculatorContainer from '@/components/Form/CalculatorContainer';
 import TypographyH1 from '@/components/TypographyH1';
 import { createPageMetadata } from '@/lib/pageMetadata';
 import { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import Account from './Account';
 import SignedOut from './SignedOut';
 
@@ -12,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 	return createPageMetadata({
 		path: '/account',
+		locale: await getLocale(),
 		title: t('title'),
 		description: t('description'),
 	});

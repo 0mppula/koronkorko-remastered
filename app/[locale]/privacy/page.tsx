@@ -44,6 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 	return createPageMetadata({
 		path: '/privacy',
+		locale: await getLocale(),
 		title: t('title'),
 		description: t('intro'),
 	});

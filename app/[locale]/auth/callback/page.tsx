@@ -1,6 +1,6 @@
 import { createPageMetadata } from '@/lib/pageMetadata';
 import { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import Body from './Body';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -8,6 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 	return createPageMetadata({
 		path: '/auth/callback',
+		locale: await getLocale(),
 		title: t('redirectingTitle'),
 		description: t('description'),
 	});

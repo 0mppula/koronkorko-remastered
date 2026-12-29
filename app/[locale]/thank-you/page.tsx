@@ -11,6 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 	return createPageMetadata({
 		path: '/thank-you',
+		locale: await getLocale(),
 		title: t('homeTitle'),
 		description: t('description'),
 	});
