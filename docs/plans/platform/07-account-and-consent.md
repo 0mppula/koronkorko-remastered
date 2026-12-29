@@ -2,7 +2,7 @@
 
 - Branch: `feature/account-and-consent` (from an up-to-date `epic/super-app`, PR into it) · Size: L
 - Depends on: 03, 05 · Can run alongside: 06
-- Status: not started. Changes sign-in code (the `jwt` callback); the owner has to agree first.
+- Status: done. The steps for the owner below are open
 
 Points 17 to 19 of the [shared design](00-epic.md). Fitness 07 to 10 can't start before this.
 
@@ -63,7 +63,9 @@ model Consent {
 
 **Always create records with `withdrawnAt: null`.** In MongoDB, Prisma's filter `withdrawnAt: null`
 doesn't find records where the field is missing. `CONSENT_TEXT_VERSION` in `constants/consent.ts`
-starts at 1 and goes up when the meaning of the text changes; an older version counts as no consent.
+starts at 1 and goes up when the meaning of the text changes; an older version counts as no consent
+for saving. It is still listed on the page and can be withdrawn. `consentKinds` in the same file has
+only `body`: `training` can't be given before fitness/07 adds its question.
 
 ## API
 
@@ -71,7 +73,7 @@ All through `handleRequest` (04).
 
 | Route                   | What it does                                                                              |
 | ----------------------- | ----------------------------------------------------------------------------------------- |
-| `GET /api/account`      | name, email, plan, `canDelete`, active consents, number of saves                          |
+| `GET /api/account`      | name, email, plan, `canDelete`, number of saves, active consents with what each covers    |
 | `GET /api/account/data` | the download                                                                              |
 | `DELETE /api/account`   | body `{ "confirm": "DELETE" }`; 409 while a subscription is running                       |
 | `POST /api/consents`    | `{ kind }`; stores version, language and time. An active consent is returned, not doubled |
@@ -81,10 +83,10 @@ All through `handleRequest` (04).
   `caloriesBurned`. Creating, and updating with `formData`, checks after zod and the limit, and
   answers 403 with `{ error, code: 'consentRequired', kind }`. Renaming, reading and deleting never
   need consent.
-- **Download:** user (without tokens), preferences, plan, consents, and every saved record grouped
-  by calculator. One record that Prisma can't read makes `findMany` fail for the whole list; fall
-  back to `findRaw` for that collection. File name `koronkorko-data-<YYYY-MM-DD>.json`,
-  `Cache-Control: no-store`.
+- **Download:** user with preferences and plan, sign-in service and user number there (without
+  tokens), subscription, consents, and every saved record grouped by calculator. One record that
+  Prisma can't read makes `findMany` fail for the whole list; fall back to `findRaw` for that
+  collection. File name `koronkorko-data-<YYYY-MM-DD>.json`, `Cache-Control: no-store`.
 - **Deletion:** in one `db.$transaction([…])`, first
   `db.subscription.deleteMany({ where: { userId } })`, then
   `db.user.delete({ where: { id: userId } })`. `Subscription` has no cascade, so deleting the user
@@ -107,8 +109,10 @@ All through `handleRequest` (04).
    right.
 
 **Consent window** (`components/Modals/ConsentModal.tsx`): opened by the 403 from saving. "Yes"
-stores the consent and repeats the save with the same values. "No" or Escape closes it; the form
-keeps its values. The loading overlay must be off while it is open.
+stores the consent and repeats the save with the same values. "No" or Escape closes it and the
+window with the name; the form keeps its values. The loading overlay is off while it is open. The
+window itself has the focus at first, so that Enter answers nothing. In other languages it says that
+the English text applies if they differ (D8).
 
 ## Texts
 
@@ -120,8 +124,9 @@ New namespace `account`. The owner approves the English consent text before the 
 - `deleteConfirmLabel`: "Type DELETE to confirm"
 - `deleteBlocked`: "You have a running subscription. Cancel it in the billing portal first. You can
   delete your account when the paid period has ended. If you want it deleted sooner, write to us."
-- `withdrawWarning`: "This also deletes {count, plural, one {# saved record} other {# saved
-  records}} that we stored with this consent."
+- `withdrawWarning`: "This also deletes {count} saved records that need this consent." (one, several
+  and none have a sentence each). Not "that we stored with this consent": saves from before the
+  question are deleted too.
 - `consent.body.title`: "Save health-related values?"
 - `consent.body.text`: "This calculation contains values about your body, such as age, heart rate or
   weight. We store them only so that you can open them again, and nobody else sees them. You can
@@ -135,9 +140,11 @@ New namespace `account`. The owner approves the English consent text before the 
 1. `prisma/schema.prisma`, `npx prisma generate`; `constants/consent.ts`.
 2. `app/actions/auth.ts`, in a commit of its own.
 3. `lib/calculations/registry.ts`, `lib/calculations/handlers.ts`, with tests.
-4. `lib/account.ts` (reading and deleting) and the routes, with tests.
+4. `lib/account.ts` (reading and deleting), `lib/consent.ts`, `schemas/account.ts` and the routes,
+   with tests (`lib/memoryDb.ts`: Prisma in memory).
 5. `lib/queryFns/account.ts`; `hooks/useCalculationMutations.ts` (the 403).
-6. `components/Modals/ConsentModal.tsx`, `app/account/page.tsx` and its parts.
+6. `components/Modals/ConsentModal.tsx`, `hooks/useConsentModal.ts`, `app/account/page.tsx` and its
+   parts.
 7. `components/Nav/UserAccountNav.tsx`: the "Account" item.
 8. `messages/<locale>/account.json`, `infoPrivacy.json` (consent, download, deletion).
 9. `AGENTS.md`: the rule "a registry entry or profile type that holds health-related data sets
@@ -171,12 +178,13 @@ New namespace `account`. The owner approves the English consent text before the 
 
 ## Manual steps for the owner
 
-- Agree to the change of the `jwt` callback before the agent starts, and approve the consent text.
+- Approve the consent text before the merge. (The change of the `jwt` callback was approved on
+  2026-12-29.)
 - `npx prisma db push` for the index, when it suits you.
 - On the preview, only if it doesn't use the production database: create a test account, save heart
   rate zones, download, withdraw, delete.
 
 ## Open questions
 
-- May one-rep max and running pace be saved without consent? Default: yes (D9). A lifted weight or a
-  run says little about health on its own.
+None. One-rep max and running pace are saved without consent (D9): a lifted weight or a run says
+little about health on its own.

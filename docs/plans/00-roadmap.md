@@ -38,7 +38,7 @@ One stage after the other. Inside a stage from top to bottom, unless "Side by si
 | [platform/05](platform/05-shared-calculations.md) Shared collection          | M    | Done. A new calculator needs no database model and no API route         |
 | [platform/06](platform/06-split-by-area.md) One file per area                | M    | Done. Agents can work on two areas without conflicts                    |
 | [everyday/01](everyday/01-category-and-percentage-calculator.md) Percentages | M    | Done. The first calculator built with the new recipe                    |
-| [platform/07](platform/07-account-and-consent.md) Account and consent        | L    | Before the app stores more about people                                 |
+| [platform/07](platform/07-account-and-consent.md) Account and consent        | L    | Done. The app asks before it stores more about people                   |
 
 ### 2. Languages
 
@@ -209,7 +209,7 @@ You check every pull request by hand, so two or three at once is a sensible limi
       database is (platform/03).
 - [ ] Approve the English privacy text and the consent texts (platform/03 and 07, fitness/07 and
       10).
-- [ ] Approve the change of the `jwt` callback in platform/07. It also ends the possibility that two
+- [x] Approve the change of the `jwt` callback in platform/07. It also ends the possibility that two
       accounts without an email address are mixed up.
 - [ ] Approve `@radix-ui/react-direction` as a direct dependency (i18n/15). It is already installed
       as a part of other packages.
