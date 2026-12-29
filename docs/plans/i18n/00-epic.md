@@ -15,8 +15,8 @@ Decided by the owner on 2026-12-27. These points replace Decided 1, 3 and 5 belo
 - **A language model translates the new languages, and nobody reviews them by hand.** Quality comes
   from the process of 12: a glossary first, one agent that translates, a second agent that checks
   without seeing the first one's reasoning, and tests that compare numbers, units and formulas with
-  English in every text. 12 also closes the open terms in Finnish and Swedish, so the reviews listed
-  under "Definition of done" are no longer waited for.
+  English in every text. 12 also closed the open terms in Finnish and Swedish and replaced the
+  reviews that "Definition of done" had listed.
 - **Arabic comes last**, because the layout has to work from right to left first (15).
 
 Variants: Simplified Chinese (`zh`), neutral Spanish with "tú" (`es`), Modern Standard Arabic with
@@ -24,7 +24,7 @@ the digits 0–9 (`ar`).
 
 - [x] **[10 Search basics](10-search-basics.md)** (M)
 - [x] **[11 Language in the address](11-language-urls.md)** (L)
-- [ ] **[12 Translation checks](12-translation-checks.md)** (M)
+- [x] **[12 Translation checks](12-translation-checks.md)** (M)
 - [ ] **[13 Spanish](13-spanish.md)** (L)
 - [ ] **[14 Chinese](14-chinese.md)** (L)
 - [ ] **[15 Right-to-left layout](15-right-to-left-layout.md)** (L)
@@ -205,8 +205,8 @@ every calculator uses (Decided 6).
           thank-you page; page titles and descriptions.
     - [ ] No English left in `fi`/`sv` except the proper names in Decided 4.
     - [ ] `en` looks exactly as before.
-- [ ] Finnish is reviewed by the owner (Decided 5).
-- [ ] Swedish is reviewed by a native speaker (Decided 5).
+- [x] Finnish and Swedish went through the checks of [12](12-translation-checks.md): glossary, a
+      second agent, tests. They replace the reviews of Decided 5.
 - [x] The epic is merged into `master` (58419d6).
 
 ## Decided

@@ -74,7 +74,8 @@ The language someone chose is kept in the `NEXT_LOCALE` cookie and synced the sa
   `registry.ts` has the store and schema of each calculator, `stores.ts` the queries,
   `handlers.ts` the requests), `account.ts` (summary, download and deletion of an account),
   `consent.ts` (`hasConsent`, `consentRequiredResponse`, giving and withdrawing), `memoryDb.ts`
-  (Prisma in memory, only for tests)
+  (Prisma in memory, only for tests), `messageChecks.ts` (compares a translation with the English
+  text, only for tests)
 - `i18n/` – `routing.ts` (next-intl routing), `navigation.ts` (`Link`, `useRouter`, `usePathname`,
   `redirect`, `getPathname`), `request.ts` (next-intl request config: locale from the address), `server.ts`
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
@@ -84,7 +85,8 @@ The language someone chose is kept in the `NEXT_LOCALE` cookie and synced the sa
   `types/report.ts` – `ReportRow`, `ReportTable`
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; `00-roadmap.md`
   has the order, `platform/00-epic.md` the design shared by all areas; one folder per area, whose
-  `00-epic.md` tracks status)
+  `00-epic.md` tracks status) · `docs/translating.md` (how texts are translated
+  and checked) · `docs/glossary/` (the words of each language)
 
 ## Environment (names only)
 
@@ -455,9 +457,11 @@ that change by country or year: the user types them.
   non-breaking space before the percent sign (`15\u00a0%` in the JSON file).
 - Language names in the Preferences modal (`localeNames` in `constants/data.ts`) are shown in their
   own language and not translated.
-- Aviation terms: prefer the official Finnish (Traficom) and Swedish (Transportstyrelsen) terms
-  (main terms in `docs/plans/i18n/06-aviation.md`). Cite a source only if it was opened; flag
-  uncertain terms for the owner's review (Swedish needs a native speaker).
+- `docs/translating.md` is the process for every new text: glossary, translation, tests, a check by
+  a new agent, corrections, a look at the page. Nobody reviews translations by hand.
+- `docs/glossary/<locale>.md` has the words of each language and how it writes (tone, quotation
+  marks, spaces). A new term goes there first, with a source that was opened or "own choice" and the
+  reason. Aviation terms: the official ones (EU regulations, Traficom, Transportstyrelsen).
 
 ### Formatting
 
@@ -469,7 +473,10 @@ that change by country or year: the user types them.
 
 - `messages/messages.test.ts`: every locale has the same files and keys as `en`, only non-empty
   strings, and the same ICU arguments and rich-text tags. `infoPrivacy` has no placeholder such as
-  `[COMPANY]`.
+  `[COMPANY]`. Every translation has the numbers, symbols, units and abbreviations of the English
+  text and the plural forms of its language, no text is left in English, and there are only the
+  digits 0–9 and no invisible characters. A difference that is right goes into `exceptions` there,
+  with a reason; the code is in `lib/messageChecks.ts`.
 - `i18n/messages.test.ts`: `loadMessages` loads every namespace file; `getClientMessages` drops
   only `info*`.
 - `lib/pageMetadata.test.ts`: every `page.tsx` calls `createPageMetadata` with its own address,

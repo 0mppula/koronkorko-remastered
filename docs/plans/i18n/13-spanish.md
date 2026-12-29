@@ -39,8 +39,7 @@ These are first suggestions. The glossary decides, with sources for the aviation
 
 ## Scope
 
-All 15 namespaces (1,057 texts and about 10,300 English words when this was planned, more with later
-plans), the glossary, the settings for a new language.
+All 19 namespaces (1,195 texts and about 11,800 English words after 12, more with later plans), the glossary, the settings for a new language.
 
 ## Out of scope
 

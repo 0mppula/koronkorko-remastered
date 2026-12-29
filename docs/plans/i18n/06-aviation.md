@@ -102,7 +102,9 @@ performance 12, descent planning 13, weight and balance 30), one PR.
 ## Translations
 
 The `en`/`fi`/`sv` texts are in `messages/<locale>/aviation.json` (reviewed by the owner before
-implementing; Swedish still needs the native review in Decided 5 of `00-epic.md`). Main terms:
+implementing). 12 opened the official sources that Decided 2 couldn't and changed several terms: the
+glossaries [fi](../../glossary/fi.md) and [sv](../../glossary/sv.md) have the words in use, with
+their sources. Main terms as they were in this plan:
 
 | en                                         | fi                                                  | sv                                        |
 | ------------------------------------------ | --------------------------------------------------- | ----------------------------------------- |

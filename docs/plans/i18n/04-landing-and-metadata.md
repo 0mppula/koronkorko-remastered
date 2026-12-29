@@ -61,7 +61,7 @@ used, search, and all page metadata.
 
 ## Translations
 
-Reviewed by the owner before implementing (Swedish still needs the native review in Decided 5).
+Reviewed by the owner before implementing, checked again in 12.
 Aviation names and descriptions (true airspeed, heading, turn, descent, wind triangle) were
 reviewed in 06; only the Swedish heading name and description changed. "Featured Apps" is
 "Esittelyssä" in Finnish: the heading doesn't wrap and about 14 characters fit at 320 px.
