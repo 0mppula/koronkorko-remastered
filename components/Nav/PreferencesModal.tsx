@@ -39,7 +39,7 @@ import { getUnitOptions, unitQuantities } from '@/lib/units';
 import { createUserPreferencesSchema } from '@/schemas/preferences';
 import { IPreferencesFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useIsFetching, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Laptop, Moon, SlidersHorizontal, Sun } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
@@ -71,6 +71,7 @@ const PreferencesModal = () => {
 	const { theme: themeChoice, setTheme } = useTheme();
 	const theme = parseTheme(themeChoice);
 	const { setIsGlobalLoading } = useLoadingStore();
+	const isUserLoading = useIsFetching({ queryKey: [USER_QUERY_KEY] }) > 0;
 
 	const schema = useMemo(() => createUserPreferencesSchema(tValidation), [tValidation]);
 
@@ -139,7 +140,12 @@ const PreferencesModal = () => {
 	return (
 		<Dialog open={isOpen} onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>
-				<Button variant="ghost" size="icon">
+				{/* Saving before the stored preferences arrive would overwrite them with local ones. */}
+				<Button
+					variant="ghost"
+					size="icon"
+					disabled={sessionStatus === 'loading' || isUserLoading}
+				>
 					<SlidersHorizontal className="h-[1.25rem] w-[1.25rem]" aria-hidden />
 
 					<span className="sr-only">{tNav('setPreferences')}</span>

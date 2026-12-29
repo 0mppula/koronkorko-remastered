@@ -69,6 +69,7 @@ const ImportCalculationModal = <
 							variant="ghost"
 							size="icon"
 							className="h-8 w-8"
+							disabled={session.status === 'loading'}
 						>
 							<FileDown className="h-4 w-4" aria-hidden />
 

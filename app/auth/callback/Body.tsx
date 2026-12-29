@@ -17,12 +17,7 @@ const Body = () => {
 	const searchParams = useSearchParams();
 	const callbackUrl = searchParams.get('callbackUrl');
 
-	const {
-		data: userData,
-		isPending,
-		isLoading,
-		isFetching,
-	} = useQuery<User | null>({
+	const { data: userData, isPending } = useQuery<User | null>({
 		queryKey: [USER_QUERY_KEY, { sessionStatus }],
 		queryFn: () => getUser(sessionStatus),
 		enabled: sessionStatus === 'authenticated',
@@ -40,13 +35,8 @@ const Body = () => {
 		}
 	}, [sessionStatus, userData, callbackUrl, isPending, sessionData]);
 
-	return (
-		<div>
-			{!(isLoading || isFetching || sessionStatus === 'loading' || isGlobalLoading) && (
-				<ReportSpinner />
-			)}
-		</div>
-	);
+	// Shown until the redirect; the global spinner would cover it.
+	return <div>{!isGlobalLoading && <ReportSpinner />}</div>;
 };
 
 export default Body;

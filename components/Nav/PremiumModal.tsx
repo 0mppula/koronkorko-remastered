@@ -114,6 +114,7 @@ const PremiumModal = () => {
 									) : (
 										<Button
 											className="w-full"
+											disabled={sessionStatus === 'loading'}
 											onClick={() => {
 												setIsPremiumModalOpen(false);
 												localStorage.setItem(

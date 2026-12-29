@@ -78,6 +78,7 @@ const SaveCalculationModal = <
 							variant="ghost"
 							size="icon"
 							className="h-8 w-8"
+							disabled={session.status === 'loading'}
 						>
 							{saveLoading ? (
 								<ImSpinner8 className="h-4 w-4 animate-spin" />
