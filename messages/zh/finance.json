@@ -1,0 +1,190 @@
+{
+	"notAvailable": "无法计算",
+	"options": {
+		"durationMultipliers": {
+			"years": "年",
+			"quarters": "季度",
+			"months": "月"
+		},
+		"durationValues": {
+			"years": "{duration} 年",
+			"quarters": "{duration} 个季度",
+			"months": "{duration} 个月"
+		},
+		"contributionFrequencies": {
+			"annually": "每年",
+			"semiAnnually": "每半年",
+			"quarterly": "每季度",
+			"monthly": "每月"
+		},
+		"contributionAmounts": {
+			"annually": "{amount}/年",
+			"semiAnnually": "{amount}/半年",
+			"quarterly": "{amount}/季度",
+			"monthly": "{amount}/月"
+		},
+		"depositFrequencies": {
+			"weekly": "每周",
+			"monthly": "每月",
+			"quarterly": "每季度",
+			"yearly": "每年"
+		},
+		"depositAmounts": {
+			"weekly": "{amount}/周",
+			"monthly": "{amount}/月",
+			"quarterly": "{amount}/季度",
+			"yearly": "{amount}/年"
+		},
+		"compoundFrequencies": {
+			"annually": "每年",
+			"monthly": "每月"
+		}
+	},
+	"compoundInterest": {
+		"initialValue": "初始金额",
+		"contributions": "定期存取",
+		"contributionFrequency": "存取频率",
+		"frequency": "频率",
+		"annualInterestRate": "年利率",
+		"interestRate": "年利率",
+		"compoundInterval": "复利频率",
+		"interval": "复利频率",
+		"duration": "期限",
+		"durationType": "期限单位",
+		"type": "单位",
+		"selectDurationType": "选择期限单位",
+		"totalDeposits": "存入总额",
+		"totalWithdrawals": "取出总额",
+		"netContributions": "净投入",
+		"totalInterest": "利息总额",
+		"endingValue": "最终金额",
+		"totalReturnPercent": "总收益率（%）",
+		"totalReturnApy": "实际年收益率（APY）",
+		"breakdown": "明细",
+		"yearly": "按年",
+		"monthly": "按月",
+		"chart": "图表",
+		"chartError": "无法加载图表。表格中的数字与图表相同。",
+		"table": "表格",
+		"downloadXlsx": "下载 .xlsx 格式的明细",
+		"exportSuccess": "数据已导出为 Excel 格式",
+		"signInToDownload": "请先登录，再下载你的数据。",
+		"exportError": "将数据导出到 Excel 时出错。请重试。",
+		"sheetName": "复利明细",
+		"year": "年",
+		"month": "月",
+		"withdrawal": "取出",
+		"interest": "利息",
+		"balance": "余额",
+		"totalPrincipal": "累计本金",
+		"yearNumber": "第 {year} 年",
+		"monthNumber": "第 {month} 个月",
+		"chartTooltipValue": "{name}：{value}"
+	},
+	"annualizedReturn": {
+		"initialValue": "初始金额",
+		"endingValue": "最终金额",
+		"duration": "期限",
+		"durationType": "期限单位",
+		"type": "单位",
+		"selectDurationType": "选择期限单位",
+		"totalReturnAmount": "总收益（{symbol}）",
+		"totalReturnPercent": "总收益率（%）",
+		"annualizedReturn": "年化收益率"
+	},
+	"presentValue": {
+		"futureValue": "终值",
+		"discountRate": "折现率",
+		"duration": "期限",
+		"durationType": "期限单位",
+		"type": "单位",
+		"selectDurationType": "选择期限单位",
+		"presentValue": "现值",
+		"totalInterest": "利息总额"
+	},
+	"investmentTime": {
+		"initialValue": "初始金额",
+		"endingValue": "最终金额",
+		"annualInterestRate": "年利率",
+		"totalInterest": "利息总额",
+		"yearsRequired": "所需年数",
+		"monthsRequired": "所需月数",
+		"daysRequired": "所需天数"
+	},
+	"breakEvenPoint": {
+		"fixedCosts": "固定成本",
+		"variableCostPerUnit": "单位变动成本",
+		"pricePerUnit": "单价",
+		"contributionMarginPercent": "边际贡献率（%）",
+		"contributionMarginAmount": "单位边际贡献（{symbol}）",
+		"breakEvenPointUnits": "盈亏平衡点（数量）",
+		"breakEvenPointRevenue": "盈亏平衡点销售额"
+	},
+	"markup": {
+		"cost": "成本",
+		"salesPrice": "售价",
+		"markup": "加价率",
+		"profit": "利润"
+	},
+	"eventProbability": {
+		"eventProbability": "事件概率",
+		"totalAttempts": "尝试次数",
+		"atLeastOnce": "至少发生一次的概率",
+		"neverOccurs": "从未发生的概率",
+		"moreThanOnce": "发生超过一次的概率",
+		"exactlyOnce": "恰好发生一次的概率"
+	},
+	"priceToEarningsRatio": {
+		"sharePrice": "股价",
+		"earningsPerShare": "每股收益",
+		"eps": "EPS",
+		"peRatio": "市盈率（P/E）"
+	},
+	"dollarCostAverage": {
+		"initialInvestment": "初始投资",
+		"sharePrice": "股价",
+		"depositFrequency": "投入频率",
+		"frequency": "频率",
+		"annualInterestRate": "年利率",
+		"interestRate": "年利率",
+		"compoundInterval": "复利频率",
+		"interval": "复利频率",
+		"duration": "期限",
+		"durationType": "期限单位",
+		"type": "单位",
+		"selectDurationType": "选择期限单位",
+		"initialSharePrice": "初始股价",
+		"deposits": "定期投入",
+		"totalInvested": "累计投入",
+		"endingValue": "最终金额",
+		"totalReturnAmount": "总收益（{symbol}）",
+		"totalReturnPercent": "总收益率（%）",
+		"dollarCostAverage": "平均成本",
+		"totalShares": "总股数",
+		"endingSharePrice": "最终股价",
+		"priceChangePercent": "价格变动（%）"
+	},
+	"enterpriseValue": {
+		"sharePrice": "股价",
+		"sharesOutstanding": "发行在外股数",
+		"totalCash": "现金总额",
+		"totalDebt": "债务总额",
+		"marketCapitalization": "市值",
+		"enterpriseValue": "企业价值"
+	},
+	"liquidationPrice": {
+		"entryPrice": "开仓价格",
+		"leverageRatio": "杠杆倍数",
+		"liquidationPrice": "强平价格",
+		"priceChangePercent": "价格变动（%）"
+	},
+	"dividendYield": {
+		"dividendAmount": "股息金额",
+		"distributionFrequency": "派息频率",
+		"frequency": "频率",
+		"selectDistributionType": "选择派息频率",
+		"sharePrice": "股价",
+		"annualizedDividend": "年化股息",
+		"dividendYieldPercent": "股息率（%）"
+	}
+}

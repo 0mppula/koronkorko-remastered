@@ -20,32 +20,32 @@ import {
 // the text stays checked, and an exception that no text needs any more fails.
 const exceptions: MessageException[] = [
 	{
-		locales: ['sv', 'es'],
+		locales: ['sv', 'es', 'zh'],
 		key: 'calculators.oneRepMax.name',
 		missing: [],
 		extra: ['1', '1RM'],
 		reason: '1RM, where English writes "one-rep max"',
 	},
 	{
-		locales: ['fi', 'sv', 'es'],
+		locales: ['fi', 'sv', 'es', 'zh'],
 		key: 'calculators.oneRepMax.description',
 		missing: [],
 		extra: ['1', '1RM'],
 		reason: '1RM, where English writes "one-rep max"',
 	},
 	{
-		locales: ['fi', 'sv', 'es'],
+		locales: ['fi', 'sv', 'es', 'zh'],
 		key: 'finance.options.contributionAmounts.monthly',
 		missing: ['m'],
 		extra: [],
-		reason: 'The m of English is a month: kk, mån and mes',
+		reason: 'The m of English is a month: kk, mån, mes and 月',
 	},
 	{
-		locales: ['fi', 'sv', 'es'],
+		locales: ['fi', 'sv', 'es', 'zh'],
 		key: 'finance.options.depositAmounts.monthly',
 		missing: ['m'],
 		extra: [],
-		reason: 'The m of English is a month: kk, mån and mes',
+		reason: 'The m of English is a month: kk, mån, mes and 月',
 	},
 	{
 		locales: ['fi'],
@@ -165,6 +165,48 @@ const exceptions: MessageException[] = [
 		missing: ['ICAO'],
 		extra: ['OACI'],
 		reason: 'The official Spanish name of ICAO',
+	},
+	{
+		locales: ['zh'],
+		key: 'infoPrivacy.responsible.company',
+		missing: ['ID'],
+		extra: [],
+		reason: 'A business ID is an 企业编号',
+	},
+	{
+		locales: ['zh'],
+		key: 'fitness.oneRepMax.percentOfOneRepMax',
+		missing: ['%'],
+		extra: [],
+		reason: 'The percent sign is a word: 百分比',
+	},
+	{
+		locales: ['zh'],
+		key: 'units.options.fuel.usgal',
+		missing: ['US'],
+		extra: [],
+		reason: 'A US gallon is a 美制加仑',
+	},
+	{
+		locales: ['zh'],
+		key: 'infoAviation.fuelPlanning.volumeAndMass.p1',
+		missing: ['US', 'US', 'US'],
+		extra: [],
+		reason: 'A US gallon is a 美制加仑',
+	},
+	{
+		locales: ['zh'],
+		key: 'infoAviation.weightAndBalance.fuelAndStandardWeights.p1',
+		missing: ['US', 'US', 'US'],
+		extra: [],
+		reason: 'A US gallon is a 美制加仑',
+	},
+	{
+		locales: ['zh'],
+		key: 'landing.appDescriptions.wsbTickers',
+		missing: [],
+		extra: ['10'],
+		reason: 'Chinese months are numbers: October is 10 月',
 	},
 ];
 
@@ -319,6 +361,25 @@ describe('translations', () => {
 		const problems = Object.entries(readAllMessages(locale)).flatMap(([key, message]) =>
 			getPluralProblems(message, locale).map((problem) => `${key} ${problem}`)
 		);
+
+		expect(problems).toEqual([]);
+	});
+
+	// Traditional forms of common characters. Each has another form in Simplified Chinese.
+	it('zh has no Traditional characters', () => {
+		const traditional =
+			/[計與資風飛機個們這時間單價數據發現開關網頁語選擇設輸結轉換軟體聯繫總額實際應該對於進過還會長東車馬門無為從後麼點當處幣貨賬戶導載員類別習慣國學]/gu;
+		const problems = Object.entries(readAllMessages('zh')).flatMap(([key, message]) =>
+			(message.match(traditional) ?? []).map((character) => `${key} ${character}`)
+		);
+
+		expect(problems).toEqual([]);
+	});
+
+	it('zh has no full-width letters', () => {
+		const problems = Object.entries(readAllMessages('zh'))
+			.filter(([, message]) => /[Ａ-Ｚａ-ｚ]/u.test(message))
+			.map(([key]) => key);
 
 		expect(problems).toEqual([]);
 	});

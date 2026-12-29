@@ -40,6 +40,7 @@ import enValidation from '@/messages/en/validation.json';
 import esFitness from '@/messages/es/fitness.json';
 import fiFitness from '@/messages/fi/fitness.json';
 import svFitness from '@/messages/sv/fitness.json';
+import zhFitness from '@/messages/zh/fitness.json';
 
 // Intl uses non-breaking spaces (e.g. fi-FI), so compare with plain spaces.
 const normalize = (value: string) => value.replace(/\s/g, ' ');
@@ -229,6 +230,7 @@ describe('fitness option messages', () => {
 		['fi', fiFitness.options.fitnessActivities],
 		['sv', svFitness.options.fitnessActivities],
 		['es', esFitness.options.fitnessActivities],
+		['zh', zhFitness.options.fitnessActivities],
 	] as const)('keeps the numbers and units of every activity label in %s', (locale, labels) => {
 		const tokens = (label: string) => label.match(/<?\d+(?:\.\d+)?|mph|km\/h|min\/mile|\bW\b/g);
 

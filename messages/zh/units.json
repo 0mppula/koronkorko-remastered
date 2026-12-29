@@ -1,0 +1,68 @@
+{
+	"quantities": {
+		"speed": "速度",
+		"altitude": "高度",
+		"temperature": "温度",
+		"pressure": "气压",
+		"fuel": "燃油",
+		"distance": "距离",
+		"verticalSpeed": "垂直速度",
+		"weight": "重量",
+		"arm": "力臂",
+		"runningDistance": "跑步距离",
+		"pace": "配速"
+	},
+	"options": {
+		"speed": {
+			"kt": "节（{symbol}）",
+			"kmh": "千米每小时（{symbol}）",
+			"mph": "英里每小时（{symbol}）",
+			"ms": "米每秒（{symbol}）"
+		},
+		"altitude": {
+			"ft": "英尺（{symbol}）",
+			"m": "米（{symbol}）"
+		},
+		"temperature": {
+			"c": "摄氏度（{symbol}）",
+			"f": "华氏度（{symbol}）"
+		},
+		"pressure": {
+			"hpa": "百帕（{symbol}）",
+			"inhg": "英寸汞柱（{symbol}）"
+		},
+		"fuel": {
+			"l": "升（{symbol}）",
+			"usgal": "美制加仑（{symbol}）",
+			"kg": "千克（{symbol}）",
+			"lb": "磅（{symbol}）"
+		},
+		"distance": {
+			"nm": "海里（{symbol}）",
+			"km": "千米（{symbol}）",
+			"sm": "法定英里（{symbol}）"
+		},
+		"verticalSpeed": {
+			"fpm": "英尺每分钟（{symbol}）",
+			"ms": "米每秒（{symbol}）"
+		},
+		"weight": {
+			"kg": "千克（{symbol}）",
+			"lb": "磅（{symbol}）"
+		},
+		"arm": {
+			"mm": "毫米（{symbol}）",
+			"cm": "厘米（{symbol}）",
+			"m": "米（{symbol}）",
+			"in": "英寸（{symbol}）"
+		},
+		"runningDistance": {
+			"km": "千米（{symbol}）",
+			"mi": "英里（{symbol}）"
+		},
+		"pace": {
+			"minkm": "分钟每千米（{symbol}）",
+			"minmi": "分钟每英里（{symbol}）"
+		}
+	}
+}

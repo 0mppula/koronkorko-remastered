@@ -1,0 +1,26 @@
+{
+	"title": "选择计算器",
+	"searchLabel": "搜索计算器",
+	"searchPlaceholder": "搜索计算器…",
+	"filterLabel": "按类别筛选",
+	"allCategories": "全部",
+	"calculatorCount": "{count, plural, other {# 个计算器}}",
+	"categoryCalculator": {
+		"finance": "金融计算器",
+		"aviation": "航空计算器",
+		"fitness": "健身计算器",
+		"everyday": "日常计算器"
+	},
+	"featuredApps": "精选应用",
+	"appDescriptions": {
+		"moneyMapper": "一站式个人财务记录工具。用户可以记录并直观地查看自己的资金、收入、净资产、债务以及其他各种财务状况。",
+		"coinCaps": "一款网页应用，可以查看市值最高的 250 种加密货币。",
+		"koronKorkoMern": "KoronKorko 的早期版本，使用 MERN 技术栈开发。它的功能与当前版本相同，用户可以使用各种金融计算器并保存结果。不过，当前版本有一些小的改进。",
+		"wsbTickers": "查看在 reddit.com/r/wallstreetbets 上被提及最多的 50 只股票的市场情绪，数据截至其 API 于 2023 年 10 月 14 日关闭之前。"
+	},
+	"homeTitle": "首页",
+	"description": "一款网页应用，提供简单易用的金融、航空、健身和日常计算器。",
+	"redirectingTitle": "正在跳转",
+	"thankYouTitle": "谢谢你",
+	"thankYouMessage": "恭喜你，你现在是 KoronKorko 高级版会员了 🎉"
+}

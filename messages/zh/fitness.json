@@ -1,0 +1,67 @@
+{
+	"options": {
+		"runningPaceSolveForOptions": {
+			"pace": "配速",
+			"time": "时间",
+			"distance": "距离"
+		},
+		"fitnessActivities": {
+			"walkingModerate": "步行，2.8 至 3.4 mph / 4.5–5.5 km/h，中等速度",
+			"walkingBrisk": "步行，3.5 至 3.9 mph / 5.6–6.3 km/h，快走，以锻炼为目的",
+			"hiking": "徒步，正常速度，田野和山坡，不负重",
+			"runningSlow": "跑步，5.0 至 5.2 mph / 8.0–8.4 km/h (12 min/mile)",
+			"runningModerate": "跑步，6-6.3 mph / 9.7–10.1 km/h (10 min/mile)",
+			"runningFast": "跑步，7.5 mph / 12.1 km/h (8 min/mile)",
+			"cyclingLeisure": "骑自行车，<10 mph / <16.1 km/h，休闲",
+			"cyclingModerate": "骑自行车，12-13.9 mph / 19.3–22.4 km/h，休闲，中等强度",
+			"swimmingSlow": "游泳往返，自由泳，慢速，休闲",
+			"swimmingFast": "游泳往返，自由泳，快速，高强度",
+			"weightTraining": "重量训练，多种动作，8–15 次",
+			"weightTrainingVigorous": "举重、力量举或健美，高强度",
+			"ellipticalModerate": "椭圆机，中等强度",
+			"rowingMachineModerate": "划船，固定式测功仪，<100 W，中等强度",
+			"yoga": "瑜伽，一般"
+		}
+	},
+	"oneRepMax": {
+		"weightLifted": "举起的重量",
+		"reps": "次数",
+		"estimatedOneRepMaxEpley": "估算 1RM（Epley）",
+		"estimatedOneRepMaxBrzycki": "估算 1RM（Brzycki）",
+		"accuracy": "准确性",
+		"accuracyNote": "超过约 10 次时，两个公式的结果相差很大，估算值不太可靠。",
+		"percentOfOneRepMax": "1RM 百分比（Epley）",
+		"load": "训练重量"
+	},
+	"heartRateZones": {
+		"age": "年龄",
+		"restingHeartRate": "静息心率",
+		"restingHeartRateOptional": "静息心率（选填）",
+		"maxHeartRateOptional": "最大心率（选填）",
+		"maxHeartRateMeasured": "最大心率（实测）",
+		"maxHeartRateEstimated": "最大心率（估算）",
+		"method": "方法",
+		"methods": {
+			"heartRateReserve": "储备心率（Karvonen）",
+			"maxHeartRate": "最大心率的百分比"
+		},
+		"zone": "区间",
+		"zoneNumber": "区间 {zone}",
+		"heartRateRange": "心率范围"
+	},
+	"caloriesBurned": {
+		"activity": "运动项目",
+		"selectActivity": "选择运动项目",
+		"bodyWeight": "体重",
+		"duration": "时长",
+		"met": "MET",
+		"metValue": "{met} MET，代码 {code}",
+		"caloriesBurned": "热量消耗"
+	},
+	"runningPace": {
+		"solveFor": "要计算的量",
+		"distance": "距离",
+		"time": "时间",
+		"pace": "配速"
+	}
+}

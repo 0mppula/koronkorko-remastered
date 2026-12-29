@@ -42,14 +42,18 @@ export const splitHighlight = (content: string, query: string) => {
 
 	const text = content.normalize('NFC');
 	let foldedText = '';
-	// Index in text of each folded character; a combining mark folds to nothing.
-	const textIndexes: number[] = [];
+	// Where in text the character of each folded one is; a combining mark folds to nothing.
+	const positions: { start: number; end: number }[] = [];
+	let end = 0;
 
-	for (let i = 0; i < text.length; i++) {
-		const folded = foldText(text[i]);
+	// Whole characters: a rare Chinese one has two places in a string.
+	for (const character of Array.from(text)) {
+		const folded = foldText(character);
+		const position = { start: end, end: end + character.length };
 
 		foldedText += folded;
-		for (let j = 0; j < folded.length; j++) textIndexes.push(i);
+		for (let i = 0; i < folded.length; i++) positions.push(position);
+		end = position.end;
 	}
 
 	const parts: { text: string; match: boolean }[] = [];
@@ -57,8 +61,8 @@ export const splitHighlight = (content: string, query: string) => {
 	let index = foldedText.indexOf(foldedQuery);
 
 	while (index !== -1) {
-		const matchStart = textIndexes[index];
-		const matchEnd = textIndexes[index + foldedQuery.length - 1] + 1;
+		const matchStart = positions[index].start;
+		const matchEnd = positions[index + foldedQuery.length - 1].end;
 
 		parts.push(
 			{ text: text.slice(start, matchStart), match: false },

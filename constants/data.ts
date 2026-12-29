@@ -26,7 +26,7 @@ export const themes = ['light', 'dark', 'system'] as const;
 
 export type Theme = (typeof themes)[number];
 
-export const locales = ['en', 'fi', 'sv', 'es'] as const;
+export const locales = ['en', 'fi', 'sv', 'es', 'zh'] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -38,6 +38,17 @@ export const localeNames: Record<Locale, string> = {
 	fi: 'Suomi',
 	sv: 'Svenska',
 	es: 'Español',
+	zh: '简体中文',
+};
+
+// For browsers and search engines: `<html lang>`, `hreflang` and `:lang()` in globals.css. Addresses
+// have the locale. `zh` alone doesn't say which shapes the characters should have.
+export const htmlLang: Record<Locale, string> = {
+	en: 'en',
+	fi: 'fi',
+	sv: 'sv',
+	es: 'es',
+	zh: 'zh-Hans',
 };
 
 export const featuredApps = [

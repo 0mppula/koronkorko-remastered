@@ -1,0 +1,13 @@
+{
+	"title": "偏好设置",
+	"general": "常规",
+	"units": "单位",
+	"language": "语言",
+	"currency": "货币",
+	"theme": "主题",
+	"selectLanguage": "选择语言",
+	"selectCurrency": "选择货币",
+	"selectTheme": "选择主题",
+	"selectUnit": "选择单位",
+	"saveError": "保存偏好设置时出错。请重试"
+}

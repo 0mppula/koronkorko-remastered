@@ -4,7 +4,7 @@ import Nav from '@/components/Nav';
 import ToTop from '@/components/ToTop';
 import Providers from '@/components/providers';
 import { Toaster } from '@/components/ui/sonner';
-import { siteUrl } from '@/constants/data';
+import { htmlLang, siteUrl } from '@/constants/data';
 import { getClientMessages } from '@/i18n/messages';
 import { isLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
@@ -20,6 +20,8 @@ const poppins = Poppins({
 	weight: ['100', '200', '300', '400', '500', '600', '700'],
 	subsets: ['latin'],
 	style: ['normal', 'italic'],
+	// app/globals.css uses it: some languages need fonts beside it.
+	variable: '--font-poppins',
 });
 
 // Titles and descriptions come from createPageMetadata in each page.tsx.
@@ -43,8 +45,8 @@ export default async function RootLayout({
 	const messages = getClientMessages(await getMessages());
 
 	return (
-		<html lang={locale} suppressHydrationWarning>
-			<body className={cn(poppins.className, 'overflow-y-scroll')}>
+		<html lang={htmlLang[locale]} suppressHydrationWarning>
+			<body className={cn(poppins.variable, 'overflow-y-scroll')}>
 				<Analytics debug={false} />
 				<NextIntlClientProvider messages={messages}>
 					<Providers>

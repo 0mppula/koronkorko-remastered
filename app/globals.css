@@ -110,6 +110,20 @@ input[type='number'] {
 	}
 	body {
 		@apply bg-background text-foreground;
+		font-family: var(--font-poppins);
+	}
+
+	/* Poppins has no Chinese characters, and a font with all of them is too large to download. So they
+	   come from the device: a Mac or an iPhone, Windows, Android or Linux. */
+	:lang(zh-Hans) body {
+		font-family:
+			var(--font-poppins), 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+	}
+
+	/* Slanted Chinese characters look broken. */
+	:lang(zh-Hans) em,
+	:lang(zh-Hans) .italic {
+		font-style: normal;
 	}
 }
 

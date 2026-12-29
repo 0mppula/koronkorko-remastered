@@ -1,5 +1,5 @@
 import { calculators } from '@/constants/calculators';
-import { appName, defaultLocale, locales, siteUrl, type Locale } from '@/constants/data';
+import { appName, defaultLocale, htmlLang, locales, siteUrl, type Locale } from '@/constants/data';
 import { getLocalizedPath } from '@/lib/locale';
 import { Metadata } from 'next';
 
@@ -19,7 +19,7 @@ export const getPageUrl = (path: string, locale: Locale) =>
 // The addresses of one page for search engines: every language lists all of them, itself too, and
 // `x-default` is the one for everybody else.
 export const getLanguageUrls = (path: string): Record<string, string> => ({
-	...Object.fromEntries(locales.map((locale) => [locale, getPageUrl(path, locale)])),
+	...Object.fromEntries(locales.map((locale) => [htmlLang[locale], getPageUrl(path, locale)])),
 	'x-default': getPageUrl(path, defaultLocale),
 });
 
