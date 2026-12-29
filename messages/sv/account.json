@@ -1,0 +1,39 @@
+{
+	"title": "Konto",
+	"description": "Se, ladda ner och ta bort det som KoronKorko har sparat om dig.",
+	"signInHint": "Logga in för att se, ladda ner och ta bort det vi har sparat om dig.",
+	"loadError": "Ditt konto kunde inte hämtas. Försök igen senare.",
+	"yourData": "Dina uppgifter",
+	"name": "Namn",
+	"email": "E-postadress",
+	"savedCalculations": "Sparade beräkningar",
+	"notGiven": "Saknas",
+	"downloadHint": "Filen innehåller allt vi har sparat om dig utom inloggningsnycklarna. Dess format är JSON.",
+	"download": "Ladda ner mina uppgifter",
+	"consentTitle": "Samtycke",
+	"noConsents": "Du har inte gett något samtycke. Vi ber om det när du sparar hälsorelaterade värden för första gången.",
+	"givenOn": "Gavs den {date}",
+	"withdraw": "Återkalla",
+	"withdrawTitle": "Återkalla ditt samtycke?",
+	"withdrawWarning": "{count, plural, =0 {Du har inga sparade poster som kräver detta samtycke.} one {Detta tar också bort # sparad post som kräver detta samtycke.} other {Detta tar också bort # sparade poster som kräver detta samtycke.}}",
+	"withdrawDownloadHint": "Ladda ner dina uppgifter först om du vill behålla dem.",
+	"withdrawn": "Samtycket har återkallats",
+	"withdrawError": "Något gick fel när samtycket skulle återkallas. Försök igen senare.",
+	"deleteTitle": "Ta bort kontot",
+	"deleteWarning": "Detta tar bort ditt konto och allt du har sparat. Det går inte att ångra.",
+	"deleteConfirmLabel": "Skriv {word} för att bekräfta",
+	"deleteButton": "Ta bort mitt konto",
+	"deleteBlocked": "Du har en pågående prenumeration. Säg först upp den i faktureringsportalen. Du kan ta bort ditt konto när den betalda perioden har löpt ut. Skriv till oss om du vill att det tas bort tidigare.",
+	"deleteError": "Något gick fel när kontot skulle tas bort. Försök igen senare.",
+	"consent": {
+		"accept": "Ja, spara dem",
+		"decline": "Nej, spara inte",
+		"error": "Något gick fel när ditt samtycke skulle sparas. Ingenting sparades.",
+		"translationNote": "Detta är en översättning. Om den avviker från den engelska texten gäller den engelska texten.",
+		"body": {
+			"name": "Hälsorelaterade värden",
+			"title": "Spara hälsorelaterade värden?",
+			"text": "Den här beräkningen innehåller värden om din kropp, till exempel ålder, puls eller vikt. Vi sparar dem bara för att du ska kunna öppna dem igen, och ingen annan ser dem. Du kan återkalla detta när som helst under Konto, och de sparade värdena tas då bort."
+		}
+	}
+}

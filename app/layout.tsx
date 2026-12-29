@@ -1,4 +1,5 @@
 import Footer from '@/components/Footer.tsx';
+import ConsentModal from '@/components/Modals/ConsentModal';
 import Nav from '@/components/Nav';
 import ToTop from '@/components/ToTop';
 import Providers from '@/components/providers';
@@ -50,6 +51,7 @@ export default async function RootLayout({
 
 						<Footer />
 
+						<ConsentModal />
 						<ToTop />
 						<Toaster />
 					</Providers>

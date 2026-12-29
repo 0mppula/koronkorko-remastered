@@ -1,0 +1,39 @@
+{
+	"title": "Tili",
+	"description": "Katso, lataa ja poista tiedot, jotka KoronKorko on tallentanut sinusta.",
+	"signInHint": "Kirjaudu sisään, niin voit katsoa, ladata ja poistaa sinusta tallennetut tiedot.",
+	"loadError": "Tilisi tietoja ei voitu hakea. Yritä myöhemmin uudelleen.",
+	"yourData": "Tietosi",
+	"name": "Nimi",
+	"email": "Sähköpostiosoite",
+	"savedCalculations": "Tallennetut laskelmat",
+	"notGiven": "Ei annettu",
+	"downloadHint": "Tiedosto sisältää kaiken, mitä olemme tallentaneet sinusta, paitsi kirjautumisavaimet. Sen muoto on JSON.",
+	"download": "Lataa tietoni",
+	"consentTitle": "Suostumukset",
+	"noConsents": "Et ole antanut suostumuksia. Pyydämme suostumuksen, kun tallennat terveyteen liittyviä arvoja ensimmäisen kerran.",
+	"givenOn": "Annettu {date}",
+	"withdraw": "Peru suostumus",
+	"withdrawTitle": "Perutaanko suostumus?",
+	"withdrawWarning": "{count, plural, =0 {Sinulla ei ole tallenteita, jotka tarvitsevat tämän suostumuksen.} one {Samalla poistetaan # tallenne, joka tarvitsee tämän suostumuksen.} other {Samalla poistetaan # tallennetta, jotka tarvitsevat tämän suostumuksen.}}",
+	"withdrawDownloadHint": "Lataa tietosi ensin, jos haluat säilyttää ne.",
+	"withdrawn": "Suostumus peruttu",
+	"withdrawError": "Suostumuksen perumisessa tapahtui virhe. Yritä myöhemmin uudelleen.",
+	"deleteTitle": "Tilin poistaminen",
+	"deleteWarning": "Tämä poistaa tilisi ja kaiken, mitä olet tallentanut. Poistamista ei voi kumota.",
+	"deleteConfirmLabel": "Vahvista kirjoittamalla {word}",
+	"deleteButton": "Poista tilini",
+	"deleteBlocked": "Sinulla on voimassa oleva tilaus. Peru se ensin laskutusportaalissa. Voit poistaa tilisi, kun maksettu kausi on päättynyt. Jos haluat tilin poistettavan aiemmin, kirjoita meille.",
+	"deleteError": "Tilin poistamisessa tapahtui virhe. Yritä myöhemmin uudelleen.",
+	"consent": {
+		"accept": "Kyllä, tallenna ne",
+		"decline": "Ei, älä tallenna",
+		"error": "Suostumuksen tallentamisessa tapahtui virhe. Mitään ei tallennettu.",
+		"translationNote": "Tämä on käännös. Jos se poikkeaa englanninkielisestä tekstistä, noudatetaan englanninkielistä tekstiä.",
+		"body": {
+			"name": "Terveyteen liittyvät arvot",
+			"title": "Tallennetaanko terveyteen liittyvät arvot?",
+			"text": "Tämä laskelma sisältää kehoosi liittyviä arvoja, kuten iän, sykkeen tai painon. Tallennamme ne vain, jotta voit avata ne uudelleen, eikä kukaan muu näe niitä. Voit perua suostumuksen milloin tahansa Tili-sivulla, ja tallennetut arvot poistetaan silloin."
+		}
+	}
+}
