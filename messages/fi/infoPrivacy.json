@@ -19,12 +19,15 @@
 			"signIn": "Käyttäjänumerosi Googlessa tai GitHubissa ja niiden meille antamat kirjautumisavaimet, jotta voit kirjautua sisään.",
 			"preferences": "Teemasi, valuuttasi, yksikkösi ja kielesi, jotta asetuksesi ovat samat kaikilla laitteilla.",
 			"calculations": "Tallentamasi laskelmat, niiden nimet sekä tallennus- ja muutospäivät, jotta voit avata laskelmat uudelleen.",
+			"consents": "Antamasi suostumukset: mihin, mihin tekstin versioon, millä kielellä ja milloin ne on annettu sekä milloin peruit ne.",
 			"premium": "Jos ostat Premiumin, asiakasnumerosi Stripessä, tilauksesi, sen jakson ja päivämäärät. Annat korttitietosi Stripelle, emmekä me tallenna niitä."
-		}
+		},
+		"p1": "<link>Tili-sivulla</link> voit ladata nämä tiedot, perua suostumuksen ja poistaa tilisi."
 	},
 	"health": {
 		"title": "Terveyteen liittyvät arvot",
-		"p1": "Tallennetut sykealue- ja kalorilaskelmat sisältävät esimerkiksi ikäsi, sykkeesi ja kehonpainosi, jotka voidaan katsoa terveystiedoiksi. Tallenna ne vain, jos haluat meidän säilyttävän ne."
+		"p1": "Tallennetut sykealue- ja kalorilaskelmat sisältävät esimerkiksi ikäsi, sykkeesi ja kehonpainosi, jotka voidaan katsoa terveystiedoiksi. Tallennamme ne vain suostumuksellasi. Voit perua suostumuksen milloin tahansa Tili-sivulla, ja tallennetut arvot poistetaan silloin.",
+		"p2": "Tällaiset laskelmat, jotka tallensit ennen kuin aloimme pyytää suostumusta, säilyvät, kunnes poistat ne. Pyydämme suostumuksen, kun muutat niitä."
 	},
 	"browser": {
 		"title": "Evästeet ja selaimeesi jäävät tiedot",
@@ -45,6 +48,8 @@
 		"title": "Miksi saamme tallentaa tiedot",
 		"items": {
 			"service": "Tilisi, asetuksesi ja tallentamasi laskelmat: jotta voimme tarjota pyytämäsi palvelun.",
+			"healthValues": "Tallennetut sykealue- ja kalorilaskelmat: koska annoit suostumuksesi.",
+			"consents": "Tieto suostumuksistasi: koska meidän on lain mukaan voitava osoittaa ne.",
 			"payments": "Maksutiedot: koska kirjanpitolaki vaatii ne.",
 			"statistics": "Sivutilastot: koska meillä on oikeutettu etu tietää, mitä sivuja käytetään."
 		}
@@ -63,8 +68,8 @@
 	"retention": {
 		"title": "Kuinka kauan säilytämme tiedot",
 		"items": {
-			"calculations": "Tallennetut laskelmat: kunnes poistat ne tai kunnes tilisi poistetaan.",
-			"account": "Tilisi ja asetuksesi: kunnes tilisi poistetaan. Kirjoita meille, jos haluat sen poistettavan.",
+			"calculations": "Tallennetut laskelmat: kunnes poistat ne, perut niiden tarvitseman suostumuksen tai poistat tilisi.",
+			"account": "Tilisi, asetuksesi ja suostumuksesi, myös perutut: kunnes poistat tilisi. Voit tehdä sen Tili-sivulla, kun sinulla ei ole voimassa olevaa tilausta.",
 			"payments": "Maksutiedot: kuusi vuotta vuoden päättymisestä, kuten kirjanpitolaki vaatii."
 		}
 	}

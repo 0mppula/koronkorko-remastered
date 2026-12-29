@@ -19,12 +19,15 @@
 			"signIn": "Your user number at Google or GitHub and the sign-in keys they give us, so that you can sign in.",
 			"preferences": "Your theme, currency, units and language, so that you have the same settings on every device.",
 			"calculations": "The calculations you save, with their names and the dates you saved and changed them, so that you can open them again.",
+			"consents": "The consents you give: what for, to which version of the text, in which language and when, and when you withdrew them.",
 			"premium": "If you buy premium, your customer number at Stripe, your plan, its period and its dates. You give your card details to Stripe, and we don't store them."
-		}
+		},
+		"p1": "On the <link>Account page</link> you can download this data, withdraw a consent and delete your account."
 	},
 	"health": {
 		"title": "Health-related values",
-		"p1": "Saved heart rate zones and calorie calculations contain values such as your age, heart rate and body weight, which can count as health data. Save them only if you want us to store them."
+		"p1": "Saved heart rate zones and calorie calculations contain values such as your age, heart rate and body weight, which can count as health data. We store them only with your consent. You can withdraw it at any time on the Account page, and the saved values are then deleted.",
+		"p2": "Calculations of this kind that you saved before we began to ask stay until you delete them. We ask when you change one."
 	},
 	"browser": {
 		"title": "Cookies and what stays in your browser",
@@ -45,6 +48,8 @@
 		"title": "Why we may store it",
 		"items": {
 			"service": "Your account, your settings and your saved calculations: to provide the service you asked for.",
+			"healthValues": "Saved heart rate zones and calorie calculations: because you gave your consent.",
+			"consents": "The record of your consents: because the law requires us to be able to show them.",
 			"payments": "Payment records: because accounting law requires them.",
 			"statistics": "Page statistics: because we have a legitimate interest in knowing which pages are used."
 		}
@@ -63,8 +68,8 @@
 	"retention": {
 		"title": "How long we keep it",
 		"items": {
-			"calculations": "Saved calculations: until you delete them, or until your account is deleted.",
-			"account": "Your account and your settings: until your account is deleted. Write to us if you want it deleted.",
+			"calculations": "Saved calculations: until you delete them, withdraw the consent they need, or delete your account.",
+			"account": "Your account, your settings and your consents, also those you withdrew: until you delete your account. You can do that on the Account page when no subscription is running.",
 			"payments": "Payment records: six years after the end of the year, as accounting law requires."
 		}
 	}
