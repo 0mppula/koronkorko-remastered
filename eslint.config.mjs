@@ -13,7 +13,28 @@ const withoutCompilerRules = (config) => {
 	return { ...config, rules: Object.fromEntries(rules) };
 };
 
+// The index files load every area, so code that runs in the browser imports only its own.
+const importOnlyOneArea = {
+	files: ['app/**/*.tsx', 'components/**', 'hooks/**', 'schemas/*.ts'],
+	ignores: ['**/*.test.ts'],
+	rules: {
+		'no-restricted-imports': [
+			'error',
+			...['@/schemas', '@/lib/calculatorFns'].flatMap((name) =>
+				[name, `${name}/index`].map((path) => ({
+					name: path,
+					message: `Import from one file, such as '${name}/finance'.`,
+				}))
+			),
+		],
+	},
+};
+
 // eslint-config-next already ignores .next and next-env.d.ts. Worktrees live in .claude.
-const eslintConfig = [...nextCoreWebVitals.map(withoutCompilerRules), { ignores: ['.claude/**'] }];
+const eslintConfig = [
+	...nextCoreWebVitals.map(withoutCompilerRules),
+	importOnlyOneArea,
+	{ ignores: ['.claude/**'] },
+];
 
 export default eslintConfig;

@@ -21,10 +21,10 @@ import {
 import { descentInputOptions, descentSolveForOptions } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateDescentPlanning } from '@/lib/calculatorFns';
+import { calculateDescentPlanning } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createDescentPlanningFormDataSchema } from '@/schemas';
+import { createDescentPlanningFormDataSchema } from '@/schemas/aviation';
 import { DescentPlanningReportProps, IDescentPlanningFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DescentPlanningCalculation } from '@prisma/client';

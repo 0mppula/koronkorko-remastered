@@ -1,5 +1,5 @@
 import { fitnessActivities, runningPaceSolveForOptions } from '@/constants/data';
-import { calculateRunningPace, estimateMaxHeartRate } from '@/lib/calculatorFns';
+import { calculateRunningPace, estimateMaxHeartRate } from '@/lib/calculatorFns/fitness';
 import { UNIT_LIMIT_TOLERANCE, UnitPreferences } from '@/lib/units';
 import { FitnessActivity, formatHeartRate } from '@/lib/utils';
 import { z } from 'zod';

@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { FREE_PLAN_CALCULATION_LIMIT } from '@/constants/data';
 import { cn } from '@/lib/utils';
-import { createCalculationNameFormDataSchema } from '@/schemas';
+import { createCalculationNameFormDataSchema } from '@/schemas/shared';
 import { ICalculationNameFormData, IHasFormDataAndName } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DialogTrigger } from '@radix-ui/react-dialog';

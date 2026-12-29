@@ -11,7 +11,7 @@ import {
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { createCalculationNameFormDataSchema } from '@/schemas';
+import { createCalculationNameFormDataSchema } from '@/schemas/shared';
 import { CalculationType, ICalculationNameFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { SquarePen } from 'lucide-react';

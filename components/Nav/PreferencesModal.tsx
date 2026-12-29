@@ -36,7 +36,7 @@ import { getPreferencesTab, PreferencesTab } from '@/lib/preferences';
 import { updateUserPreferences } from '@/lib/queryFns/auth';
 import { parseTheme } from '@/lib/theme';
 import { getUnitOptions, unitQuantities } from '@/lib/units';
-import { createUserPreferencesSchema } from '@/schemas';
+import { createUserPreferencesSchema } from '@/schemas/preferences';
 import { IPreferencesFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';

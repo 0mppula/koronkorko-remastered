@@ -28,7 +28,7 @@ import {
 import { fuelTypes, stationTypes } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateWeightAndBalance } from '@/lib/calculatorFns';
+import { calculateWeightAndBalance } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import {
 	createRowId,
@@ -41,7 +41,7 @@ import {
 	withRowIds,
 } from '@/lib/units';
 import { getFuelUnitContext } from '@/lib/utils';
-import { createWeightAndBalanceFormDataSchema } from '@/schemas';
+import { createWeightAndBalanceFormDataSchema } from '@/schemas/aviation';
 import { IWeightAndBalanceFormData, WeightAndBalanceReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { WeightAndBalanceCalculation } from '@prisma/client';

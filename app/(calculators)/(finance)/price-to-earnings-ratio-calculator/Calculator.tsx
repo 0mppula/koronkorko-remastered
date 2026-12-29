@@ -19,9 +19,9 @@ import {
 	PRICE_TO_EARNINGS_RATIO_CALCULATIONS_QUERY_KEY,
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
-import { calculateEarningsPerShare } from '@/lib/calculatorFns';
+import { calculateEarningsPerShare } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createPriceToEarningsRatioFormDataSchema } from '@/schemas';
+import { createPriceToEarningsRatioFormDataSchema } from '@/schemas/finance';
 import {
 	IPriceToEarningsRatioFormData,
 	PriceToEarningsRatioReportProps,

@@ -5,7 +5,7 @@ import ReportDivider from '@/components/Report/ReportDivider';
 import ReportGroup from '@/components/Report/ReportGroup';
 import ReportSection from '@/components/Report/ReportSection';
 import useUnitsStore from '@/hooks/useUnits';
-import { ISA_TROPOPAUSE_ALTITUDE_M } from '@/lib/calculatorFns';
+import { ISA_TROPOPAUSE_ALTITUDE_M } from '@/lib/calculatorFns/aviation';
 import { formatBaseValue, toBaseUnit } from '@/lib/units';
 import { TrueAirspeedReportProps } from '@/types/calculations';
 import { useTranslations } from 'next-intl';

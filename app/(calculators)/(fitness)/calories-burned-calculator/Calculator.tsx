@@ -28,10 +28,10 @@ import {
 import { fitnessActivities } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateCaloriesBurned } from '@/lib/calculatorFns';
+import { calculateCaloriesBurned } from '@/lib/calculatorFns/fitness';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createCaloriesBurnedFormDataSchema } from '@/schemas';
+import { createCaloriesBurnedFormDataSchema } from '@/schemas/fitness';
 import { CaloriesBurnedReportProps, ICaloriesBurnedFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CaloriesBurnedCalculation } from '@prisma/client';

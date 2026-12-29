@@ -29,11 +29,11 @@ import {
 import { fuelTypes } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateFuelPlanning } from '@/lib/calculatorFns';
+import { calculateFuelPlanning } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
 import { getFuelUnitContext } from '@/lib/utils';
-import { createFuelPlanningFormDataSchema } from '@/schemas';
+import { createFuelPlanningFormDataSchema } from '@/schemas/aviation';
 import { FuelPlanningReportProps, IFuelPlanningFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FuelPlanningCalculation } from '@prisma/client';

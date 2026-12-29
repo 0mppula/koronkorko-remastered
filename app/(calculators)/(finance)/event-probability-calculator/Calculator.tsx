@@ -19,9 +19,9 @@ import {
 	EVENT_PROBABILITY_CALCULATIONS_QUERY_KEY,
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
-import { calculateEventProbability } from '@/lib/calculatorFns';
+import { calculateEventProbability } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createEventProbabilityFormDataSchema } from '@/schemas';
+import { createEventProbabilityFormDataSchema } from '@/schemas/finance';
 import { EventProbabilityReportProps, IEventProbabilityFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EventProbabilityCalculation } from '@prisma/client';

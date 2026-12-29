@@ -19,10 +19,10 @@ import {
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateCloudBase } from '@/lib/calculatorFns';
+import { calculateCloudBase } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createCloudBaseFormDataSchema } from '@/schemas';
+import { createCloudBaseFormDataSchema } from '@/schemas/aviation';
 import { CloudBaseReportProps, ICloudBaseFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CloudBaseCalculation } from '@prisma/client';

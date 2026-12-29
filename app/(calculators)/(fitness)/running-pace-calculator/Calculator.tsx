@@ -22,10 +22,10 @@ import {
 import { runningPaceSolveForOptions } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateRunningPace } from '@/lib/calculatorFns';
+import { calculateRunningPace } from '@/lib/calculatorFns/fitness';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createRunningPaceFormDataSchema } from '@/schemas';
+import { createRunningPaceFormDataSchema } from '@/schemas/fitness';
 import { IRunningPaceFormData, RunningPaceReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { RunningPaceCalculation } from '@prisma/client';

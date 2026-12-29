@@ -13,7 +13,7 @@ import {
 	calculateMach,
 	calculateTimeSpeedDistance,
 	calculateWeightAndBalance,
-} from '@/lib/calculatorFns';
+} from '@/lib/calculatorFns/aviation';
 import {
 	signedAngleDifference,
 	toBaseUnit,

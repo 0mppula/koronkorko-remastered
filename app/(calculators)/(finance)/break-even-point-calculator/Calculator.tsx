@@ -18,9 +18,9 @@ import {
 	BREAK_EVEN_POINT_CALCULATIONS_QUERY_KEY,
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
-import { calcualteBreakEvenPoint } from '@/lib/calculatorFns';
+import { calcualteBreakEvenPoint } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createBreakEvenPointFormDataSchema } from '@/schemas';
+import { createBreakEvenPointFormDataSchema } from '@/schemas/finance';
 import { BreakEvenPointReportProps, IBreakEvenPointFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { BreakEvenPointCalculation } from '@prisma/client';

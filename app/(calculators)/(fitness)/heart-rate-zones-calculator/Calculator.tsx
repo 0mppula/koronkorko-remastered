@@ -19,9 +19,9 @@ import {
 	HEART_RATE_ZONES_CALCULATIONS_QUERY_KEY,
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
-import { calculateHeartRateZones } from '@/lib/calculatorFns';
+import { calculateHeartRateZones } from '@/lib/calculatorFns/fitness';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createHeartRateZonesFormDataSchema } from '@/schemas';
+import { createHeartRateZonesFormDataSchema } from '@/schemas/fitness';
 import { HeartRateZonesReportProps, IHeartRateZonesFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { HeartRateZonesCalculation } from '@prisma/client';

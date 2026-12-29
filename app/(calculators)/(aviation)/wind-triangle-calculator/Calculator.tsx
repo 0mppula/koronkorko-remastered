@@ -20,10 +20,10 @@ import {
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateWindTriangle } from '@/lib/calculatorFns';
+import { calculateWindTriangle } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createWindTriangleFormDataSchema } from '@/schemas';
+import { createWindTriangleFormDataSchema } from '@/schemas/aviation';
 import { IWindTriangleFormData, WindTriangleReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { WindTriangleCalculation } from '@prisma/client';

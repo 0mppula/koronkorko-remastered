@@ -33,9 +33,9 @@ import {
 	durationMultipliers,
 } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
-import { calcualteCoumpoundInterest } from '@/lib/calculatorFns';
+import { calcualteCoumpoundInterest } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createCompoundInterestFormDataSchema } from '@/schemas';
+import { createCompoundInterestFormDataSchema } from '@/schemas/finance';
 import { CompoundInterestReportProps, ICompoundInterestFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CompoundInterestCalculation } from '@prisma/client';
