@@ -70,8 +70,8 @@ Use <closest existing calculator> as the example. Where the merged code differs 
 follow the code and tell me.
 
 <Create the branch feature/<kebab-case> from an up-to-date master | Stay on the current branch
-feature/<kebab-case>.> You can make commits. Don't push. Present your implementation plan first,
-including anything in the plan file you think is wrong or risky.
+feature/<kebab-case>.> Present your implementation plan first, including anything in the plan file
+you think is wrong or risky.
 ```
 
 ### Check the agent's implementation plan
@@ -110,8 +110,8 @@ If the dev overlay blocks clicks on the first compile, reload the page.
 ## 5. PR, merge and clean up
 
 1. The agent runs lint, typecheck, format check and tests before each commit.
-2. Push the branch yourself (the agent doesn't push unless asked) and open a PR (to `master`, or
-   to the `epic/` branch for epic features). CI must pass; check the Vercel preview.
+2. When the plan belongs to an `epic/` branch, the agent pushes and opens the PR into it by itself.
+   A PR to `master` it opens only when asked. CI must pass; check the Vercel preview.
 3. Merge, then delete the remote and local branch and fetch:
 
 ```sh

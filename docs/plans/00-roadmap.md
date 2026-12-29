@@ -149,13 +149,14 @@ After each of the stages 4 to 6: one round of fixes only.
     > Implement `docs/plans/<area>/<file>.md`. Read it, `docs/plans/platform/00-epic.md` and
     > `AGENTS.md` completely before you start. Where the merged code differs from the plan, follow
     > the code and tell me. Update `epic/super-app`, then create the branch named in the plan from
-    > it. You can make commits. Don't push. First show me your implementation plan and anything in
-    > the plan that is unclear or wrong, and wait for my answer.
+    > it. First show me your implementation plan and anything in the plan that is unclear or wrong,
+    > and wait for my answer.
 
 3. Read its implementation plan. This is the cheapest moment to change something.
-4. When it is done, let a new session look at it with `/code-review`. Then test the acceptance
-   criteria by hand and do the "Manual steps for the owner".
-5. Ask for the push and the pull request into `epic/super-app`, look at the Vercel preview, merge.
+4. When it is done, it pushes the branch and opens the pull request into `epic/super-app` by itself
+   ("Git" in `AGENTS.md`). Let a new session look at it with `/code-review`. Then test the
+   acceptance criteria by hand and do the "Manual steps for the owner".
+5. Look at the Vercel preview, merge.
 6. The pull request also sets the plan's Status line to `done`, ticks the list in its epic, and
    corrects the plan and the shared design where the code became different.
 
