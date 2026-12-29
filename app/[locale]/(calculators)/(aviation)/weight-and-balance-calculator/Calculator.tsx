@@ -428,7 +428,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 							{t('weightAndBalance.addStation')}
 						</ButtonWithIcon>
 
-						<div className="flex flex-col gap-4 sm:flex-row">
+						<div className="flex flex-col gap-4 sm:field-row">
 							{hasFuelStation && (
 								<FormField
 									control={form.control}
