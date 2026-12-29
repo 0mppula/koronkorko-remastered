@@ -1,11 +1,10 @@
 import { getAuthSession } from '@/app/actions/auth';
 import TypographyH1 from '@/components/TypographyH1';
 import { Button } from '@/components/ui/button';
+import { Link, redirect } from '@/i18n/navigation';
 import { createPageMetadata } from '@/lib/pageMetadata';
 import { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
-import { redirect } from 'next/navigation';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('landing');
@@ -21,7 +20,7 @@ const page = async () => {
 	const session = await getAuthSession();
 
 	if (!session || session.user.plan !== 'premium') {
-		return redirect('/');
+		return redirect({ href: '/', locale: await getLocale() });
 	}
 
 	const t = await getTranslations('landing');

@@ -9,13 +9,13 @@ import {
 } from '@/constants/calculators';
 import { featuredApps } from '@/constants/data';
 import { loadMessages } from '@/i18n/messages';
+import { Link } from '@/i18n/navigation';
 import { filterCalculators, parseCategory, splitHighlight } from '@/lib/filterCalculators';
 import { createPageMetadata, websiteStructuredData } from '@/lib/pageMetadata';
 import { cn } from '@/lib/utils';
 import { Coins, Dumbbell, ExternalLink, Percent, Plane, type LucideIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 import CalculatorSearch from './CalculatorSearch';
 
 const categoryIcons: Record<CalculatorCategory, LucideIcon> = {

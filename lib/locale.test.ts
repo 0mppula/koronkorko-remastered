@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
 	buildLocaleCookie,
 	getChosenPath,
+	getLocaleCookie,
 	getLocalizedPath,
 	isLocale,
 	LOCALE_COOKIE,
@@ -88,6 +89,25 @@ describe('buildLocaleCookie', () => {
 		expect(buildLocaleCookie(locale)).toBe(
 			`NEXT_LOCALE=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`
 		);
+	});
+});
+
+describe('getLocaleCookie', () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	it.each([
+		['NEXT_LOCALE=fi', 'fi'],
+		['theme=dark; NEXT_LOCALE=sv; other=1', 'sv'],
+		['', undefined],
+		['NEXT_LOCALE=', undefined],
+		['NEXT_LOCALE=xx', undefined],
+		['MY_NEXT_LOCALE=fi', undefined],
+	])('reads "%s" as %s', (cookie, expected) => {
+		vi.stubGlobal('document', { cookie });
+
+		expect(getLocaleCookie()).toBe(expected);
 	});
 });
 

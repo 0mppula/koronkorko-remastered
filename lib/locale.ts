@@ -45,3 +45,12 @@ export const buildLocaleCookie = (locale: Locale) =>
 export const setLocaleCookie = (locale: Locale) => {
 	document.cookie = buildLocaleCookie(locale);
 };
+
+// The language the visitor chose in this browser, if any.
+export const getLocaleCookie = () => {
+	const name = `${LOCALE_COOKIE}=`;
+	const cookie = document.cookie.split('; ').find((entry) => entry.startsWith(name));
+	const value = cookie?.slice(name.length);
+
+	return isLocale(value) ? value : undefined;
+};

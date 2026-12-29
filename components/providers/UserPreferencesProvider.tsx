@@ -6,7 +6,7 @@ import useCurrencyStore from '@/hooks/useCurrency';
 import useLanguage from '@/hooks/useLanguage';
 import useLoadingStore from '@/hooks/useLoadingStore';
 import useUnitsStore from '@/hooks/useUnits';
-import { isLocale } from '@/lib/locale';
+import { getLocaleCookie, isLocale } from '@/lib/locale';
 import { getUser, updateUserPreferences } from '@/lib/queryFns/auth';
 import { isTheme, parseTheme } from '@/lib/theme';
 import { withDefaultUnitPreferences } from '@/lib/units';
@@ -71,7 +71,8 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 			sessionStatus,
 			theme: isTheme(storedTheme) ? storedTheme : parseTheme(theme),
 			currency: isValidCurrency(storedCurrency) ? storedCurrency : currency,
-			locale: isLocale(storedLocale) ? storedLocale : locale,
+			// The page can be in another language than the visitor chose, after a shared link.
+			locale: isLocale(storedLocale) ? storedLocale : (getLocaleCookie() ?? locale),
 			units,
 		});
 	}, [data?.preferences]);
@@ -90,7 +91,9 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 			setCurrency(storedCurrency);
 		}
 
-		if (isLocale(storedLocale) && storedLocale !== locale) {
+		// Only in a browser without a choice of its own. Otherwise a link to a page in another
+		// language could never be opened.
+		if (isLocale(storedLocale) && storedLocale !== locale && !getLocaleCookie()) {
 			setLocale(storedLocale);
 		}
 

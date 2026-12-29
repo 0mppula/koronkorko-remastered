@@ -17,10 +17,10 @@ import {
 } from '@/components/ui/dropdown-menu';
 import useLoginModal from '@/hooks/useLoginModal';
 import usePremiumModal from '@/hooks/usePremiumModal';
+import { getPathname, Link } from '@/i18n/navigation';
 import { LogIn, Menu } from 'lucide-react';
 import { signIn } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { FaGithub, FaGoogle } from 'react-icons/fa';
 import { toast } from 'sonner';
@@ -33,13 +33,17 @@ const LoginModal = () => {
 	const [githubIsLoading, setGithubIsLoading] = useState(false);
 	const { setIsOpen: setIsPremiumModalOpen } = usePremiumModal();
 	const { isOpen: isloginModalIsOpen, setIsOpen: setIsLoginModalOpen } = useLoginModal();
+	const locale = useLocale();
 	const t = useTranslations('nav');
 
 	const socialAction = async (provider: string) => {
 		const stripePaymentLink = localStorage.getItem('stripePaymentLink');
-		const authCallbackPageUrl = stripePaymentLink
-			? `/auth/callback?callbackUrl=${encodeURIComponent(stripePaymentLink)}`
-			: '';
+		const callbackUrl = stripePaymentLink
+			? getPathname({
+					href: `/auth/callback?callbackUrl=${encodeURIComponent(stripePaymentLink)}`,
+					locale,
+				})
+			: window.location.href;
 
 		localStorage.removeItem('stripePaymentLink');
 
@@ -52,7 +56,7 @@ const LoginModal = () => {
 		}
 
 		await signIn(provider, {
-			callbackUrl: authCallbackPageUrl,
+			callbackUrl,
 			redirect: true,
 		}).then((callback) => {
 			if (callback?.error) {

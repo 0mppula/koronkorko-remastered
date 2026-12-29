@@ -13,12 +13,12 @@ import { Label } from '@/components/ui/label';
 import { DELETE_ACCOUNT_WORD } from '@/constants/account';
 import { ACCOUNT_QUERY_KEY } from '@/constants/api';
 import useLoadingStore from '@/hooks/useLoadingStore';
+import { getPathname } from '@/i18n/navigation';
 import { deleteAccount } from '@/lib/queryFns/account';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
 import { signOut } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
@@ -31,6 +31,7 @@ const DeleteAccountCard = ({ canDelete }: DeleteAccountCardProps) => {
 	const [word, setWord] = useState('');
 	const { setIsGlobalLoading } = useLoadingStore();
 	const queryClient = useQueryClient();
+	const locale = useLocale();
 	const t = useTranslations('account');
 	const tCommon = useTranslations('common');
 	const tNav = useTranslations('nav');
@@ -41,7 +42,7 @@ const DeleteAccountCard = ({ canDelete }: DeleteAccountCardProps) => {
 			setIsGlobalLoading(true);
 		},
 		// Loads the front page, so the spinner stays until then.
-		onSuccess: () => signOut({ callbackUrl: '/' }),
+		onSuccess: () => signOut({ callbackUrl: getPathname({ href: '/', locale }) }),
 		onError: (err) => {
 			setIsGlobalLoading(false);
 			toast.error(
@@ -133,13 +134,13 @@ const DeleteAccountCard = ({ canDelete }: DeleteAccountCardProps) => {
 					</Dialog>
 				) : (
 					<Button asChild variant="secondary">
-						<Link
+						<a
 							rel="noreferrer"
 							target="_blank"
 							href={process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL! || '#'}
 						>
 							{tNav('billingPortal')}
-						</Link>
+						</a>
 					</Button>
 				)}
 			</CardContent>

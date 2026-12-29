@@ -9,6 +9,7 @@ import {
 	SelectValue,
 } from '@/components/ui/select';
 import { calculatorCategories } from '@/constants/calculators';
+import { usePathname, useRouter } from '@/i18n/navigation';
 import {
 	type CalculatorCategoryFilter,
 	buildFilterSearchParams,
@@ -16,7 +17,7 @@ import {
 } from '@/lib/filterCalculators';
 import { Calculator, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 interface CalculatorSearchProps {

@@ -32,6 +32,7 @@ import useCurrencyStore from '@/hooks/useCurrency';
 import useLanguage from '@/hooks/useLanguage';
 import useLoadingStore from '@/hooks/useLoadingStore';
 import useUnitsStore from '@/hooks/useUnits';
+import { getLocaleCookie } from '@/lib/locale';
 import { getPreferencesTab, PreferencesTab } from '@/lib/preferences';
 import { updateUserPreferences } from '@/lib/queryFns/auth';
 import { parseTheme } from '@/lib/theme';
@@ -85,8 +86,8 @@ const PreferencesModal = () => {
 		onMutate: () => {
 			setIsGlobalLoading(true);
 		},
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY] });
+		onSuccess: (user) => {
+			queryClient.setQueryData([USER_QUERY_KEY, { sessionStatus }], user);
 		},
 		onError: () => {
 			toast.error(t('saveError'));
@@ -109,7 +110,8 @@ const PreferencesModal = () => {
 		setIsOpen(false);
 
 		const themeChanged = values.theme !== theme;
-		const localeChanged = values.locale !== locale;
+		// Also when only the choice is new: a visitor who came by a link keeps its language.
+		const localeChanged = values.locale !== locale || values.locale !== getLocaleCookie();
 		const currencyChanged = values.currency !== currency;
 		const unitsChanged = unitQuantities.some(
 			({ value: quantity }) => values.units[quantity] !== units[quantity]
@@ -124,17 +126,23 @@ const PreferencesModal = () => {
 		// A new units object reruns the unit conversion in open calculators.
 		if (unitsChanged) setUnits(values.units);
 
-		if (localeChanged) setLocale(values.locale);
+		if (sessionStatus !== 'authenticated') {
+			setLocale(values.locale);
+			return;
+		}
 
-		if (sessionStatus === 'authenticated') {
-			mutate({
+		mutate(
+			{
 				sessionStatus,
 				theme: values.theme,
 				currency: values.currency,
 				locale: values.locale,
 				units: values.units,
-			});
-		}
+			},
+			// Only now, because the page starts again in the new language. Before the preferences
+			// are saved it would load the old ones, and it would lose the message of an error.
+			{ onSuccess: () => setLocale(values.locale) }
+		);
 	};
 
 	return (

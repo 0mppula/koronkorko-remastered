@@ -1,6 +1,5 @@
 import { getAuthSession } from '@/app/actions/auth';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 import { Button } from '../ui/button';
 import HomeLink from './HomeLink';
 import LoginModal from './LoginModal';
@@ -27,13 +26,13 @@ const Nav = async () => {
 
 					{session?.user && (
 						<Button variant="link" className="px-2 lg:px-4">
-							<Link
+							<a
 								rel="noreferrer"
 								target="_blank"
 								href={process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL! || '#'}
 							>
 								{t('billingPortal')}
-							</Link>
+							</a>
 						</Button>
 					)}
 				</div>

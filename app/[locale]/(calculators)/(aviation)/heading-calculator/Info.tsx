@@ -2,9 +2,9 @@ import ReportSection from '@/components/Report/ReportSection';
 import ReportSource from '@/components/Report/ReportSource';
 import TypographyH3 from '@/components/TypographyH3';
 import { buttonVariants } from '@/components/ui/button';
+import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 
 const linkClassName = cn(
 	buttonVariants({ variant: 'link', size: 'sm' }),

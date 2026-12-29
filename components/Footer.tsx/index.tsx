@@ -1,6 +1,6 @@
 import { footerLinks, footerSocialMedia } from '@/constants/data';
+import { Link as PageLink } from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
-import NextLink from 'next/link';
 import { Separator } from '../ui/separator';
 import Link from './Link';
 import Logo from './Logo';
@@ -111,12 +111,12 @@ const Footer = async () => {
 							Kraidie&nbsp;Consulting&nbsp;Oy. {t('allRightsReserved')}
 						</p>
 
-						<NextLink
+						<PageLink
 							href="/privacy"
 							className="hover:underline hover:text-primary dark:hover:text-primary"
 						>
 							{t('links.privacy')}
-						</NextLink>
+						</PageLink>
 					</div>
 				</div>
 			</div>

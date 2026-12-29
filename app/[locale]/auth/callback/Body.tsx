@@ -2,12 +2,13 @@
 import ReportSpinner from '@/components/Spinners/ReportSpinner';
 import { USER_QUERY_KEY } from '@/constants/api';
 import useLoadingStore from '@/hooks/useLoadingStore';
+import { useRouter } from '@/i18n/navigation';
 import { createPaymentUrl } from '@/lib/paymentLinks';
 import { getUser } from '@/lib/queryFns/auth';
 import { User } from '@prisma/client';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
 const Body = () => {
