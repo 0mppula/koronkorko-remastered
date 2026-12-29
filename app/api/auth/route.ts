@@ -8,13 +8,13 @@ export async function GET() {
 	const t = await getValidationTranslator();
 
 	try {
-		if (!session) {
+		const id = session?.user.id;
+
+		if (!id) {
 			return NextResponse.json({ error: t('notAuthorized') }, { status: 401 });
 		}
 
-		const db_user = await db.user.findFirst({
-			where: { id: session?.user.id },
-		});
+		const db_user = await db.user.findUnique({ where: { id } });
 
 		return NextResponse.json({ data: db_user });
 	} catch (error) {
