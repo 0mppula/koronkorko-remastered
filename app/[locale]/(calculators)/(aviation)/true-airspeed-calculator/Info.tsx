@@ -17,7 +17,7 @@ const Info = async () => {
 			<div className="mt-4">
 				<TypographyH3>{t('keyTerms')}</TypographyH3>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					<li>{t('trueAirspeed.keyTerms.item1')}</li>
 					<li>{t('trueAirspeed.keyTerms.item2')}</li>
 
@@ -46,7 +46,7 @@ const Info = async () => {
 
 				<p className="mt-4">{t('trueAirspeed.howItIsCalculated.p1')}</p>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					<li>{t('trueAirspeed.howItIsCalculated.item1')}</li>
 					<li>{t('trueAirspeed.howItIsCalculated.item2')}</li>
 					<li>{t('trueAirspeed.howItIsCalculated.item3')}</li>

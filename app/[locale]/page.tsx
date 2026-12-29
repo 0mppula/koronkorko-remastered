@@ -27,7 +27,7 @@ const categoryIcons: Record<CalculatorCategory, LucideIcon> = {
 
 // The size follows the column, so that the longest names (Kannattavuusrajalaskuri) stay on one line.
 const cardTitleClass =
-	'mb-2 pr-8 leading-snug text-[clamp(1rem,5vw,1.5rem)] sm:text-[clamp(1rem,2.7vw,1.5rem)]';
+	'mb-2 pe-8 leading-snug text-[clamp(1rem,5vw,1.5rem)] sm:text-[clamp(1rem,2.7vw,1.5rem)]';
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => {
 	return (
@@ -142,7 +142,7 @@ export default async function page(props: {
 												cardTitleClass
 											)}
 
-											<div className="absolute top-[20px] right-[20px]">
+											<div className="absolute top-[20px] end-[20px]">
 												<Icon
 													className="w-[1.25rem] h-[1.25rem]"
 													aria-hidden="true"
@@ -183,8 +183,8 @@ export default async function page(props: {
 					>
 						<TypographyH2 className={cardTitleClass}>{app.name}</TypographyH2>
 
-						<div className="absolute top-[20px] right-[20px]">
-							<ExternalLink className="w-[1.25rem] h-[1.25rem]" />
+						<div className="absolute top-[20px] end-[20px]">
+							<ExternalLink className="w-[1.25rem] h-[1.25rem] rtl:-scale-x-100" />
 						</div>
 
 						<Separator className="h-[2px]" />

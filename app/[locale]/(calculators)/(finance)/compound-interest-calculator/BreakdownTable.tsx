@@ -1,5 +1,6 @@
 'use client';
 
+import ReportValue from '@/components/Report/ReportValue';
 import {
 	Table,
 	TableBody,
@@ -39,11 +40,13 @@ const BreakdownTable = ({ data, breakdownInterval, report }: BreakdownTableProps
 					row.contributions < 0 && 'text-destructive'
 				)}
 			>
-				{formatCurrency(row.contributions, currency)}
+				<ReportValue>{formatCurrency(row.contributions, currency)}</ReportValue>
 			</TableCell>
 
 			{/* Interest */}
-			<TableCell>{formatCurrency(row.interest, currency)}</TableCell>
+			<TableCell>
+				<ReportValue>{formatCurrency(row.interest, currency)}</ReportValue>
+			</TableCell>
 
 			{/* Total contributions */}
 			<TableCell
@@ -52,14 +55,18 @@ const BreakdownTable = ({ data, breakdownInterval, report }: BreakdownTableProps
 					row.totalContributions < 0 && 'text-destructive'
 				)}
 			>
-				{formatCurrency(row.totalContributions, currency)}
+				<ReportValue>{formatCurrency(row.totalContributions, currency)}</ReportValue>
 			</TableCell>
 
 			{/* Total interest */}
-			<TableCell>{formatCurrency(row.totalInterest, currency)}</TableCell>
+			<TableCell>
+				<ReportValue>{formatCurrency(row.totalInterest, currency)}</ReportValue>
+			</TableCell>
 
 			{/* Balance */}
-			<TableCell>{formatCurrency(row.balance, currency)}</TableCell>
+			<TableCell>
+				<ReportValue>{formatCurrency(row.balance, currency)}</ReportValue>
+			</TableCell>
 		</TableRow>
 	);
 

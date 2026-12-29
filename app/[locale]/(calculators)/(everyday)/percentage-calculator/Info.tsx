@@ -16,7 +16,7 @@ const Info = async () => {
 			<div className="mt-4">
 				<TypographyH3>{t('percentage.formulas.heading')}</TypographyH3>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					{percentageKinds.map(({ value }) => (
 						<li key={value}>
 							<span className="font-semibold">

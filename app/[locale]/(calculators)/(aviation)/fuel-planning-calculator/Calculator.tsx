@@ -202,7 +202,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 												name="fuelBurnRate"
 												iconType="unit"
 												unitSymbol={`${fuelSymbol}/h`}
-												className="pr-24"
+												className="pe-24"
 												onBlur={(e) => {
 													ifFieldIsEmpty(e) &&
 														form.setValue('fuelBurnRate', 0);
@@ -271,7 +271,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 												name="taxiFuel"
 												iconType="unit"
 												unitSymbol={fuelSymbol}
-												className="pr-20"
+												className="pe-20"
 												placeholder=""
 											/>
 										</FormControl>
@@ -294,7 +294,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 												name="extraFuel"
 												iconType="unit"
 												unitSymbol={fuelSymbol}
-												className="pr-20"
+												className="pe-20"
 												placeholder=""
 											/>
 										</FormControl>

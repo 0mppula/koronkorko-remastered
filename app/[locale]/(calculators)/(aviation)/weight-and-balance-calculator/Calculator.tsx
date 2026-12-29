@@ -257,7 +257,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 											variant="outline"
 											size="sm"
 											icon={Trash2}
-											iconPosition="left"
+											iconPosition="start"
 											aria-label={t('weightAndBalance.removeStationNumber', {
 												number,
 											})}
@@ -364,7 +364,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 																value={field.value ?? ''}
 																iconType="unit"
 																unitSymbol={fuelSymbol}
-																className="pr-20"
+																className="pe-20"
 																placeholder=""
 															/>
 														</FormControl>
@@ -435,7 +435,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 							type="button"
 							variant="outline"
 							icon={Plus}
-							iconPosition="left"
+							iconPosition="start"
 							disabled={fields.length >= MAX_STATIONS}
 							onClick={addStation}
 						>

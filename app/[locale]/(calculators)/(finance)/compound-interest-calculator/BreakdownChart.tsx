@@ -1,5 +1,6 @@
 'use client';
 
+import ReportValue from '@/components/Report/ReportValue';
 import useCurrencyStore from '@/hooks/useCurrency';
 import { ICompoundInterestChartData } from '@/lib/createCounpoundInterestChartData';
 import { getCssVarVal } from '@/lib/getCssVarVal';
@@ -82,11 +83,13 @@ const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps
 	const tooltipLabelFormatter = (label: any) => {
 		return (
 			<span className="text-neutral-700 dark:text-neutral-300 font-semibold">
-				{breakdownInterval === 'yearly'
-					? t('compoundInterest.yearNumber', {
-							year: String((label + 1) % 12 === 0 ? label / 12 : label),
-						})
-					: t('compoundInterest.monthNumber', { month: String(label) })}
+				<ReportValue>
+					{breakdownInterval === 'yearly'
+						? t('compoundInterest.yearNumber', {
+								year: String((label + 1) % 12 === 0 ? label / 12 : label),
+							})
+						: t('compoundInterest.monthNumber', { month: String(label) })}
+				</ReportValue>
 			</span>
 		);
 	};
@@ -108,10 +111,12 @@ const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps
 					}}
 				/>
 				<span className="text-foreground">
-					{t('compoundInterest.chartTooltipValue', {
-						name: props?.name,
-						value: formattedValue,
-					})}
+					<ReportValue>
+						{t('compoundInterest.chartTooltipValue', {
+							name: props?.name,
+							value: formattedValue,
+						})}
+					</ReportValue>
 				</span>
 			</div>,
 		];
@@ -144,7 +149,8 @@ const BreakdownChart = ({ report, data, breakdownInterval }: BreakdownChartProps
 	];
 
 	return (
-		<div className="h-[416px] w-full">
+		// Time runs from left to right in every language.
+		<div className="h-[416px] w-full" dir="ltr">
 			<ResponsiveContainer width="100%" height="100%">
 				<BarChart
 					stackOffset="sign"

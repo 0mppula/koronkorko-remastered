@@ -23,7 +23,7 @@ const Info = async () => {
 
 				<p className="mt-4">{t('turnPerformance.standardRateTurn.p1')}</p>
 
-				<ul className="mt-4 list-disc pl-6 space-y-2">
+				<ul className="mt-4 list-disc ps-6 space-y-2">
 					<li>{t('turnPerformance.standardRateTurn.item1')}</li>
 					<li>{t('turnPerformance.standardRateTurn.item2')}</li>
 					<li>{t('turnPerformance.standardRateTurn.item3')}</li>

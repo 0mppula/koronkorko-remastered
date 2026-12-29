@@ -19,7 +19,7 @@ const Info = async () => {
 
 				<p className="mt-4">{t('descentPlanning.howItIsCalculated.p1')}</p>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					<li>{t('descentPlanning.howItIsCalculated.item1')}</li>
 					<li>{t('descentPlanning.howItIsCalculated.item2')}</li>
 					<li>{t('descentPlanning.howItIsCalculated.item3')}</li>
@@ -32,7 +32,7 @@ const Info = async () => {
 			<div className="mt-4">
 				<TypographyH3>{t('descentPlanning.examples.heading')}</TypographyH3>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					<li>{t('descentPlanning.examples.item1')}</li>
 					<li>{t('descentPlanning.examples.item2')}</li>
 					<li>{t('descentPlanning.examples.item3')}</li>
@@ -42,7 +42,7 @@ const Info = async () => {
 			<div className="mt-4">
 				<TypographyH3>{t('descentPlanning.rulesOfThumb.heading')}</TypographyH3>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					<li>{t('descentPlanning.rulesOfThumb.item1')}</li>
 					<li>{t('descentPlanning.rulesOfThumb.item2')}</li>
 					<li>{t('descentPlanning.rulesOfThumb.item3')}</li>
