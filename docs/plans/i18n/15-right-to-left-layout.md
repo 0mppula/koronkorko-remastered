@@ -81,6 +81,31 @@ small `Formula` component.
 left or right classes, with a list of allowed files and classes. It names the replacement in its
 message.
 
+## Also in this pull request: no empty required fields
+
+Asked for by the owner on 2026-12-29. It has nothing to do with the direction, so it comes **first and
+in a commit of its own**. Take the "before" screenshots after it.
+
+Four calculators show an empty required field after switching the question. They get a default value
+that fits the other ones, so that every question shows the same example from another side:
+
+| Calculator          | Field      | Default (base unit) | Fits                              |
+| ------------------- | ---------- | ------------------- | --------------------------------- |
+| `percentage`        | `part`     | 12                  | 15% of 80                         |
+| `percentage`        | `from`     | 80                  | 80 + 15% = 92                     |
+| `percentage`        | `to`       | 92                  | 92 is 15% more than 80            |
+| `timeSpeedDistance` | `time`     | 90 min              | 210 NM at 140 kt                  |
+| `descentPlanning`   | `distance` | 20 NM               | 6,000 ft at 600 ft/min and 120 kt |
+| `runningPace`       | `pace`     | 5 min/km            | 10 km in 50 min                   |
+
+- **Optional fields stay empty** (gust, stall speed, resting heart rate, taxi fuel): empty means "not
+  used", and a value would change the result. Fields that start at 0 stay as they are.
+- **A saved calculation** stores only the fields of its own question. After opening it, the others
+  are empty (`withMissingInputs`). Switching the question should fill an empty required field with
+  its default there too. Never fill a field that is shown when the calculation opens.
+- `AGENTS.md`: a required field always has a default value, also when it is hidden at first. Say
+  the same in `docs/adding-a-calculator.md` and in `docs/plans/_template.md` if they mention defaults.
+
 ## Needs the owner's approval
 
 `@radix-ui/react-direction` as a direct dependency. It is already installed as a part of the Radix
@@ -98,11 +123,14 @@ packages. If it isn't approved: read `useLocale()` in the wrappers in `component
 
 - `getTextDirection`: `−5.00 °C`, `1:23:45`, `Boeing 737` → `ltr`; `15 kt من اليمين` → `rtl`; empty
   → `ltr`.
+- Every question of the four calculators gives a result with the default values, and all questions of
+  one calculator agree with each other.
 - The check finds `ml-6`, `md:right-6`, `-right-2`, `!pr-10`, and not `left-[50%]` in the dialog,
   `text-lg` or `mr` in a word.
 
 ## Acceptance criteria
 
+- No required field is empty in any calculator, whatever is selected.
 - **Before and after in English, light and dark:** screenshots of the landing page, one calculator
   per area with a report, the Preferences window, the menus and the login window at 320, 768 and
   1280 px are the same pixel for pixel. Take the first set before the first change.

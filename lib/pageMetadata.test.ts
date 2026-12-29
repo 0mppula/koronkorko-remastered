@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import { calculators } from '@/constants/calculators';
-import { locales } from '@/constants/data';
+import { htmlLang, locales } from '@/constants/data';
 import { createPageMetadata } from '@/lib/pageMetadata';
 
 const pagesFolder = join(__dirname, '../app/[locale]');
@@ -30,6 +30,7 @@ describe('createPageMetadata', () => {
 		['fi', '/fi/crosswind-calculator'],
 		['sv', '/sv/crosswind-calculator'],
 		['es', '/es/crosswind-calculator'],
+		['zh', '/zh/crosswind-calculator'],
 	] as const)(
 		'gives a listed page in %s its own address and all languages',
 		(locale, address) => {
@@ -50,6 +51,7 @@ describe('createPageMetadata', () => {
 						fi: 'https://www.koronkorko.com/fi/crosswind-calculator',
 						sv: 'https://www.koronkorko.com/sv/crosswind-calculator',
 						es: 'https://www.koronkorko.com/es/crosswind-calculator',
+						'zh-Hans': 'https://www.koronkorko.com/zh/crosswind-calculator',
 						'x-default': 'https://www.koronkorko.com/crosswind-calculator',
 					},
 				},
@@ -126,6 +128,7 @@ describe('sitemap', () => {
 				`${site}/fi${path === '/' ? '' : path}`,
 				`${site}/sv${path === '/' ? '' : path}`,
 				`${site}/es${path === '/' ? '' : path}`,
+				`${site}/zh${path === '/' ? '' : path}`,
 			])
 		);
 		expect(new Set(paths).size).toBe(paths.length);
@@ -139,7 +142,7 @@ describe('sitemap', () => {
 			const [first, ...others] = versions.map(({ alternates }) => alternates?.languages);
 
 			expect(first).toEqual({
-				...Object.fromEntries(versions.map(({ url }, i) => [locales[i], url])),
+				...Object.fromEntries(versions.map(({ url }, i) => [htmlLang[locales[i]], url])),
 				'x-default': versions[0].url,
 			});
 			others.forEach((languages) => expect(languages).toEqual(first));

@@ -1,0 +1,27 @@
+{
+	"sections": {
+		"technologies": "技术",
+		"resources": "资源",
+		"developer": "开发者",
+		"other": "其他"
+	},
+	"links": {
+		"portfolio": "Omar Kraidié 的作品集",
+		"github": "Omar Kraidié 的 GitHub",
+		"moneyMapper": "项目：Money Mapper",
+		"coinCaps": "项目：CoinCaps",
+		"koronKorkoMern": "项目：KoronKorko (MERN)",
+		"technologyBooks": "技术书籍",
+		"compoundInterestWikipedia": "复利（维基百科）",
+		"privacy": "隐私"
+	},
+	"social": {
+		"github": "GitHub",
+		"linkedin": "LinkedIn",
+		"email": "电子邮件",
+		"sourceCode": "源代码"
+	},
+	"developedBy": "开发者",
+	"madeInFinland": "芬兰制作",
+	"allRightsReserved": "保留所有权利。"
+}

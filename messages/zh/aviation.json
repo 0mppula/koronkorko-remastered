@@ -1,0 +1,208 @@
+{
+	"options": {
+		"timeSpeedDistanceSolveForOptions": {
+			"distance": "距离",
+			"groundspeed": "地速",
+			"time": "时间"
+		},
+		"variationDirections": {
+			"east": "东",
+			"west": "西"
+		},
+		"windTypes": {
+			"headwind": "逆风",
+			"tailwind": "顺风"
+		},
+		"descentSolveForOptions": {
+			"topOfDescent": "下降顶点",
+			"verticalSpeed": "所需垂直速度"
+		},
+		"descentInputOptions": {
+			"verticalSpeed": "垂直速度",
+			"angle": "下降角"
+		},
+		"stationTypes": {
+			"weight": "重量",
+			"fuel": "燃油"
+		}
+	},
+	"crosswind": {
+		"runwayHeadingMagnetic": "跑道方向（磁方向）",
+		"runway": "跑道",
+		"windDirectionMagneticFrom": "风向（磁方向，来向）",
+		"windDirection": "风向",
+		"windSpeed": "风速",
+		"gustSpeedOptional": "阵风风速（选填）",
+		"runwayHeading": "跑道方向",
+		"wind": "风",
+		"windValue": "{direction}，{speed}",
+		"windGustValue": "{direction}，{speed}，阵风 {gust}",
+		"crosswind": "侧风",
+		"crosswindFromRight": "{speed}，来自右侧",
+		"crosswindFromLeft": "{speed}，来自左侧",
+		"headwind": "逆风",
+		"tailwind": "顺风",
+		"gustCrosswind": "阵风时的侧风",
+		"gustHeadwind": "阵风时的逆风",
+		"gustTailwind": "阵风时的顺风"
+	},
+	"windTriangle": {
+		"trueCourse": "真航线角",
+		"trueAirspeed": "真空速",
+		"windDirectionTrueFrom": "风向（真方向，来向）",
+		"windDirection": "风向",
+		"windSpeed": "风速",
+		"wind": "风",
+		"windValue": "{direction}，{speed}",
+		"windCorrectionAngle": "偏流修正角",
+		"correctionRight": "向右 {angle}",
+		"correctionLeft": "向左 {angle}",
+		"trueHeading": "真航向",
+		"groundspeed": "地速"
+	},
+	"densityAltitude": {
+		"fieldElevation": "机场标高",
+		"qnhAltimeterSetting": "QNH / 高度表设定值",
+		"qnh": "QNH",
+		"outsideAirTemperature": "外界大气温度",
+		"pressureAltitude": "气压高度",
+		"isaTemperature": "ISA 温度",
+		"isaDeviation": "ISA 偏差",
+		"densityAltitude": "密度高度"
+	},
+	"fuelPlanning": {
+		"fuelType": "燃油类型",
+		"selectFuelType": "选择燃油类型",
+		"fuelBurnRate": "小时耗油量",
+		"burnRate": "小时耗油量",
+		"flightTime": "飞行时间",
+		"reserveTime": "储备时间",
+		"taxiFuelOptional": "滑行燃油（选填）",
+		"extraFuelOptional": "额外燃油（选填）",
+		"tripFuel": "航程燃油",
+		"reserveFuel": "储备燃油",
+		"taxiFuel": "滑行燃油",
+		"extraFuel": "额外燃油",
+		"totalFuel": "燃油总量",
+		"totalFuelMass": "燃油总量（质量）",
+		"totalFuelVolume": "燃油总量（体积）"
+	},
+	"trueAirspeed": {
+		"calibratedAirspeedCas": "校正空速（CAS）",
+		"cas": "CAS",
+		"pressureAltitude": "气压高度",
+		"outsideAirTemperature": "外界大气温度",
+		"calibratedAirspeed": "校正空速",
+		"trueAirspeed": "真空速",
+		"machNumber": "马赫数",
+		"densityAltitude": "密度高度",
+		"aboveNotCalculated": "高于 {altitude}（未计算）"
+	},
+	"timeSpeedDistance": {
+		"solveFor": "要计算的量",
+		"distance": "距离",
+		"groundspeed": "地速",
+		"time": "时间"
+	},
+	"heading": {
+		"trueHeading": "真航向",
+		"variation": "磁差",
+		"variationDirection": "磁差方向",
+		"direction": "方向",
+		"selectEastOrWest": "选择东或西",
+		"deviationCorrectionFromCompassCard": "罗差修正值（取自罗差表）",
+		"deviationCorrection": "罗差修正值",
+		"optional": "选填",
+		"magneticHeading": "磁航向",
+		"compassHeading": "罗航向",
+		"notCalculatedNoDeviation": "未计算（没有罗差修正值）"
+	},
+	"cloudBase": {
+		"temperature": "气温",
+		"dewPoint": "露点",
+		"fieldElevation": "机场标高",
+		"optional": "选填",
+		"spread": "温度露点差",
+		"cloudBaseAgl": "云底高度（AGL）",
+		"cloudBaseMsl": "云底高度（MSL）"
+	},
+	"glideDistance": {
+		"altitude": "高度",
+		"terrainElevation": "地形标高",
+		"glideRatio": "滑翔比",
+		"glideTrueAirspeedOptional": "滑翔真空速（选填）",
+		"windSpeedOptional": "风速（选填）",
+		"windType": "风的类型",
+		"type": "类型",
+		"headwindOrTailwind": "逆风或顺风",
+		"glideTrueAirspeed": "滑翔真空速",
+		"heightAboveTerrain": "离地高度",
+		"glideDistance": "滑翔距离",
+		"groundspeed": "地速",
+		"glideTime": "滑翔时间",
+		"descentRate": "下降率"
+	},
+	"turnPerformance": {
+		"trueAirspeedTas": "真空速（TAS）",
+		"tas": "TAS",
+		"bankAngle": "坡度",
+		"stallSpeedOptional": "失速速度（选填）",
+		"trueAirspeed": "真空速",
+		"stallSpeed": "失速速度",
+		"rateOfTurn": "转弯率",
+		"turnRadius": "转弯半径",
+		"loadFactor": "载荷因数",
+		"timeFor360": "转 360° 所需时间",
+		"standardRateBankAngle": "标准速率转弯坡度",
+		"stallSpeedInTurn": "转弯中的失速速度"
+	},
+	"descentPlanning": {
+		"solveFor": "要计算的量",
+		"descentBy": "下降方式",
+		"currentAltitude": "当前高度",
+		"targetAltitude": "目标高度",
+		"groundspeed": "地速",
+		"verticalSpeed": "垂直速度",
+		"descentAngle": "下降角",
+		"distance": "距离",
+		"topOfDescent": "下降顶点",
+		"startDescentBefore": "在目标前 {distance} 处开始下降",
+		"requiredVerticalSpeed": "所需垂直速度",
+		"timeToDescend": "下降时间",
+		"descentGradient": "下降梯度"
+	},
+	"weightAndBalance": {
+		"stationNumber": "站位 {number}",
+		"removeStationNumber": "移除站位 {number}",
+		"remove": "移除",
+		"name": "名称",
+		"type": "类型",
+		"selectType": "选择类型",
+		"fuel": "燃油",
+		"weight": "重量",
+		"arm": "力臂",
+		"addStation": "添加站位",
+		"fuelType": "燃油类型",
+		"selectFuelType": "选择燃油类型",
+		"maxTakeoffWeightOptional": "最大起飞重量（选填）",
+		"station": "站位",
+		"moment": "力矩",
+		"totalWeight": "总重量",
+		"centerOfGravity": "重心",
+		"notAvailable": "无法计算",
+		"totalMoment": "总力矩",
+		"momentPer1000": "力矩/1000",
+		"maxTakeoffWeight": "最大起飞重量",
+		"weightCheck": "重量检查",
+		"exceedsMaxTakeoffWeight": "超过最大起飞重量，超出 {amount}",
+		"withinMaxTakeoffWeight": "未超出最大起飞重量（剩余 {amount}）",
+		"defaultStations": {
+			"emptyAircraft": "空机",
+			"pilot": "飞行员",
+			"frontPassenger": "前排乘客",
+			"rearPassengers": "后排乘客",
+			"baggage": "行李",
+			"fuel": "燃油"
+		}
+	}
+}

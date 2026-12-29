@@ -12,7 +12,7 @@ calculations. Free-plan users are limited to `FREE_PLAN_CALCULATION_LIMIT` saves
 premium is bought via Stripe. Currency and unit preferences (speed, altitude, temperature,
 pressure, fuel, distance, vertical speed, weight, arm, running distance, pace; `unitQuantities` in `lib/units.ts`) are kept
 in persisted Zustand stores (localStorage) and synced to `User.preferences` for signed-in users.
-The language (`en`, `fi`, `sv`, `es`) is part of the address (`/fi/…`, `/es/…`, English without a prefix).
+The language (`en`, `fi`, `sv`, `es`, `zh`) is part of the address (`/fi/…`, `/zh/…`, English without a prefix).
 The language someone chose is kept in the `NEXT_LOCALE` cookie and synced the same way.
 
 ## Stack
@@ -347,6 +347,9 @@ that change by country or year: the user types them.
 
 - Locales: `locales`, `Locale`, `defaultLocale` (`en`) in `constants/data.ts`. First visits are
   English (no `Accept-Language` detection).
+- `htmlLang` in `constants/data.ts` has the code for browsers and search engines: `<html lang>`,
+  `hreflang` and `:lang(…)` in `app/globals.css` use it. It differs from the locale in Chinese
+  (`zh-Hans`, address `/zh`).
 - A page's language comes only from its address. `/fi/…` is Finnish for everybody, whatever the
   cookie says. `proxy.ts` reads the `NEXT_LOCALE` cookie: an address without a language opens in the
   chosen one, with one redirect (`getChosenPath`). `/en/…` leads to the address without it.
@@ -438,7 +441,8 @@ that change by country or year: the user types them.
   `await getValidationTranslator()`.
   Only generic predicates are templates, in `validation.generic`, with an invariant `{field}`
   slot: fi `{field}: arvo …`, sv `{field}: värdet …`, es `{field}: el valor …`, so they read
-  correctly with singular and plural field names and nothing agrees with `{field}`. Field names are in
+  correctly with singular and plural field names and nothing agrees with `{field}`. In zh the verb
+  follows directly (`{field}必须…`), so a field name there ends with a Chinese character or a bracket. Field names are in
   `validation.<id>.fields.<field>` (the form label, sentence case); everything else (cross-field,
   computed-result and select messages) is a whole sentence in `validation.<id>`. Limits are
   passed as formatted strings (`{limit}`: `200.00 kt`, `24 h`, `0°`).
@@ -455,7 +459,7 @@ that change by country or year: the user types them.
   titles exactly as in English; unit words and "p." are translated, and quotations from English
   sources are paraphrased without quotation marks. Everyday texts in Finnish, Swedish and Spanish
   write a non-breaking space before the percent sign (`15\u00a0%` in the JSON file). In Spanish the
-  other texts do too, except the fitness texts.
+  other texts do too, except the fitness texts. Chinese texts write no space there.
 - Language names in the Preferences modal (`localeNames` in `constants/data.ts`) are shown in their
   own language and not translated.
 - `docs/translating.md` is the process for every new text and every new language: glossary,
@@ -467,6 +471,8 @@ that change by country or year: the user types them.
 
 ### Formatting
 
+- `app/globals.css` sets the font: Poppins (`--font-poppins`) for every language, and in Chinese the
+  device's own font behind it, because Poppins has no Chinese characters. Chinese has no italics.
 - Number formatting doesn't change with the language: aviation and fitness values in fixed
   `en-US`, money by currency (`formatCurrency`), other finance numbers, everyday numbers and percentages in the
   browser locale (`formatNumber`, `formatPercentage`).

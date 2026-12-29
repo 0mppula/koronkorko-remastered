@@ -1,0 +1,25 @@
+{
+	"options": {
+		"percentageKinds": {
+			"percentOf": "一个数的百分之几是多少？",
+			"percentageShare": "一个数是另一个数的百分之几？",
+			"percentageChange": "一个数变化了百分之几？",
+			"applyChange": "一个数按百分比变化后是多少？",
+			"beforeChange": "一个数按百分比变化前是多少？"
+		}
+	},
+	"percentage": {
+		"kind": "你想计算什么？",
+		"percentage": "百分比",
+		"part": "部分",
+		"total": "总数",
+		"from": "原数值",
+		"to": "新数值",
+		"change": "变化百分比",
+		"numberBefore": "变化前的数值",
+		"numberAfter": "变化后的数值",
+		"changeHint": "如果是减少，请输入负号。",
+		"result": "结果",
+		"difference": "差值"
+	}
+}

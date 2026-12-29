@@ -10,6 +10,7 @@ import {
 import enCalculators from '@/messages/en/calculators.json';
 import enLanding from '@/messages/en/landing.json';
 import esCalculators from '@/messages/es/calculators.json';
+import zhCalculators from '@/messages/zh/calculators.json';
 
 const list = [
 	{ name: 'Markup Calculator', category: 'finance', description: 'Selling price and cost.' },
@@ -53,6 +54,13 @@ const spanishCalculators = calculators.map((calculator) => ({
 	name: esCalculators[calculator.id].name,
 	englishName: enCalculators[calculator.id].name,
 	description: esCalculators[calculator.id].description,
+}));
+
+const chineseCalculators = calculators.map((calculator) => ({
+	...calculator,
+	name: zhCalculators[calculator.id].name,
+	englishName: enCalculators[calculator.id].name,
+	description: zhCalculators[calculator.id].description,
 }));
 
 const names = (result: readonly { name: string }[]) => result.map((c) => c.name);
@@ -217,6 +225,18 @@ describe('filterCalculators', () => {
 			]);
 		}
 	);
+
+	// Chinese has no spaces, so a query is often the middle of a longer word.
+	it.each([
+		['复利', '复利计算器'],
+		['利计', '复利计算器'],
+		['compound', '复利计算器'],
+		['盈率', '市盈率计算器'],
+		['crosswind', '侧风计算器'],
+		['跑道', '侧风计算器'],
+	])('finds "%s" in Chinese', (query, name) => {
+		expect(names(filterCalculators(chineseCalculators, query, 'all'))).toEqual([name]);
+	});
 });
 
 describe('splitHighlight', () => {
@@ -262,6 +282,34 @@ describe('splitHighlight', () => {
 		expect(splitHighlight('Crosswind', 'crö')).toEqual([
 			{ text: 'Cro', match: true },
 			{ text: 'sswind', match: false },
+		]);
+	});
+
+	it('marks a part of a Chinese word', () => {
+		expect(splitHighlight('复利利率计算器', '利率')).toEqual([
+			{ text: '复利', match: false },
+			{ text: '利率', match: true },
+			{ text: '计算器', match: false },
+		]);
+	});
+
+	// `𠮷` and `𐐀` have two places each in a JavaScript string.
+	it('never splits a character', () => {
+		expect(splitHighlight('在𠮷野家', '𠮷')).toEqual([
+			{ text: '在', match: false },
+			{ text: '𠮷', match: true },
+			{ text: '野家', match: false },
+		]);
+		expect(splitHighlight('在𠮷野家', '\ud842')).toEqual([
+			{ text: '在', match: false },
+			{ text: '𠮷', match: true },
+			{ text: '野家', match: false },
+		]);
+		// Upper and lower case of the same letter.
+		expect(splitHighlight('a𐐀b', '𐐨')).toEqual([
+			{ text: 'a', match: false },
+			{ text: '𐐀', match: true },
+			{ text: 'b', match: false },
 		]);
 	});
 

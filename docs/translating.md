@@ -16,6 +16,8 @@ New texts of an existing language go through the same steps, only for those text
 2. `constants/data.ts`: the code in `locales` and the language's own name in `localeNames`, in the
    order en, fi, sv, es, zh, ar. The proxy, the sitemap, `hreflang`, the setting and the API follow
    from `locales`. A place that still misses the language is a type error (`Record<Locale, …>`).
+   `htmlLang` has the code for browsers and search engines. It is the same as the locale unless the
+   language has two ways of writing (`zh-Hans`).
 3. `messages/messages.test.ts`: the tests run for the language by themselves. They want a folder for
    every language in `locales` and the other way round, and no English text left, so the settings and
    all the files go into one commit.
@@ -25,7 +27,9 @@ New texts of an existing language go through the same steps, only for those text
    forms of every language already.
 5. The lists of languages in `README.md`, `AGENTS.md` (also the generic validation messages and the
    percent sign) and `docs/adding-a-calculator.md`.
-6. The privacy page and the consent text say that the English text applies (`translationNote`). They
+6. The font. Poppins has only Latin letters: a language with others needs a rule for them in
+   `app/globals.css`, as `:lang(zh-Hans)` has.
+7. The privacy page and the consent text say that the English text applies (`translationNote`). They
    are only translated: nobody asks the users again, and `privacyUpdatedAt` stays.
 
 ## 1. Glossary first
@@ -59,9 +63,12 @@ Good sources:
   words pilots use, which can differ from the EU text.
 - Aviation in Spanish: the sources at the end of `docs/glossary/es.md`. National rules that repeat
   ICAO's annexes (Spain's RD 57/2002, Bolivia's RAB 121) have ICAO's own words and can be opened.
-- Aviation in Chinese and Arabic: UNTERM, the term database of the United Nations, and ICAO's texts
-  in those languages. For Spanish, a program could open neither. Look for national rules that repeat
-  the annexes instead.
+- Aviation in Chinese: the sources at the end of `docs/glossary/zh.md`. The rules of the Chinese
+  authority (CCAR-91, CCAR-121) open on the site of the Ministry of Transport, not on the authority's
+  own.
+- Aviation in Arabic: UNTERM, the term database of the United Nations, and ICAO's texts in the
+  language. For Spanish and Chinese, a program could open neither. Look for national rules that
+  repeat the annexes instead.
 - Health and fitness: national guidelines and medical journals.
 - Wikipedia in the language, through the language links of the English article, when nothing better
   opens.
@@ -125,7 +132,8 @@ The pull request shows the list and what was done about each point.
 
 Open every page in the language, at 320 px and on a wide screen. Look for texts that are cut off,
 overlap, or push something out of its place, and for words cut in the middle by a line break. Long
-labels and names are the usual reason.
+labels and names are the usual reason. Chinese may break after any character: look there for a single
+character on the last line, and for a value that is separated from its unit.
 
 Look at every select with each of its choices: a text that doesn't fit ends in “…”, and two choices
 can then look the same. Shorten the words, not the letters.

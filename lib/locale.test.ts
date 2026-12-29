@@ -12,11 +12,11 @@ import {
 } from '@/lib/locale';
 
 describe('isLocale', () => {
-	it.each(['en', 'fi', 'sv', 'es'])('accepts %s', (value) => {
+	it.each(['en', 'fi', 'sv', 'es', 'zh'])('accepts %s', (value) => {
 		expect(isLocale(value)).toBe(true);
 	});
 
-	it.each([undefined, null, '', 'de', 'FI', ' fi', 'fi-FI', 'en'.repeat(1000), 1, {}])(
+	it.each([undefined, null, '', 'de', 'FI', ' fi', 'fi-FI', 'zh-Hans', 'en'.repeat(1000), 1, {}])(
 		'rejects %s',
 		(value) => {
 			expect(isLocale(value)).toBe(false);
@@ -25,7 +25,7 @@ describe('isLocale', () => {
 });
 
 describe('parseLocale', () => {
-	it.each(['en', 'fi', 'sv', 'es'] as const)('returns %s unchanged', (value) => {
+	it.each(['en', 'fi', 'sv', 'es', 'zh'] as const)('returns %s unchanged', (value) => {
 		expect(parseLocale(value)).toBe(value);
 	});
 
@@ -54,6 +54,7 @@ describe('getChosenPath', () => {
 		['/markup-calculator', 'fi', '/fi/markup-calculator'],
 		['/en', 'sv', '/sv'],
 		['/', 'es', '/es'],
+		['/', 'zh', '/zh'],
 		['/en/markup-calculator', 'sv', '/sv/markup-calculator'],
 		['/EN/markup-calculator', 'sv', '/sv/markup-calculator'],
 		// Not languages, only addresses that start with the same letters.
@@ -63,10 +64,10 @@ describe('getChosenPath', () => {
 		expect(getChosenPath(path, chosen)).toBe(expected);
 	});
 
-	it.each(['/fi', '/fi/markup-calculator', '/FI', '/sv', '/sv/markup-calculator', '/es'])(
+	it.each(['/fi', '/fi/markup-calculator', '/FI', '/sv', '/sv/markup-calculator', '/es', '/zh'])(
 		'leaves %s alone, whatever was chosen',
 		(path) => {
-			for (const chosen of ['en', 'fi', 'sv', 'es'] as const) {
+			for (const chosen of ['en', 'fi', 'sv', 'es', 'zh'] as const) {
 				expect(getChosenPath(path, chosen)).toBeNull();
 			}
 		}
@@ -86,7 +87,7 @@ describe('buildLocaleCookie', () => {
 	});
 
 	// One year = 365 × 24 × 60 × 60 = 31,536,000 seconds.
-	it.each(['en', 'fi', 'sv', 'es'] as const)(
+	it.each(['en', 'fi', 'sv', 'es', 'zh'] as const)(
 		'builds a one-year, site-wide cookie for %s',
 		(locale) => {
 			expect(buildLocaleCookie(locale)).toBe(
@@ -105,6 +106,7 @@ describe('getLocaleCookie', () => {
 		['NEXT_LOCALE=fi', 'fi'],
 		['theme=dark; NEXT_LOCALE=sv; other=1', 'sv'],
 		['NEXT_LOCALE=es', 'es'],
+		['NEXT_LOCALE=zh', 'zh'],
 		['', undefined],
 		['NEXT_LOCALE=', undefined],
 		['NEXT_LOCALE=xx', undefined],

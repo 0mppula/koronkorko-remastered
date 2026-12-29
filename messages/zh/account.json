@@ -1,0 +1,39 @@
+{
+	"title": "账户",
+	"description": "查看、下载和删除 KoronKorko 存储的关于你的数据。",
+	"signInHint": "登录后可以查看、下载和删除我们存储的关于你的数据。",
+	"loadError": "无法加载你的账户。请稍后再试。",
+	"yourData": "你的数据",
+	"name": "姓名",
+	"email": "电子邮件地址",
+	"savedCalculations": "已保存的计算记录",
+	"notGiven": "未提供",
+	"downloadHint": "文件包含我们存储的关于你的所有数据，但不包括登录密钥。文件格式为 JSON。",
+	"download": "下载我的数据",
+	"consentTitle": "同意",
+	"noConsents": "你还没有给出任何同意。当你第一次保存与健康有关的数值时，我们会征求你的同意。",
+	"givenOn": "同意日期：{date}",
+	"withdraw": "撤回",
+	"withdrawTitle": "要撤回你的同意吗？",
+	"withdrawWarning": "{count, plural, =0 {你没有保存需要此同意的记录。} other {这还会删除 # 条需要此同意的已保存记录。}}",
+	"withdrawDownloadHint": "如果想保留你的数据，请先下载。",
+	"withdrawn": "同意已撤回",
+	"withdrawError": "撤回同意时出错。请稍后再试。",
+	"deleteTitle": "删除账户",
+	"deleteWarning": "这会删除你的账户和你保存的所有内容，而且无法恢复。",
+	"deleteConfirmLabel": "输入 {word} 以确认",
+	"deleteButton": "删除我的账户",
+	"deleteBlocked": "你有一个正在生效的订阅。请先在账单管理中取消订阅。已付费的期限结束后，你就可以删除账户。如果想更早删除，请写信给我们。",
+	"deleteError": "删除账户时出错。请稍后再试。",
+	"consent": {
+		"accept": "是，存储这些数值",
+		"decline": "不，不要保存",
+		"error": "存储你的同意时出错。没有保存任何内容。",
+		"translationNote": "这是译文。如果与英文文本不一致，以英文文本为准。",
+		"body": {
+			"name": "与健康有关的数值",
+			"title": "要保存与健康有关的数值吗？",
+			"text": "此计算记录包含有关你身体的数值，例如年龄、心率或体重。我们存储这些数值只是为了让你以后可以再次打开它们，其他任何人都不会看到。你可以随时在“账户”中撤回同意；撤回后，已保存的数值会被删除。"
+		}
+	}
+}

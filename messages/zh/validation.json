@@ -1,0 +1,294 @@
+{
+	"notAuthorized": "未获授权",
+	"calculationLimitReached": "你的套餐可以保存的计算记录已达到上限。",
+	"somethingWentWrong": "出错了",
+	"invalidRequestBody": "请求内容无效",
+	"consentRequired": "保存此内容需要你的同意。",
+	"generic": {
+		"required": "{field}为必填项",
+		"notString": "{field}必须是文本",
+		"tooLong": "{field}不能超过 {max} 个字符",
+		"notNumber": "{field}必须是数字",
+		"notFinite": "{field}必须是有限的数字",
+		"negative": "{field}不能为负数",
+		"greaterThan": "{field}必须大于 {limit}",
+		"min": "{field}不能小于 {limit}",
+		"max": "{field}不能大于 {limit}",
+		"atLeast": "{field}至少为 {limit}",
+		"between": "{field}必须在 {min} 到 {max} 之间",
+		"wholeNumber": "{field}必须是整数"
+	},
+	"calculationName": {
+		"fields": { "name": "名称" },
+		"empty": "名称不能为空"
+	},
+	"preferences": {
+		"invalidTheme": "主题无效",
+		"invalidCurrency": "货币无效",
+		"invalidLanguage": "语言无效",
+		"unitsRequired": "必须提供单位偏好设置",
+		"invalidUnit": {
+			"speed": "速度单位无效",
+			"altitude": "高度单位无效",
+			"temperature": "温度单位无效",
+			"pressure": "气压单位无效",
+			"fuel": "燃油单位无效",
+			"distance": "距离单位无效",
+			"verticalSpeed": "垂直速度单位无效",
+			"weight": "重量单位无效",
+			"arm": "力臂单位无效",
+			"runningDistance": "跑步距离单位无效",
+			"pace": "配速单位无效"
+		}
+	},
+	"account": {
+		"invalidConfirmation": "输入 {word} 以确认",
+		"invalidConsent": "未知的同意类型",
+		"subscriptionRunning": "订阅仍在生效时，无法删除账户"
+	},
+	"markup": {
+		"fields": { "cost": "成本", "salesPrice": "售价" }
+	},
+	"breakEvenPoint": {
+		"fields": {
+			"fixedCosts": "固定成本",
+			"variableCostPerUnit": "单位变动成本",
+			"pricePerUnit": "单价"
+		},
+		"priceNotAboveVariableCost": "单价必须大于单位变动成本"
+	},
+	"investmentTime": {
+		"fields": {
+			"startingBalance": "初始金额",
+			"endingBalance": "最终金额",
+			"annualInterestRate": "年利率"
+		},
+		"endingNotAboveStarting": "最终金额必须大于初始金额",
+		"startingNotBelowEnding": "初始金额必须小于最终金额"
+	},
+	"presentValue": {
+		"fields": {
+			"startingBalance": "终值",
+			"duration": "期限",
+			"durationMultiplier": "期限单位",
+			"discountRate": "折现率"
+		}
+	},
+	"annualizedReturn": {
+		"fields": {
+			"startingBalance": "初始金额",
+			"endingBalance": "最终金额",
+			"duration": "期限",
+			"durationMultiplier": "期限单位"
+		}
+	},
+	"compoundInterest": {
+		"fields": {
+			"startingBalance": "初始金额",
+			"contribution": "定期存取",
+			"contributionMultiplier": "存取方向",
+			"contributionFrequency": "存取频率",
+			"interestRate": "年利率",
+			"compoundFrequency": "复利频率",
+			"duration": "期限",
+			"durationMultiplier": "期限单位"
+		},
+		"invalidContributionMultiplier": "存取方向必须是 -1 或 1"
+	},
+	"eventProbability": {
+		"fields": { "eventProbabilityPercent": "事件概率", "eventTries": "尝试次数" }
+	},
+	"priceToEarningsRatio": {
+		"fields": { "sharePrice": "股价", "earningsPerShare": "每股收益" }
+	},
+	"dollarCostAverage": {
+		"fields": {
+			"initialInvestment": "初始投资",
+			"sharePrice": "股价",
+			"deposit": "定期投入",
+			"depositFrequency": "投入频率",
+			"interestRate": "年利率",
+			"compoundFrequency": "复利频率",
+			"duration": "期限",
+			"durationMultiplier": "期限单位"
+		}
+	},
+	"enterpriseValue": {
+		"fields": {
+			"sharePrice": "股价",
+			"sharesOutstanding": "发行在外股数",
+			"cash": "现金总额",
+			"debt": "债务总额"
+		}
+	},
+	"liquidationPrice": {
+		"fields": { "entryPrice": "开仓价格", "leverageRatio": "杠杆倍数" },
+		"leverageBelowOne": "杠杆倍数不能小于 1"
+	},
+	"dividendYield": {
+		"fields": {
+			"dividendAmount": "股息金额",
+			"distributionFrequency": "派息频率",
+			"sharePrice": "股价"
+		}
+	},
+	"crosswind": {
+		"fields": {
+			"runwayHeading": "跑道方向",
+			"windDirection": "风向",
+			"windSpeed": "风速",
+			"gustSpeed": "阵风风速"
+		},
+		"gustNotAboveWind": "阵风风速必须大于风速"
+	},
+	"windTriangle": {
+		"fields": {
+			"trueCourse": "真航线角",
+			"trueAirspeed": "真空速",
+			"windDirection": "风向",
+			"windSpeed": "风速"
+		},
+		"crosswindExceedsTrueAirspeed": "风的侧风分量超过真空速，因此无法沿这条航线飞行",
+		"groundspeedNotPositive": "风太强：地速会为零或负数"
+	},
+	"densityAltitude": {
+		"fields": {
+			"fieldElevation": "机场标高",
+			"qnh": "高度表设定值（QNH）",
+			"outsideAirTemperature": "外界大气温度"
+		}
+	},
+	"trueAirspeed": {
+		"fields": {
+			"calibratedAirspeed": "校正空速",
+			"pressureAltitude": "气压高度",
+			"outsideAirTemperature": "外界大气温度"
+		},
+		"machOneOrMore": "在此气压高度，这个校正空速对应的马赫数会达到或超过 1；仅支持亚音速"
+	},
+	"fuelPlanning": {
+		"fields": {
+			"fuelBurnRate": "小时耗油量",
+			"flightTime": "飞行时间",
+			"reserveTime": "储备时间",
+			"taxiFuel": "滑行燃油",
+			"extraFuel": "额外燃油"
+		},
+		"invalidFuelType": "燃油类型必须是 AVGAS 或 Jet A"
+	},
+	"timeSpeedDistance": {
+		"fields": { "distance": "距离", "groundspeed": "地速", "time": "时间" },
+		"invalidSolveFor": "要计算的量必须是距离、地速或时间",
+		"resultingDistance": "算出的距离会超过 {limit}",
+		"resultingGroundspeed": "算出的地速会超过 {limit}",
+		"resultingTime": "算出的时间会超过 {limit}"
+	},
+	"runningPace": {
+		"fields": { "distance": "距离", "time": "时间", "pace": "配速" },
+		"invalidSolveFor": "要计算的量必须是配速、时间或距离",
+		"resultingDistance": "算出的距离会超过 {limit}",
+		"resultingTime": "算出的时间会超过 {limit}",
+		"resultingPaceFaster": "算出的配速会快于 {limit}",
+		"resultingPaceSlower": "算出的配速会慢于 {limit}"
+	},
+	"heading": {
+		"fields": {
+			"trueHeading": "真航向",
+			"variation": "磁差",
+			"deviationCorrection": "罗差修正值"
+		},
+		"invalidVariationDirection": "磁差方向必须是东或西"
+	},
+	"cloudBase": {
+		"fields": {
+			"temperature": "气温",
+			"dewPoint": "露点",
+			"elevation": "机场标高"
+		},
+		"dewPointAboveTemperature": "露点不能高于气温",
+		"resultingCloudBase": "算出的云底高度会超过 {limit} MSL"
+	},
+	"glideDistance": {
+		"fields": {
+			"altitude": "高度",
+			"terrainElevation": "地形标高",
+			"glideRatio": "滑翔比",
+			"glideTrueAirspeed": "滑翔真空速",
+			"windSpeed": "风速"
+		},
+		"invalidWindType": "请选择逆风或顺风",
+		"altitudeNotAboveTerrain": "高度必须高于地形标高",
+		"trueAirspeedRequiredWithWind": "输入风速时，滑翔真空速为必填项",
+		"headwindNotBelowTrueAirspeed": "逆风必须小于滑翔真空速"
+	},
+	"turnPerformance": {
+		"fields": {
+			"trueAirspeed": "真空速",
+			"bankAngle": "坡度",
+			"stallSpeed": "失速速度"
+		}
+	},
+	"descentPlanning": {
+		"fields": {
+			"currentAltitude": "当前高度",
+			"targetAltitude": "目标高度",
+			"groundspeed": "地速",
+			"verticalSpeed": "垂直速度",
+			"descentAngle": "下降角",
+			"distance": "距离"
+		},
+		"invalidSolveFor": "要计算的量必须是下降顶点或所需垂直速度",
+		"invalidDescentInput": "下降方式必须是垂直速度或下降角",
+		"targetNotBelowCurrent": "目标高度必须低于当前高度",
+		"resultingDistance": "算出的距离会超过 {limit}",
+		"resultingVerticalSpeed": "算出的垂直速度会超过 {limit}",
+		"resultingDescentAngle": "算出的下降角会超过 {limit}"
+	},
+	"weightAndBalance": {
+		"fields": {
+			"stationName": "站位名称",
+			"weight": "重量",
+			"fuel": "燃油",
+			"arm": "力臂",
+			"maxTakeoffWeight": "最大起飞重量",
+			"fuelWeight": "燃油重量",
+			"totalWeight": "总重量"
+		},
+		"invalidStationType": "站位类型必须是重量或燃油",
+		"minStations": "请至少添加一个站位",
+		"maxStations": "最多可以添加 {max} 个站位",
+		"invalidFuelType": "燃油类型必须是 AVGAS 或 Jet A"
+	},
+	"oneRepMax": {
+		"fields": { "weight": "举起的重量", "reps": "次数" }
+	},
+	"heartRateZones": {
+		"fields": {
+			"age": "年龄",
+			"restingHeartRate": "静息心率",
+			"maxHeartRate": "最大心率"
+		},
+		"restingNotBelowMax": "静息心率必须低于最大心率（{maxHeartRate}）"
+	},
+	"caloriesBurned": {
+		"fields": { "bodyWeight": "体重", "duration": "时长" },
+		"invalidActivity": "请从列表中选择运动项目"
+	},
+	"percentage": {
+		"fields": {
+			"percentage": "百分比",
+			"part": "部分",
+			"total": "总数",
+			"from": "原数值",
+			"to": "新数值",
+			"change": "变化百分比",
+			"numberBefore": "变化前的数值",
+			"numberAfter": "变化后的数值"
+		},
+		"invalidKind": "请从列出的问题中选择一个",
+		"shareOfZero": "总数为零时，无法计算百分比",
+		"changeFromZero": "从零开始的变化没有百分比",
+		"nothingLeft": "变化 −100% 之后什么都不剩，因此无法算出变化前的数值",
+		"resultTooLarge": "结果太大"
+	}
+}

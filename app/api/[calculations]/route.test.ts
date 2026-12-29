@@ -104,6 +104,7 @@ describe('POST /api/[calculations] error messages', () => {
 	it.each([
 		['sv', 'Aktiekurs: värdet måste vara större än 0'],
 		['es', 'Precio de la acción: el valor tiene que ser mayor que 0'],
+		['zh', '股价必须大于 0'],
 		['en', 'Share price must be greater than 0'],
 		// An unknown language doesn't count: the cookie decides.
 		['xx', 'Osakekurssi: arvon on oltava suurempi kuin 0'],

@@ -1,0 +1,20 @@
+{
+	"setPreferences": "偏好设置",
+	"calculators": "计算器",
+	"pricing": "价格",
+	"billingPortal": "账单管理",
+	"account": "账户",
+	"openUserMenu": "打开用户菜单",
+	"signOut": "退出登录",
+	"openMenu": "打开菜单",
+	"premium": "高级版",
+	"login": "登录",
+	"loginTitle": "登录 KoronKorko",
+	"continueWithGoogle": "使用 Google 继续",
+	"continueWithGithub": "使用 GitHub 继续",
+	"loginError": "登录时出错。请重试。",
+	"loginPrivacy": "登录即表示你接受我们存储你的姓名、电子邮件地址和头像。<link>隐私</link>",
+	"themeLight": "浅色",
+	"themeDark": "深色",
+	"themeSystem": "跟随系统"
+}

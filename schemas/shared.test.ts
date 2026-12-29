@@ -33,6 +33,16 @@ describe('calculationNameStringSchema', () => {
 		expect(calculationNameStringSchema.safeParse('a'.repeat(30)).success).toBe(true);
 	});
 
+	it('counts a Chinese character as one', () => {
+		// 30 characters.
+		const name = '我的退休计划每月存入五百元直到二零五零年按百分之五年利率计算';
+
+		expect(calculationNameStringSchema.parse(name)).toBe(name);
+		expect(issueMessages(calculationNameStringSchema.safeParse(`${name}一`))).toEqual([
+			'Name cannot be longer than 30 characters',
+		]);
+	});
+
 	it('rejects 31 characters', () => {
 		const result = calculationNameStringSchema.safeParse('a'.repeat(31));
 

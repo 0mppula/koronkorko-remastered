@@ -110,6 +110,27 @@ input[type='number'] {
 	}
 	body {
 		@apply bg-background text-foreground;
+		font-family: var(--font-poppins);
+	}
+
+	/* Poppins has no Chinese characters, and a font with all of them is too large to download. So they
+	   come from the device: a Mac or an iPhone, Windows, Android or Linux. */
+	:lang(zh-Hans) body {
+		font-family:
+			var(--font-poppins), 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+	}
+
+	/* Slanted Chinese characters look broken. */
+	:lang(zh-Hans) em,
+	:lang(zh-Hans) .italic {
+		font-style: normal;
+	}
+
+	/* Chinese may break after any character: lines of equal length leave none alone on the last one.
+	   `text-wrap: balance` would also undo `whitespace-nowrap`. Not h4: report values stay beside
+	   their units. */
+	:lang(zh-Hans) :is(h1, h2, h3) {
+		text-wrap-style: balance;
 	}
 }
 

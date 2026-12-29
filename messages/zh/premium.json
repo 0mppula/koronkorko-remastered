@@ -1,0 +1,19 @@
+{
+	"pricingTitle": "高级版价格",
+	"upgradeTitle": "升级到高级版",
+	"currentPlan": "当前套餐",
+	"switchPlan": "切换到此套餐",
+	"getStarted": "开始使用",
+	"plans": {
+		"weekly": { "title": "周套餐", "interval": "周" },
+		"monthly": { "title": "月套餐", "interval": "月" },
+		"yearly": { "title": "年套餐", "interval": "年" }
+	},
+	"features": {
+		"unlimitedCalculations": "计算记录数量不限",
+		"prioritySupport": "优先支持",
+		"save50": "节省 50%",
+		"save65": "节省 65%",
+		"cancelAnytime": "随时取消订阅"
+	}
+}
