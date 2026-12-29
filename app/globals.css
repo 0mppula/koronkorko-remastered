@@ -125,6 +125,13 @@ input[type='number'] {
 	:lang(zh-Hans) .italic {
 		font-style: normal;
 	}
+
+	/* Chinese may break after any character: lines of equal length leave none alone on the last one.
+	   `text-wrap: balance` would also undo `whitespace-nowrap`. Not h4: report values stay beside
+	   their units. */
+	:lang(zh-Hans) :is(h1, h2, h3) {
+		text-wrap-style: balance;
+	}
 }
 
 @layer utilities {
