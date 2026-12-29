@@ -186,7 +186,9 @@ const BreakdownControls = ({
 				loading={!canGenerateXlsx || isXlsxLoading}
 				icon={Download}
 			>
-				<span aria-hidden>.xlsx</span>
+				<bdi dir="ltr" aria-hidden>
+					.xlsx
+				</bdi>
 				<span className="sr-only">{t('compoundInterest.downloadXlsx')}</span>
 			</ButtonWithIcon>
 		</div>
