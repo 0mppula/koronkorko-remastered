@@ -426,6 +426,9 @@ opened).
   unless I explicitly ask in the current task.
 - Only commit if I've said so in the current task (e.g. "you can make commits"). Without
   that, leave changes uncommitted. Only commit files related to the task.
+- Exception for plans: when I ask you to implement a plan from `docs/plans/`, you may create the
+  branch it names and commit there without asking again, in the commits the plan lists. Pushing,
+  pull requests, merging and any other branch still need my explicit request.
 - Never run destructive commands (`git reset --hard`, `git clean`, `git checkout -- .`,
   `git restore` on files you didn't change, force push) even if asked to "clean up". Ask me
   first and explain what would be lost.
