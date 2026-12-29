@@ -38,8 +38,8 @@ describe('oneRepMaxFormDataSchema', () => {
 	itRejectsNegativeFields(schema, base, ['weight', 'reps']);
 
 	it.each([
-		['weight', 0.01, 0, 'Weight must be greater than 0.00 kg'],
-		['weight', 1000, 1000.01, 'Weight cannot be greater than 1,000.00 kg'],
+		['weight', 0.01, 0, 'Weight lifted must be greater than 0.00 kg'],
+		['weight', 1000, 1000.01, 'Weight lifted cannot be greater than 1,000.00 kg'],
 		['reps', 1, 0, 'Reps must be at least 1'],
 		['reps', 20, 21, 'Reps cannot be greater than 20'],
 	])('accepts %s of %d and rejects %d', (field, limit, beyond, message) => {
@@ -64,8 +64,8 @@ describe('oneRepMaxFormDataSchema', () => {
 
 	// Python decimal: 1000 kg = 2204.6226 lb (shown rounded inwards); 2204.63 lb = 1000.0033 kg.
 	it.each([
-		['weight', 0.01, 0, 'Weight must be greater than 0.00 lb'],
-		['weight', 2204.62, 2204.63, 'Weight cannot be greater than 2,204.62 lb'],
+		['weight', 0.01, 0, 'Weight lifted must be greater than 0.00 lb'],
+		['weight', 2204.62, 2204.63, 'Weight lifted cannot be greater than 2,204.62 lb'],
 	])('shows the %s limit in lb: accepts %d and rejects %d', (field, limit, beyond, message) => {
 		const lbSchema = createOneRepMaxFormDataSchema({ ...BASE_UNITS, weight: 'lb' });
 

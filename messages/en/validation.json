@@ -63,14 +63,14 @@
 			"endingBalance": "Ending value",
 			"annualInterestRate": "Annual interest rate"
 		},
-		"endingNotAboveStarting": "Future value must be greater than starting value",
-		"startingNotBelowEnding": "Starting value must be less than future value"
+		"endingNotAboveStarting": "Ending value must be greater than initial value",
+		"startingNotBelowEnding": "Initial value must be less than ending value"
 	},
 	"presentValue": {
 		"fields": {
 			"startingBalance": "Future value",
 			"duration": "Duration",
-			"durationMultiplier": "Duration multiplier",
+			"durationMultiplier": "Duration type",
 			"discountRate": "Discount rate"
 		}
 	},
@@ -79,7 +79,7 @@
 			"startingBalance": "Initial value",
 			"endingBalance": "Ending value",
 			"duration": "Duration",
-			"durationMultiplier": "Duration multiplier"
+			"durationMultiplier": "Duration type"
 		}
 	},
 	"compoundInterest": {
@@ -89,14 +89,14 @@
 			"contributionMultiplier": "Contribution multiplier",
 			"contributionFrequency": "Contribution frequency",
 			"interestRate": "Interest rate",
-			"compoundFrequency": "Compound frequency",
+			"compoundFrequency": "Compound interval",
 			"duration": "Duration",
-			"durationMultiplier": "Duration multiplier"
+			"durationMultiplier": "Duration type"
 		},
 		"invalidContributionMultiplier": "Contribution multiplier must be either -1 or 1"
 	},
 	"eventProbability": {
-		"fields": { "eventProbabilityPercent": "Event probability", "eventTries": "Event tries" }
+		"fields": { "eventProbabilityPercent": "Event probability", "eventTries": "Total attempts" }
 	},
 	"priceToEarningsRatio": {
 		"fields": { "sharePrice": "Share price", "earningsPerShare": "Earnings per share" }
@@ -108,22 +108,22 @@
 			"deposit": "Deposit",
 			"depositFrequency": "Deposit frequency",
 			"interestRate": "Interest rate",
-			"compoundFrequency": "Compound frequency",
+			"compoundFrequency": "Compound interval",
 			"duration": "Duration",
-			"durationMultiplier": "Duration multiplier"
+			"durationMultiplier": "Duration type"
 		}
 	},
 	"enterpriseValue": {
 		"fields": {
 			"sharePrice": "Share price",
 			"sharesOutstanding": "Shares outstanding",
-			"cash": "Cash",
-			"debt": "Debt"
+			"cash": "Total cash",
+			"debt": "Total debt"
 		}
 	},
 	"liquidationPrice": {
-		"fields": { "entryPrice": "Entry price", "leverageRatio": "Leverage" },
-		"leverageBelowOne": "Leverage cannot be less than 1"
+		"fields": { "entryPrice": "Entry price", "leverageRatio": "Leverage ratio" },
+		"leverageBelowOne": "Leverage ratio cannot be less than 1"
 	},
 	"dividendYield": {
 		"fields": {
@@ -203,7 +203,7 @@
 		"fields": {
 			"temperature": "Temperature",
 			"dewPoint": "Dew point",
-			"elevation": "Elevation"
+			"elevation": "Field elevation"
 		},
 		"dewPointAboveTemperature": "Dew point cannot be higher than the temperature",
 		"resultingCloudBase": "The resulting cloud base would exceed {limit} MSL"
@@ -260,7 +260,7 @@
 		"invalidFuelType": "Fuel type must be AVGAS or Jet A"
 	},
 	"oneRepMax": {
-		"fields": { "weight": "Weight", "reps": "Reps" }
+		"fields": { "weight": "Weight lifted", "reps": "Reps" }
 	},
 	"heartRateZones": {
 		"fields": {
