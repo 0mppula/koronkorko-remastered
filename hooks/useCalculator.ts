@@ -1,4 +1,8 @@
-import { API_URLS, QUERY_KEYS, SAVE_CALCULATION_MUTATION_KEY } from '@/constants/api';
+import {
+	CalculationsApiUrl,
+	CalculationsCollection,
+	SAVE_CALCULATION_MUTATION_KEY,
+} from '@/constants/api';
 import {
 	deleteCalculation,
 	renameCalculation,
@@ -33,8 +37,8 @@ interface IUseCalculator<TFormData extends FieldValues, TReportProps> {
 	calcFn: (formData: TFormData) => TReportProps;
 	defaultValues: TFormData;
 	form: UseFormReturn<TFormData>;
-	apiUrl: (typeof API_URLS)[number];
-	queryKey: (typeof QUERY_KEYS)[number];
+	apiUrl: CalculationsApiUrl;
+	queryKey: CalculationsCollection;
 	// Fields entered in the user's units; defaultValues, calcFn and saved data use base units.
 	unitFields?: UnitFields<TFormData>;
 	// Must be a stable reference, like unitFields.

@@ -1,11 +1,11 @@
-import { API_URLS } from '@/constants/api';
+import { CalculationsApiUrl } from '@/constants/api';
 import { FREE_PLAN_CALCULATION_LIMIT } from '@/constants/data';
 import { IHasFormData, IHasId, IHasName } from '@/types/calculations';
 import axios from 'axios';
 import { getSession } from 'next-auth/react';
 
 export interface ISaveCalculationParam<TFormData> {
-	apiUrl: (typeof API_URLS)[number];
+	apiUrl: CalculationsApiUrl;
 	name: string;
 	formData: TFormData;
 	// Translated by the caller; lib code doesn't call next-intl.
@@ -13,22 +13,22 @@ export interface ISaveCalculationParam<TFormData> {
 }
 
 export interface IDeleteCalculationParam {
-	apiUrl: (typeof API_URLS)[number];
+	apiUrl: CalculationsApiUrl;
 	id: string;
 }
 
 export interface IRenameCalculationParam<TCalculation extends IHasId & IHasName> {
-	apiUrl: (typeof API_URLS)[number];
+	apiUrl: CalculationsApiUrl;
 	updatedCalculation: TCalculation;
 }
 
 export interface IUpdateCalculationParam<TFormData, TCalculation extends IHasFormData<TFormData>> {
-	apiUrl: (typeof API_URLS)[number];
+	apiUrl: CalculationsApiUrl;
 	updatedCalculation: TCalculation;
 }
 
 export const checkCalculationLimit = async (
-	apiUrl: (typeof API_URLS)[number],
+	apiUrl: CalculationsApiUrl,
 	limitMessage: string,
 	limit = FREE_PLAN_CALCULATION_LIMIT
 ) => {
@@ -58,7 +58,7 @@ export const saveCalculation = async <TFormData>({
 	return data;
 };
 
-export const getCalculations = async (apiUrl: (typeof API_URLS)[number]) => {
+export const getCalculations = async (apiUrl: CalculationsApiUrl) => {
 	const response = await axios.get(`${apiUrl}`);
 
 	const data = await response.data;

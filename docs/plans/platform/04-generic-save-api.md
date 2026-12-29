@@ -2,7 +2,7 @@
 
 - Branch: `chore/generic-save-api` (from an up-to-date `epic/super-app`, PR into it) · Size: L
 - Depends on: 02 · Can run alongside: 03
-- Status: not started
+- Status: done. The steps for the owner below are open
 
 Points 1 to 8 of the [shared design](00-epic.md). The addresses and the stored data stay the same.
 
@@ -14,13 +14,14 @@ saving several times at once, and a request without a valid user never reaches t
 ## Decisions
 
 - **The 28 Prisma models and their data stay.** No migration.
-- **The free limit is strict.** Today requests that arrive together can all pass the count. The rule
-  below never kept more than 3 in 759 rounds of 2 to 8 simultaneous saves against a real MongoDB. On
-  a very slow database it can refuse one save too many; the user can save again.
-- **Only the exact plan `premium` is unlimited.** Today a missing plan would also be.
-- **A missing, malformed or foreign id gives 404**, so the answer doesn't reveal which it was. Today
-  it is 500.
-- **Prisma drops undefined filters.** A session without a user id would today read every user's
+- **The free limit is strict.** Before, requests that arrived together could all pass the count (27
+  of 56 rounds kept more than 3). The rule below never kept more than 3 in 759 rounds of 2 to 8
+  simultaneous saves against a real MongoDB, nor in 308 rounds with the finished code on two
+  servers. On a very slow database it can refuse one save too many; the user can save again.
+- **Only the exact plan `premium` is unlimited.** Before, a missing plan would also have been.
+- **A missing, malformed or foreign id gives 404**, so the answer doesn't reveal which it was.
+  Before, it was 500.
+- **Prisma drops undefined filters.** A session without a user id would have read every user's
   records. The handler therefore requires a 24-character hex id.
 
 ## Scope
@@ -102,10 +103,19 @@ same function.
 
 ### What changes for a client
 
-Malformed JSON gives 400 instead of a bare 500, wrong ids give 404 instead of 500, and unknown names
-under `/api` give an empty 404. When a value is cleared, four calculators stored `null`
-(time-speed-distance, glide distance, descent planning, running pace); now the key is left out.
-Prisma reads both as `null`.
+- Malformed JSON gives 400 instead of a bare 500, a body above 64 KB gives 413, and wrong ids give
+  404 instead of 500.
+- Unknown names under `/api` give an empty 404 instead of the 404 page. With an id behind them,
+  `GET` gives 405, because that route only has `PUT` and `DELETE`.
+- An update with an empty name or with `formData: null` gives 400. The old code ignored both and
+  answered 200. The app never sends them.
+- Values are checked before the limit. Someone at the limit who also has a wrong value sees the
+  message about the value.
+- When a value is cleared, four calculators stored `null` (time-speed-distance, glide distance,
+  descent planning, running pace); now the key is left out. Prisma reads both as `null`.
+
+Apart from this list, 3,089 requests to all 28 calculators got the same answers from the old and the
+new code and left the same data, and each version could open and change what the other had saved.
 
 ## Files to create or change
 
@@ -120,12 +130,12 @@ Prisma reads both as `null`.
 5. `lib/calculations/stores.ts`, `registry.ts`, `handlers.ts`, with tests.
 6. The two route files, with tests.
 7. Delete the 28 folders `app/api/*-calculations/`. Move the tests of
-   `dividend-yield-calculations/route.test.ts` first. Then delete `.next`, which still refers to the
-   old routes, before typechecking.
+   `dividend-yield-calculations/route.test.ts` first. `.next` can stay: `npm run typecheck` writes
+   the route types again.
 8. `AGENTS.md`: the structure; steps 7 and 9 of "Adding a calculator" (one registry entry instead of
-   route files); the sentence about `rowId` in "Adding an aviation calculator"; the pitfall about
-   `?? undefined`; the path of the route test. `docs/adding-a-calculator.md` and
-   `docs/plans/_template.md`: the same parts.
+   route files); step 3 and the sentence about `rowId` in "Adding an aviation calculator"; the
+   pitfall about `?? undefined`; the free limit and the route handlers under "Conventions"; the path
+   of the route test. `docs/adding-a-calculator.md` and `docs/plans/_template.md`: the same parts.
 
 Commits: 1 to 3, 4 and 5, 6 and 7, 8. Every one passes the checks.
 

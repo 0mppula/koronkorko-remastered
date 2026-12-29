@@ -458,7 +458,7 @@ export type GetUnitContext<TFormData> = (formData: TFormData) => UnitContext;
 type DataRecord = Record<string, unknown>;
 type FlatUnitFields = Partial<Record<string, UnitQuantity>>;
 
-const isRecord = (value: unknown): value is DataRecord =>
+export const isRecord = (value: unknown): value is DataRecord =>
 	typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const unitFieldEntries = <T>(unitFields: UnitFields<T>) =>

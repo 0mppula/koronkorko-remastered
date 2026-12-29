@@ -148,3 +148,5 @@ export const calculators = [
 		category: 'fitness',
 	},
 ] as const;
+
+export type CalculatorId = (typeof calculators)[number]['id'];

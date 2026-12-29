@@ -37,22 +37,26 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 ## Structure
 
 - `app/(calculators)/(<category>)/<name>-calculator/` – one route per calculator
-- `app/api/<name>-calculations/` – calculation CRUD; `app/api/auth/` – user, preferences,
-  subscription
+- `app/api/[calculations]/` – calculation CRUD for every calculator; `app/api/auth/` – user,
+  preferences, subscription
 - `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
   shadcn/ui in `components/ui/`. `Nav/HomeLink.tsx` (every link to `/` in the nav; it also scrolls up
   on the front page), `Nav/PreferencesModal.tsx` (Preferences button + modal: language,
   currency and theme in the General tab, units in the Units tab),
   `Report/CalculatorDisclaimer.tsx`, `Form/HoursMinutesInput.tsx` (durations)
-- `constants/` – `api.ts` (API URLs, query keys), `calculators.ts` (ids, urls, categories; names
-  in messages), `data.ts` (currencies, limits, option values for selects and radio groups such as
-  `windTypes`, `descentSolveForOptions`; labels in messages)
+- `constants/` – `api.ts` (API URLs, query keys; by id: `getCalculationsApiUrl`,
+  `getCalculationsQueryKey`), `calculators.ts` (ids, urls, categories; names in messages),
+  `data.ts` (currencies, limits, option values for selects and radio groups such as `windTypes`,
+  `descentSolveForOptions`; labels in messages)
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
   page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts`
-  (`parseTheme`), `paymentLinks.ts` (`createPaymentUrl`), `db.ts`, `stripe.ts`, `queryFns/`
+  (`parseTheme`), `paymentLinks.ts` (`createPaymentUrl`), `db.ts`, `stripe.ts`, `queryFns/`,
+  `api/` (`handleRequest`, `fitsWithinLimit`; for route handlers), `calculations/` (the save API:
+  `registry.ts` has the Prisma model and schema of each calculator, `stores.ts` the queries,
+  `handlers.ts` the requests)
 - `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `server.ts`
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
@@ -90,16 +94,15 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
    (`const <x>FormDataSchema = schemas.create<X>FormDataSchema(t)`; unit schemas get a wrapper
    `const create<X>FormDataSchema = (units: UnitPreferences) => schemas.create<X>FormDataSchema(units, t)`);
    add yours there.
-7. `constants/api.ts`: `<X>_CALCULATIONS_API_URL` + `_QUERY_KEY`, added to `API_URLS` / `QUERY_KEYS`.
+7. `constants/api.ts`: `<X>_CALCULATIONS_API_URL` + `_QUERY_KEY`.
 8. `constants/calculators.ts`: `{ id, url, category }` (drives home page sections, search,
    metadata); `id` is the url without `-calculator` in camelCase. The name and description go in
    `messages/<locale>/calculators.json` under `<id>` (`name`, `description`) in `en`, `fi` and `sv`.
    Add the calculator to its section in `README.md` and update the counts in "What is KoronKorko?".
-9. `app/api/<x>-calculations/route.ts` (`POST` with session + free-plan limit check, `GET`) and
-   `[id]/route.ts` (`PUT`, `DELETE`, scoped by `userId`). Every handler starts with
-   `const t = await getValidationTranslator()` (`@/i18n/server`); parse bodies with
-   `create<X>FormDataSchema(t)` and `createCalculationNameStringSchema(t)`, and return
-   `t('notAuthorized')`, `t('calculationLimitReached')`, `t('somethingWentWrong')` as errors.
+9. `lib/calculations/registry.ts`: one entry,
+   `<id>: modelEntry(db.<id>Calculation, parseWith(create<X>FormDataSchema))`. With it,
+   `app/api/[calculations]/` saves, lists, changes and deletes the calculations; don't add route
+   files. A missing entry, or a schema that doesn't fit the Prisma model, is a type error.
 10. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata` and an async
     page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
     rendering `<Calculator><Info /></Calculator>`), `Calculator.tsx` (form + `useCalculator` +
@@ -130,11 +133,11 @@ Follow "Adding a calculator" with these differences:
    (`quantities.<quantity>`, `options.<quantity>.<value>` as `"<name> ({symbol})"`; checked in
    `lib/units.test.ts`). The Units tab of the Preferences modal picks it up automatically.
 3. `schemas/index.ts`: `create<X>FormDataSchema(units, t)` using `unitNumberFieldSchema` with limits
-   in base units; API routes build it with `create<X>FormDataSchema(BASE_UNITS, t)`.
+   in base units; the registry entry uses `parseInBaseUnits(create<X>FormDataSchema)`.
    Infer `I<X>FormData` from `ReturnType<typeof create<X>FormDataSchema>`. Limits are checked in base units (same on client
    and API); messages show them rounded inwards in the user's unit. Optional fields wrap
    `.nullish()` in `z.preprocess(emptyToUndefined, ...)`. A calculator without unit fields
-   (heading) uses `create<X>FormDataSchema(t)` and no `unitFields`.
+   (heading) uses `create<X>FormDataSchema(t)`, `parseWith` and no `unitFields`.
 4. `lib/calculatorFns.ts`: `calculate<X>` takes and returns base units. Cite the formula source in
    a one-line comment.
 5. `Calculator.tsx`: export a module-level `<x>UnitFields` map (`UnitFields<I<X>FormData>`, must
@@ -148,7 +151,7 @@ Follow "Adding a calculator" with these differences:
    row schema (`z.string().optional()`), append rows with `rowId: createRowId()`, pass
    `withRowIds(defaultValues, unitFields)` to `useForm`, and use `field.id` as the React key.
    `useCalculator` adds ids on load (`withRowIds`) and strips them from saved data (`withoutRowIds`);
-   API routes map rows explicitly so a `rowId` is never stored.
+   the server drops them too (`toStoredFormData`), so a `rowId` is never stored.
 6. `Report.tsx`: format unit values with `formatBaseValue` in the user's units, never
    `formatUnitValue` directly on base values; end with `<CalculatorDisclaimer category="aviation" />`.
 7. `Info.tsx`: explain the formula and sources (texts in `infoAviation.<id>`), then
@@ -192,7 +195,7 @@ opened).
 - Signed differences use `formatTemperatureDifference` (`+5.00 °C`); never-negative ones (dew point spread) use `formatUnsignedTemperatureDifference`.
 - Derive labels from the displayed value: a WCA side or sign follows the rounded value (no side at `000°`, north shows `360°`).
 - Outside a formula's valid range (Mach ≥ 1, above the tropopause), reject the input or return `null` with a report message; never extrapolate.
-- `POST` saves optional/`null` fields as `?? undefined`; `PUT` replaces the whole `formData`, so cleared optional values are removed.
+- What is stored is what zod returns, without `null`, `undefined` and `rowId` (`toStoredFormData`). `PUT` replaces the whole `formData`, so cleared optional values are removed.
 - `unitFields` and `getUnitContext` must be stable module-level references, or `useCalculator`'s unit-conversion effect reruns on every render.
 - Schemas are memoized on `[units, tValidation]` (`useTranslations` returns a stable `t` per locale); never build a schema in render without `useMemo`.
 - Aviation values are formatted in fixed `en-US` (dot decimals), not the browser locale (e.g. Mach `toFixed(3)`, not `formatNumber`).
@@ -226,12 +229,19 @@ opened).
   `theme` is the user's choice (`theme` from `useTheme`, through `parseTheme`), never
   `resolvedTheme`, which would replace `system` with `light` or `dark`.
 - Keep the free-plan limit checks: client-side (`checkCalculationLimit` in `lib/queryFns`, which
-  throws the translated `limitMessage` passed by `useCalculator`) and server-side in every `POST`
-  route.
+  throws the translated `limitMessage` passed by `useCalculator`) and server-side
+  (`createCalculation` in `lib/calculations/handlers.ts`: a count before saving, and
+  `fitsWithinLimit` after it, because requests that arrive together can all pass the count).
 - `params`, `searchParams`, `cookies()` and `headers()` are promises: await them.
 - Use the `@/` import alias.
-- Route handlers must `return` their error responses in `catch` blocks: `400` with the first zod
-  issue message for a `ZodError`, `500` with `t('somethingWentWrong')` for other errors.
+- New route handlers for signed-in users run inside `handleRequest`, which passes them `user` and
+  `t` and answers errors: 401 without a valid user, 400 with the first zod issue message, 404 for a
+  missing record, 500 for the rest. Read bodies with `readJsonBody`.
+- Never put `session?.user.id` in a `where`: Prisma drops `undefined` filters, so the query would
+  reach every user's records. Use `user.id` from `handleRequest`.
+- Handlers without `handleRequest` (`app/api/auth/`) must `return` their error responses in `catch`
+  blocks: `400` with the first zod issue message for a `ZodError`, `500` with
+  `t('somethingWentWrong')` for other errors.
 
 ## Translations
 
@@ -303,7 +313,8 @@ opened).
 
 - Validation messages (`messages/<locale>/validation.json`): schema factories take a
   `ValidationTranslator` (`create<X>FormDataSchema(units, t)`, `create<X>FormDataSchema(t)`);
-  clients pass `useTranslations('validation')`, route handlers `await getValidationTranslator()`.
+  clients pass `useTranslations('validation')`, route handlers the `t` of `handleRequest` or
+  `await getValidationTranslator()`.
   Only generic predicates are templates, in `validation.generic`, with an invariant `{field}`
   slot: fi `{field}: arvo …` and sv `{field}: värdet …`, so they read correctly with singular
   and plural field names and nothing agrees with `{field}`. Field names are in
@@ -359,7 +370,7 @@ opened).
   (jsdom, Testing Library, Playwright) without asking.
 - Mock external calls the way `lib/queryFns/calculations.test.ts` mocks axios. Never call the
   real database, Stripe or auth providers in tests. Route tests mock `next/headers` for the locale
-  cookie (`app/api/dividend-yield-calculations/route.test.ts`).
+  cookie (`app/api/[calculations]/route.test.ts`).
 - Stripe (checkout, webhook, customer portal) and auth flows are intentionally not tested. Don't
   add tests for them unless asked; mock subscription status where needed.
 - If you find a bug you aren't fixing in the current task, add an `it.fails` test named
@@ -381,7 +392,8 @@ opened).
   `children`. Don't import it in `Calculator.tsx`; it would render on the client.
 - Data: client calls `lib/queryFns/*` (axios) via TanStack Query; calculation mutations go through
   `useCalculator` → `useCalculationMutations` (toasts + query invalidation). Route handlers do
-  the DB work via `db` from `lib/db`. There are no server actions; use a route handler.
+  the DB work via `db` from `lib/db`, for calculations through `lib/calculations/`. There are no
+  server actions; use a route handler.
 - Zustand: one store per file in `hooks/` (`useCurrency`, `useUnits`, `useLoadingStore`,
   `useLoginModal`, `usePremiumModal`), `create<Interface>()((set) => ...)`, default-exported; `persist` only for currency and units.
 
@@ -414,6 +426,12 @@ opened).
   unless I explicitly ask in the current task.
 - Only commit if I've said so in the current task (e.g. "you can make commits"). Without
   that, leave changes uncommitted. Only commit files related to the task.
+- Exception for plans: when I ask you to implement a plan from `docs/plans/`, do the following
+  without asking again. Create the branch it names and commit there, in the commits the plan lists.
+  When the plan is done and all checks pass, look through the diff for secrets and private data
+  (the repository is public), push the branch and open a pull request into the plan's `epic/`
+  branch. Merging, force pushes, pull requests into `master` and any other branch still need my
+  explicit request.
 - Never run destructive commands (`git reset --hard`, `git clean`, `git checkout -- .`,
   `git restore` on files you didn't change, force push) even if asked to "clean up". Ask me
   first and explain what would be lost.

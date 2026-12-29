@@ -77,6 +77,13 @@ export interface IHasFormData<TFormData> extends IHasId {
 
 export interface IHasFormDataAndName<TFormData> extends IHasFormData<TFormData>, IHasName {}
 
+// A calculation as the save API stores it, whichever collection it is in.
+export interface SavedCalculation<TFormData = unknown> extends IHasFormDataAndName<TFormData> {
+	userId: string;
+	createdAt: Date;
+	updatedAt: Date;
+}
+
 export type ICalculationNameString = z.infer<ReturnType<typeof createCalculationNameStringSchema>>;
 
 export type ICalculationNameFormData = z.infer<
