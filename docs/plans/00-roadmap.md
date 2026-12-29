@@ -29,16 +29,16 @@ One stage after the other. Inside a stage from top to bottom, unless "Side by si
 
 ### 1. Safe ground
 
-| Plan                                                                         | Size | Why here                                                                                                 |
-| ---------------------------------------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------- |
-| [platform/01](platform/01-next-security-patch.md) Security patch             | S    | Done, live since 2026-12-28. It also closed two holes in the app itself                                  |
-| [platform/02](platform/02-next-16-upgrade.md) Next.js 16                     | L    | The old version still has open holes that only newer major versions fix. Everything later is built on it |
-| [platform/03](platform/03-privacy-page.md) Privacy page                      | S    | Any time, as soon as you have filled in the facts. Needed before 07                                      |
-| [platform/04](platform/04-generic-save-api.md) One save API                  | L    | Replaces 56 almost equal files                                                                           |
-| [platform/05](platform/05-shared-calculations.md) Shared collection          | M    | From here on a new calculator needs no database model and no API route                                   |
-| [platform/06](platform/06-split-by-area.md) One file per area                | M    | Agents can work on two areas without conflicts                                                           |
-| [everyday/01](everyday/01-category-and-percentage-calculator.md) Percentages | M    | The smallest real test of the new recipe                                                                 |
-| [platform/07](platform/07-account-and-consent.md) Account and consent        | L    | Before the app stores more about people                                                                  |
+| Plan                                                                         | Size | Why here                                                                |
+| ---------------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------- |
+| [platform/01](platform/01-next-security-patch.md) Security patch             | S    | Done, live since 2026-12-28. It also closed two holes in the app itself |
+| [platform/02](platform/02-next-16-upgrade.md) Next.js 16                     | L    | Done, live since 2026-12-28. Everything later is built on it            |
+| [platform/03](platform/03-privacy-page.md) Privacy page                      | S    | Any time, as soon as you have filled in the facts. Needed before 07     |
+| [platform/04](platform/04-generic-save-api.md) One save API                  | L    | Replaces 56 almost equal files                                          |
+| [platform/05](platform/05-shared-calculations.md) Shared collection          | M    | From here on a new calculator needs no database model and no API route  |
+| [platform/06](platform/06-split-by-area.md) One file per area                | M    | Agents can work on two areas without conflicts                          |
+| [everyday/01](everyday/01-category-and-percentage-calculator.md) Percentages | M    | The smallest real test of the new recipe                                |
+| [platform/07](platform/07-account-and-consent.md) Account and consent        | L    | Before the app stores more about people                                 |
 
 ### 2. Languages
 
@@ -114,7 +114,9 @@ languages at once, and nothing has to be translated later.
   [everyday/03](everyday/03-vat-calculator.md) VAT (S).
 - After platform/05: [platform/16](platform/16-usage-report.md) usage report (S). Early is better,
   because it shows what people use.
-- Six older problems, found while checking platform/01 and 02. Each is one small pull request:
+- Six older problems, found while checking platform/01 and 02. The live version has them too, so each
+  is one small `fix/` branch from `master` with a pull request into `master` (D5 in the
+  [shared design](platform/00-epic.md)):
     - **Paying with another email.** Someone who pays with a different email than the one of their
       account is charged and stays on the free plan, because the webhook finds people only by email.
       Proposal: send the user id along as `client_reference_id`, look for it first in the webhook,
@@ -129,7 +131,8 @@ languages at once, and nothing has to be translated later.
     - **A changed calculation, opened again.** Change a saved calculation, save it, and open it again
       from the list without reloading: the page gets the typed text instead of numbers. Heart rate
       zones crashes, and wind triangle shows a true heading of 350° instead of 359°. In
-      `hooks/useCalculationMutations.ts`, put the server's answer into the list after an update.
+      `hooks/useCalculationMutations.ts`, put the server's answer into the list after an update
+      and after a rename.
     - **Monthly deposits, opened again.** The database returns the number for "monthly" slightly
       rounded. A reopened dollar cost average calculation then shows no frequency, says "/y" and
       counts one deposit too few. Two `BUG:` tests describe it (`lib/utils.test.ts`,
@@ -157,7 +160,7 @@ After each of the stages 4 to 6: one round of fixes only.
    corrects the plan and the shared design where the code became different.
 
 Nothing is live before the epic itself is merged into `master`. That happens once, when every plan is
-done. Only platform/02 also has a pull request of its own into `master`.
+done. Only platform/02 and fixes for the live version go into `master` on their own.
 
 An L plan has an order of commits or parts. If a session gets long, finish a part, commit, and go on
 in a new session with "Parts 1 to 3 are committed; continue with part 4".
@@ -194,9 +197,10 @@ You check every pull request by hand, so two or three at once is a sensible limi
 ## What only you can do
 
 - [x] Check and merge pull request #59 (platform/01). It is live, so these plans can be pushed.
-- [ ] Merge both pull requests of platform/02: into `epic/super-app`, and into `master`. The second
-      one updates the live version, where signing in with GitHub probably fails today. Do the check
-      of `NEXTAUTH_URL` first ([platform/02](platform/02-next-16-upgrade.md), manual steps).
+- [x] Merge both pull requests of platform/02 (#60 and #61). The upgrade is live.
+- [ ] Delete `NEXTAUTH_URL` in the Vercel project and redeploy
+      ([platform/02](platform/02-next-16-upgrade.md), manual steps). Signing in depends on it.
+- [ ] Merge both pull requests of `fix/next-16-follow-up`: into `master` and into `epic/super-app`.
 - [ ] Merge `epic/super-app` into `master` once, when every plan is done.
 - [ ] Find out which database the Vercel previews use. If it is the real one, don't test saving
       there, and give the previews their own.

@@ -3,10 +3,10 @@
 - Branch: `chore/next-16-upgrade` (from an up-to-date `epic/super-app`, one PR into it and one into
   `master`) · Size: L
 - Depends on: 01 · Can run alongside: 03
-- Status: done on 2026-12-28, not live yet. The steps for the owner below are open
+- Status: done, live since 2026-12-28. The steps for the owner below are open
 
-Part of the [shared design](00-epic.md). It comes before every feature, because 14.2.35 still has 26
-open advisories and later plans write code for Next 16.
+Part of the [shared design](00-epic.md). It comes before every feature, because 14.2.35 has 26 open
+advisories and later plans write code for Next 16.
 
 ## Goal
 
@@ -24,7 +24,7 @@ library. It looks and works as before.
 - **ESLint 9, not 10.** Three plugins of `eslint-config-next` don't accept ESLint 10 yet. ESLint 9
   no longer gets updates, but it only runs on developer machines and in CI.
 - **The lint rules stay the same.** The React Compiler rules that version 16 turns on are switched
-  off.
+  off. One warning is new: `no-location-assign-relative-destination`.
 - **Accepted:** every page loads about 60 kB more JavaScript (landing page 283 → 343 kB,
   compressed). It comes from the newer libraries. Plan 06 wins part of it back.
 - **Accepted:** the oldest supported browsers become Chrome, Edge and Firefox 111 and Safari 16.4.
@@ -65,7 +65,9 @@ Next, React, their types and ESLint.
 
 npm keeps a second, optional copy of `@auth/core` (0.34.3) in the lockfile, and `npm audit` then
 still lists `next-auth`. Its five entries were removed by hand. `npm install` and `npm ci` leave the
-file like that; `npm update` and `npm audit fix` bring the entries back.
+file like that. With npm 10, `npm update`, `npm audit fix` and a newer `@auth/prisma-adapter` bring
+the entries back. Don't use `npm audit fix --force`: after `npm audit fix` it puts `next-auth` back
+to 4.24.7.
 
 ## Files to create or change
 
@@ -90,7 +92,8 @@ One commit per step.
 7. `package.json`: `"typecheck": "next typegen && tsc --noEmit"`. `next-env.d.ts` is not in git and
    `next lint` used to create it. Without this change CI fails with 4 errors about the logo images.
 8. `app/(calculators)/(finance)/compound-interest-calculator/BreakdownChart.tsx`: the console filter
-   must match `/Cannot update a component/`, because React 19 dropped the "Warning: " in front.
+   must match `/Cannot update a component/`, because React 19 dropped the "Warning: " in front. Its
+   `defaultProps` part goes, because React 19 no longer has that warning.
 9. `tsconfig.json`: Next rewrites the file during `next typegen` or a build; format it with Prettier
    and commit it.
 10. `app/api/dividend-yield-calculations/route.test.ts` and `app/api/auth/subscription/route.test.ts`:
@@ -107,6 +110,20 @@ Comparing the old and the new build showed three more changes that the update fo
     front page.
 14. `next.config.mjs`: `staleTimes: { dynamic: 30 }`. The default is 0 since Next 15, so every click
     on "Back to calculators" waited for the server.
+
+A second look after the release found five more. They are in a branch of their own,
+`fix/next-16-follow-up`:
+
+15. `components/ui/select.tsx`: lists close without an animation. The new Radix select keeps a list in
+    the page until its animation ends, and for those 0.2 seconds it swallowed Tab and typed digits.
+16. `components/ui/sonner.tsx`: `transform-none`. The new sonner lifts messages under the mouse by
+    10 px, so two or more of them jumped up and down when the mouse rested on their lower edge.
+17. `hooks/useCalculationMutations.ts`: a shared `scope` for changes of saved calculations. The new
+    TanStack Query sends changes made offline all at once, so the older value could stay.
+18. `next.config.mjs`: `allowedDevOrigins`. Next 16 blocks `next dev` for every address except
+    localhost, so a phone in the Wi-Fi showed a page that didn't react.
+19. `eslint.config.mjs` and `vitest.config.mts` ignore `.claude/**`. Unlike `next lint`, `eslint .`
+    also checks worktrees there.
 
 `.github/workflows/ci.yml` doesn't change; Node 24 is new enough (20.9 is the minimum).
 
@@ -141,30 +158,34 @@ preferences and premium against local stand-ins for GitHub, Google and Stripe. M
 and forms also in Safari's engine and by touch. These differences stay:
 
 - Six icons are drawn differently. The dumbbell and the coins on the front page are easy to notice.
-- Lists fade out when they close. Names in messages are shown exactly as typed; before, HTML in a
-  name was applied.
+- On a phone, a list opens on a tap instead of on touch, so a swipe that starts on it scrolls the
+  page. A click on the label of a list opens it too.
+- Names in messages are shown exactly as typed; before, HTML in a name was applied.
 - For an unknown address the browser tab says "Home - KoronKorko". [i18n/11](../i18n/11-language-urls.md)
   adds our own page.
 - When a page crashes, Next's error page looks different and has a button to reload.
 - The front page asks the server for 56 instead of 28 small previews of linked pages. Together they
-  take no more time, but each counts as a request on Vercel.
+  take no more time, but each counts as a request on Vercel. [Plan 06](06-split-by-area.md) removes
+  them.
+- The build on Vercel no longer stops on lint errors. Only CI checks them.
 
 ## Manual steps for the owner
 
 Vercel's Node version is new enough: it built this branch on 2026-12-28 without a change.
 
-**Before merging into `master`, look at `NEXTAUTH_URL` in the Vercel project.** The old `next-auth`
-ignored it there, the new one always uses it. It should not exist. If it does, it must be the live
-address and apply to Production only; any other value breaks signing in.
+**Delete `NEXTAUTH_URL` in the Vercel project, then redeploy.** The old `next-auth` ignored it there,
+the new one always uses it, and any value but the address of the page breaks signing in. A
+deployment keeps the values it was made with, so it needs the redeploy. To check: every address on
+<https://www.koronkorko.com/api/auth/providers> begins with `https://www.koronkorko.com`.
 
-These parts could not be tried without real accounts, so check them on the preview, or straight
-after the release if the sign-in providers don't accept the preview address:
+These parts could not be tried without real accounts, so check them on the live site:
 
 - Sign in with Google and with GitHub. A sign-in that was started before the release fails once and
   works the second time.
 - Save, change, rename, open and delete a calculation, and change a preference.
-- Open the premium window, a payment page and the billing portal. Make one payment in Stripe's test
-  mode and see that the plan changes.
+- Open the premium window, a payment page and the billing portal.
+- Make one test payment on your own computer, with Stripe's test keys and `stripe listen` (see the
+  README), and see that the plan changes.
 - Look at the site in Safari and on a phone.
 
 ## How to roll back
@@ -172,6 +193,10 @@ after the release if the sign-in providers don't accept the preview address:
 Promote the previous deployment in Vercel, then revert the merge commit. The database and the
 environment variables don't change. Session cookies of both `next-auth` versions can be read by each
 other, so nobody is signed out. Signing in with GitHub stops working again.
+
+Before the upgrade or the epic goes into `master` later, revert that revert first. Otherwise git
+takes the upgrade for merged already and leaves it out, without a conflict. After a rollback Vercel
+doesn't publish new deployments by itself until you promote one.
 
 ## Open questions
 

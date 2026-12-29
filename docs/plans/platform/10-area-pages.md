@@ -56,6 +56,8 @@ Later plans add `/profiles` and `/training-log` here and nowhere else. Labels:
   areas and "Premium".
 - `components/Nav/LoginModal.tsx`, the phone menu for visitors: the areas and "Premium".
 - The item is called "Premium" everywhere.
+- Next 16 doesn't scroll when a link leads to the page that is already open. `HomeLink` handles that
+  for `/`; widen it so that the links to the areas scroll up on their own page too.
 
 **Area page** `app/[locale]/(areas)/[area]/page.tsx`, with `generateStaticParams` from the
 categories and 404 for anything else. It must not catch other addresses: set
