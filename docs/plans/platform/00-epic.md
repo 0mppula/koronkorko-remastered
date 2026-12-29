@@ -271,9 +271,10 @@ be bypassed; that is accepted.
 27. **New units** (height, runway length) follow step 2 of "Adding an aviation calculator" in
     `AGENTS.md`. Only one open branch at a time may add a unit: `lib/units.ts`, the Prisma type and
     the preferences schema change together.
-28. **Direction-neutral layout** after i18n/15: `ms-`, `pe-`, `start-`, `text-start` instead of left
-    and right; values in `<bdi>`; charts, number fields and drawings of real things stay left to
-    right.
+28. **Direction-neutral layout** since i18n/15: `ms-`, `pe-`, `start-`, `text-start` instead of left
+    and right (a test checks it); values in `ReportValue`, formulas in `Formula`; charts, number
+    fields and drawings of real things stay left to right. Look at new pages with `?dir=rtl` too
+    ("Formatting" in `AGENTS.md`).
 
 ### A new calculator after platform/06
 

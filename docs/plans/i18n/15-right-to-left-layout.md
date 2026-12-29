@@ -2,7 +2,7 @@
 
 - Branch: `chore/right-to-left-layout` (from an up-to-date `epic/super-app`, PR into it) · Size: L
 - Depends on: 11 · Can run alongside: 13, 14
-- Status: not started
+- Status: done
 
 Prepares [Arabic](16-arabic.md). Part of the second wave of the [language epic](00-epic.md) and the
 [shared design](../platform/00-epic.md).
@@ -62,7 +62,8 @@ provider, not from `<html>`: arrow keys and the side of submenus depend on it. A
 
 **Number fields.** The wrapper in `NumberInputWithIcon`, `HoursMinutesInput` and
 `ContributionToggleInput` gets `dir="ltr"`. Labels, hints and errors stay outside it. Inside the
-wrapper the padding may keep physical classes; those files are in the check's list of exceptions.
+wrapper the classes follow the direction too, which there is always `ltr`, so the check needs no
+exceptions for these files. A plain `Input` with `type="number"` sets `dir="ltr"` by itself.
 
 **Values in reports.** `getTextDirection(text)` in `lib/utils.ts` returns `rtl` if the text has a
 right-to-left letter (`/\p{Script=Arabic}|\p{Script=Hebrew}/u`), else `ltr`. `ReportGroup` wraps the
@@ -71,11 +72,12 @@ always read as in English.
 
 **Formulas** in Info pages: the elements that show a formula get `dir="ltr"` and `text-start` from
 the page's direction. Look for them in all `Info.tsx` files; if they are plain paragraphs, add a
-small `Formula` component.
+small `Formula` component. They are, so there is one (`components/Report/Formula.tsx`).
 
 **Charts** stay left to right: their container gets `dir="ltr"`, the tooltip's text uses `<bdi>`.
 
-**Toasts:** `sonner` reads `dir` from `<html>`. Check the close button's side.
+**Toasts:** `sonner` reads `dir` from `<html>`, but not for its place: `components/ui/sonner.tsx`
+moves it to the other corner. There is no close button.
 
 **The check:** a test (`lib/directionClasses.test.ts`) reads `app/` and `components/` and fails for
 left or right classes, with a list of allowed files and classes. It names the replacement in its
@@ -108,9 +110,8 @@ that fits the other ones, so that every question shows the same example from ano
 
 ## Needs the owner's approval
 
-`@radix-ui/react-direction` as a direct dependency. It is already installed as a part of the Radix
-packages. If it isn't approved: read `useLocale()` in the wrappers in `components/ui/` and pass
-`dir` to each Radix root, which has the same effect.
+`@radix-ui/react-direction` as a direct dependency. It was already installed as a part of the Radix
+packages. Approved on 2026-12-29.
 
 ## Files to create or change
 
@@ -138,6 +139,25 @@ packages. If it isn't approved: read `useLocale()` in the wrappers in `component
   correct side, "Back" points to the right, no sideways scrolling at 320 px.
 - With `?dir=rtl` the arrow keys in tabs and radio groups move the way they look.
 - `−5.00 °C` in a report has its minus sign on the left.
+
+## Built differently
+
+- **A fifth calculator had an empty required field:** weight and balance, where a station can change
+  between a weight and an amount of fuel. The new default is 0, and 450 lb for the fuel station (its
+  75 gal of AVGAS).
+- **The descent angle question gives 18.84 NM, not 20.** Its default stays the usual 3°, and 20 NM
+  is a little flatter. The test names this one difference.
+- **One request more is possible.** After a new calculation is saved, the form still has the hidden
+  defaults and the saved data doesn't. The next "Calculate" then sends the same values once more,
+  which changes nothing.
+- **Also mirrored:** the icons for logging in and out and for opening another page, and the corner
+  of the toasts. `iconPosition` of `ButtonWithIcon` is `start` or `end` now.
+- **Names and emails** that are too long are cut at their own end, also on a mirrored page.
+- **Formulas inside a sentence** have no `Formula`: the text around them comes from the messages. In
+  Arabic they get the invisible characters of [16](16-arabic.md), like the numbers in sentences.
+- **Compared with 964 pictures** of the old and the new version instead of a few pages: every page in
+  all five languages at 320, 768 and 1280 px, six of the pages also in dark, and the windows and
+  menus.
 
 ## Open questions
 
