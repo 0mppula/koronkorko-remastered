@@ -1,4 +1,4 @@
-import { QUERY_KEYS, SAVE_CALCULATION_MUTATION_KEY } from '@/constants/api';
+import { CalculationsCollection, SAVE_CALCULATION_MUTATION_KEY } from '@/constants/api';
 import {
 	IDeleteCalculationParam,
 	IRenameCalculationParam,
@@ -22,7 +22,7 @@ interface IUseCalculationMutations<
 	TReportProps,
 	TCalculation extends IHasFormDataAndName<TFormData>,
 > {
-	queryKey: (typeof QUERY_KEYS)[number];
+	queryKey: CalculationsCollection;
 	activeCalculation: TCalculation | null;
 	setActiveCalculation: Dispatch<SetStateAction<TCalculation | null>>;
 	setReport: Dispatch<SetStateAction<TReportProps | null>>;
