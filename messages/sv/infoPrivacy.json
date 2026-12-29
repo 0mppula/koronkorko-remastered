@@ -1,0 +1,78 @@
+{
+	"title": "Integritet",
+	"intro": "Den här sidan berättar vad KoronKorko sparar om dig, varför och vad du kan göra åt det.",
+	"updated": "Senast uppdaterad: {date}",
+	"translationNote": "Detta är en översättning. Om den avviker från den engelska texten gäller den engelska texten.",
+	"responsible": {
+		"title": "Vem som är ansvarig",
+		"company": "{company}, FO-nummer {businessId}",
+		"contact": "E-post: <link>{email}</link>"
+	},
+	"withoutAccount": {
+		"title": "Du kan använda alla kalkylatorer utan konto",
+		"p1": "Värdena du skriver in i en kalkylator stannar i din webbläsare. De skickas till oss först när du sparar beräkningen, och för att spara behövs ett konto.",
+		"p2": "Det du skriver i sökfältet på startsidan blir en del av sidans adress. Därför skickas det till oss och kan synas i vår sidstatistik."
+	},
+	"account": {
+		"title": "Vad vi sparar när du loggar in",
+		"items": {
+			"profile": "Ditt namn, din e-postadress och din bild från Google eller GitHub, för ditt konto.",
+			"signIn": "Ditt användarnummer hos Google eller GitHub och de inloggningsnycklar som de ger oss, så att du kan logga in.",
+			"preferences": "Ditt tema, din valuta, dina enheter och ditt språk, så att du har samma inställningar på alla enheter.",
+			"calculations": "Beräkningarna du sparar, med deras namn och datumen då du sparade och ändrade dem, så att du kan öppna dem igen.",
+			"premium": "Om du köper Premium: ditt kundnummer hos Stripe, din plan, dess period och dess datum. Du ger dina kortuppgifter till Stripe, och vi sparar dem inte."
+		}
+	},
+	"health": {
+		"title": "Hälsorelaterade värden",
+		"p1": "Sparade beräkningar av pulszoner och kaloriförbrukning innehåller värden som din ålder, puls och kroppsvikt, som kan räknas som hälsouppgifter. Spara dem bara om du vill att vi lagrar dem."
+	},
+	"browser": {
+		"title": "Kakor och det som stannar i din webbläsare",
+		"p1": "Vi använder bara kakor som inloggningen och språket behöver. Ingen av dem följer dig till andra webbplatser.",
+		"items": {
+			"visit": "Två kakor för inloggningen sätts vid ditt första besök, även om du aldrig loggar in. De skyddar inloggningen och minns vilken sida du ska tillbaka till. De finns kvar tills du stänger webbläsaren.",
+			"signIn": "När du loggar in skyddar fler kakor inloggningen i högst 15 minuter, och en håller dig inloggad i högst 30 dagar efter ditt senaste besök.",
+			"language": "En kaka minns språket du valde i ett år.",
+			"storage": "Din webbläsare sparar också ditt tema, din valuta och dina enheter, betalningslänken du valde tills du har loggat in och tiden för den senaste inloggningskontrollen, så att alla dina öppna flikar stämmer överens."
+		}
+	},
+	"statistics": {
+		"title": "Sidstatistik",
+		"p1": "Vercel Web Analytics räknar sidvisningar utan kakor. För varje visning registreras sidans adress, tiden, sidan du kom från, din ungefärliga plats (land, region och stad) samt din webbläsare, ditt operativsystem och din typ av enhet.",
+		"p2": "Besökare skiljs åt med en kod som skapas av sidförfrågan. Koden kastas efter 24 timmar."
+	},
+	"reasons": {
+		"title": "Varför vi får spara det",
+		"items": {
+			"service": "Ditt konto, dina inställningar och dina sparade beräkningar: för att ge dig tjänsten du bad om.",
+			"payments": "Betalningsuppgifter: eftersom bokföringslagen kräver dem.",
+			"statistics": "Sidstatistik: eftersom vi har ett berättigat intresse av att veta vilka sidor som används."
+		}
+	},
+	"others": {
+		"title": "Vilka andra som hanterar det",
+		"items": {
+			"vercel": "Vercel driver webbplatsen, på servrar i USA, och sidstatistiken. Vercel får din IP-adress, precis som värden för varje webbplats.",
+			"mongodb": "MongoDB driver vår databas. Den finns i Amazons datacenter i Stockholm i Sverige.",
+			"signIn": "Google eller GitHub, beroende på vad du väljer, sköter inloggningen. Din webbläsare hämtar också din bild direkt därifrån.",
+			"stripe": "Stripe sköter betalningarna. Stripe får din e-postadress när du öppnar betalningssidan."
+		},
+		"p1": "Dessa företag kan också hantera uppgifter utanför Europeiska unionen.",
+		"p2": "Vi säljer inte dina uppgifter och visar ingen reklam."
+	},
+	"retention": {
+		"title": "Hur länge vi sparar det",
+		"items": {
+			"calculations": "Sparade beräkningar: tills du tar bort dem eller tills ditt konto tas bort.",
+			"account": "Ditt konto och dina inställningar: tills ditt konto tas bort. Skriv till oss om du vill att det tas bort.",
+			"payments": "Betalningsuppgifter: sex år efter årets slut, som bokföringslagen kräver."
+		}
+	},
+	"rights": {
+		"title": "Dina rättigheter",
+		"p1": "Du kan be att få se, rätta, ladda ner eller ta bort dina uppgifter. Du kan också be oss begränsa hur vi använder dem eller invända mot det.",
+		"p2": "Skriv till <link>{email}</link>. Vi svarar inom en månad.",
+		"p3": "Du kan också klaga hos dataskyddsmyndigheten i ditt land. I Finland är det <link>Dataombudsmannens byrå</link>."
+	}
+}

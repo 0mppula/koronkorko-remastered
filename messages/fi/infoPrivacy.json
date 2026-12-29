@@ -1,0 +1,78 @@
+{
+	"title": "Tietosuoja",
+	"intro": "Tällä sivulla kerrotaan, mitä KoronKorko tallentaa sinusta, miksi ja mitä voit asialle tehdä.",
+	"updated": "Viimeksi päivitetty: {date}",
+	"translationNote": "Tämä on käännös. Jos se poikkeaa englanninkielisestä tekstistä, noudatetaan englanninkielistä tekstiä.",
+	"responsible": {
+		"title": "Kuka vastaa tiedoista",
+		"company": "{company}, Y-tunnus {businessId}",
+		"contact": "Sähköposti: <link>{email}</link>"
+	},
+	"withoutAccount": {
+		"title": "Voit käyttää kaikkia laskureita ilman tiliä",
+		"p1": "Laskuriin kirjoittamasi arvot pysyvät selaimessasi. Ne lähetetään meille vain, kun tallennat laskelman, ja tallentamiseen tarvitaan tili.",
+		"p2": "Etusivun hakuun kirjoittamasi teksti tulee osaksi sivun osoitetta. Siksi se lähetetään meille ja voi näkyä sivutilastoissamme."
+	},
+	"account": {
+		"title": "Mitä tallennamme, kun kirjaudut sisään",
+		"items": {
+			"profile": "Nimesi, sähköpostiosoitteesi ja kuvasi Googlesta tai GitHubista tiliäsi varten.",
+			"signIn": "Käyttäjänumerosi Googlessa tai GitHubissa ja niiden meille antamat kirjautumisavaimet, jotta voit kirjautua sisään.",
+			"preferences": "Teemasi, valuuttasi, yksikkösi ja kielesi, jotta asetuksesi ovat samat kaikilla laitteilla.",
+			"calculations": "Tallentamasi laskelmat, niiden nimet sekä tallennus- ja muutospäivät, jotta voit avata laskelmat uudelleen.",
+			"premium": "Jos ostat Premiumin, asiakasnumerosi Stripessä, tilauksesi, sen jakson ja päivämäärät. Annat korttitietosi Stripelle, emmekä me tallenna niitä."
+		}
+	},
+	"health": {
+		"title": "Terveyteen liittyvät arvot",
+		"p1": "Tallennetut sykealue- ja kalorilaskelmat sisältävät esimerkiksi ikäsi, sykkeesi ja kehonpainosi, jotka voidaan katsoa terveystiedoiksi. Tallenna ne vain, jos haluat meidän säilyttävän ne."
+	},
+	"browser": {
+		"title": "Evästeet ja selaimeesi jäävät tiedot",
+		"p1": "Käytämme vain evästeitä, joita kirjautuminen ja kielivalinta tarvitsevat. Mikään niistä ei seuraa sinua muille sivustoille.",
+		"items": {
+			"visit": "Ensimmäisellä käynnilläsi asetetaan kaksi kirjautumiseen liittyvää evästettä, vaikka et koskaan kirjautuisi sisään. Ne suojaavat kirjautumista ja muistavat, mille sivulle palataan. Ne säilyvät, kunnes suljet selaimen.",
+			"signIn": "Kun kirjaudut sisään, muut evästeet suojaavat kirjautumista enintään 15 minuuttia, ja yksi pitää sinut kirjautuneena enintään 30 päivää viimeisestä käynnistäsi.",
+			"language": "Yksi eväste muistaa valitsemasi kielen vuoden ajan.",
+			"storage": "Selaimesi säilyttää myös teemasi, valuuttasi ja yksikkösi, valitsemasi maksulinkin siihen asti, että olet kirjautunut sisään, sekä viimeisimmän kirjautumistarkistuksen ajan, jotta kaikki avoimet välilehtesi pysyvät samassa tilassa."
+		}
+	},
+	"statistics": {
+		"title": "Sivutilastot",
+		"p1": "Vercel Web Analytics laskee sivujen katselut ilman evästeitä. Jokaisesta katselusta kirjataan sivun osoite, aika, sivu, jolta tulit, likimääräinen sijaintisi (maa, alue ja kaupunki) sekä selaimesi, käyttöjärjestelmäsi ja laitteesi tyyppi.",
+		"p2": "Kävijät erotetaan toisistaan sivupyynnöstä muodostetulla koodilla. Koodi hävitetään 24 tunnin kuluttua."
+	},
+	"reasons": {
+		"title": "Miksi saamme tallentaa tiedot",
+		"items": {
+			"service": "Tilisi, asetuksesi ja tallentamasi laskelmat: jotta voimme tarjota pyytämäsi palvelun.",
+			"payments": "Maksutiedot: koska kirjanpitolaki vaatii ne.",
+			"statistics": "Sivutilastot: koska meillä on oikeutettu etu tietää, mitä sivuja käytetään."
+		}
+	},
+	"others": {
+		"title": "Ketkä muut käsittelevät tietoja",
+		"items": {
+			"vercel": "Vercel ylläpitää sivustoa Yhdysvalloissa sijaitsevilla palvelimilla sekä sivutilastoja. Se saa IP-osoitteesi, kuten jokaisen sivuston ylläpitopalvelu.",
+			"mongodb": "MongoDB ylläpitää tietokantaamme. Se sijaitsee Amazonin konesalissa Tukholmassa Ruotsissa.",
+			"signIn": "Google tai GitHub, valintasi mukaan, hoitaa kirjautumisen. Selaimesi myös lataa kuvasi suoraan sieltä.",
+			"stripe": "Stripe hoitaa maksut. Se saa sähköpostiosoitteesi, kun avaat maksusivun."
+		},
+		"p1": "Nämä yritykset voivat käsitellä tietoja myös Euroopan unionin ulkopuolella.",
+		"p2": "Emme myy tietojasi emmekä näytä mainoksia."
+	},
+	"retention": {
+		"title": "Kuinka kauan säilytämme tiedot",
+		"items": {
+			"calculations": "Tallennetut laskelmat: kunnes poistat ne tai kunnes tilisi poistetaan.",
+			"account": "Tilisi ja asetuksesi: kunnes tilisi poistetaan. Kirjoita meille, jos haluat sen poistettavan.",
+			"payments": "Maksutiedot: kuusi vuotta vuoden päättymisestä, kuten kirjanpitolaki vaatii."
+		}
+	},
+	"rights": {
+		"title": "Oikeutesi",
+		"p1": "Voit pyytää nähdä, korjata, ladata tai poistaa tietosi. Voit myös pyytää meitä rajoittamaan niiden käyttöä tai vastustaa sitä.",
+		"p2": "Kirjoita osoitteeseen <link>{email}</link>. Vastaamme kuukauden kuluessa.",
+		"p3": "Voit myös tehdä valituksen maasi tietosuojaviranomaiselle. Suomessa se on <link>tietosuojavaltuutetun toimisto</link>."
+	}
+}

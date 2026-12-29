@@ -136,6 +136,17 @@ describe('parseIcuArguments', () => {
 	});
 });
 
+describe('infoPrivacy', () => {
+	it.each(locales)('%s has no placeholder such as [COMPANY] left', (locale) => {
+		const messages = flatten(readMessages(locale, 'infoPrivacy.json'));
+		const placeholders = Object.entries(messages)
+			.filter(([, value]) => /\[\s*\p{Lu}/u.test(String(value)))
+			.map(([key]) => key);
+
+		expect(placeholders).toEqual([]);
+	});
+});
+
 describe('message files', () => {
 	const namespaceFiles = readNamespaceFiles(defaultLocale);
 
