@@ -1,0 +1,208 @@
+{
+	"options": {
+		"timeSpeedDistanceSolveForOptions": {
+			"distance": "Distancia",
+			"groundspeed": "Velocidad respecto al suelo",
+			"time": "Tiempo"
+		},
+		"variationDirections": {
+			"east": "Este",
+			"west": "Oeste"
+		},
+		"windTypes": {
+			"headwind": "Frente",
+			"tailwind": "Cola"
+		},
+		"descentSolveForOptions": {
+			"topOfDescent": "Comienzo del descenso",
+			"verticalSpeed": "Velocidad vertical necesaria"
+		},
+		"descentInputOptions": {
+			"verticalSpeed": "Velocidad vertical",
+			"angle": "Ángulo de descenso"
+		},
+		"stationTypes": {
+			"weight": "Peso",
+			"fuel": "Combustible"
+		}
+	},
+	"crosswind": {
+		"runwayHeadingMagnetic": "Rumbo de la pista (magnético)",
+		"runway": "Pista",
+		"windDirectionMagneticFrom": "Dirección del viento (magnética, de donde sopla)",
+		"windDirection": "Dirección del viento",
+		"windSpeed": "Velocidad del viento",
+		"gustSpeedOptional": "Velocidad de la ráfaga (opcional)",
+		"runwayHeading": "Rumbo de la pista",
+		"wind": "Viento",
+		"windValue": "{direction} a {speed}",
+		"windGustValue": "{direction} a {speed}, ráfagas de {gust}",
+		"crosswind": "Viento cruzado",
+		"crosswindFromRight": "{speed} desde la derecha",
+		"crosswindFromLeft": "{speed} desde la izquierda",
+		"headwind": "Viento de frente",
+		"tailwind": "Viento de cola",
+		"gustCrosswind": "Viento cruzado con ráfagas",
+		"gustHeadwind": "Viento de frente con ráfagas",
+		"gustTailwind": "Viento de cola con ráfagas"
+	},
+	"windTriangle": {
+		"trueCourse": "Derrota verdadera",
+		"trueAirspeed": "Velocidad verdadera",
+		"windDirectionTrueFrom": "Dirección del viento (verdadera, de donde sopla)",
+		"windDirection": "Dirección del viento",
+		"windSpeed": "Velocidad del viento",
+		"wind": "Viento",
+		"windValue": "{direction} a {speed}",
+		"windCorrectionAngle": "Ángulo de corrección de viento",
+		"correctionRight": "{angle} a la derecha",
+		"correctionLeft": "{angle} a la izquierda",
+		"trueHeading": "Rumbo verdadero",
+		"groundspeed": "Velocidad respecto al suelo"
+	},
+	"densityAltitude": {
+		"fieldElevation": "Elevación del aeródromo",
+		"qnhAltimeterSetting": "QNH / ajuste del altímetro",
+		"qnh": "QNH",
+		"outsideAirTemperature": "Temperatura exterior del aire",
+		"pressureAltitude": "Altitud de presión",
+		"isaTemperature": "Temperatura ISA",
+		"isaDeviation": "Desviación respecto a ISA",
+		"densityAltitude": "Altitud de densidad"
+	},
+	"fuelPlanning": {
+		"fuelType": "Tipo de combustible",
+		"selectFuelType": "Elige un tipo de combustible",
+		"fuelBurnRate": "Consumo de combustible",
+		"burnRate": "Consumo",
+		"flightTime": "Tiempo de vuelo",
+		"reserveTime": "Tiempo de reserva",
+		"taxiFuelOptional": "Combustible para el rodaje (opcional)",
+		"extraFuelOptional": "Combustible extra (opcional)",
+		"tripFuel": "Combustible para el trayecto",
+		"reserveFuel": "Combustible de reserva",
+		"taxiFuel": "Combustible para el rodaje",
+		"extraFuel": "Combustible extra",
+		"totalFuel": "Combustible total",
+		"totalFuelMass": "Combustible total (masa)",
+		"totalFuelVolume": "Combustible total (volumen)"
+	},
+	"trueAirspeed": {
+		"calibratedAirspeedCas": "Velocidad calibrada (CAS)",
+		"cas": "CAS",
+		"pressureAltitude": "Altitud de presión",
+		"outsideAirTemperature": "Temperatura exterior del aire",
+		"calibratedAirspeed": "Velocidad calibrada",
+		"trueAirspeed": "Velocidad verdadera",
+		"machNumber": "Número de Mach",
+		"densityAltitude": "Altitud de densidad",
+		"aboveNotCalculated": "Por encima de {altitude} (no se calcula)"
+	},
+	"timeSpeedDistance": {
+		"solveFor": "Qué calcular",
+		"distance": "Distancia",
+		"groundspeed": "Velocidad respecto al suelo",
+		"time": "Tiempo"
+	},
+	"heading": {
+		"trueHeading": "Rumbo verdadero",
+		"variation": "Declinación magnética",
+		"variationDirection": "Dirección de la declinación",
+		"direction": "Dirección",
+		"selectEastOrWest": "Elige este u oeste",
+		"deviationCorrectionFromCompassCard": "Corrección del desvío (tabla de la brújula)",
+		"deviationCorrection": "Corrección del desvío",
+		"optional": "Opcional",
+		"magneticHeading": "Rumbo magnético",
+		"compassHeading": "Rumbo de la brújula",
+		"notCalculatedNoDeviation": "No se calcula (sin corrección del desvío)"
+	},
+	"cloudBase": {
+		"temperature": "Temperatura",
+		"dewPoint": "Punto de rocío",
+		"fieldElevation": "Elevación del aeródromo",
+		"optional": "Opcional",
+		"spread": "Diferencia entre temperatura y punto de rocío",
+		"cloudBaseAgl": "Base de las nubes (AGL)",
+		"cloudBaseMsl": "Base de las nubes (MSL)"
+	},
+	"glideDistance": {
+		"altitude": "Altitud",
+		"terrainElevation": "Elevación del terreno",
+		"glideRatio": "Relación de planeo",
+		"glideTrueAirspeedOptional": "Velocidad verdadera en planeo (opcional)",
+		"windSpeedOptional": "Velocidad del viento (opcional)",
+		"windType": "Tipo de viento",
+		"type": "Viento",
+		"headwindOrTailwind": "Frente o cola",
+		"glideTrueAirspeed": "Velocidad verdadera en planeo",
+		"heightAboveTerrain": "Altura sobre el terreno",
+		"glideDistance": "Distancia de planeo",
+		"groundspeed": "Velocidad respecto al suelo",
+		"glideTime": "Tiempo de planeo",
+		"descentRate": "Régimen de descenso"
+	},
+	"turnPerformance": {
+		"trueAirspeedTas": "Velocidad verdadera (TAS)",
+		"tas": "TAS",
+		"bankAngle": "Ángulo de inclinación lateral",
+		"stallSpeedOptional": "Velocidad de pérdida (opcional)",
+		"trueAirspeed": "Velocidad verdadera",
+		"stallSpeed": "Velocidad de pérdida",
+		"rateOfTurn": "Régimen de viraje",
+		"turnRadius": "Radio de viraje",
+		"loadFactor": "Factor de carga",
+		"timeFor360": "Tiempo para 360°",
+		"standardRateBankAngle": "Inclinación lateral para un viraje estándar",
+		"stallSpeedInTurn": "Velocidad de pérdida en el viraje"
+	},
+	"descentPlanning": {
+		"solveFor": "Qué calcular",
+		"descentBy": "Descenso por",
+		"currentAltitude": "Altitud actual",
+		"targetAltitude": "Altitud objetivo",
+		"groundspeed": "Velocidad respecto al suelo",
+		"verticalSpeed": "Velocidad vertical",
+		"descentAngle": "Ángulo de descenso",
+		"distance": "Distancia",
+		"topOfDescent": "Comienzo del descenso",
+		"startDescentBefore": "Empieza el descenso {distance} antes del objetivo",
+		"requiredVerticalSpeed": "Velocidad vertical necesaria",
+		"timeToDescend": "Tiempo de descenso",
+		"descentGradient": "Gradiente de descenso"
+	},
+	"weightAndBalance": {
+		"stationNumber": "Estación {number}",
+		"removeStationNumber": "Quitar la estación {number}",
+		"remove": "Quitar",
+		"name": "Nombre",
+		"type": "Tipo",
+		"selectType": "Elige un tipo",
+		"fuel": "Combustible",
+		"weight": "Peso",
+		"arm": "Brazo",
+		"addStation": "Añadir estación",
+		"fuelType": "Tipo de combustible",
+		"selectFuelType": "Elige un tipo de combustible",
+		"maxTakeoffWeightOptional": "Peso máximo de despegue (opcional)",
+		"station": "Estación",
+		"moment": "Momento",
+		"totalWeight": "Peso total",
+		"centerOfGravity": "Centro de gravedad",
+		"notAvailable": "No disponible",
+		"totalMoment": "Momento total",
+		"momentPer1000": "Momento/1000",
+		"maxTakeoffWeight": "Peso máximo de despegue",
+		"weightCheck": "Comprobación del peso",
+		"exceedsMaxTakeoffWeight": "Supera el peso máximo de despegue en {amount}",
+		"withinMaxTakeoffWeight": "Dentro del peso máximo de despegue (quedan {amount})",
+		"defaultStations": {
+			"emptyAircraft": "Aeronave vacía",
+			"pilot": "Piloto",
+			"frontPassenger": "Pasajero delantero",
+			"rearPassengers": "Pasajeros traseros",
+			"baggage": "Equipaje",
+			"fuel": "Combustible"
+		}
+	}
+}

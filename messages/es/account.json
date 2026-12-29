@@ -1,0 +1,39 @@
+{
+	"title": "Cuenta",
+	"description": "Consulta, descarga y elimina lo que KoronKorko guarda sobre ti.",
+	"signInHint": "Inicia sesión para consultar, descargar y eliminar lo que guardamos sobre ti.",
+	"loadError": "No se pudo cargar tu cuenta. Inténtalo de nuevo más tarde.",
+	"yourData": "Tus datos",
+	"name": "Nombre",
+	"email": "Dirección de correo electrónico",
+	"savedCalculations": "Cálculos guardados",
+	"notGiven": "Sin indicar",
+	"downloadHint": "El archivo contiene todo lo que guardamos sobre ti, excepto las claves técnicas de inicio de sesión (tokens). Su formato es JSON.",
+	"download": "Descargar mis datos",
+	"consentTitle": "Consentimiento",
+	"noConsents": "No has dado ningún consentimiento. Te lo pedimos cuando guardas por primera vez valores relacionados con la salud.",
+	"givenOn": "Dado el {date}",
+	"withdraw": "Retirar",
+	"withdrawTitle": "¿Retirar tu consentimiento?",
+	"withdrawWarning": "{count, plural, =0 {No tienes registros guardados que necesiten este consentimiento.} one {Esto también elimina # registro guardado que necesita este consentimiento.} other {Esto también elimina # registros guardados que necesitan este consentimiento.}}",
+	"withdrawDownloadHint": "Si quieres conservar tus datos, descárgalos antes.",
+	"withdrawn": "Consentimiento retirado",
+	"withdrawError": "Algo salió mal al retirar tu consentimiento. Inténtalo de nuevo más tarde.",
+	"deleteTitle": "Eliminar cuenta",
+	"deleteWarning": "Esto elimina tu cuenta y todo lo que has guardado. No se puede deshacer.",
+	"deleteConfirmLabel": "Escribe {word} para confirmar",
+	"deleteButton": "Eliminar mi cuenta",
+	"deleteBlocked": "Tienes una suscripción activa. Cancélala primero en el portal de facturación. Podrás eliminar tu cuenta cuando termine el periodo pagado. Si quieres eliminarla antes, escríbenos.",
+	"deleteError": "Algo salió mal al eliminar tu cuenta. Inténtalo de nuevo más tarde.",
+	"consent": {
+		"accept": "Sí, guardarlos",
+		"decline": "No, no guardar",
+		"error": "Algo salió mal al registrar tu consentimiento. No se guardó nada.",
+		"translationNote": "Esta es una traducción. Si difiere del texto en inglés, prevalece el texto en inglés.",
+		"body": {
+			"name": "Valores relacionados con la salud",
+			"title": "¿Guardar valores relacionados con la salud?",
+			"text": "Este cálculo contiene valores sobre tu cuerpo, como la edad, la frecuencia cardíaca o el peso. Los guardamos solo para que puedas volver a abrirlos, y nadie más los ve. Puedes retirar este consentimiento en cualquier momento en Cuenta; entonces se eliminan los valores guardados."
+		}
+	}
+}

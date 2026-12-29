@@ -8,7 +8,7 @@ import { getTranslations } from 'next-intl/server';
 
 const linkClassName = cn(
 	buttonVariants({ variant: 'link', size: 'sm' }),
-	'p-0 h-auto transition-none'
+	'inline p-0 h-auto whitespace-normal transition-none'
 );
 
 const Info = async () => {

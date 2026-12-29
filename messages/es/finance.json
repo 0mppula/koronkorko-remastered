@@ -1,0 +1,190 @@
+{
+	"notAvailable": "No se puede calcular",
+	"options": {
+		"durationMultipliers": {
+			"years": "Años",
+			"quarters": "Trimestres",
+			"months": "Meses"
+		},
+		"durationValues": {
+			"years": "{duration} años",
+			"quarters": "{duration} trimestres",
+			"months": "{duration} meses"
+		},
+		"contributionFrequencies": {
+			"annually": "Anual",
+			"semiAnnually": "Semestral",
+			"quarterly": "Trimestral",
+			"monthly": "Mensual"
+		},
+		"contributionAmounts": {
+			"annually": "{amount}/año",
+			"semiAnnually": "{amount}/semestre",
+			"quarterly": "{amount}/trimestre",
+			"monthly": "{amount}/mes"
+		},
+		"depositFrequencies": {
+			"weekly": "Semanal",
+			"monthly": "Mensual",
+			"quarterly": "Trimestral",
+			"yearly": "Anual"
+		},
+		"depositAmounts": {
+			"weekly": "{amount}/semana",
+			"monthly": "{amount}/mes",
+			"quarterly": "{amount}/trimestre",
+			"yearly": "{amount}/año"
+		},
+		"compoundFrequencies": {
+			"annually": "Anual",
+			"monthly": "Mensual"
+		}
+	},
+	"compoundInterest": {
+		"initialValue": "Capital inicial",
+		"contributions": "Aportaciones",
+		"contributionFrequency": "Frecuencia de las aportaciones",
+		"frequency": "Frecuencia",
+		"annualInterestRate": "Tasa de interés anual",
+		"interestRate": "Tasa de interés",
+		"compoundInterval": "Frecuencia de capitalización",
+		"interval": "Capitalización",
+		"duration": "Duración",
+		"durationType": "Unidad de tiempo",
+		"type": "Unidad",
+		"selectDurationType": "Elige una unidad de tiempo",
+		"totalDeposits": "Total de depósitos",
+		"totalWithdrawals": "Total de retiros",
+		"netContributions": "Aportaciones netas",
+		"totalInterest": "Intereses totales",
+		"endingValue": "Capital final",
+		"totalReturnPercent": "Rentabilidad total\u00a0%",
+		"totalReturnApy": "Rentabilidad anual efectiva (APY)",
+		"breakdown": "Desglose",
+		"yearly": "Anual",
+		"monthly": "Mensual",
+		"chart": "Gráfico",
+		"chartError": "No se pudo cargar el gráfico. La tabla muestra los mismos números.",
+		"table": "Tabla",
+		"downloadXlsx": "Descargar el desglose en formato .xlsx",
+		"exportSuccess": "Datos exportados en formato Excel",
+		"signInToDownload": "Inicia sesión para descargar tus datos.",
+		"exportError": "Se produjo un error al exportar los datos a Excel. Inténtalo de nuevo.",
+		"sheetName": "Desglose del interés compuesto",
+		"year": "Año",
+		"month": "Mes",
+		"withdrawal": "Retiro",
+		"interest": "Intereses",
+		"balance": "Saldo",
+		"totalPrincipal": "Capital invertido",
+		"yearNumber": "Año {year}",
+		"monthNumber": "Mes {month}",
+		"chartTooltipValue": "{name}: {value}"
+	},
+	"annualizedReturn": {
+		"initialValue": "Valor inicial",
+		"endingValue": "Valor final",
+		"duration": "Duración",
+		"durationType": "Unidad de tiempo",
+		"type": "Unidad",
+		"selectDurationType": "Elige una unidad de tiempo",
+		"totalReturnAmount": "Rentabilidad total {symbol}",
+		"totalReturnPercent": "Rentabilidad total\u00a0%",
+		"annualizedReturn": "Rentabilidad anualizada"
+	},
+	"presentValue": {
+		"futureValue": "Valor futuro",
+		"discountRate": "Tasa de descuento",
+		"duration": "Duración",
+		"durationType": "Unidad de tiempo",
+		"type": "Unidad",
+		"selectDurationType": "Elige una unidad de tiempo",
+		"presentValue": "Valor presente",
+		"totalInterest": "Intereses totales"
+	},
+	"investmentTime": {
+		"initialValue": "Capital inicial",
+		"endingValue": "Capital final",
+		"annualInterestRate": "Tasa de interés anual",
+		"totalInterest": "Intereses totales",
+		"yearsRequired": "Años necesarios",
+		"monthsRequired": "Meses necesarios",
+		"daysRequired": "Días necesarios"
+	},
+	"breakEvenPoint": {
+		"fixedCosts": "Costos fijos",
+		"variableCostPerUnit": "Costo variable por unidad",
+		"pricePerUnit": "Precio por unidad",
+		"contributionMarginPercent": "Margen de contribución\u00a0%",
+		"contributionMarginAmount": "Margen de contribución {symbol}",
+		"breakEvenPointUnits": "Punto de equilibrio (unidades)",
+		"breakEvenPointRevenue": "Ingresos en el punto de equilibrio"
+	},
+	"markup": {
+		"cost": "Costo",
+		"salesPrice": "Precio de venta",
+		"markup": "Margen sobre el costo",
+		"profit": "Ganancia"
+	},
+	"eventProbability": {
+		"eventProbability": "Probabilidad del evento",
+		"totalAttempts": "Número total de intentos",
+		"atLeastOnce": "Probabilidad de que ocurra al menos una vez",
+		"neverOccurs": "Probabilidad de que no ocurra nunca",
+		"moreThanOnce": "Probabilidad de que ocurra más de una vez",
+		"exactlyOnce": "Probabilidad de que ocurra exactamente una vez"
+	},
+	"priceToEarningsRatio": {
+		"sharePrice": "Precio de la acción",
+		"earningsPerShare": "Ganancias por acción",
+		"eps": "EPS",
+		"peRatio": "Relación P/E"
+	},
+	"dollarCostAverage": {
+		"initialInvestment": "Inversión inicial",
+		"sharePrice": "Precio de la acción",
+		"depositFrequency": "Frecuencia de los depósitos",
+		"frequency": "Frecuencia",
+		"annualInterestRate": "Tasa de interés anual",
+		"interestRate": "Tasa de interés",
+		"compoundInterval": "Frecuencia de capitalización",
+		"interval": "Capitalización",
+		"duration": "Duración",
+		"durationType": "Unidad de tiempo",
+		"type": "Unidad",
+		"selectDurationType": "Elige una unidad de tiempo",
+		"initialSharePrice": "Precio inicial de la acción",
+		"deposits": "Depósitos",
+		"totalInvested": "Total invertido",
+		"endingValue": "Valor final",
+		"totalReturnAmount": "Rentabilidad total {symbol}",
+		"totalReturnPercent": "Rentabilidad total\u00a0%",
+		"dollarCostAverage": "Costo promedio",
+		"totalShares": "Total de acciones",
+		"endingSharePrice": "Precio final de la acción",
+		"priceChangePercent": "Variación del precio\u00a0%"
+	},
+	"enterpriseValue": {
+		"sharePrice": "Precio de la acción",
+		"sharesOutstanding": "Acciones en circulación",
+		"totalCash": "Efectivo total",
+		"totalDebt": "Deuda total",
+		"marketCapitalization": "Capitalización bursátil",
+		"enterpriseValue": "Valor de empresa"
+	},
+	"liquidationPrice": {
+		"entryPrice": "Precio de entrada",
+		"leverageRatio": "Apalancamiento",
+		"liquidationPrice": "Precio de liquidación",
+		"priceChangePercent": "Variación del precio\u00a0%"
+	},
+	"dividendYield": {
+		"dividendAmount": "Importe del dividendo",
+		"distributionFrequency": "Frecuencia de pago",
+		"frequency": "Frecuencia",
+		"selectDistributionType": "Elige una frecuencia de pago",
+		"sharePrice": "Precio de la acción",
+		"annualizedDividend": "Dividendo anualizado",
+		"dividendYieldPercent": "Rentabilidad por dividendo\u00a0%"
+	}
+}

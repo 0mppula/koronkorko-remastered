@@ -1,0 +1,13 @@
+{
+	"title": "Preferencias",
+	"general": "General",
+	"units": "Unidades",
+	"language": "Idioma",
+	"currency": "Moneda",
+	"theme": "Tema",
+	"selectLanguage": "Elige un idioma",
+	"selectCurrency": "Elige una moneda",
+	"selectTheme": "Elige un tema",
+	"selectUnit": "Elige una unidad",
+	"saveError": "Algo salió mal al guardar tus preferencias. Inténtalo de nuevo."
+}

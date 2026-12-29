@@ -38,7 +38,7 @@ const Info = async () => {
 								href="/wind-triangle-calculator"
 								className={cn(
 									buttonVariants({ variant: 'link', size: 'sm' }),
-									'p-0 h-auto transition-none'
+									'inline p-0 h-auto whitespace-normal transition-none'
 								)}
 							>
 								{chunks}

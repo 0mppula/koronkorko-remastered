@@ -2,7 +2,7 @@
 
 - Branch: `feature/spanish` (from an up-to-date `epic/super-app`, PR into it) · Size: L
 - Depends on: 11, 12 · Can run alongside: 14
-- Status: not started
+- Status: done
 
 Follow `docs/translating.md` (12) and "Translations" in `AGENTS.md`. Part of the second wave of the
 [language epic](00-epic.md) and the [shared design](../platform/00-epic.md).
@@ -21,21 +21,21 @@ The whole app in Spanish at `/es`.
 - **Where words differ between countries**, take the one understood everywhere, and write it down in
   the glossary.
 
-| English            | Choose                      | Not                                        |
-| ------------------ | --------------------------- | ------------------------------------------ |
-| calculator         | calculadora                 | –                                          |
-| save (a record)    | guardar                     | salvar                                     |
-| share (finance)    | acción                      | –                                          |
-| loan               | préstamo                    | crédito (as the main word)                 |
-| markup             | margen sobre el coste       | "margen" alone, which is the profit margin |
-| crosswind          | viento cruzado              | –                                          |
-| tailwind           | viento de cola              | –                                          |
-| headwind           | viento de frente            | –                                          |
-| true airspeed      | velocidad verdadera (TAS)   | velocidad real                             |
-| weight and balance | peso y balance              | "masa y centrado" only as an explanation   |
-| one-rep max        | una repetición máxima (1RM) | –                                          |
+| English            | Choose                    | Not                                        |
+| ------------------ | ------------------------- | ------------------------------------------ |
+| calculator         | calculadora               | –                                          |
+| save (a record)    | guardar                   | salvar                                     |
+| share (finance)    | acción                    | –                                          |
+| loan               | préstamo                  | crédito (as the main word)                 |
+| markup             | margen sobre el costo     | "margen" alone, which is the profit margin |
+| crosswind          | viento cruzado            | –                                          |
+| tailwind           | viento de cola            | –                                          |
+| headwind           | viento de frente          | –                                          |
+| true airspeed      | velocidad verdadera (TAS) | velocidad real                             |
+| weight and balance | peso y balance            | "masa y centrado" only as an explanation   |
+| one-rep max        | repetición máxima (1RM)   | –                                          |
 
-These are first suggestions. The glossary decides, with sources for the aviation terms.
+The [glossary](../../glossary/es.md) decides, with sources for the aviation terms.
 
 ## Scope
 
@@ -48,17 +48,7 @@ All 19 namespaces (1,195 texts and about 11,800 English words after 12, more wit
 
 ## What a new language needs
 
-1. `constants/data.ts`: `locales`, `localeNames` (`es: 'Español'`), in the order en, fi, sv, es, zh,
-   ar.
-2. `messages/es/*.json` with every namespace, and `docs/glossary/es.md`.
-3. `i18n/messages.ts`, if it lists languages.
-4. Everything that uses `Record<Locale, …>` becomes a type error until it is filled in.
-5. The sitemap, `hreflang`, the setting, the API and the tests follow from `locales`.
-6. `README.md` and `AGENTS.md`: the list of languages.
-7. The privacy page and, if merged, the consent texts, with the sentence that the English text
-   applies.
-
-Write this list into `docs/translating.md`, so that 14 and 16 can follow it.
+The list is in [translating.md](../../translating.md), as it turned out here.
 
 ## Things to look at
 
@@ -73,11 +63,8 @@ Write this list into `docs/translating.md`, so that 14 and 16 can follow it.
 
 ## Files to create or change
 
-As in "What a new language needs". One commit per group of namespaces, each passing the tests:
-settings and `units`, `common`, `nav`, `preferences`, `footer`, `premium`, `landing`, `calculators`;
-then the areas; then `validation`; then the Info pages. Add `es` to `locales` in the **first**
-commit only if every file exists; until then keep the folder out of the branch's `locales` and copy
-the missing files from English last. The branch is merged only when everything is translated.
+As in "What a new language needs". Commits: the glossary; all texts with the settings and the tests;
+the corrections and what the pages needed; the documents.
 
 ## Test cases
 
@@ -94,6 +81,21 @@ The tests of 12 run for `es` by themselves. In addition:
 - The checker's list is in the pull request and each point is answered.
 - Nothing is cut off at 320 px on ten pages, the longest one of each area among them.
 - The other languages have no changes.
+
+## Built differently
+
+- **One commit for all texts.** The tests of 12 want a folder for every language in `locales` and the
+  other way round, and no English text left. Half a language can't pass them.
+- **"Costo", not "coste".** "Costo" is the word in all of America and is understood in Spain. The
+  Spanish investor guide of Texas and Spanish Wikipedia have it.
+- **"Repetición máxima (1RM)"** without "una", as in the sources.
+- **ICAO is OACI** in Spanish. Other organizations (FAA) and all abbreviations stay.
+- **Two changes in the code**, because the words are longer. Links to other calculators inside a
+  sentence now wrap: two Info pages were wider than a phone. The report of the glide distance takes
+  the name of the wind from `crosswind`, so that the narrow select can say only "Frente" or "Cola".
+  The texts of the other languages are the same as before.
+- **UNTERM and ICAO's own Spanish texts could not be opened.** The aviation terms come from the EU
+  regulations and from the authorities of Spain, Argentina, Bolivia, Mexico and Brazil.
 
 ## Open questions
 

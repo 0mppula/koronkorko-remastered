@@ -1,0 +1,111 @@
+{
+	"keyTakeaways": "Ideas clave",
+	"compoundInterest": {
+		"title": "¿Qué es el interés compuesto?",
+		"p1": "El interés compuesto es el interés que se aplica no solo al capital inicial de una inversión o un préstamo, sino también a los intereses acumulados en los periodos anteriores. En otras palabras, con el interés compuesto ganas, o debes, intereses sobre tus intereses.",
+		"p2": "El poder del interés compuesto hace que una suma de dinero crezca más rápido que si solo se calculara un interés simple sobre el capital. Y cuanto mayor sea el número de periodos de capitalización, mayor será el crecimiento. Para el ahorro y las inversiones, el interés compuesto es tu aliado, porque multiplica tu dinero a un ritmo cada vez mayor. Pero si tienes deudas, la capitalización de los intereses que debes puede hacer que sea cada vez más difícil pagarlas.",
+		"takeaway1": "La capitalización multiplica los ahorros o las deudas a un ritmo cada vez mayor.",
+		"takeaway2": "El interés compuesto se calcula tanto sobre el capital inicial como sobre todos los intereses acumulados antes.",
+		"takeaway3": "Generar “intereses sobre intereses” (koronkorko en finés) se conoce como el poder del interés compuesto.",
+		"takeaway4": "Los intereses pueden capitalizarse con distintas frecuencias, por ejemplo, diaria, mensual, trimestral o anual.",
+		"takeaway5": "Cuanto mayor es el número de periodos de capitalización, mayor es el efecto del interés compuesto."
+	},
+	"annualizedReturn": {
+		"title": "¿Qué es la rentabilidad anualizada?",
+		"p1": "La rentabilidad total anualizada es la media geométrica de la rentabilidad que obtiene una inversión cada año durante un periodo determinado. La fórmula de la rentabilidad anualizada usa una media geométrica para mostrar lo que ganaría un inversionista durante un tiempo si la rentabilidad anual se capitalizara.",
+		"p2": "La rentabilidad total anualizada solo ofrece una imagen puntual de los resultados de una inversión y no da a los inversionistas ninguna indicación de su volatilidad ni de las fluctuaciones de su precio.",
+		"takeaway1": "La rentabilidad total anualizada es la media geométrica de la rentabilidad que obtiene una inversión cada año durante un periodo determinado.",
+		"takeaway2": "La fórmula de la rentabilidad anualizada muestra lo que ganaría un inversionista durante un periodo si la rentabilidad anual se capitalizara.",
+		"takeaway3": "Para calcular la rentabilidad anualizada bastan tres variables: el valor inicial, el valor final y el tiempo durante el que se mantuvo la inversión."
+	},
+	"presentValue": {
+		"title": "¿Qué es el valor presente?",
+		"p1": "El valor presente (PV) es el valor actual de una suma de dinero futura o de una serie de flujos de efectivo futuros. Se obtiene descontando el valor futuro con la rentabilidad estimada que el dinero podría dar si se invirtiera. Los cálculos del valor presente pueden ser útiles para invertir y para la planificación estratégica de las empresas.",
+		"takeaway1": "El valor presente (PV) se basa en la idea de que una suma de dinero hoy probablemente vale más que la misma suma en el futuro, porque puede invertirse y dar una rentabilidad mientras tanto.",
+		"takeaway2": "Para calcular el valor presente se necesita una estimación de esa rentabilidad posible, que se llama tasa de descuento.",
+		"takeaway3": "Como la tasa de descuento solo puede estimarse, si no es exacta, el cálculo del valor presente tampoco lo será.",
+		"takeaway4": "Los inversionistas también pueden calcular el valor futuro (FV) aplicando una rentabilidad estimada al valor que tiene hoy una suma de dinero."
+	},
+	"investmentTime": {
+		"title": "¿Qué es el horizonte de inversión?",
+		"p1": "El horizonte de inversión, o simplemente horizonte temporal, es el tiempo durante el que una persona espera mantener una inversión hasta que necesite el dinero o quiera alcanzar un objetivo financiero. Depende sobre todo de los objetivos y las estrategias de inversión. Por ejemplo, ahorrar para el pago inicial de una casa, quizá durante dos años, se consideraría un horizonte a corto plazo; ahorrar para la universidad, uno a medio plazo, e invertir para la jubilación, uno a largo plazo.",
+		"takeaway1": "El horizonte de inversión es el periodo durante el que se mantiene una inversión hasta que se necesita el dinero.",
+		"takeaway2": "El horizonte de inversión varía según el objetivo, que puede ser a corto o a largo plazo.",
+		"takeaway3": "El horizonte de inversión también varía según el momento en que empiezas a invertir.",
+		"takeaway4": "Cuanto más largo es el horizonte de inversión, más tiempo tiene para actuar el poder del interés compuesto.",
+		"takeaway5": "En general, cuanto más largo es el horizonte de inversión, más riesgo puede asumir un inversionista en su cartera, y viceversa."
+	},
+	"breakEvenPoint": {
+		"title": "¿Qué es el punto de equilibrio?",
+		"p1": "En la contabilidad de una empresa, el punto de equilibrio (BEP) es el momento en que su actividad deja de tener pérdidas y empieza a dar ganancias. Es el nivel de producción en el que los ingresos totales de un producto son iguales a los gastos totales. El término también se usa en otros ámbitos de las finanzas, por ejemplo, en la compraventa de valores.",
+		"takeaway1": "En contabilidad, el punto de equilibrio se calcula dividiendo los costos fijos de producción entre el precio por unidad menos el costo variable por unidad.",
+		"takeaway2": "El punto de equilibrio es el nivel de producción en el que los costos de producción son iguales a los ingresos de un producto.",
+		"takeaway3": "En las inversiones, se dice que se alcanza el punto de equilibrio cuando el precio de mercado de un activo es igual a su costo original.",
+		"takeaway4": "Un análisis del punto de equilibrio puede ayudar a encontrar gastos olvidados, limitar las decisiones basadas en emociones, fijar objetivos, conseguir financiación y poner precios adecuados."
+	},
+	"markup": {
+		"title": "¿Qué es el margen sobre el costo?",
+		"p1": "En finanzas, el margen sobre el costo es la diferencia entre el costo de un producto o servicio y su precio de venta. En esencia, es la cantidad que se añade al costo de los bienes o servicios para cubrir los gastos y obtener una ganancia.",
+		"p2": "El término también puede describir la diferencia entre el precio de oferta más bajo que piden en ese momento los broker-dealers por una inversión y el precio que se cobra al cliente por ella. Este margen aparece cuando los brókeres actúan por cuenta propia, es decir, compran y venden valores desde sus propias cuentas y a su propio riesgo, en lugar de cobrar una comisión por facilitar una operación. La mayoría de los agentes negociantes (dealers) son también brókeres, y viceversa, y por eso es habitual el término broker-dealer.",
+		"takeaway1": "El margen sobre el costo es la diferencia entre el costo de un producto o servicio y su precio de venta.",
+		"takeaway2": "El margen sobre el costo suele expresarse como un porcentaje de ese costo.",
+		"takeaway3": "En el comercio minorista, el margen sobre el costo aparece cuando los comerciantes aumentan el precio de venta de la mercancía en una cantidad o un porcentaje determinados para obtener una ganancia.",
+		"takeaway4": "En la compraventa de valores, el margen sobre el costo es la diferencia entre el precio de mercado de un valor que un broker-dealer tiene en su propia cuenta y el precio que paga el cliente.",
+		"takeaway5": "Este margen es una forma legítima de que los broker-dealers obtengan ganancias con la venta de valores.",
+		"takeaway6": "Sin embargo, los agentes negociantes no siempre están obligados a informar a los clientes del margen sobre el costo."
+	},
+	"eventProbability": {
+		"title": "¿Qué es la probabilidad?",
+		"p1": "La probabilidad mide lo probable que es que ocurra un evento posible, pero no seguro.",
+		"p2": "La teoría de la probabilidad es una rama de las matemáticas que se centra en el análisis de los eventos aleatorios. Según Britannica, el resultado de un evento aleatorio no puede predecirse antes de que ocurra. Sin embargo, puede ser cualquiera de los resultados posibles. Se considera que el resultado real lo determina el azar.",
+		"takeaway1": "La probabilidad indica lo probable que es que ocurra un evento.",
+		"takeaway2": "La probabilidad de un evento puede expresarse como un porcentaje o como una fracción.",
+		"takeaway3": "El resultado de un evento aleatorio no puede predecirse antes de que ocurra."
+	},
+	"priceToEarningsRatio": {
+		"title": "¿Qué es la relación precio-ganancias?",
+		"p1": "La relación precio-ganancias (P/E) mide el precio de la acción de una empresa en relación con sus ganancias por acción (EPS). La relación P/E, llamada a menudo múltiplo de precio o múltiplo de ganancias, ayuda a evaluar el valor relativo de las acciones de una empresa. Es práctica para comparar la valoración de una empresa con su propio pasado, con otras empresas de su sector o con el mercado en general.",
+		"takeaway1": "La relación precio-ganancias (P/E) es la proporción entre el precio de la acción de una empresa y sus ganancias por acción.",
+		"takeaway2": "Una relación P/E alta puede significar que las acciones de una empresa están sobrevaloradas o que los inversionistas esperan un crecimiento fuerte.",
+		"takeaway3": "Una empresa sin ganancias no tiene relación P/E, porque un número no puede dividirse entre cero. En una empresa que pierde dinero, la relación es negativa y no tiene un significado útil.",
+		"takeaway4": "Las dos relaciones P/E más usadas son la prevista (forward), con las ganancias esperadas, y la histórica (trailing), con las ganancias pasadas.",
+		"takeaway5": "La relación P/E es más útil para comparar empresas parecidas del mismo sector o una misma empresa a lo largo del tiempo."
+	},
+	"dollarCostAverage": {
+		"title": "¿Qué es el promedio del costo en dólares?",
+		"p1": "Invertir puede ser difícil. Incluso los inversionistas con experiencia que intentan adivinar el mejor momento para comprar pueden equivocarse.",
+		"p2": "El promedio del costo en dólares (DCA) es una estrategia que puede facilitar la inversión en mercados inciertos, porque hace que las compras sean automáticas. También ayuda a los inversionistas a invertir con regularidad.",
+		"p3": "Consiste en invertir la misma cantidad de dinero en un valor determinado, a intervalos regulares y durante cierto tiempo, sin importar el precio. Con esta estrategia, los inversionistas pueden reducir su costo promedio por acción y el efecto de la volatilidad en su cartera.",
+		"p4": "En la práctica, la estrategia elimina el esfuerzo de intentar adivinar el momento de comprar a los mejores precios.",
+		"p5": "Esta estrategia también se conoce como plan de inversión constante.",
+		"takeaway1": "El promedio del costo en dólares consiste en invertir de forma sistemática cantidades iguales de dinero a intervalos regulares, sin importar el precio del valor.",
+		"takeaway2": "Puede reducir el efecto general de la volatilidad de los precios y bajar el costo promedio por acción.",
+		"takeaway3": "Al comprar con regularidad tanto si el mercado sube como si baja, los inversionistas compran más acciones a precios bajos y menos acciones a precios altos.",
+		"takeaway4": "La estrategia busca evitar que se invierta todo el dinero de una vez en un mal momento y a un precio quizá más alto.",
+		"takeaway5": "Puede beneficiar tanto a quienes empiezan a invertir como a quienes invierten desde hace tiempo."
+	},
+	"enterpriseValue": {
+		"title": "¿Qué es el valor de empresa?",
+		"p1": "El valor de empresa (EV) mide el valor total de una compañía y a menudo se usa como una alternativa más completa a la capitalización bursátil. El EV se calcula sumando la deuda a corto y a largo plazo de la compañía a su capitalización bursátil y restando el efectivo y los equivalentes de efectivo de su balance.",
+		"takeaway1": "El valor de empresa (EV) mide el valor total de una compañía y a menudo se usa como una alternativa más completa a la capitalización bursátil.",
+		"takeaway2": "El valor de empresa se calcula sumando la deuda a corto y a largo plazo de la compañía a su capitalización bursátil y restando el efectivo de su balance.",
+		"takeaway3": "El valor de empresa es la base de muchos indicadores financieros que miden los resultados de una compañía."
+	},
+	"liquidationPrice": {
+		"title": "¿Qué es el precio de liquidación?",
+		"p1": "El precio de liquidación es el precio al que el bróker cierra a la fuerza la posición de un operador para evitar más pérdidas. Antes suele haber un aviso, la llamada de margen (margin call), que pide depositar más fondos; si no se atiende, la posición se cierra. El bróker fija el límite antes de que el cliente empiece a operar con una cuenta de margen.",
+		"takeaway1": "El nivel de liquidación, que normalmente se expresa como un porcentaje, es el punto que, una vez alcanzado, inicia el cierre automático de las posiciones.",
+		"takeaway2": "El nivel de liquidación suele fijarlo de antemano el bróker.",
+		"takeaway3": "Los niveles de liquidación se asocian sobre todo a las cuentas de margen para operar con divisas (forex) y criptomonedas, pero se aplican a cualquier valor que se compre con margen, también a las acciones.",
+		"takeaway4": "El nivel de liquidación es un mecanismo de seguridad, o de gestión del riesgo, que protege a los operadores y a los agentes negociantes (dealers) de pérdidas importantes más allá de cierto punto."
+	},
+	"dividendYield": {
+		"title": "¿Qué es la rentabilidad por dividendo?",
+		"p1": "La rentabilidad por dividendo de una acción muestra cuánto paga una empresa en dividendos cada año en relación con el precio de su acción. El inverso de la rentabilidad por dividendo es la relación precio-dividendo.",
+		"takeaway1": "La rentabilidad por dividendo es la cantidad de dinero que una empresa paga a los accionistas por tener una de sus acciones, dividida entre el precio actual de la acción.",
+		"takeaway2": "Las empresas maduras son las que pagan dividendos con mayor probabilidad.",
+		"takeaway3": "Las empresas de servicios públicos y de productos de consumo básico suelen tener una rentabilidad por dividendo relativamente alta.",
+		"takeaway4": "Los fideicomisos de inversiones en bienes raíces (real estate investment trusts), las sociedades en comandita cotizadas (master limited partnerships) y las empresas de desarrollo de negocios (business development companies) pagan dividendos superiores al promedio; sin embargo, en Estados Unidos los dividendos de los fideicomisos de inversiones en bienes raíces y de las empresas de desarrollo de negocios suelen pagar impuestos más altos.",
+		"takeaway5": "Una rentabilidad por dividendo más alta no siempre indica una buena oportunidad de inversión, porque puede ser alta como resultado de una caída del precio de la acción."
+	}
+}

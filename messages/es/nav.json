@@ -1,0 +1,20 @@
+{
+	"setPreferences": "Ajustar preferencias",
+	"calculators": "Calculadoras",
+	"pricing": "Precios",
+	"billingPortal": "Portal de facturación",
+	"account": "Cuenta",
+	"openUserMenu": "Abrir el menú de usuario",
+	"signOut": "Cerrar sesión",
+	"openMenu": "Abrir el menú",
+	"premium": "Premium",
+	"login": "Iniciar sesión",
+	"loginTitle": "Inicia sesión en KoronKorko",
+	"continueWithGoogle": "Continuar con Google",
+	"continueWithGithub": "Continuar con GitHub",
+	"loginError": "Se produjo un error al iniciar sesión. Inténtalo de nuevo.",
+	"loginPrivacy": "Al iniciar sesión, aceptas que guardemos tu nombre, tu dirección de correo electrónico y tu imagen. <link>Privacidad</link>",
+	"themeLight": "Claro",
+	"themeDark": "Oscuro",
+	"themeSystem": "Sistema"
+}

@@ -12,7 +12,7 @@ calculations. Free-plan users are limited to `FREE_PLAN_CALCULATION_LIMIT` saves
 premium is bought via Stripe. Currency and unit preferences (speed, altitude, temperature,
 pressure, fuel, distance, vertical speed, weight, arm, running distance, pace; `unitQuantities` in `lib/units.ts`) are kept
 in persisted Zustand stores (localStorage) and synced to `User.preferences` for signed-in users.
-The language (`en`, `fi`, `sv`) is part of the address (`/fi/…`, `/sv/…`, English without a prefix).
+The language (`en`, `fi`, `sv`, `es`) is part of the address (`/fi/…`, `/es/…`, English without a prefix).
 The language someone chose is kept in the `NEXT_LOCALE` cookie and synced the same way.
 
 ## Stack
@@ -127,7 +127,7 @@ the rows and the API address. A new calculator adds no Prisma model, route file 
    add yours there.
 6. `constants/calculators.ts`: `{ id, url, category }` (drives home page sections, search,
    metadata); `id` is the url without `-calculator` in camelCase. The name and description go in
-   `messages/<locale>/calculators.json` under `<id>` (`name`, `description`) in `en`, `fi` and `sv`.
+   `messages/<locale>/calculators.json` under `<id>` (`name`, `description`) in every language.
    Add the calculator to its section in `README.md` and update the counts in "What is KoronKorko?".
 7. `lib/calculations/registry.ts`: one entry,
    `<id>: sharedEntry('<id>', parseWith(create<X>FormDataSchema))`. With it,
@@ -204,7 +204,7 @@ Follow "Adding a calculator" with these differences:
 2. `lib/units.ts`: if the calculator needs a quantity that has no preference yet, add it to
    `unitQuantities`/`unitOptions` (exact conversion factors, cited) and `unitFractionDigits` (a
    unit that needs other digits sets `fractionDigits` on its option), as an optional field on the Prisma `unitPreferences` type, to `createUnitPreferencesSchema` (with its message in `validation.preferences.invalidUnit.<quantity>`), and test it
-   in `lib/units.test.ts`. Add its labels in `en`, `fi` and `sv` to `messages/<locale>/units.json`
+   in `lib/units.test.ts`. Add its labels in every language to `messages/<locale>/units.json`
    (`quantities.<quantity>`, `options.<quantity>.<value>` as `"<name> ({symbol})"`; checked in
    `lib/units.test.ts`). The Units tab of the Preferences modal picks it up automatically.
 3. `schemas/aviation.ts`: `create<X>FormDataSchema(units, t)` using `unitNumberFieldSchema` with limits
@@ -305,7 +305,7 @@ that change by country or year: the user types them.
 - Every calculator's `Report.tsx` ends with `<CalculatorDisclaimer category="<category>" />`, and
   every `Info.tsx` has `<p>{tCommon('disclaimers.<category>')}</p>` (`getTranslations('common')`)
   before `ReportSource`. Adding a category to `calculatorCategories` requires adding its text to
-  `common.disclaimers` in `en`, `fi` and `sv` (a missing `en` text is a type error in
+  `common.disclaimers` in every language (a missing `en` text is a type error in
   `CalculatorDisclaimer`), its labels in `calculators.categories` and `landing.categoryCalculator`
   (checked in `lib/filterCalculators.test.ts`), its icon in `categoryIcons` in `app/[locale]/page.tsx` (a
   missing one is a type error), its name in `landing.description` and `app/manifest.ts`, the
@@ -392,7 +392,7 @@ that change by country or year: the user types them.
 ### Namespaces and keys
 
 - Messages live in `messages/<locale>/<namespace>.json` (camelCase keys, ICU syntax). Add every key
-  to `en`, `fi` and `sv` in the same change. A new namespace file also goes into `loadMessages` and
+  to every language in the same change. A new namespace file also goes into `loadMessages` and
   `Messages` in `i18n/messages.ts`.
 - Namespaces: `common` (shared buttons and labels, toasts such as `calculationCreated` and
   `calculationImported` with `{name}`, `disclaimers.<category>`, `currencies.<value>`), `nav` (nav
@@ -424,7 +424,7 @@ that change by country or year: the user types them.
   key type (`Parameters<typeof t>[0]`) and a test that every combination has an `en` message.
 - Inline elements inside a sentence (calculator links in Info pages) use `t.rich` with a tag
   (`<link>…</link>`) mapped to the component in the JSX; the link text stays in the message so it
-  can be inflected.
+  can be inflected. Such a link is `inline` and `whitespace-normal`: a long name has to wrap.
 - Text default values (weight and balance station names) are built in the component from messages
   (`useMemo` on `t`). Saved values are never translated, and no logic may identify a row by its text.
 - Landing page search (`filterCalculators`) matches the shown name and description and the English
@@ -437,8 +437,8 @@ that change by country or year: the user types them.
   clients pass `useTranslations('validation')`, route handlers the `t` of `handleRequest` or
   `await getValidationTranslator()`.
   Only generic predicates are templates, in `validation.generic`, with an invariant `{field}`
-  slot: fi `{field}: arvo …` and sv `{field}: värdet …`, so they read correctly with singular
-  and plural field names and nothing agrees with `{field}`. Field names are in
+  slot: fi `{field}: arvo …`, sv `{field}: värdet …`, es `{field}: el valor …`, so they read
+  correctly with singular and plural field names and nothing agrees with `{field}`. Field names are in
   `validation.<id>.fields.<field>` (the form label, sentence case); everything else (cross-field,
   computed-result and select messages) is a whole sentence in `validation.<id>`. Limits are
   passed as formatted strings (`{limit}`: `200.00 kt`, `24 h`, `0°`).
@@ -453,12 +453,14 @@ that change by country or year: the user types them.
   English.
 - Info messages keep numbers (en-US format), unit symbols, formulas, abbreviations and source
   titles exactly as in English; unit words and "p." are translated, and quotations from English
-  sources are paraphrased without quotation marks. Everyday texts in Finnish and Swedish write a
-  non-breaking space before the percent sign (`15\u00a0%` in the JSON file).
+  sources are paraphrased without quotation marks. Everyday texts in Finnish, Swedish and Spanish
+  write a non-breaking space before the percent sign (`15\u00a0%` in the JSON file). In Spanish the
+  other texts do too, except the fitness texts.
 - Language names in the Preferences modal (`localeNames` in `constants/data.ts`) are shown in their
   own language and not translated.
-- `docs/translating.md` is the process for every new text: glossary, translation, tests, a check by
-  a new agent, corrections, a look at the page. Nobody reviews translations by hand.
+- `docs/translating.md` is the process for every new text and every new language: glossary,
+  translation, tests, a check by a new agent, corrections, a look at the page. Nobody reviews
+  translations by hand.
 - `docs/glossary/<locale>.md` has the words of each language and how it writes (tone, quotation
   marks, spaces). A new term goes there first, with a source that was opened or "own choice" and the
   reason. Aviation terms: the official ones (EU regulations, Traficom, Transportstyrelsen).
@@ -487,7 +489,7 @@ that change by country or year: the user types them.
   derived from the url, and category labels. `lib/units.test.ts`: an `en` label for every quantity
   and unit option. `lib/utils.test.ts`: an `en` label for every option of each list
   (`<category> option messages`; add new lists there), and Compendium numbers and units unchanged
-  in `fi` and `sv`.
+  in the other languages.
 - `schemas/<area>.test.ts` build the schemas with the English `t` (step 5 of "Adding a
   calculator"), `schemas/index.test.ts` checks Finnish messages of every area; route tests mock `next/headers` for the locale (see Testing).
 

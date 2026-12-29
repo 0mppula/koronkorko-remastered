@@ -4,7 +4,7 @@
 - Depends on: 12, 15, and best after 13 and 14 · Can run alongside: nothing that adds texts
 - Status: not started
 
-Follow `docs/translating.md` (12) and "What a new language needs" in [13](13-spanish.md). Last plan
+Follow `docs/translating.md` (12), which also has "What a new language needs". Last plan
 of the second wave of the [language epic](00-epic.md); rules in the
 [shared design](../platform/00-epic.md).
 

@@ -20,8 +20,8 @@ it uses, or which new one it adds.>
 - **Limits (base units):** <field> <min> to <max>, ... **Computed results** must stay within
   <limits>, rejected on `<field>` (a field always involved).
 - **Rules of thumb** (`Info.tsx` only, from sources actually opened): <rule, source, page>.
-- **Terminology (fi/sv):** <main terms in `en`, `fi` and `sv`; aviation: official
-  Traficom/Transportstyrelsen terms, a source only if opened>. They go into `docs/glossary/`.
+- **Terminology:** <main terms in every language; aviation: official terms, a source only if
+  opened>. They go into `docs/glossary/`.
 
 ## Scope
 
@@ -59,7 +59,7 @@ that was not opened as **not opened** and don't rely on it.
 - `.transform`: <hidden fields set to `null`>. Empty values are left out of the stored data.
 - Messages in the user's unit, rounded inwards: e.g. `"<message>"`. Field names go in
   `validation.<id>.fields`, whole-sentence messages in `validation.<id>` of
-  `messages/{en,fi,sv}/validation.json`; generic predicates use `validation.generic`.
+  `messages/<locale>/validation.json`; generic predicates use `validation.generic`.
 
 ## UI
 
@@ -76,26 +76,26 @@ that was not opened as **not opened** and don't rely on it.
 
 Saved calculations go in the shared collection: no Prisma model, route file or API constant.
 
-1. `schemas/<category>.ts` + test; `messages/{en,fi,sv}/validation.json` (field names and messages).
+1. `schemas/<category>.ts` + test; `messages/<locale>/validation.json` (field names and messages).
 2. `types/calculations.ts`: `I<X>FormData`, `<X>ReportProps`,
    `<X>Calculation = SavedCalculation<I<X>FormData>`.
 3. `lib/calculatorFns/<category>.ts` + test: `calculate<X>`.
 4. `constants/calculators.ts`: `{ id: '<id>', url: '<x>-calculator', category: '<category>' }`
    (`id` is the url without `-calculator` in camelCase); `"name": "<Name> Calculator"` and
    `"description": "<...> Additionally, logged in users can save their calculations."` under
-   `<id>` in `messages/{en,fi,sv}/calculators.json`.
+   `<id>` in `messages/<locale>/calculators.json`.
 5. `lib/calculations/registry.ts`:
    `<id>: sharedEntry('<id>', parseInBaseUnits(create<X>FormDataSchema))` (`parseWith` without unit
    fields; `{ consent: 'body' }` as third argument for health-related values).
 6. `lib/reportRows/<category>.ts` + test: `get<X>Rows`.
 7. `app/[locale]/(calculators)/(<category>)/<x>-calculator/`: `page.tsx`, `Calculator.tsx`,
-   `Report.tsx`, `Info.tsx`; texts under `<id>` in `messages/{en,fi,sv}/<category>.json` and `info<Category>.json`.
+   `Report.tsx`, `Info.tsx`; texts under `<id>` in `messages/<locale>/<category>.json` and `info<Category>.json`.
 8. (Select or radio options) `constants/data.ts` values, labels in
-   `messages/{en,fi,sv}/<category>.json` (`options.<list>`), the list in the
+   `messages/<locale>/<category>.json` (`options.<list>`), the list in the
    `<category> option messages` test in `lib/utils.test.ts`.
 9. (New unit quantity) `lib/units.ts` + test, Prisma `unitPreferences`,
    `createUnitPreferencesSchema` (`validation.preferences.invalidUnit.<quantity>`),
-   `messages/{en,fi,sv}/units.json` ("Adding an aviation calculator" step 2).
+   `messages/<locale>/units.json` ("Adding an aviation calculator" step 2).
 10. `README.md` entry; epic/status file (mark NN done).
 
 ## Test cases
@@ -126,7 +126,7 @@ values missing; a non-base unit>.
 - Results match the source examples in every unit; storage uses base units.
 - Save, rename, update, import, delete and free-plan limit work. Disclaimer present.
 - An optional field that was saved empty opens empty, and saving again sends no request.
-- Form, validation messages, report, Info page and page title in `fi` and `sv`; `en` unchanged.
+- Form, validation messages, report, Info page and page title in every language; `en` unchanged.
 - Lint, typecheck, format check and tests pass.
 
 ## Open questions

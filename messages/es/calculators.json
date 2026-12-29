@@ -1,0 +1,124 @@
+{
+	"categories": {
+		"finance": "Finanzas",
+		"aviation": "Aviación",
+		"fitness": "Fitness",
+		"everyday": "Vida diaria"
+	},
+	"compoundInterest": {
+		"name": "Calculadora de interés compuesto",
+		"description": "Calcula el interés compuesto de una inversión o averigua cuánto tiempo puede durar tu dinero invertido. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"annualizedReturn": {
+		"name": "Calculadora de rentabilidad anualizada",
+		"description": "Calcula la rentabilidad anualizada (CAGR), la rentabilidad total en porcentaje y la ganancia total de una inversión. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"presentValue": {
+		"name": "Calculadora de valor presente",
+		"description": "Calcula el valor presente de una inversión con la tasa de descuento que indiques. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"investmentTime": {
+		"name": "Calculadora de tiempo de inversión",
+		"description": "Calcula cuánto tiempo necesita una inversión para crecer hasta un valor futuro determinado con una tasa de interés anual. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"breakEvenPoint": {
+		"name": "Calculadora de punto de equilibrio",
+		"description": "Calcula el punto en el que el costo total es igual a los ingresos totales, es decir, en el que tu negocio no tiene ni ganancias ni pérdidas. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"markup": {
+		"name": "Calculadora de margen sobre el costo",
+		"description": "Calcula la diferencia entre el costo y el precio de venta de tu producto. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"eventProbability": {
+		"name": "Calculadora de probabilidad de un evento",
+		"description": "Calcula la probabilidad de que un evento ocurra al menos una vez, más de una vez o exactamente una vez en un número dado de intentos. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"priceToEarningsRatio": {
+		"name": "Calculadora de relación precio-ganancias",
+		"description": "Calcula la relación precio-ganancias (P/E) de una empresa para saber si su acción está sobrevalorada o infravalorada. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"dollarCostAverage": {
+		"name": "Calculadora de costo promedio (DCA)",
+		"description": "Calcula el costo promedio de una inversión durante un periodo a partir de una tasa de interés, una inversión inicial y una serie de inversiones periódicas. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"enterpriseValue": {
+		"name": "Calculadora de valor de empresa",
+		"description": "Calcula el valor de empresa de una compañía a partir de su capitalización bursátil, su deuda total y su efectivo total. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"liquidationPrice": {
+		"name": "Calculadora de precio de liquidación",
+		"description": "Calcula el precio de liquidación de un activo a partir de su precio de entrada y del apalancamiento de la inversión. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"dividendYield": {
+		"name": "Calculadora de rentabilidad por dividendo",
+		"description": "Calcula la rentabilidad por dividendo de una acción a partir del importe y la frecuencia del dividendo y del precio de la acción. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"crosswind": {
+		"name": "Calculadora de viento cruzado",
+		"description": "Calcula las componentes de viento cruzado y de viento de frente o de cola de una pista a partir del rumbo de la pista y de la dirección y la velocidad del viento. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"windTriangle": {
+		"name": "Calculadora del triángulo de vientos",
+		"description": "Calcula el rumbo verdadero, el ángulo de corrección de viento y la velocidad respecto al suelo a partir de la derrota verdadera, la velocidad verdadera y la dirección y la velocidad del viento. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"densityAltitude": {
+		"name": "Calculadora de altitud de densidad",
+		"description": "Calcula la altitud de presión, la desviación de temperatura respecto a ISA y la altitud de densidad a partir de la elevación del aeródromo, el QNH y la temperatura exterior del aire. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"fuelPlanning": {
+		"name": "Calculadora de planificación de combustible",
+		"description": "Calcula el combustible para el trayecto, el de reserva y el total, en volumen o en masa, a partir del consumo, el tiempo de vuelo, el tiempo de reserva, el tipo de combustible y, si quieres, el combustible para el rodaje y el combustible extra. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"trueAirspeed": {
+		"name": "Calculadora de velocidad verdadera",
+		"description": "Calcula la velocidad verdadera, el número de Mach y la altitud de densidad a partir de la velocidad calibrada, la altitud de presión y la temperatura exterior del aire. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"timeSpeedDistance": {
+		"name": "Calculadora de tiempo, velocidad y distancia",
+		"description": "Calcula la distancia, la velocidad respecto al suelo o el tiempo de vuelo a partir de los otros dos valores. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"heading": {
+		"name": "Calculadora de rumbo verdadero, magnético y de la brújula",
+		"description": "Calcula el rumbo magnético y el rumbo de la brújula a partir del rumbo verdadero, la declinación magnética y la corrección del desvío de la brújula. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"cloudBase": {
+		"name": "Calculadora de base de las nubes",
+		"description": "Estima la base de las nubes sobre el terreno y sobre el nivel medio del mar a partir de la temperatura, el punto de rocío y la elevación del aeródromo. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"glideDistance": {
+		"name": "Calculadora de distancia de planeo",
+		"description": "Calcula la distancia y el tiempo de planeo y el régimen de descenso a partir de la altitud, la elevación del terreno, la relación de planeo y el viento. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"turnPerformance": {
+		"name": "Calculadora de virajes",
+		"description": "Calcula el régimen de viraje, el radio de viraje, el factor de carga y la inclinación lateral para un viraje estándar a partir de la velocidad verdadera y el ángulo de inclinación lateral. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"descentPlanning": {
+		"name": "Calculadora de planificación del descenso",
+		"description": "Calcula dónde empezar el descenso o la velocidad vertical necesaria, y el gradiente de descenso, a partir de las altitudes y la velocidad respecto al suelo. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"weightAndBalance": {
+		"name": "Calculadora de peso y balance",
+		"description": "Calcula el peso total, el momento y el centro de gravedad de una aeronave a partir de sus estaciones, con el combustible en volumen o en peso. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"oneRepMax": {
+		"name": "Calculadora de repetición máxima (1RM)",
+		"description": "Estima tu repetición máxima (1RM) con las fórmulas de Epley y Brzycki a partir del peso levantado y el número de repeticiones, y consulta las cargas de entrenamiento como porcentajes de ese máximo. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"heartRateZones": {
+		"name": "Calculadora de zonas de frecuencia cardíaca",
+		"description": "Calcula tu frecuencia cardíaca máxima y cinco zonas de entrenamiento a partir de tu edad y, si quieres, de tu frecuencia cardíaca en reposo y de la máxima que hayas medido. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"caloriesBurned": {
+		"name": "Calculadora de calorías quemadas",
+		"description": "Estima las calorías quemadas durante una actividad a partir de la actividad, tu peso corporal y la duración. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"runningPace": {
+		"name": "Calculadora de ritmo de carrera",
+		"description": "Calcula tu ritmo de carrera, tu tiempo o tu distancia a partir de los otros dos valores. Además, si inicias sesión, puedes guardar tus cálculos."
+	},
+	"percentage": {
+		"name": "Calculadora de porcentajes",
+		"description": "Calcula un porcentaje de un número, una proporción o un cambio porcentual. Además, si inicias sesión, puedes guardar tus cálculos."
+	}
+}

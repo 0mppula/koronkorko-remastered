@@ -32,6 +32,7 @@ describe('proxy', () => {
 		['/fi/markup-calculator', undefined, '/fi/markup-calculator'],
 		['/fi/markup-calculator', 'sv', '/fi/markup-calculator'],
 		['/sv', 'fi', '/sv'],
+		['/es/markup-calculator', 'fi', '/es/markup-calculator'],
 		// Unknown addresses: app/[locale]/[...rest] shows the 404 page.
 		['/de', undefined, '/en/de'],
 		['/fi/does-not-exist', undefined, '/fi/does-not-exist'],
@@ -43,6 +44,7 @@ describe('proxy', () => {
 		['/', 'fi', '/fi'],
 		['/markup-calculator?q=1', 'fi', '/fi/markup-calculator?q=1'],
 		['/thank-you', 'fi', '/fi/thank-you'],
+		['/', 'es', '/es'],
 		['/auth/callback?callbackUrl=x', 'sv', '/sv/auth/callback?callbackUrl=x'],
 		['/en/markup-calculator', undefined, '/markup-calculator'],
 		['/en/markup-calculator', 'en', '/markup-calculator'],

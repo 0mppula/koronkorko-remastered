@@ -1,0 +1,76 @@
+{
+	"accuracy": "Precisión",
+	"oneRepMax": {
+		"title": "¿Cómo se calcula la repetición máxima?",
+		"p1": "La repetición máxima (1RM) es el mayor peso que puedes levantar en una sola repetición de un ejercicio. En lugar de medirla directamente, puede estimarse a partir de un peso menor levantado varias veces. La calculadora usa las dos fórmulas más comunes, la de Epley y la de Brzycki, con el peso levantado (w) y el número de repeticiones (r).",
+		"formulas": {
+			"heading": "Fórmulas de Epley y Brzycki",
+			"item1": "Epley: 1RM = w × (1 + r / 30)",
+			"item2": "Brzycki: 1RM = w × 36 / (37 − r)",
+			"p1": "La fórmula de Epley se aplica a más de una repetición; con una sola daría un poco más que el peso levantado, así que la calculadora muestra el propio peso levantado. La de Brzycki da el peso levantado con una repetición. Las dos fórmulas dan el mismo resultado con 10 repeticiones; de 2 a 9 repeticiones, la de Epley da una estimación un poco más alta. Por ejemplo, 100 lb levantadas 10 veces dan unas 133 lb con ambas fórmulas, y 100 lb levantadas 6 veces dan 120 lb con la de Epley y unas 116 lb con la de Brzycki."
+		},
+		"trainingLoads": {
+			"heading": "Cargas de entrenamiento",
+			"p1": "La tabla muestra las cargas desde el 95% hasta el 50% de la estimación de Epley, en pasos del 5%."
+		},
+		"accuracy": {
+			"p1": "Una estimación suele ser razonable, pero puede diferir de la 1RM real en un 10% o más. La calculadora acepta de 1 a 20 repeticiones, pero con más de unas 10 las fórmulas difieren mucho entre sí, así que las estimaciones son menos fiables."
+		}
+	},
+	"heartRateZones": {
+		"title": "¿Cómo se calculan las zonas de frecuencia cardíaca?",
+		"p1": "Las zonas de frecuencia cardíaca dividen el intervalo hasta tu frecuencia cardíaca máxima en cinco intensidades de entrenamiento. La calculadora usa tu frecuencia cardíaca máxima medida si la indicas; si no, la estima a partir de tu edad.",
+		"maxHeartRate": {
+			"heading": "Frecuencia cardíaca máxima",
+			"p1": "La estimación usa la fórmula de Tanaka, Monahan y Seals (2001) para adultos sanos: HRmax = 208 − 0.7 × edad. Por ejemplo, a los 40 años da 180 bpm. La fórmula predice bien el promedio de las personas de la misma edad, pero hay diferencias entre personas: para una edad dada, la desviación estándar es de unos 12 bpm. Una frecuencia cardíaca máxima medida en una prueba de esfuerzo máxima es más precisa que cualquier estimación."
+		},
+		"zones": {
+			"heading": "Zonas",
+			"p1": "Las cinco zonas siguen la división de Polar: la zona 1 (muy ligera) es el 50–60% de la frecuencia cardíaca máxima, la zona 2 (ligera) el 60–70%, la zona 3 (moderada) el 70–80%, la zona 4 (intensa) el 80–90% y la zona 5 (máxima) el 90–100%. Con una frecuencia cardíaca máxima de 180 bpm, la zona 2 es de 108–126 bpm."
+		},
+		"heartRateReserve": {
+			"heading": "Reserva de frecuencia cardíaca (método de Karvonen)",
+			"p1": "Si indicas tu frecuencia cardíaca en reposo, los mismos porcentajes se aplican a tu reserva de frecuencia cardíaca, que es la diferencia entre la frecuencia máxima y la frecuencia en reposo: frecuencia cardíaca = en reposo + % × (máxima − en reposo). Por ejemplo, con una frecuencia cardíaca máxima de 180 bpm y una en reposo de 70 bpm, el 50% es 70 + 0.5 × 110 = 125 bpm. Sin una frecuencia cardíaca en reposo, las zonas son porcentajes de la frecuencia cardíaca máxima.",
+			"p2": "Las zonas se redondean a latidos por minuto enteros, así que el límite superior de una zona es el límite inferior de la siguiente."
+		}
+	},
+	"caloriesBurned": {
+		"title": "¿Cómo se calculan las calorías quemadas?",
+		"p1": "La calculadora estima la energía que consume una actividad a partir de su valor MET, tu peso corporal y la duración. Los valores MET provienen del 2024 Adult Compendium of Physical Activities, que recoge el gasto de energía de más de 1,100 actividades.",
+		"whatIsAMet": {
+			"heading": "¿Qué es un MET?",
+			"p1": "Un MET (equivalente metabólico) es la relación entre la tasa metabólica durante la actividad y la tasa metabólica en reposo. El Compendium define un MET como 1 kcal por kg de peso corporal y hora, más o menos la energía que se gasta al estar en reposo en una silla. Una actividad de 4 MET consume unas cuatro veces esa energía."
+		},
+		"formula": {
+			"heading": "La fórmula",
+			"p1": "Como un MET es 1 kcal/kg/h, las calorías quemadas son el valor MET multiplicado por el peso corporal en kilogramos y por la duración en horas:",
+			"item1": "kcal = MET × peso corporal (kg) × duración (h)",
+			"item2": "Correr a 6 mph (9.3 MET) durante 1 hora con un peso corporal de 70 kg: 9.3 × 70 × 1 = 651 kcal.",
+			"p2": "Un peso corporal en libras se convierte primero a kilogramos (1 lb = 0.45359237 kg). El resultado se muestra en kilocalorías enteras."
+		},
+		"activities": {
+			"heading": "Actividades y códigos del Compendium",
+			"p1": "Cada actividad tiene un código del Compendium de cinco cifras: las dos primeras son el grupo principal (por ejemplo, 17 para caminar) y las tres últimas, la actividad concreta. Las velocidades se dan en mph, como en el Compendium, con el equivalente en km/h redondeado a un decimal.",
+			"item": "{activity}: {met} MET (código {code})"
+		},
+		"accuracy": {
+			"p1": "El 2024 Adult Compendium está pensado para adultos de 19 a 59 años. Sus valores provienen de mediciones publicadas; todas las actividades de esta lista usan valores medidos, no estimados. El valor MET describe una actividad, no a una persona, así que el resultado es una estimación: no tiene en cuenta la edad, el sexo, la forma física ni el esfuerzo real que haces."
+		}
+	},
+	"runningPace": {
+		"title": "¿Qué es el ritmo de carrera?",
+		"p1": "El ritmo de carrera es el tiempo que se tarda en recorrer una unidad de distancia, como un kilómetro o una milla. Los corredores lo usan para planificar una carrera o un entrenamiento: la distancia, el tiempo y el ritmo están relacionados, así que con dos cualesquiera se obtiene el tercero.",
+		"howItIsCalculated": {
+			"heading": "Cómo se calcula",
+			"p1": "El ritmo es el tiempo dividido entre la distancia, así que las tres relaciones son:",
+			"item1": "Ritmo = tiempo ÷ distancia. Correr 10 km en 50 minutos es un ritmo de 50 ÷ 10 = 5 minutos por kilómetro (5 min 0 s /km).",
+			"item2": "Tiempo = ritmo × distancia. Correr 5 km a 5 min 30 s por kilómetro lleva 5.5 × 5 = 27.5 minutos (27 min 30 s).",
+			"item3": "Distancia = tiempo ÷ ritmo. Correr durante 60 minutos a 4 minutos por kilómetro son 60 ÷ 4 = 15 km.",
+			"p2": "El ritmo se escribe en minutos decimales: 5 min 30 s es 5.5 y 5 min 15 s es 5.25 (segundos ÷ 60). Los segundos del tiempo pueden escribirse de la misma manera en la casilla de los minutos."
+		},
+		"kilometresAndMiles": {
+			"heading": "Kilómetros y millas",
+			"p1": "Una milla son exactamente 1.609344 km. A la misma velocidad, el tiempo para recorrer una milla es 1.609344 veces el de un kilómetro, así que un ritmo de 5 min 0 s /km es 5 × 1.609344 = 8.04672 minutos por milla, u 8 min 3 s /mi. Las unidades de distancia y de ritmo pueden elegirse por separado en las preferencias de unidades."
+		}
+	}
+}

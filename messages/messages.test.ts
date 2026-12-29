@@ -20,32 +20,32 @@ import {
 // the text stays checked, and an exception that no text needs any more fails.
 const exceptions: MessageException[] = [
 	{
-		locales: ['sv'],
+		locales: ['sv', 'es'],
 		key: 'calculators.oneRepMax.name',
 		missing: [],
 		extra: ['1', '1RM'],
 		reason: '1RM, where English writes "one-rep max"',
 	},
 	{
-		locales: ['fi', 'sv'],
+		locales: ['fi', 'sv', 'es'],
 		key: 'calculators.oneRepMax.description',
 		missing: [],
 		extra: ['1', '1RM'],
 		reason: '1RM, where English writes "one-rep max"',
 	},
 	{
-		locales: ['fi', 'sv'],
+		locales: ['fi', 'sv', 'es'],
 		key: 'finance.options.contributionAmounts.monthly',
 		missing: ['m'],
 		extra: [],
-		reason: 'The m of English is a month: kk and mån',
+		reason: 'The m of English is a month: kk, mån and mes',
 	},
 	{
-		locales: ['fi', 'sv'],
+		locales: ['fi', 'sv', 'es'],
 		key: 'finance.options.depositAmounts.monthly',
 		missing: ['m'],
 		extra: [],
-		reason: 'The m of English is a month: kk and mån',
+		reason: 'The m of English is a month: kk, mån and mes',
 	},
 	{
 		locales: ['fi'],
@@ -110,12 +110,76 @@ const exceptions: MessageException[] = [
 		extra: ['USA'],
 		reason: 'The usual Swedish name of the United States',
 	},
+	{
+		locales: ['es'],
+		key: 'calculators.dollarCostAverage.name',
+		missing: [],
+		extra: ['DCA'],
+		reason: 'Spanish texts use the English short name, and people search for it',
+	},
+	{
+		locales: ['es'],
+		key: 'infoPrivacy.responsible.company',
+		missing: ['ID'],
+		extra: [],
+		reason: 'A business ID is a número de identificación',
+	},
+	{
+		locales: ['es'],
+		key: 'units.options.fuel.usgal',
+		missing: ['US'],
+		extra: [],
+		reason: 'A US gallon is a galón estadounidense',
+	},
+	{
+		locales: ['es'],
+		key: 'infoAviation.fuelPlanning.volumeAndMass.p1',
+		missing: ['US', 'US', 'US'],
+		extra: [],
+		reason: 'A US gallon is a galón estadounidense',
+	},
+	{
+		locales: ['es'],
+		key: 'infoAviation.weightAndBalance.fuelAndStandardWeights.p1',
+		missing: ['US', 'US', 'US'],
+		extra: [],
+		reason: 'A US gallon is a galón estadounidense',
+	},
+	{
+		locales: ['es'],
+		key: 'infoFinance.dollarCostAverage.p2',
+		missing: [],
+		extra: ['DCA'],
+		reason: 'The short name that the name of the calculator has',
+	},
+	{
+		locales: ['es'],
+		key: 'infoAviation.densityAltitude.howItIsCalculated.p1',
+		missing: ['ICAO'],
+		extra: ['OACI'],
+		reason: 'The official Spanish name of ICAO',
+	},
+	{
+		locales: ['es'],
+		key: 'infoAviation.trueAirspeed.howItIsCalculated.p1',
+		missing: ['ICAO'],
+		extra: ['OACI'],
+		reason: 'The official Spanish name of ICAO',
+	},
 ];
 
 // Texts that are the same in English, such as formulas.
 const sameAsEnglish: { locales: Locale[]; key: string; reason: string }[] = [
-	{ locales: ['fi', 'sv'], key: 'infoFitness.oneRepMax.formulas.item1', reason: 'A formula' },
-	{ locales: ['fi', 'sv'], key: 'infoFitness.oneRepMax.formulas.item2', reason: 'A formula' },
+	{
+		locales: ['fi', 'sv', 'es'],
+		key: 'infoFitness.oneRepMax.formulas.item1',
+		reason: 'A formula',
+	},
+	{
+		locales: ['fi', 'sv', 'es'],
+		key: 'infoFitness.oneRepMax.formulas.item2',
+		reason: 'A formula',
+	},
 ];
 
 const messagesDir = path.dirname(fileURLToPath(import.meta.url));

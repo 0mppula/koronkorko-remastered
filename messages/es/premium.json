@@ -1,0 +1,19 @@
+{
+	"pricingTitle": "Precios de Premium",
+	"upgradeTitle": "Pasa a Premium",
+	"currentPlan": "Plan actual",
+	"switchPlan": "Cambiar a este plan",
+	"getStarted": "Empezar",
+	"plans": {
+		"weekly": { "title": "Plan semanal", "interval": "semana" },
+		"monthly": { "title": "Plan mensual", "interval": "mes" },
+		"yearly": { "title": "Plan anual", "interval": "año" }
+	},
+	"features": {
+		"unlimitedCalculations": "Cálculos ilimitados",
+		"prioritySupport": "Soporte prioritario",
+		"save50": "Ahorra un 50\u00a0%",
+		"save65": "Ahorra un 65\u00a0%",
+		"cancelAnytime": "Cancela cuando quieras"
+	}
+}
