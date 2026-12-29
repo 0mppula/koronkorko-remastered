@@ -33,8 +33,14 @@ import {
 	createWindTriangleFormDataSchema,
 	ValidationTranslator,
 } from '@/schemas';
+import type { Prisma } from '@prisma/client';
 import { z } from 'zod';
-import { CalculationDelegate, CalculationStore, createModelStore } from './stores';
+import {
+	CalculationDelegate,
+	CalculationStore,
+	createModelStore,
+	createSharedStore,
+} from './stores';
 
 type ParseFormData<TFormData> = (formData: unknown, t: ValidationTranslator) => TFormData;
 type FormDataSchema<TFormData> = z.ZodType<TFormData, z.ZodTypeDef, unknown>;
@@ -60,12 +66,22 @@ export const parseInBaseUnits =
 	(formData, t) =>
 		createSchema(BASE_UNITS, t).parse(formData);
 
-// For calculators with a Prisma model of their own. A schema that doesn't fit the model is a type
-// error.
+// Only for the 28 calculators with a Prisma model of their own. A schema that doesn't fit the model
+// is a type error.
 export const modelEntry = <TFormData>(
 	delegate: CalculationDelegate<TFormData>,
 	parseFormData: ParseFormData<TFormData>
 ): CalculationRegistryEntry => ({ store: createModelStore(delegate), parseFormData });
+
+// For every new calculator: it needs no Prisma model. The schema is the only check of what is
+// saved.
+export const sharedEntry = <TFormData extends Prisma.InputJsonObject>(
+	calculator: CalculatorId,
+	parseFormData: ParseFormData<TFormData>
+): CalculationRegistryEntry => ({
+	store: createSharedStore<TFormData>(calculator),
+	parseFormData,
+});
 
 const calculationRegistry: Record<CalculatorId, CalculationRegistryEntry> = {
 	compoundInterest: modelEntry(

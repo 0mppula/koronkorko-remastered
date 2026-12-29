@@ -2,7 +2,7 @@
 
 - Branch: `feature/shared-calculations` (from an up-to-date `epic/super-app`, PR into it) · Size: M
 - Depends on: 04 · Can run alongside: 03
-- Status: not started
+- Status: done. The step for the owner below is open
 
 Points 5, 9, 10 and 11 of the [shared design](00-epic.md). The user sees no difference yet; every
 new calculator builds on it.
@@ -20,6 +20,9 @@ registry is enough. Its report is a list of rows that later features can compare
   would silently get a number and change the result.
 - **`Json` data has no shape in the database**, so the zod schema is the only check. A `Date` inside
   it would be stored as `{}` without an error; dates are strings.
+- **Numbers come back rounded to 16 digits** (30.416666666666668 as 30.41666666666667), as in the
+  older models. A select with such values saves a text id, because the number would no longer be in
+  its list.
 - **Report rows start here for new calculators.** The existing reports are converted in
   [13](13-report-rows.md).
 
@@ -58,7 +61,9 @@ model Calculation {
 
 **Store:** `createSharedStore<TFormData extends Prisma.InputJsonObject>(calculator: CalculatorId)`
 in `lib/calculations/stores.ts`, with the same six methods as `createModelStore`. Every `where`
-holds `userId` **and** `calculator`, and `create` sets both itself. In the registry:
+holds `userId` **and** `calculator`, and `create` sets both itself. Both kinds of store are the same
+code, `createStore(delegate, scope)`: the scope goes into every query and new record, `{ calculator }`
+here and nothing for the older models. In the registry:
 `loan: sharedEntry('loan', parseWith(createLoanFormDataSchema))`.
 
 ## Opening saved data
@@ -72,6 +77,13 @@ the keys in the order of `defaultValues`. A top-level key that is missing or `un
 - `handleImport`: for the form, the report and the active calculation.
 - `handleSaveUpdateStart`: for the saved side of the comparison. Without it, a missing key and an
   empty field look different and every "Save" sends an update.
+
+For the older calculators, two things about "Save" right after the first save:
+
+- Compound interest, present value, enterprise value and dividend yield sent the same data once more,
+  because the saved keys came back in another order. Now they send nothing.
+- An optional field that was typed into and emptied still sends the same data once more, in new
+  calculators too: the form holds an empty text, the saved record has no value.
 
 ## Report rows
 

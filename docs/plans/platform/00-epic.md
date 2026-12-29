@@ -141,7 +141,7 @@ be bypassed; that is accepted.
    the `calculators` list. The constants of the 28 calculators stay; the arrays `API_URLS` and
    `QUERY_KEYS` are gone.
    `SavedCalculation<TFormData>` in `types/calculations.ts` is the type of a saved calculation in
-   the shared collection; platform/05 adds it to `CalculationType` once.
+   the shared collection. It is in `CalculationType`, so new calculators aren't added there.
 9. **Old data stays readable.** Empty optional values are absent from the data, so opening sets
    every top-level key of `defaultValues` that is missing to `null` (empty), as Prisma already does
    for the 28 older models, and never to the default value (`withMissingInputs` in
@@ -152,8 +152,9 @@ be bypassed; that is accepted.
 10. New schemas: every number, text and list has a maximum, and selects accept only listed values
     (`z.enum`, or a check against the list). Optional fields are `.nullish()` and never transformed
     into a required `null`; code checks them with `== null` or `??`. Dates inside `Json` data are
-    strings checked by zod: a `Date` object would be stored as `{}` without an error. Reports are
-    calculated from the parsed values, not from the raw stored ones.
+    strings checked by zod: a `Date` object would be stored as `{}` without an error. Numbers come
+    back rounded to 16 digits, so a select with values such as 30.416666666666668 saves a text id.
+    Reports are calculated from the parsed values, not from the raw stored ones.
 
 ### Forms, reports and actions
 
@@ -282,7 +283,7 @@ Update this list in the pull request of each plan.
 - [x] **[02 Next.js 16 and React 19](02-next-16-upgrade.md)** (L)
 - [ ] **[03 Privacy page](03-privacy-page.md)** (S)
 - [x] **[04 One save API for every calculator](04-generic-save-api.md)** (L)
-- [ ] **[05 Shared collection and report rows](05-shared-calculations.md)** (M)
+- [x] **[05 Shared collection and report rows](05-shared-calculations.md)** (M)
 - [ ] **[06 One file per area, and less to load](06-split-by-area.md)** (M)
 - [ ] **[07 Account page and consent](07-account-and-consent.md)** (L)
 - [ ] **[08 My calculations](08-my-calculations.md)** (L)

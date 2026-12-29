@@ -35,7 +35,7 @@ One stage after the other. Inside a stage from top to bottom, unless "Side by si
 | [platform/02](platform/02-next-16-upgrade.md) Next.js 16                     | L    | Done, live since 2026-12-28. Everything later is built on it            |
 | [platform/03](platform/03-privacy-page.md) Privacy page                      | S    | Any time, as soon as you have filled in the facts. Needed before 07     |
 | [platform/04](platform/04-generic-save-api.md) One save API                  | L    | Done. Replaced 56 almost equal files                                    |
-| [platform/05](platform/05-shared-calculations.md) Shared collection          | M    | From here on a new calculator needs no database model and no API route  |
+| [platform/05](platform/05-shared-calculations.md) Shared collection          | M    | Done. A new calculator needs no database model and no API route         |
 | [platform/06](platform/06-split-by-area.md) One file per area                | M    | Agents can work on two areas without conflicts                          |
 | [everyday/01](everyday/01-category-and-percentage-calculator.md) Percentages | M    | The smallest real test of the new recipe                                |
 | [platform/07](platform/07-account-and-consent.md) Account and consent        | L    | Before the app stores more about people                                 |

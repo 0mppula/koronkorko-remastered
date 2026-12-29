@@ -17,11 +17,11 @@ Plans go in `docs/plans/<area>/NN-<name>.md`, start from [\_template.md](plans/_
 use the closest existing plan as a model (aviation 06–13, fitness 02–05). A group of calculators
 gets an epic or status file (`00-epic.md`).
 
-Those plans predate the i18n epic and the shared save API: take their length, structure and domain
-content, but files, messages and patterns from AGENTS.md and the template. Their
+Those plans predate the i18n epic, the shared save API and the shared collection: take their length,
+structure and domain content, but files, messages and patterns from AGENTS.md and the template. Their
 `calculatorDisclaimers`, English names in `constants/calculators.ts`,
-`create<X>FormDataSchema(units)`, English validation messages and route files per calculator are
-outdated.
+`create<X>FormDataSchema(units)`, English validation messages, reports written with `ReportGroup`,
+and Prisma models, API constants and route files per calculator are outdated.
 
 ## 2. Write the plan (Plan mode, docs only)
 
@@ -80,6 +80,8 @@ Before saying "go", check that it:
 
 - Lists every file from the plan's "Files to create or change", and nothing outside the scope.
 - Reuses existing helpers and components instead of new ones (see AGENTS.md).
+- Adds no Prisma model, route file or API constant, only a `sharedEntry` in the registry, and gives
+  the report as rows (`lib/reportRows/`).
 - Names where each error message appears (field path) and how hidden or optional fields are stored.
 - Computes expected test values independently, not by running the new code.
 - Lists the message keys it adds in `en`, `fi` and `sv` (`calculators`, `<category>` including
@@ -101,6 +103,8 @@ Run `npm run dev` and check:
 - Every limit message, including computed-result limits, at and beyond the limit.
 - Optional and hidden fields: empty, cleared, switching modes clears the form errors.
 - Signed in: save, rename, update, import (also after switching units), delete, free-plan limit.
+- Signed in: save with the optional fields empty, reload the page and open it. They are still empty,
+  and saving again without a change sends no request (Network tab of the browser).
 - Light and dark mode, 320 px, 375 px and desktop. Report and `Info.tsx` end with the disclaimer.
 - Form, validation messages, toasts, report, Info page and page title in `fi` and `sv` (language in
   the Preferences modal): no English left except abbreviations and proper names; `en` unchanged.

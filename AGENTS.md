@@ -44,7 +44,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   shadcn/ui in `components/ui/`. `Nav/HomeLink.tsx` (every link to `/` in the nav; it also scrolls up
   on the front page), `Nav/PreferencesModal.tsx` (Preferences button + modal: language,
   currency and theme in the General tab, units in the Units tab),
-  `Report/CalculatorDisclaimer.tsx`, `Form/HoursMinutesInput.tsx` (durations)
+  `Report/CalculatorDisclaimer.tsx`, `Report/ReportRows.tsx` (shows a `ReportRow[]`),
+  `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys; by id: `getCalculationsApiUrl`,
   `getCalculationsQueryKey`), `calculators.ts` (ids, urls, categories; names in messages),
   `data.ts` (currencies, limits, option values for selects and radio groups such as `windTypes`,
@@ -53,14 +54,16 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
   page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts`
-  (`parseTheme`), `paymentLinks.ts` (`createPaymentUrl`), `db.ts`, `stripe.ts`, `queryFns/`,
+  (`parseTheme`), `paymentLinks.ts` (`createPaymentUrl`), `savedInputs.ts` (`withMissingInputs`:
+  saved values for the form), `db.ts`, `stripe.ts`, `queryFns/`,
   `api/` (`handleRequest`, `fitsWithinLimit`; for route handlers), `calculations/` (the save API:
-  `registry.ts` has the Prisma model and schema of each calculator, `stores.ts` the queries,
+  `registry.ts` has the store and schema of each calculator, `stores.ts` the queries,
   `handlers.ts` the requests)
 - `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `server.ts`
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
-- `schemas/index.ts` – all zod schemas · `types/calculations.ts` – form/report/calculation types
+- `schemas/index.ts` – all zod schemas · `types/calculations.ts` – form/report/calculation types ·
+  `types/report.ts` – `ReportRow`, `ReportTable`
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; `00-roadmap.md`
   has the order, `platform/00-epic.md` the design shared by all areas; one folder per area, whose
   `00-epic.md` tracks status)
@@ -78,53 +81,76 @@ address and break signing in.
 
 Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans start from `docs/plans/_template.md`.
 
-1. `prisma/schema.prisma`: `type <X>CalculationFormData`, `model <X>Calculation` (id, userId,
-   name, formData, createdAt, updatedAt, `user` relation), and a back-relation on `User`. Run `npx prisma generate`.
-2. `schemas/index.ts`: `create<X>FormDataSchema(t)` (use helpers like `positiveNumberFieldSchema(t, field)`).
+New calculators share one collection (the Prisma model `Calculation`, `sharedEntry`) and show their
+report as rows. The 28 older ones keep a Prisma model of their own (`modelEntry`), constants in
+`constants/api.ts` and reports written with `ReportGroup`: mirror their form and pages, not these
+parts. A new calculator adds no Prisma model, route file or API constant.
+
+1. `schemas/index.ts`: `create<X>FormDataSchema(t)` (use helpers like `positiveNumberFieldSchema(t, field)`).
+   Every number, text and list has a maximum, and selects accept only listed values.
    `t` is a `ValidationTranslator`; field names go in `validation.<id>.fields` and custom
    messages in `validation.<id>` of `messages/<locale>/validation.json` (see Translations).
-3. `types/calculations.ts`: `I<X>FormData = z.infer<ReturnType<typeof create<X>FormDataSchema>>`,
-   `<X>ReportProps`, add to `CalculationType`.
-4. `lib/calculatorFns.ts`: `calculate<X>(formData): <X>ReportProps`.
-5. `lib/calculatorFns.test.ts`: add a `describe` block with normal and edge cases. Expected values
+2. `types/calculations.ts`: `I<X>FormData = z.infer<ReturnType<typeof create<X>FormDataSchema>>`,
+   `<X>ReportProps`, `<X>Calculation = SavedCalculation<I<X>FormData>` (`CalculationType` covers it
+   already).
+3. `lib/calculatorFns.ts`: `calculate<X>(formData): <X>ReportProps`.
+4. `lib/calculatorFns.test.ts`: add a `describe` block with normal and edge cases. Expected values
    must come from standard formulas or worked examples, not from running the code.
-6. `schemas/index.test.ts`: add a `describe` block for `<x>FormDataSchema` (valid input, missing,
+5. `schemas/index.test.ts`: add a `describe` block for `<x>FormDataSchema` (valid input, missing,
    negative and out-of-range values, coercion, and `BUG:` cases for inputs with no valid result).
    The top of the file builds every schema with the English `t` under its old name
    (`const <x>FormDataSchema = schemas.create<X>FormDataSchema(t)`; unit schemas get a wrapper
    `const create<X>FormDataSchema = (units: UnitPreferences) => schemas.create<X>FormDataSchema(units, t)`);
    add yours there.
-7. `constants/api.ts`: `<X>_CALCULATIONS_API_URL` + `_QUERY_KEY`.
-8. `constants/calculators.ts`: `{ id, url, category }` (drives home page sections, search,
+6. `constants/calculators.ts`: `{ id, url, category }` (drives home page sections, search,
    metadata); `id` is the url without `-calculator` in camelCase. The name and description go in
    `messages/<locale>/calculators.json` under `<id>` (`name`, `description`) in `en`, `fi` and `sv`.
    Add the calculator to its section in `README.md` and update the counts in "What is KoronKorko?".
-9. `lib/calculations/registry.ts`: one entry,
-   `<id>: modelEntry(db.<id>Calculation, parseWith(create<X>FormDataSchema))`. With it,
-   `app/api/[calculations]/` saves, lists, changes and deletes the calculations; don't add route
-   files. A missing entry, or a schema that doesn't fit the Prisma model, is a type error.
-10. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata` and an async
-    page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
-    rendering `<Calculator><Info /></Calculator>`), `Calculator.tsx` (form + `useCalculator` +
-    `useQuery(getCalculations)` + `FormControlsTop`; schema via
-    `useMemo(() => create<X>FormDataSchema(tValidation), [tValidation])` with
-    `const tValidation = useTranslations('validation')`; renders its `children`, the Info page, after
-    the report), `Report.tsx` (`ReportSection`/`ReportGroup`, ending with
-    `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (server component: static
-    explanation, then the disclaimer paragraph, then `ReportSource`). Form and report texts go in
-    `messages/<locale>/<category>.json` under `<id>` (`useTranslations('finance')`,
-    `useTranslations('aviation')`, `useTranslations('fitness')`). Info texts go in
-    `messages/<locale>/info<Category>.json` under `<id>` (async `Info` with
-    `getTranslations('infoFinance')`, `getTranslations('infoAviation')` or
-    `getTranslations('infoFitness')`). Select and radio options keep their values in
-    `constants/data.ts`; labels go in `<category>.options.<list>.<value>` (finance: by `id`), and
-    a new list goes into the `<category> option messages` test in `lib/utils.test.ts`.
+7. `lib/calculations/registry.ts`: one entry,
+   `<id>: sharedEntry('<id>', parseWith(create<X>FormDataSchema))`. With it,
+   `app/api/[calculations]/` saves, lists, changes and deletes the calculations. A missing entry is
+   a type error.
+8. `lib/reportRows/<category>.ts` and its test: `get<X>Rows(report, { t, units, currency })` returns
+   the report as `ReportRow[]` (`types/report.ts`): the inputs, then the results with `startsGroup`
+   on the first one. A pure function; `lib/` doesn't call next-intl, so the component passes the
+   translator in. A row's `id` names its meaning and never changes, `value` is the shown text, and
+   `number` the unrounded value behind it in the shown unit or currency (none if the text isn't one
+   number). `t`, `units` and `currency` only as far as the report needs them.
+9. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata` and an async
+   page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
+   rendering `<Calculator><Info /></Calculator>`), `Calculator.tsx` (form + `useCalculator` +
+   `useQuery(getCalculations)` + `FormControlsTop`, with `getCalculationsApiUrl('<id>')` and
+   `getCalculationsQueryKey('<id>')`; `defaultValues` has every field, `null` for optional ones;
+   schema via `useMemo(() => create<X>FormDataSchema(tValidation), [tValidation])` with
+   `const tValidation = useTranslations('validation')`; renders its `children`, the Info page, after
+   the report), `Report.tsx` (`ReportSection` with `<ReportRows rows={get<X>Rows(...)} />`, ending
+   with `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (server component: static
+   explanation, then the disclaimer paragraph, then `ReportSource`). Form and report texts go in
+   `messages/<locale>/<category>.json` under `<id>` (`useTranslations('finance')`,
+   `useTranslations('aviation')`, `useTranslations('fitness')`). Info texts go in
+   `messages/<locale>/info<Category>.json` under `<id>` (async `Info` with
+   `getTranslations('infoFinance')`, `getTranslations('infoAviation')` or
+   `getTranslations('infoFitness')`). Select and radio options keep their values in
+   `constants/data.ts`; labels go in `<category>.options.<list>.<value>` (finance: by `id`), and
+   a new list goes into the `<category> option messages` test in `lib/utils.test.ts`.
+
+### Pitfalls of the shared collection
+
+- `formData` is `Json`, which has no shape in the database: the zod schema is the only check.
+- An empty optional value is missing from the saved data, not `null`. Check optional values with
+  `== null` or `??`, never `=== null`. `useCalculator` opens a missing input as `null` (empty), never
+  as its default (`withMissingInputs`). Rows keep their missing keys, so inputs use
+  `value={field.value ?? ''}`.
+- Dates are `YYYY-MM-DD` strings. A `Date` object would be stored as `{}`, without an error and
+  without a type error.
+- Numbers come back rounded to 16 digits (30.416666666666668 as 30.41666666666667). A select with
+  such values saves a text id instead: the number would no longer be in its list.
 
 ## Adding an aviation calculator
 
 Follow "Adding a calculator" with these differences:
 
-1. Base units everywhere except the form: kt, ft, NM, hPa, °C, L, ft/min, degrees. Prisma formData,
+1. Base units everywhere except the form: kt, ft, NM, hPa, °C, L, ft/min, degrees. Saved formData,
    API bodies, `calculate<X>` input/output and stored values use base units and are never rounded.
 2. `lib/units.ts`: if the calculator needs a quantity that has no preference yet, add it to
    `unitQuantities`/`unitOptions` (exact conversion factors, cited) and `unitFractionDigits` (a
@@ -152,8 +178,9 @@ Follow "Adding a calculator" with these differences:
    `withRowIds(defaultValues, unitFields)` to `useForm`, and use `field.id` as the React key.
    `useCalculator` adds ids on load (`withRowIds`) and strips them from saved data (`withoutRowIds`);
    the server drops them too (`toStoredFormData`), so a `rowId` is never stored.
-6. `Report.tsx`: format unit values with `formatBaseValue` in the user's units, never
-   `formatUnitValue` directly on base values; end with `<CalculatorDisclaimer category="aviation" />`.
+6. `get<X>Rows`: format unit values with `formatBaseValue` in the user's units, never
+   `formatUnitValue` directly on base values; `number` is `fromBaseUnit(...)`. `Report.tsx` ends with
+   `<CalculatorDisclaimer category="aviation" />`.
 7. `Info.tsx`: explain the formula and sources (texts in `infoAviation.<id>`), then
    `<p>{tCommon('disclaimers.aviation')}</p>`, then `ReportSource`.
 8. `constants/calculators.ts`: `category: 'aviation'`.
@@ -177,7 +204,7 @@ opened).
 - Display digits are per unit: use `getUnitFractionDigits(quantity, unit)` (ft/min whole, m/s 2), never `unitFractionDigits[quantity]`, for report values and limit messages.
 - zod `superRefine` runs even after field errors: run cross-field checks only when the involved fields passed their own checks.
 - No `NaN`/`Infinity` at exact limits: clamp `asin`/`acos` arguments, use tolerances; check computed results stay within their own limits.
-- Optional fields use `.nullish()` with `null` defaults (Prisma returns `null`); never turn empty optional values into 0.
+- Optional fields use `.nullish()` with `null` defaults; never turn empty optional values into 0.
 - Optional fields parse `''`/`null` to `undefined` (`emptyToUndefined`), not `null`; schema tests expect `undefined`.
 - A value that means "none" (wind 0) requires no dependent fields; `.transform` clears them (`windType: null`).
 - Inputs that allow negative values need `min0={false}` (keypad with a minus key).
@@ -356,7 +383,7 @@ opened).
   and unit option. `lib/utils.test.ts`: an `en` label for every option of each list
   (`<category> option messages`; add new lists there), and Compendium numbers and units unchanged
   in `fi` and `sv`.
-- `schemas/index.test.ts` builds the schemas with the English `t` (step 6 of "Adding a
+- `schemas/index.test.ts` builds the schemas with the English `t` (step 5 of "Adding a
   calculator"); route tests mock `next/headers` for the locale cookie (see Testing).
 
 ## Testing

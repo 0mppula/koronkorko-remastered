@@ -1,6 +1,24 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { CalculationDelegate, createModelStore, toStoredFormData } from './stores';
+import db from '@/lib/db';
+import {
+	CalculationDelegate,
+	createModelStore,
+	createSharedStore,
+	toStoredFormData,
+} from './stores';
+
+vi.mock('@/lib/db', () => ({
+	default: {
+		calculation: {
+			count: vi.fn(),
+			findMany: vi.fn(),
+			create: vi.fn(),
+			update: vi.fn(),
+			delete: vi.fn(),
+		},
+	},
+}));
 
 const USER_ID = 'a'.repeat(24);
 const ID = 'b'.repeat(24);
@@ -107,5 +125,71 @@ describe('createModelStore', () => {
 			name: 'New name',
 			formData: undefined,
 		});
+	});
+});
+
+describe('createSharedStore', () => {
+	const delegate = vi.mocked(db.calculation);
+	const store = createSharedStore<{ price: number; fee?: number | null }>('markup');
+
+	beforeEach(() => {
+		vi.resetAllMocks();
+	});
+
+	it('counts and lists only the records of the user in this calculator', async () => {
+		await store.count(USER_ID);
+		await store.findMany(USER_ID);
+
+		const where = { userId: USER_ID, calculator: 'markup' };
+
+		expect(delegate.count.mock.calls).toStrictEqual([[{ where }]]);
+		expect(delegate.findMany.mock.calls).toStrictEqual([[{ where }]]);
+	});
+
+	it('finds the oldest ids of this calculator by createdAt and then id', async () => {
+		delegate.findMany.mockResolvedValue([{ id: 'first' }, { id: 'second' }] as Awaited<
+			ReturnType<typeof db.calculation.findMany>
+		>);
+
+		expect(await store.findOldestIds(USER_ID, 2)).toEqual(['first', 'second']);
+		expect(delegate.findMany.mock.calls).toStrictEqual([
+			[
+				{
+					where: { userId: USER_ID, calculator: 'markup' },
+					select: { id: true },
+					orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+					take: 2,
+				},
+			],
+		]);
+	});
+
+	it('creates a record of this calculator without empty values', async () => {
+		await store.create(USER_ID, { name: 'Plan', formData: { price: 1, fee: null } });
+
+		expect(delegate.create.mock.calls).toStrictEqual([
+			[
+				{
+					data: {
+						userId: USER_ID,
+						calculator: 'markup',
+						name: 'Plan',
+						formData: { price: 1 },
+					},
+				},
+			],
+		]);
+	});
+
+	it('updates and removes only a record of the user in this calculator', async () => {
+		await store.update(USER_ID, ID, { formData: { price: 2, fee: null } });
+		await store.remove(USER_ID, ID);
+
+		const where = { id: ID, userId: USER_ID, calculator: 'markup' };
+
+		expect(delegate.update.mock.calls).toStrictEqual([
+			[{ where, data: { name: undefined, formData: { price: 2 } } }],
+		]);
+		expect(delegate.delete.mock.calls).toStrictEqual([[{ where }]]);
 	});
 });
