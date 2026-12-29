@@ -1,0 +1,175 @@
+import { getCalculationsQueryKey } from '@/constants/api';
+import { CalculatorId, calculators } from '@/constants/calculators';
+import db from '@/lib/db';
+import { BASE_UNITS, UnitPreferences } from '@/lib/units';
+import {
+	createAnnualizedReturnFormDataSchema,
+	createBreakEvenPointFormDataSchema,
+	createCaloriesBurnedFormDataSchema,
+	createCloudBaseFormDataSchema,
+	createCompoundInterestFormDataSchema,
+	createCrosswindFormDataSchema,
+	createDensityAltitudeFormDataSchema,
+	createDescentPlanningFormDataSchema,
+	createDividendYieldFormDataSchema,
+	createDollarCostAverageFormDataSchema,
+	createEnterpriseValueFormDataSchema,
+	createEventProbabilityFormDataSchema,
+	createFuelPlanningFormDataSchema,
+	createGlideDistanceFormDataSchema,
+	createHeadingFormDataSchema,
+	createHeartRateZonesFormDataSchema,
+	createInvestmentTimeFormDataSchema,
+	createLiquidationPriceFormDataSchema,
+	createMarkupFormDataSchema,
+	createOneRepMaxFormDataSchema,
+	createPresentValueFormDataSchema,
+	createPriceToEarningsRatioFormDataSchema,
+	createRunningPaceFormDataSchema,
+	createTimeSpeedDistanceFormDataSchema,
+	createTrueAirspeedFormDataSchema,
+	createTurnPerformanceFormDataSchema,
+	createWeightAndBalanceFormDataSchema,
+	createWindTriangleFormDataSchema,
+	ValidationTranslator,
+} from '@/schemas';
+import { z } from 'zod';
+import { CalculationDelegate, CalculationStore, createModelStore } from './stores';
+
+type ParseFormData<TFormData> = (formData: unknown, t: ValidationTranslator) => TFormData;
+type FormDataSchema<TFormData> = z.ZodType<TFormData, z.ZodTypeDef, unknown>;
+
+export interface CalculationRegistryEntry<TFormData = unknown> {
+	store: CalculationStore<TFormData>;
+	// Throws a ZodError. Only what it returns is stored, never the request body.
+	parseFormData: ParseFormData<TFormData>;
+}
+
+export const parseWith =
+	<TFormData>(
+		createSchema: (t: ValidationTranslator) => FormDataSchema<TFormData>
+	): ParseFormData<TFormData> =>
+	(formData, t) =>
+		createSchema(t).parse(formData);
+
+// For calculators with unit fields: saved values are in base units.
+export const parseInBaseUnits =
+	<TFormData>(
+		createSchema: (units: UnitPreferences, t: ValidationTranslator) => FormDataSchema<TFormData>
+	): ParseFormData<TFormData> =>
+	(formData, t) =>
+		createSchema(BASE_UNITS, t).parse(formData);
+
+// For calculators with a Prisma model of their own. A schema that doesn't fit the model is a type
+// error.
+export const modelEntry = <TFormData>(
+	delegate: CalculationDelegate<TFormData>,
+	parseFormData: ParseFormData<TFormData>
+): CalculationRegistryEntry => ({ store: createModelStore(delegate), parseFormData });
+
+const calculationRegistry: Record<CalculatorId, CalculationRegistryEntry> = {
+	compoundInterest: modelEntry(
+		db.compoundInterestCalculation,
+		parseWith(createCompoundInterestFormDataSchema)
+	),
+	annualizedReturn: modelEntry(
+		db.annualizedReturnCalculation,
+		parseWith(createAnnualizedReturnFormDataSchema)
+	),
+	presentValue: modelEntry(
+		db.presentValueCalculation,
+		parseWith(createPresentValueFormDataSchema)
+	),
+	investmentTime: modelEntry(
+		db.investmentTimeCalculation,
+		parseWith(createInvestmentTimeFormDataSchema)
+	),
+	breakEvenPoint: modelEntry(
+		db.breakEvenPointCalculation,
+		parseWith(createBreakEvenPointFormDataSchema)
+	),
+	markup: modelEntry(db.markupCalculation, parseWith(createMarkupFormDataSchema)),
+	eventProbability: modelEntry(
+		db.eventProbabilityCalculation,
+		parseWith(createEventProbabilityFormDataSchema)
+	),
+	priceToEarningsRatio: modelEntry(
+		db.priceToEarningsRatioCalculation,
+		parseWith(createPriceToEarningsRatioFormDataSchema)
+	),
+	dollarCostAverage: modelEntry(
+		db.dollarCostAverageCalculation,
+		parseWith(createDollarCostAverageFormDataSchema)
+	),
+	enterpriseValue: modelEntry(
+		db.enterpriseValueCalculation,
+		parseWith(createEnterpriseValueFormDataSchema)
+	),
+	liquidationPrice: modelEntry(
+		db.liquidationPriceCalculation,
+		parseWith(createLiquidationPriceFormDataSchema)
+	),
+	dividendYield: modelEntry(
+		db.dividendYieldCalculation,
+		parseWith(createDividendYieldFormDataSchema)
+	),
+	crosswind: modelEntry(db.crosswindCalculation, parseInBaseUnits(createCrosswindFormDataSchema)),
+	windTriangle: modelEntry(
+		db.windTriangleCalculation,
+		parseInBaseUnits(createWindTriangleFormDataSchema)
+	),
+	densityAltitude: modelEntry(
+		db.densityAltitudeCalculation,
+		parseInBaseUnits(createDensityAltitudeFormDataSchema)
+	),
+	fuelPlanning: modelEntry(
+		db.fuelPlanningCalculation,
+		parseInBaseUnits(createFuelPlanningFormDataSchema)
+	),
+	trueAirspeed: modelEntry(
+		db.trueAirspeedCalculation,
+		parseInBaseUnits(createTrueAirspeedFormDataSchema)
+	),
+	timeSpeedDistance: modelEntry(
+		db.timeSpeedDistanceCalculation,
+		parseInBaseUnits(createTimeSpeedDistanceFormDataSchema)
+	),
+	heading: modelEntry(db.headingCalculation, parseWith(createHeadingFormDataSchema)),
+	cloudBase: modelEntry(db.cloudBaseCalculation, parseInBaseUnits(createCloudBaseFormDataSchema)),
+	glideDistance: modelEntry(
+		db.glideDistanceCalculation,
+		parseInBaseUnits(createGlideDistanceFormDataSchema)
+	),
+	turnPerformance: modelEntry(
+		db.turnPerformanceCalculation,
+		parseInBaseUnits(createTurnPerformanceFormDataSchema)
+	),
+	descentPlanning: modelEntry(
+		db.descentPlanningCalculation,
+		parseInBaseUnits(createDescentPlanningFormDataSchema)
+	),
+	weightAndBalance: modelEntry(
+		db.weightAndBalanceCalculation,
+		parseInBaseUnits(createWeightAndBalanceFormDataSchema)
+	),
+	oneRepMax: modelEntry(db.oneRepMaxCalculation, parseInBaseUnits(createOneRepMaxFormDataSchema)),
+	heartRateZones: modelEntry(
+		db.heartRateZonesCalculation,
+		parseWith(createHeartRateZonesFormDataSchema)
+	),
+	caloriesBurned: modelEntry(
+		db.caloriesBurnedCalculation,
+		parseInBaseUnits(createCaloriesBurnedFormDataSchema)
+	),
+	runningPace: modelEntry(
+		db.runningPaceCalculation,
+		parseInBaseUnits(createRunningPaceFormDataSchema)
+	),
+};
+
+// The name comes from the address: it is looked up in the list and never used as an object key.
+export const getCalculationEntry = (collection: string): CalculationRegistryEntry | undefined => {
+	const calculator = calculators.find(({ id }) => getCalculationsQueryKey(id) === collection);
+
+	return calculator && calculationRegistry[calculator.id];
+};
