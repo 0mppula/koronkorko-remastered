@@ -4,13 +4,13 @@ import Nav from '@/components/Nav';
 import ToTop from '@/components/ToTop';
 import Providers from '@/components/providers';
 import { Toaster } from '@/components/ui/sonner';
-import { appName } from '@/constants/data';
+import { siteUrl } from '@/constants/data';
 import { getClientMessages } from '@/i18n/messages';
 import { cn } from '@/lib/utils';
 import { Analytics } from '@vercel/analytics/react';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages, getTranslations } from 'next-intl/server';
+import { getLocale, getMessages } from 'next-intl/server';
 import { Poppins } from 'next/font/google';
 import './globals.css';
 
@@ -20,14 +20,8 @@ const poppins = Poppins({
 	style: ['normal', 'italic'],
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-	const t = await getTranslations('landing');
-
-	return {
-		title: `${t('homeTitle')} - ${appName}`,
-		description: t('description'),
-	};
-}
+// Titles and descriptions come from createPageMetadata in each page.tsx.
+export const metadata: Metadata = { metadataBase: new URL(siteUrl) };
 
 export default async function RootLayout({
 	children,

@@ -1,9 +1,21 @@
 import TypographyH1 from '@/components/TypographyH1';
 import { Button } from '@/components/ui/button';
+import { createPageMetadata } from '@/lib/pageMetadata';
+import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getAuthSession } from '../actions/auth';
+
+export async function generateMetadata(): Promise<Metadata> {
+	const t = await getTranslations('landing');
+
+	return createPageMetadata({
+		path: '/thank-you',
+		title: t('homeTitle'),
+		description: t('description'),
+	});
+}
 
 const page = async () => {
 	const session = await getAuthSession();

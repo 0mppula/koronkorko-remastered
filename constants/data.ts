@@ -2,6 +2,9 @@ import { FaCode, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
 
 export const appName = 'KoronKorko';
 
+// Also on preview deployments, so that a copy never competes with the real site.
+export const siteUrl = 'https://www.koronkorko.com';
+
 export const contactEmail = 'devomarkraidie@gmail.com';
 
 // Responsible for the data of the users, named on the privacy page.
