@@ -88,6 +88,7 @@ model User {
   HeartRateZonesCalculations       HeartRateZonesCalculation[]
   CaloriesBurnedCalculations       CaloriesBurnedCalculation[]
   RunningPaceCalculations          RunningPaceCalculation[]
+  Calculations                     Calculation[]
 }
 
 enum Plan {
@@ -686,4 +687,20 @@ model RunningPaceCalculation {
   updatedAt DateTime                       @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Calculators without a model of their own. formData is checked by the calculator's zod schema.
+model Calculation {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String   @db.ObjectId
+  calculator String
+  name       String
+  formData   Json
+  currency   String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, calculator])
 }

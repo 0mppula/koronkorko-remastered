@@ -439,7 +439,9 @@ export interface RunningPaceReportProps {
 	pace: number;
 }
 
+// SavedCalculation stands for every calculator in the shared collection: don't add new ones here.
 export type CalculationType =
+	| SavedCalculation
 	| BreakEvenPointCalculation
 	| MarkupCalculation
 	| InvestmentTimeCalculation
