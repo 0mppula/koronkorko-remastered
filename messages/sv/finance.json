@@ -64,6 +64,7 @@
 		"yearly": "Årsvis",
 		"monthly": "Månadsvis",
 		"chart": "Diagram",
+		"chartError": "Det gick inte att ladda diagrammet. Tabellen visar samma siffror.",
 		"table": "Tabell",
 		"downloadXlsx": "Ladda ner uppdelningen som .xlsx",
 		"exportSuccess": "Data exporterad i Excel-format",

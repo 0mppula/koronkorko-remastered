@@ -64,6 +64,7 @@
 		"yearly": "Vuosittain",
 		"monthly": "Kuukausittain",
 		"chart": "Kaavio",
+		"chartError": "Kaavion lataaminen epäonnistui. Taulukossa on samat luvut.",
 		"table": "Taulukko",
 		"downloadXlsx": "Lataa erittely .xlsx-tiedostona",
 		"exportSuccess": "Tiedot viety Excel-muodossa",

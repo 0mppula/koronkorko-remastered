@@ -64,6 +64,7 @@
 		"yearly": "Yearly",
 		"monthly": "Monthly",
 		"chart": "Chart",
+		"chartError": "The chart could not be loaded. The table shows the same numbers.",
 		"table": "Table",
 		"downloadXlsx": "Download breakdown as .xlsx",
 		"exportSuccess": "Data exported in excel format",
