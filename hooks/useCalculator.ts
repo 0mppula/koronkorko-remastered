@@ -9,6 +9,7 @@ import {
 	saveCalculation,
 	updateCalculation,
 } from '@/lib/queryFns/calculations';
+import { withMissingInputs } from '@/lib/savedInputs';
 import {
 	BASE_UNITS,
 	changeFormDataUnits,
@@ -192,9 +193,11 @@ const useCalculator = <
 	const handleSaveUpdateStart = useCallback(async () => {
 		const startIfFormIsValid = (_: TFormData) => {
 			if (activeCalculation) {
+				const savedFormData = withMissingInputs(activeCalculation.formData, defaultValues);
+
 				// Only update if the form data has changed (compared in the user's units)
 				if (
-					JSON.stringify(stripRowIds(fromBaseUnits(activeCalculation.formData))) !==
+					JSON.stringify(stripRowIds(fromBaseUnits(savedFormData))) !==
 					JSON.stringify(stripRowIds(form.getValues()))
 				) {
 					updateMutate({
@@ -222,6 +225,7 @@ const useCalculator = <
 		activeCalculation,
 		updateMutate,
 		apiUrl,
+		defaultValues,
 		form,
 		setSaveModalOpen,
 		isAuthenticated,
@@ -292,9 +296,10 @@ const useCalculator = <
 
 	const handleImport = useCallback(
 		async (calculation: TCalculation) => {
-			const { formData, name } = calculation;
+			const { name } = calculation;
+			const formData = withMissingInputs(calculation.formData, defaultValues);
 
-			setActiveCalculation(calculation);
+			setActiveCalculation({ ...calculation, formData });
 			setImportModalOpen(false);
 			resetFormFromBase(formData);
 
@@ -308,7 +313,16 @@ const useCalculator = <
 				setReport(null);
 			}
 		},
-		[setActiveCalculation, setImportModalOpen, setReport, calcFn, form, resetFormFromBase, t]
+		[
+			defaultValues,
+			setActiveCalculation,
+			setImportModalOpen,
+			setReport,
+			calcFn,
+			form,
+			resetFormFromBase,
+			t,
+		]
 	);
 
 	const handleImportStart = useCallback(() => {
