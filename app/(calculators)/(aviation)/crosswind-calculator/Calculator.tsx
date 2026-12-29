@@ -17,10 +17,10 @@ import {
 import { CROSSWIND_CALCULATIONS_API_URL, CROSSWIND_CALCULATIONS_QUERY_KEY } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateCrosswind } from '@/lib/calculatorFns';
+import { calculateCrosswind } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createCrosswindFormDataSchema } from '@/schemas';
+import { createCrosswindFormDataSchema } from '@/schemas/aviation';
 import { CrosswindReportProps, ICrosswindFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CrosswindCalculation } from '@prisma/client';

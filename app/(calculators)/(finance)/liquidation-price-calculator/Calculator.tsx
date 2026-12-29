@@ -19,9 +19,9 @@ import {
 	LIQUIDATION_PRICE_CALCULATIONS_QUERY_KEY,
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
-import { calculateLiquidationPrice } from '@/lib/calculatorFns';
+import { calculateLiquidationPrice } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createLiquidationPriceFormDataSchema } from '@/schemas';
+import { createLiquidationPriceFormDataSchema } from '@/schemas/finance';
 import { ILiquidationPriceFormData, LiquidationPriceReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LiquidationPriceCalculation } from '@prisma/client';

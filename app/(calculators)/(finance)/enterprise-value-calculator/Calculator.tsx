@@ -12,9 +12,9 @@ import {
 	ENTERPRICE_VALUE_CALCULATIONS_QUERY_KEY,
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
-import { calculateEnterpriseValue } from '@/lib/calculatorFns';
+import { calculateEnterpriseValue } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createEnterpriseValueFormDataSchema } from '@/schemas';
+import { createEnterpriseValueFormDataSchema } from '@/schemas/finance';
 import { EnterpriseValueReportProps, IEnterpriseValueFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EnterpriseValueCalculation } from '@prisma/client';

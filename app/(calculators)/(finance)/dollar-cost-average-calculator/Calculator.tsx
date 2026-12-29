@@ -28,9 +28,9 @@ import {
 } from '@/constants/api';
 import { compoundFrequencies, depositFrequencies, durationMultipliers } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
-import { calculateDollarCostAverage } from '@/lib/calculatorFns';
+import { calculateDollarCostAverage } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createDollarCostAverageFormDataSchema } from '@/schemas';
+import { createDollarCostAverageFormDataSchema } from '@/schemas/finance';
 import { DollarCostAverageReportProps, IDollarCostAverageFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DollarCostAverageCalculation } from '@prisma/client';

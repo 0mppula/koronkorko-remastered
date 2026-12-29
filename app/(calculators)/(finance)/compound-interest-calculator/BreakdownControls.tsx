@@ -4,7 +4,7 @@ import { ButtonWithIcon } from '@/components/ButtonWithIcon';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ICompoundInterestTableData } from '@/lib/createCounpoundInterestChartData';
 import { format } from 'date-fns';
-import xlsx, { IJsonSheet, ISettings } from 'json-as-xlsx';
+import type { IJsonSheet, ISettings } from 'json-as-xlsx';
 import { Download } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
@@ -31,6 +31,7 @@ const BreakdownControls = ({
 	report,
 }: BreakdownControlsProps) => {
 	const [canGenerateXlsx, setCanGenerateXlsx] = useState(true);
+	const [isXlsxLoading, setIsXlsxLoading] = useState(false);
 
 	const t = useTranslations('finance');
 	const tCommon = useTranslations('common');
@@ -64,11 +65,28 @@ const BreakdownControls = ({
 		setVisualizationType(value);
 	};
 
+	// The spreadsheet library is large, so it loads when it is first needed.
+	const loadXlsx = async () => {
+		setIsXlsxLoading(true);
+
+		try {
+			return (await import('json-as-xlsx')).default;
+		} catch (error) {
+			toast.error(tCommon('exportFailed'));
+		} finally {
+			setIsXlsxLoading(false);
+		}
+	};
+
 	const downloadToExcel = async () => {
 		if (session.status !== 'authenticated') {
 			toast.error(t('compoundInterest.signInToDownload'));
 			return;
 		}
+
+		const xlsx = await loadXlsx();
+
+		if (!xlsx) return;
 
 		const workbook = await new Promise((resolve) => {
 			setCanGenerateXlsx(false);
@@ -162,10 +180,10 @@ const BreakdownControls = ({
 			</Tabs>
 
 			<ButtonWithIcon
-				disabled={!canGenerateXlsx || isLoading}
+				disabled={!canGenerateXlsx || isLoading || session.status === 'loading'}
 				onClick={downloadToExcel}
 				className="h-11"
-				loading={!canGenerateXlsx}
+				loading={!canGenerateXlsx || isXlsxLoading}
 				icon={Download}
 			>
 				<span aria-hidden>.xlsx</span>

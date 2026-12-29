@@ -32,7 +32,7 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 	const queryClient = useQueryClient();
 	const t = useTranslations('common');
 
-	const { data, isLoading, isFetching } = useQuery<User | null>({
+	const { data } = useQuery<User | null>({
 		queryKey: [USER_QUERY_KEY, { sessionStatus }],
 		queryFn: () => getUser(sessionStatus),
 		enabled: sessionStatus === 'authenticated',
@@ -57,6 +57,9 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 
 	// Fill in missing preferences, keeping valid stored values and falling back to local ones.
 	useEffect(() => {
+		// Without a loaded user there is nothing to fill in, and mutate would flash the spinner.
+		if (!data) return;
+
 		const storedTheme = data?.preferences?.theme;
 		const storedCurrency = data?.preferences?.currency;
 		const storedLocale = data?.preferences?.locale;
@@ -98,9 +101,7 @@ const UserPreferencesProvider = ({ children }: PropsWithChildren) => {
 
 	return (
 		<>
-			{(isLoading || isFetching || sessionStatus === 'loading' || isGlobalLoading) && (
-				<LargeSpinner />
-			)}
+			{isGlobalLoading && <LargeSpinner />}
 
 			{children}
 		</>

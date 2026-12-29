@@ -20,10 +20,10 @@ import {
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateTrueAirspeed } from '@/lib/calculatorFns';
+import { calculateTrueAirspeed } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createTrueAirspeedFormDataSchema } from '@/schemas';
+import { createTrueAirspeedFormDataSchema } from '@/schemas/aviation';
 import { ITrueAirspeedFormData, TrueAirspeedReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { TrueAirspeedCalculation } from '@prisma/client';

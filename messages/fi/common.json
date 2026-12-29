@@ -44,6 +44,7 @@
 	"updateCalculationError": "Laskelman tallentamisessa tapahtui virhe. Yritä myöhemmin uudelleen.",
 	"renameCalculationError": "Laskelman nimen vaihtamisessa tapahtui virhe. Yritä myöhemmin uudelleen.",
 	"deleteCalculationError": "Laskelman poistamisessa tapahtui virhe. Yritä myöhemmin uudelleen.",
+	"exportFailed": "Taulukkotiedoston luominen epäonnistui. Yritä uudelleen.",
 	"disclaimers": {
 		"finance": "Vain tiedoksi ja opetuskäyttöön. Ei sijoitusneuvontaa.",
 		"aviation": "Vain koulutus- ja opetuskäyttöön. Ei lennonsuunnitteluun eikä navigointiin.",

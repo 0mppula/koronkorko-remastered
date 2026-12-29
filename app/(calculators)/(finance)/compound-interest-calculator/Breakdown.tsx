@@ -1,6 +1,7 @@
 'use client';
 
 import ReportSection from '@/components/Report/ReportSection';
+import ReportSpinner from '@/components/Spinners/ReportSpinner';
 import {
 	ICompoundInterestChartData,
 	createCounpoundInterestChartData,
@@ -8,11 +9,32 @@ import {
 } from '@/lib/createCounpoundInterestChartData';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import BreakdownChart from './BreakdownChart';
 import BreakdownControls from './BreakdownControls';
 import BreakdownTable from './BreakdownTable';
 import { ReportProps } from './Calculator';
+
+const BreakdownChartError = () => {
+	const t = useTranslations('finance');
+
+	return <p className="w-full">{t('compoundInterest.chartError')}</p>;
+};
+
+// The chart library is large, so it loads with the first result. Without the catch, a failed
+// download would replace the whole page with an error.
+const BreakdownChart = dynamic(
+	() => import('./BreakdownChart').catch(() => ({ default: BreakdownChartError })),
+	{
+		ssr: false,
+		// As tall as the chart, so the page doesn't jump.
+		loading: () => (
+			<div className="h-[416px] w-full flex items-center">
+				<ReportSpinner />
+			</div>
+		),
+	}
+);
 
 const Breakdown = ({ report }: ReportProps) => {
 	const t = useTranslations('finance');

@@ -20,10 +20,10 @@ import {
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateTurnPerformance } from '@/lib/calculatorFns';
+import { calculateTurnPerformance } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createTurnPerformanceFormDataSchema } from '@/schemas';
+import { createTurnPerformanceFormDataSchema } from '@/schemas/aviation';
 import { ITurnPerformanceFormData, TurnPerformanceReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { TurnPerformanceCalculation } from '@prisma/client';

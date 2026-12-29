@@ -20,10 +20,10 @@ import {
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateOneRepMax } from '@/lib/calculatorFns';
+import { calculateOneRepMax } from '@/lib/calculatorFns/fitness';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createOneRepMaxFormDataSchema } from '@/schemas';
+import { createOneRepMaxFormDataSchema } from '@/schemas/fitness';
 import { IOneRepMaxFormData, OneRepMaxReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { OneRepMaxCalculation } from '@prisma/client';

@@ -18,9 +18,9 @@ import {
 	INVESTMENT_TIME_CALCULATIONS_QUERY_KEY,
 } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
-import { calculateInvestmentTime } from '@/lib/calculatorFns';
+import { calculateInvestmentTime } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createInvestmentTimeFormDataSchema } from '@/schemas';
+import { createInvestmentTimeFormDataSchema } from '@/schemas/finance';
 import { IInvestmentTimeFormData, InvestmentTimeReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { InvestmentTimeCalculation } from '@prisma/client';

@@ -36,7 +36,7 @@ One stage after the other. Inside a stage from top to bottom, unless "Side by si
 | [platform/03](platform/03-privacy-page.md) Privacy page                      | S    | Done. Every plan that stores something new updates the page             |
 | [platform/04](platform/04-generic-save-api.md) One save API                  | L    | Done. Replaced 56 almost equal files                                    |
 | [platform/05](platform/05-shared-calculations.md) Shared collection          | M    | Done. A new calculator needs no database model and no API route         |
-| [platform/06](platform/06-split-by-area.md) One file per area                | M    | Agents can work on two areas without conflicts                          |
+| [platform/06](platform/06-split-by-area.md) One file per area                | M    | Done. Agents can work on two areas without conflicts                    |
 | [everyday/01](everyday/01-category-and-percentage-calculator.md) Percentages | M    | The smallest real test of the new recipe                                |
 | [platform/07](platform/07-account-and-consent.md) Account and consent        | L    | Before the app stores more about people                                 |
 
@@ -136,7 +136,7 @@ languages at once, and nothing has to be translated later.
     - **Monthly deposits, opened again.** The database returns the number for "monthly" slightly
       rounded. A reopened dollar cost average calculation then shows no frequency, says "/y" and
       counts one deposit too few. Two `BUG:` tests describe it (`lib/utils.test.ts`,
-      `lib/calculatorFns.test.ts`).
+      `lib/calculatorFns/finance.test.ts`).
 
 After each of the stages 4 to 6: one round of fixes only.
 

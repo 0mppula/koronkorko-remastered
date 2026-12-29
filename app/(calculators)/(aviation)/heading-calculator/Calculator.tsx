@@ -24,9 +24,9 @@ import {
 import { HEADING_CALCULATIONS_API_URL, HEADING_CALCULATIONS_QUERY_KEY } from '@/constants/api';
 import { variationDirections } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
-import { calculateHeading } from '@/lib/calculatorFns';
+import { calculateHeading } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createHeadingFormDataSchema } from '@/schemas';
+import { createHeadingFormDataSchema } from '@/schemas/aviation';
 import { HeadingReportProps, IHeadingFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { HeadingCalculation } from '@prisma/client';

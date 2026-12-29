@@ -5,8 +5,7 @@
 	"translationNote": "Tämä on käännös. Jos se poikkeaa englanninkielisestä tekstistä, noudatetaan englanninkielistä tekstiä.",
 	"responsible": {
 		"title": "Kuka vastaa tiedoista",
-		"company": "{company}, Y-tunnus {businessId}",
-		"contact": "Sähköposti: <link>{email}</link>"
+		"company": "{company}, Y-tunnus {businessId}"
 	},
 	"withoutAccount": {
 		"title": "Voit käyttää kaikkia laskureita ilman tiliä",
@@ -68,11 +67,5 @@
 			"account": "Tilisi ja asetuksesi: kunnes tilisi poistetaan. Kirjoita meille, jos haluat sen poistettavan.",
 			"payments": "Maksutiedot: kuusi vuotta vuoden päättymisestä, kuten kirjanpitolaki vaatii."
 		}
-	},
-	"rights": {
-		"title": "Oikeutesi",
-		"p1": "Voit pyytää nähdä, korjata, ladata tai poistaa tietosi. Voit myös pyytää meitä rajoittamaan niiden käyttöä tai vastustaa sitä.",
-		"p2": "Kirjoita osoitteeseen <link>{email}</link>. Vastaamme kuukauden kuluessa.",
-		"p3": "Voit myös tehdä valituksen maasi tietosuojaviranomaiselle. Suomessa se on <link>tietosuojavaltuutetun toimisto</link>."
 	}
 }

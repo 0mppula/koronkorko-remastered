@@ -28,9 +28,9 @@ import {
 } from '@/constants/api';
 import { durationMultipliers } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
-import { calculatePresentValue } from '@/lib/calculatorFns';
+import { calculatePresentValue } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createPresentValueFormDataSchema } from '@/schemas';
+import { createPresentValueFormDataSchema } from '@/schemas/finance';
 import { IPresentValueFormData, PresentValueReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { PresentValueCalculation } from '@prisma/client';

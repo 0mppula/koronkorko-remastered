@@ -107,6 +107,8 @@ export default async function page(props: {
 									<Link
 										key={`calculator-${calculator.url}`}
 										href={`/${calculator.url}`}
+										// No route has a loading.tsx, so 28 prefetches wouldn't speed up a click.
+										prefetch={false}
 										className="p-4 hover:bg-muted focus-visible:bg-muted transition-all border-2 relative rounded-lg bg-card group"
 									>
 										<Card className="border-none group-hover:bg-muted group-focus-visible:bg-muted transition-all">

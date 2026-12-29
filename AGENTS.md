@@ -52,7 +52,7 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   `data.ts` (`company`, `contactEmail`, `privacyUpdatedAt`, currencies, limits, option values for
   selects and radio groups such as `windTypes`, `descentSolveForOptions`; labels in messages)
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
-- `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
+- `lib/` – `calculatorFns/<area>.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
   page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts`
   (`parseTheme`), `paymentLinks.ts` (`createPaymentUrl`), `savedInputs.ts` (`withMissingInputs`:
@@ -63,7 +63,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `server.ts`
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
-- `schemas/index.ts` – all zod schemas · `types/calculations.ts` – form/report/calculation types ·
+- `schemas/` – zod schemas: `finance.ts`, `aviation.ts`, `fitness.ts`, `preferences.ts`, `shared.ts`
+  (field helpers, the calculation name) · `types/calculations.ts` – form/report/calculation types ·
   `types/report.ts` – `ReportRow`, `ReportTable`
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; `00-roadmap.md`
   has the order, `platform/00-epic.md` the design shared by all areas; one folder per area, whose
@@ -87,19 +88,20 @@ report as rows. The 28 older ones keep a Prisma model of their own (`modelEntry`
 `constants/api.ts` and reports written with `ReportGroup`: mirror their form and pages, not these
 parts. A new calculator adds no Prisma model, route file or API constant.
 
-1. `schemas/index.ts`: `create<X>FormDataSchema(t)` (use helpers like `positiveNumberFieldSchema(t, field)`).
+1. `schemas/<category>.ts`: `create<X>FormDataSchema(t)` (use helpers from `schemas/shared.ts` like
+   `positiveNumberFieldSchema(t, field)`).
    Every number, text and list has a maximum, and selects accept only listed values.
    `t` is a `ValidationTranslator`; field names go in `validation.<id>.fields` and custom
    messages in `validation.<id>` of `messages/<locale>/validation.json` (see Translations).
 2. `types/calculations.ts`: `I<X>FormData = z.infer<ReturnType<typeof create<X>FormDataSchema>>`,
    `<X>ReportProps`, `<X>Calculation = SavedCalculation<I<X>FormData>` (`CalculationType` covers it
    already).
-3. `lib/calculatorFns.ts`: `calculate<X>(formData): <X>ReportProps`.
-4. `lib/calculatorFns.test.ts`: add a `describe` block with normal and edge cases. Expected values
+3. `lib/calculatorFns/<category>.ts`: `calculate<X>(formData): <X>ReportProps`.
+4. `lib/calculatorFns/<category>.test.ts`: add a `describe` block with normal and edge cases. Expected values
    must come from standard formulas or worked examples, not from running the code.
-5. `schemas/index.test.ts`: add a `describe` block for `<x>FormDataSchema` (valid input, missing,
+5. `schemas/<category>.test.ts`: add a `describe` block for `<x>FormDataSchema` (valid input, missing,
    negative and out-of-range values, coercion, and `BUG:` cases for inputs with no valid result).
-   The top of the file builds every schema with the English `t` under its old name
+   The top of the file builds every schema with the English `t` of `schemas/testHelpers.ts`
    (`const <x>FormDataSchema = schemas.create<X>FormDataSchema(t)`; unit schemas get a wrapper
    `const create<X>FormDataSchema = (units: UnitPreferences) => schemas.create<X>FormDataSchema(units, t)`);
    add yours there.
@@ -159,13 +161,13 @@ Follow "Adding a calculator" with these differences:
    in `lib/units.test.ts`. Add its labels in `en`, `fi` and `sv` to `messages/<locale>/units.json`
    (`quantities.<quantity>`, `options.<quantity>.<value>` as `"<name> ({symbol})"`; checked in
    `lib/units.test.ts`). The Units tab of the Preferences modal picks it up automatically.
-3. `schemas/index.ts`: `create<X>FormDataSchema(units, t)` using `unitNumberFieldSchema` with limits
+3. `schemas/aviation.ts`: `create<X>FormDataSchema(units, t)` using `unitNumberFieldSchema` with limits
    in base units; the registry entry uses `parseInBaseUnits(create<X>FormDataSchema)`.
    Infer `I<X>FormData` from `ReturnType<typeof create<X>FormDataSchema>`. Limits are checked in base units (same on client
    and API); messages show them rounded inwards in the user's unit. Optional fields wrap
    `.nullish()` in `z.preprocess(emptyToUndefined, ...)`. A calculator without unit fields
    (heading) uses `create<X>FormDataSchema(t)`, `parseWith` and no `unitFields`.
-4. `lib/calculatorFns.ts`: `calculate<X>` takes and returns base units. Cite the formula source in
+4. `lib/calculatorFns/aviation.ts`: `calculate<X>` takes and returns base units. Cite the formula source in
    a one-line comment.
 5. `Calculator.tsx`: export a module-level `<x>UnitFields` map (`UnitFields<I<X>FormData>`, must
    be a stable reference), base-unit `defaultValues`, schema via
@@ -265,6 +267,13 @@ opened).
   sends data to another company also updates `infoPrivacy` in every language, and
   `privacyUpdatedAt` in `constants/data.ts`.
 - Use the `@/` import alias.
+- Code that runs in the browser imports `@/schemas/<area>` and `@/lib/calculatorFns/<area>`, never
+  `@/schemas` or `@/lib/calculatorFns`: those load every area (a lint rule checks it). The index
+  files are for tests and the server. A large library that is needed only after a click or a result
+  loads on demand (`next/dynamic`, `await import(...)`) and handles a failed download.
+- The full-screen spinner (`isGlobalLoading`) shows only while something is saved. The page can be
+  used while the session and the user load, so a button that needs them is `disabled` while
+  `status === 'loading'`.
 - New route handlers for signed-in users run inside `handleRequest`, which passes them `user` and
   `t` and answers errors: 401 without a valid user, 400 with the first zod issue message, 404 for a
   missing record, 500 for the rest. Read bodies with `readJsonBody`.
@@ -389,8 +398,8 @@ opened).
   and unit option. `lib/utils.test.ts`: an `en` label for every option of each list
   (`<category> option messages`; add new lists there), and Compendium numbers and units unchanged
   in `fi` and `sv`.
-- `schemas/index.test.ts` builds the schemas with the English `t` (step 5 of "Adding a
-  calculator"); route tests mock `next/headers` for the locale cookie (see Testing).
+- `schemas/<area>.test.ts` build the schemas with the English `t` (step 5 of "Adding a
+  calculator"), `schemas/index.test.ts` checks Finnish messages of every area; route tests mock `next/headers` for the locale cookie (see Testing).
 
 ## Testing
 

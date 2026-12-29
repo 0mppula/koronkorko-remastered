@@ -27,9 +27,9 @@ import {
 } from '@/constants/api';
 import { contributionFrequencies } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
-import { calculateDividendYield } from '@/lib/calculatorFns';
+import { calculateDividendYield } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createDividendYieldFormDataSchema } from '@/schemas';
+import { createDividendYieldFormDataSchema } from '@/schemas/finance';
 import { DividendYieldReportProps, IDividendYieldFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DividendYieldCalculation } from '@prisma/client';

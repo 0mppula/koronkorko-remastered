@@ -15,9 +15,9 @@ import {
 } from '@/components/ui/form';
 import { MARKUP_CALCULATIONS_API_URL, MARKUP_CALCULATIONS_QUERY_KEY } from '@/constants/api';
 import useCalculator from '@/hooks/useCalculator';
-import { calculateMarkup } from '@/lib/calculatorFns';
+import { calculateMarkup } from '@/lib/calculatorFns/finance';
 import { getCalculations } from '@/lib/queryFns/calculations';
-import { createMarkupFormDataSchema } from '@/schemas';
+import { createMarkupFormDataSchema } from '@/schemas/finance';
 import { IMarkupFormData, MarkupReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MarkupCalculation } from '@prisma/client';

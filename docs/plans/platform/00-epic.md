@@ -284,7 +284,7 @@ Update this list in the pull request of each plan.
 - [x] **[03 Privacy page](03-privacy-page.md)** (S)
 - [x] **[04 One save API for every calculator](04-generic-save-api.md)** (L)
 - [x] **[05 Shared collection and report rows](05-shared-calculations.md)** (M)
-- [ ] **[06 One file per area, and less to load](06-split-by-area.md)** (M)
+- [x] **[06 One file per area, and less to load](06-split-by-area.md)** (M)
 - [ ] **[07 Account page and consent](07-account-and-consent.md)** (L)
 - [ ] **[08 My calculations](08-my-calculations.md)** (L)
 - [ ] **[09 Share links and the actions menu](09-share-links.md)** (M)

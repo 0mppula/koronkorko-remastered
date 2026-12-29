@@ -22,7 +22,8 @@ Everyone can read what the app stores, why, where, for how long, and how to get 
   for people who never sign in; the page says so. If a tracking cookie is ever added, this decision
   is no longer valid.
 - **No generated legal text.** The page says in plain words what the code does.
-- **No address.** The page names the company and its business ID only (the owner's decision).
+- **No address and no email.** The page names the company and its business ID only, and has no section
+  about rights (the owner's decisions). The email address is in the footer.
 
 ## Scope
 
@@ -69,11 +70,11 @@ because they can count as health data.
 Namespace `infoPrivacy` (read only by the server, so it is named `info…`). The English text is
 `messages/en/infoPrivacy.json`. Its sections, in order: who is responsible, using the calculators
 without an account, what is stored when signing in, health-related values, cookies and the browser,
-page statistics, why it may be stored, who else handles it, how long, your rights. In every language
-except English a sentence says that the English text applies if they differ.
+page statistics, why it may be stored, who else handles it, how long. In every language except
+English a sentence says that the English text applies if they differ.
 
-The company, the email address and the date are not in the messages: they are `company`,
-`contactEmail` (also used by the footer) and `privacyUpdatedAt` in `constants/data.ts`.
+The company and the date are not in the messages: they are `company` and `privacyUpdatedAt` in
+`constants/data.ts`. `contactEmail` there is for the footer.
 
 Other texts: `footer.links.privacy` "Privacy"; `nav.loginPrivacy` "By signing in you accept that we
 store your name, email address and picture. <link>Privacy</link>".
@@ -106,6 +107,6 @@ released.
 
 ## Manual steps for the owner
 
-- [x] The facts: company and business ID, contact address (the one in the footer), database region
+- [x] The facts: company and business ID, database region
       (AWS, Stockholm, `eu-north-1`), payment records (six years), only Web Analytics is on.
 - [ ] Read and approve the English text in the pull request.

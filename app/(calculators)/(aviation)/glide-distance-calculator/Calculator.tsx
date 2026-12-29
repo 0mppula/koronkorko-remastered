@@ -28,10 +28,10 @@ import {
 import { windTypes } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateGlideDistance } from '@/lib/calculatorFns';
+import { calculateGlideDistance } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createGlideDistanceFormDataSchema } from '@/schemas';
+import { createGlideDistanceFormDataSchema } from '@/schemas/aviation';
 import { GlideDistanceReportProps, IGlideDistanceFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { GlideDistanceCalculation } from '@prisma/client';

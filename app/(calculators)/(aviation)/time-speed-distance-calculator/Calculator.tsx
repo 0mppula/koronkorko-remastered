@@ -22,10 +22,10 @@ import {
 import { timeSpeedDistanceSolveForOptions } from '@/constants/data';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
-import { calculateTimeSpeedDistance } from '@/lib/calculatorFns';
+import { calculateTimeSpeedDistance } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createTimeSpeedDistanceFormDataSchema } from '@/schemas';
+import { createTimeSpeedDistanceFormDataSchema } from '@/schemas/aviation';
 import { ITimeSpeedDistanceFormData, TimeSpeedDistanceReportProps } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { TimeSpeedDistanceCalculation } from '@prisma/client';

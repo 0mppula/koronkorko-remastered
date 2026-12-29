@@ -1,7 +1,7 @@
 import CalculatorContainer from '@/components/Form/CalculatorContainer';
 import ReportSection from '@/components/Report/ReportSection';
 import TypographyH1 from '@/components/TypographyH1';
-import { appName, company, contactEmail, defaultLocale, privacyUpdatedAt } from '@/constants/data';
+import { appName, company, defaultLocale, privacyUpdatedAt } from '@/constants/data';
 import { Metadata } from 'next';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 
@@ -10,25 +10,6 @@ const browserItems = ['visit', 'signIn', 'language', 'storage'] as const;
 const reasonItems = ['service', 'payments', 'statistics'] as const;
 const otherItems = ['vercel', 'mongodb', 'signIn', 'stripe'] as const;
 const retentionItems = ['calculations', 'account', 'payments'] as const;
-
-const linkClassName = 'underline break-words hover:text-primary dark:hover:text-primary';
-
-const EmailLink = (chunks: React.ReactNode) => (
-	<a href={`mailto:${contactEmail}`} className={linkClassName}>
-		{chunks}
-	</a>
-);
-
-const AuthorityLink = (chunks: React.ReactNode) => (
-	<a
-		href="https://tietosuoja.fi"
-		target="_blank"
-		rel="noopener noreferrer"
-		className={linkClassName}
-	>
-		{chunks}
-	</a>
-);
 
 interface PrivacySectionProps {
 	title: string;
@@ -89,8 +70,6 @@ const page = async () => {
 							businessId: company.businessId,
 						})}
 					</p>
-
-					<p>{t.rich('responsible.contact', { email: contactEmail, link: EmailLink })}</p>
 				</PrivacySection>
 
 				<PrivacySection title={t('withoutAccount.title')}>
@@ -135,14 +114,6 @@ const page = async () => {
 					<PrivacyList
 						items={retentionItems.map((item) => t(`retention.items.${item}`))}
 					/>
-				</PrivacySection>
-
-				<PrivacySection title={t('rights.title')}>
-					<p>{t('rights.p1')}</p>
-
-					<p>{t.rich('rights.p2', { email: contactEmail, link: EmailLink })}</p>
-
-					<p>{t.rich('rights.p3', { link: AuthorityLink })}</p>
 				</PrivacySection>
 			</CalculatorContainer>
 		</>
