@@ -8,7 +8,8 @@
 	"categoryCalculator": {
 		"finance": "Talouslaskuri",
 		"aviation": "Ilmailulaskuri",
-		"fitness": "Kuntoilulaskuri"
+		"fitness": "Kuntoilulaskuri",
+		"everyday": "Arjen laskuri"
 	},
 	"featuredApps": "Esittelyssä",
 	"appDescriptions": {
@@ -18,7 +19,7 @@
 		"wsbTickers": "Katso, millainen sentimentti vallitsi reddit.com/r/wallstreetbets-palstan 50 mainituimman osakkeen ympärillä ennen palstan rajapinnan sulkemista 14.10.2023."
 	},
 	"homeTitle": "Etusivu",
-	"description": "Verkkosovellus, jossa on helppokäyttöisiä talous-, ilmailu- ja kuntoilulaskureita.",
+	"description": "Verkkosovellus, jossa on helppokäyttöisiä talous-, ilmailu- ja kuntoilulaskureita sekä arjen laskureita.",
 	"redirectingTitle": "Uudelleenohjataan",
 	"thankYouTitle": "Kiitos",
 	"thankYouMessage": "Onnittelut! Olet nyt KoronKorkon premium-jäsen! 🎉"

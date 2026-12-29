@@ -1,0 +1,23 @@
+{
+	"percentage": {
+		"title": "What Is a Percentage?",
+		"p1": "Percent means per hundred: 15% of a number is 15 hundredths of it. The calculator answers the five usual questions about percentages.",
+		"formulas": {
+			"heading": "Formulas and Examples",
+			"percentOf": "Result = total × percentage ÷ 100. 15% of 80 is 80 × 15 ÷ 100 = 12.",
+			"percentageShare": "Result = part ÷ total × 100. 12 of 80 is 12 ÷ 80 × 100 = 15%.",
+			"percentageChange": "Result = (to − from) ÷ |from| × 100. From 80 to 92 is (92 − 80) ÷ 80 × 100 = 15%.",
+			"applyChange": "Result = number before the change × (1 + change ÷ 100). 80 plus 15% is 80 × 1.15 = 92.",
+			"beforeChange": "Result = number after the change ÷ (1 + change ÷ 100). A number that is 92 after a rise of 15% was 92 ÷ 1.15 = 80.",
+			"negativeAndZero": "A change is measured against the size of the first number without its sign, |from|. So −80 to −60 is a rise of 25%, not a fall. A change from 0 has no percentage, because nothing can be measured against zero."
+		},
+		"percentagePoints": {
+			"heading": "Percent and Percentage Points",
+			"p1": "The difference between two percentages is given in percentage points. A rate that rises from 4% to 5% rises by 1 percentage point, or by 25 percent."
+		},
+		"undo": {
+			"heading": "Why −20% Doesn't Undo +20%",
+			"p1": "100 plus 20% is 120. 120 minus 20% is 96. The second 20% is taken of a larger number."
+		}
+	}
+}

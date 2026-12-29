@@ -25,6 +25,7 @@ import {
 	descentSolveForOptions,
 	durationMultipliers,
 	fitnessActivities,
+	percentageKinds,
 	runningPaceSolveForOptions,
 	stationTypes,
 	timeSpeedDistanceSolveForOptions,
@@ -32,8 +33,10 @@ import {
 	windTypes,
 } from '@/constants/data';
 import enAviation from '@/messages/en/aviation.json';
+import enEveryday from '@/messages/en/everyday.json';
 import enFinance from '@/messages/en/finance.json';
 import enFitness from '@/messages/en/fitness.json';
+import enValidation from '@/messages/en/validation.json';
 import fiFitness from '@/messages/fi/fitness.json';
 import svFitness from '@/messages/sv/fitness.json';
 
@@ -232,6 +235,30 @@ describe('fitness option messages', () => {
 				tokens(enFitness.options.fitnessActivities[value])
 			);
 		}
+	});
+});
+
+// The question radio group looks labels up by value, and its two inputs by label.
+describe('everyday option messages', () => {
+	it.each([['percentageKinds', percentageKinds]] as const)(
+		'has an English label for every %s value and no other',
+		(list, options) => {
+			expect(Object.keys(enEveryday.options[list]).sort()).toEqual(
+				options.map(({ value }) => value).sort()
+			);
+		}
+	);
+
+	it('has an English name for every input, the same in the form and in the messages', () => {
+		const labels = percentageKinds.flatMap(({ fields }) => fields.map(({ label }) => label));
+
+		for (const label of labels) {
+			expect(enEveryday.percentage[label]).toBe(enValidation.percentage.fields[label]);
+		}
+
+		expect(Object.keys(enValidation.percentage.fields).sort()).toEqual(
+			Array.from(new Set(labels)).sort()
+		);
 	});
 });
 

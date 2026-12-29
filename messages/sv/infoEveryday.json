@@ -1,0 +1,23 @@
+{
+	"percentage": {
+		"title": "Vad är procent?",
+		"p1": "Procent betyder hundradel: 15\u00a0% av ett tal är 15 hundradelar av det. Kalkylatorn svarar på de fem vanligaste frågorna om procent.",
+		"formulas": {
+			"heading": "Formler och exempel",
+			"percentOf": "Resultat = helhet × procent ÷ 100. 15\u00a0% av 80 är 80 × 15 ÷ 100 = 12.",
+			"percentageShare": "Resultat = del ÷ helhet × 100. 12 av 80 är 12 ÷ 80 × 100 = 15\u00a0%.",
+			"percentageChange": "Resultat = (slutvärde − startvärde) ÷ |startvärde| × 100. Från 80 till 92 är förändringen (92 − 80) ÷ 80 × 100 = 15\u00a0%.",
+			"applyChange": "Resultat = talet före förändringen × (1 + förändring ÷ 100). 80 plus 15\u00a0% är 80 × 1.15 = 92.",
+			"beforeChange": "Resultat = talet efter förändringen ÷ (1 + förändring ÷ 100). Ett tal som är 92 efter en ökning med 15\u00a0% var 92 ÷ 1.15 = 80.",
+			"negativeAndZero": "En förändring jämförs med startvärdets storlek utan tecken, |startvärde|. Därför är −80 till −60 en ökning med 25\u00a0% och inte en minskning. En förändring från 0 kan inte anges i procent, eftersom inget kan jämföras med noll."
+		},
+		"percentagePoints": {
+			"heading": "Procent och procentenheter",
+			"p1": "Skillnaden mellan två procenttal anges i procentenheter. En ränta som stiger från 4\u00a0% till 5\u00a0% stiger med 1 procentenhet, eller med 25 procent."
+		},
+		"undo": {
+			"heading": "Varför −20\u00a0% inte upphäver +20\u00a0%",
+			"p1": "100 plus 20\u00a0% är 120. 120 minus 20\u00a0% är 96. De senare 20 procenten räknas på ett större tal."
+		}
+	}
+}

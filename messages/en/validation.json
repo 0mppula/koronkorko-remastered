@@ -267,5 +267,22 @@
 	"caloriesBurned": {
 		"fields": { "bodyWeight": "Body weight", "duration": "Duration" },
 		"invalidActivity": "Choose an activity from the list"
+	},
+	"percentage": {
+		"fields": {
+			"percentage": "Percentage",
+			"part": "Part",
+			"total": "Total",
+			"from": "From",
+			"to": "To",
+			"change": "Change in percent",
+			"numberBefore": "Number before the change",
+			"numberAfter": "Number after the change"
+		},
+		"invalidKind": "Choose one of the listed questions",
+		"shareOfZero": "A percentage of zero can't be calculated",
+		"changeFromZero": "A change from zero has no percentage",
+		"nothingLeft": "After a change of −100% nothing is left, so the number before can't be calculated",
+		"resultTooLarge": "The result is too large"
 	}
 }

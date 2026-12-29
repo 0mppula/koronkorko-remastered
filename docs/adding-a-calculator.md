@@ -1,7 +1,7 @@
 # Adding a calculator with an agent
 
-The human workflow used for the aviation (`docs/plans/aviation/`) and fitness
-(`docs/plans/fitness/`) calculators. All technical rules
+The human workflow used for the aviation (`docs/plans/aviation/`), fitness (`docs/plans/fitness/`)
+and everyday (`docs/plans/everyday/`) calculators. All technical rules
 (files, schemas, units, tests, pitfalls, git) are in [AGENTS.md](../AGENTS.md); this guide doesn't
 repeat them.
 
@@ -14,11 +14,11 @@ repeat them.
   them directly in the prompt.
 
 Plans go in `docs/plans/<area>/NN-<name>.md`, start from [\_template.md](plans/_template.md) and
-use the closest existing plan as a model (aviation 06–13, fitness 02–05). A group of calculators
-gets an epic or status file (`00-epic.md`).
+use the closest existing plan as a model (everyday 01, aviation 06–13, fitness 02–05). A group of
+calculators gets an epic or status file (`00-epic.md`).
 
-Those plans predate the i18n epic, the shared save API and the shared collection: take their length,
-structure and domain content, but files, messages and patterns from AGENTS.md and the template. Their
+The aviation and fitness plans predate the i18n epic, the shared save API and the shared collection:
+take their length, structure and domain content, but files, messages and patterns from AGENTS.md and the template. Their
 `calculatorDisclaimers`, English names in `constants/calculators.ts`,
 `create<X>FormDataSchema(units)`, English validation messages, reports written with `ReportGroup`,
 and Prisma models, API constants and route files per calculator are outdated.

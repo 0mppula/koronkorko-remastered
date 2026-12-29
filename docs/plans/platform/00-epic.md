@@ -270,10 +270,12 @@ be bypassed; that is accepted.
 
 `schemas/<area>.ts` and test · `types/calculations.ts` (`I<X>FormData`, `<X>ReportProps`,
 `<X>Calculation = SavedCalculation<I<X>FormData>`) · `lib/calculatorFns/<area>.ts` and test ·
-`constants/calculators.ts` · one entry in `lib/calculations/registry.ts` ·
+`constants/calculators.ts` · option values in `constants/data.ts` · one entry in
+`lib/calculations/registry.ts` ·
 `lib/reportRows/<area>.ts` and test · `page.tsx`, `Calculator.tsx`, `Report.tsx`, `Info.tsx` ·
 messages in every language (`calculators`, `<area>`, `info<Area>`, `validation`) · `README.md` and
-the area's epic. No Prisma model, route file or API constant.
+the area's epic. No Prisma model, route file or API constant. Example: `percentage-calculator`. What
+a new area needs is in "Conventions" in `AGENTS.md`.
 
 ## Plans and status
 

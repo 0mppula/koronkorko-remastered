@@ -1,3 +1,4 @@
+import type { percentageKinds } from '@/constants/data';
 import type {
 	createAnnualizedReturnFormDataSchema,
 	createBreakEvenPointFormDataSchema,
@@ -21,6 +22,7 @@ import type {
 	createLiquidationPriceFormDataSchema,
 	createMarkupFormDataSchema,
 	createOneRepMaxFormDataSchema,
+	createPercentageFormDataSchema,
 	createPresentValueFormDataSchema,
 	createPriceToEarningsRatioFormDataSchema,
 	createRunningPaceFormDataSchema,
@@ -438,6 +440,23 @@ export interface RunningPaceReportProps {
 	time: number;
 	pace: number;
 }
+
+// Percentage Calculation
+export type PercentageKind = (typeof percentageKinds)[number]['value'];
+export type PercentageField = (typeof percentageKinds)[number]['fields'][number];
+
+export type IPercentageFormData = z.infer<ReturnType<typeof createPercentageFormDataSchema>>;
+
+export interface PercentageReportProps {
+	kind: PercentageKind;
+	// The two numbers of the question, in the order they are asked.
+	inputs: (PercentageField & { value: number })[];
+	result: number;
+	// How much the number changed; null for the questions without a change.
+	difference: number | null;
+}
+
+export type PercentageCalculation = SavedCalculation<IPercentageFormData>;
 
 // SavedCalculation stands for every calculator in the shared collection: don't add new ones here.
 export type CalculationType =

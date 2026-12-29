@@ -1,0 +1,23 @@
+{
+	"percentage": {
+		"title": "Mikä on prosentti?",
+		"p1": "Prosentti tarkoittaa sadasosaa: 15\u00a0% luvusta on 15 sadasosaa siitä. Laskuri vastaa viiteen tavallisimpaan prosenttikysymykseen.",
+		"formulas": {
+			"heading": "Kaavat ja esimerkit",
+			"percentOf": "Tulos = kokonaismäärä × prosentti ÷ 100. 15\u00a0% luvusta 80 on 80 × 15 ÷ 100 = 12.",
+			"percentageShare": "Tulos = osa ÷ kokonaismäärä × 100. Kun osa on 12 ja kokonaismäärä 80, tulos on 12 ÷ 80 × 100 = 15\u00a0%.",
+			"percentageChange": "Tulos = (loppuarvo − alkuarvo) ÷ |alkuarvo| × 100. Kun alkuarvo on 80 ja loppuarvo 92, muutos on (92 − 80) ÷ 80 × 100 = 15\u00a0%.",
+			"applyChange": "Tulos = luku ennen muutosta × (1 + muutos ÷ 100). Kun 80 kasvaa 15\u00a0%, tulos on 80 × 1.15 = 92.",
+			"beforeChange": "Tulos = luku muutoksen jälkeen ÷ (1 + muutos ÷ 100). Jos luku on 15\u00a0%:n kasvun jälkeen 92, se oli ennen kasvua 92 ÷ 1.15 = 80.",
+			"negativeAndZero": "Muutosta verrataan alkuarvon suuruuteen ilman etumerkkiä, |alkuarvo|. Siksi muutos luvusta −80 lukuun −60 on 25\u00a0%:n nousu eikä lasku. Muutosta luvusta 0 ei voi ilmaista prosentteina, koska nollaan ei voi verrata."
+		},
+		"percentagePoints": {
+			"heading": "Prosentti ja prosenttiyksikkö",
+			"p1": "Kahden prosenttiluvun erotus ilmoitetaan prosenttiyksikköinä. Kun korko nousee 4 prosentista 5 prosenttiin, se nousee 1 prosenttiyksikön, mutta prosentteina nousu on 25\u00a0%."
+		},
+		"undo": {
+			"heading": "Miksi −20\u00a0% ei kumoa muutosta +20\u00a0%?",
+			"p1": "100 plus 20\u00a0% on 120. 120 miinus 20\u00a0% on 96. Jälkimmäinen 20\u00a0% lasketaan suuremmasta luvusta."
+		}
+	}
+}

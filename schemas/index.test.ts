@@ -80,6 +80,17 @@ describe('Finnish messages', () => {
 		expect(issueMessages(result)).toEqual(['Matka: arvo on pakollinen']);
 	});
 
+	it('names the numbers of the percentage questions', () => {
+		const percentage = schemas.createPercentageFormDataSchema(tFi);
+
+		expect(issueMessages(percentage.safeParse({ kind: 'applyChange', from: 80 }))).toEqual([
+			'Muutos prosentteina: arvo on pakollinen',
+		]);
+		expect(
+			issueMessages(percentage.safeParse({ kind: 'percentageShare', part: 12, total: 0 }))
+		).toEqual(['Nollasta ei voi laskea prosenttiosuutta']);
+	});
+
 	it('uses whole sentences for cross-field messages', () => {
 		const crosswindKt = schemas.createCrosswindFormDataSchema(BASE_UNITS, tFi);
 

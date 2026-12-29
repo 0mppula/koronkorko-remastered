@@ -2,7 +2,8 @@
 	"categories": {
 		"finance": "Ekonomi",
 		"aviation": "Flyg",
-		"fitness": "Träning"
+		"fitness": "Träning",
+		"everyday": "Vardag"
 	},
 	"compoundInterest": {
 		"name": "Ränta på ränta-kalkylator",
@@ -115,5 +116,9 @@
 	"runningPace": {
 		"name": "Löptempokalkylator",
 		"description": "Beräkna ditt löptempo, din tid eller din sträcka när de två andra är kända. Inloggade användare kan dessutom spara sina beräkningar."
+	},
+	"percentage": {
+		"name": "Procenträknare",
+		"description": "Beräkna en procentandel av ett tal, hur stor andel ett tal är av ett annat eller en förändring i procent. Inloggade användare kan dessutom spara sina beräkningar."
 	}
 }

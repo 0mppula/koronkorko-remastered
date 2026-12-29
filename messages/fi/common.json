@@ -48,7 +48,8 @@
 	"disclaimers": {
 		"finance": "Vain tiedoksi ja opetuskäyttöön. Ei sijoitusneuvontaa.",
 		"aviation": "Vain koulutus- ja opetuskäyttöön. Ei lennonsuunnitteluun eikä navigointiin.",
-		"fitness": "Vain tiedoksi ja opetuskäyttöön. Ei lääketieteellistä neuvontaa."
+		"fitness": "Vain tiedoksi ja opetuskäyttöön. Ei lääketieteellistä neuvontaa.",
+		"everyday": "Vain tiedoksi. Tarkista tärkeät tulokset itse."
 	},
 	"currencies": {
 		"usd": { "name": "Yhdysvaltain dollari", "pluralName": "Yhdysvaltain dollaria" },
