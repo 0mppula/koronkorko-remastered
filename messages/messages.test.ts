@@ -3,7 +3,120 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-import { defaultLocale, locales } from '@/constants/data';
+import { defaultLocale, type Locale, locales } from '@/constants/data';
+import {
+	applyExceptions,
+	getArgumentNames,
+	getDifferences,
+	getForeignDigits,
+	getInvisibleCharacters,
+	getPluralProblems,
+	getTags,
+	isLeftoverEnglish,
+	type MessageException,
+} from '@/lib/messageChecks';
+
+// Differences from the English text that are right. Each names exactly what differs, so the rest of
+// the text stays checked, and an exception that no text needs any more fails.
+const exceptions: MessageException[] = [
+	{
+		locales: ['sv'],
+		key: 'calculators.oneRepMax.name',
+		missing: [],
+		extra: ['1', '1RM'],
+		reason: '1RM, where English writes "one-rep max"',
+	},
+	{
+		locales: ['fi', 'sv'],
+		key: 'calculators.oneRepMax.description',
+		missing: [],
+		extra: ['1', '1RM'],
+		reason: '1RM, where English writes "one-rep max"',
+	},
+	{
+		locales: ['fi', 'sv'],
+		key: 'finance.options.contributionAmounts.monthly',
+		missing: ['m'],
+		extra: [],
+		reason: 'The m of English is a month: kk and mån',
+	},
+	{
+		locales: ['fi', 'sv'],
+		key: 'finance.options.depositAmounts.monthly',
+		missing: ['m'],
+		extra: [],
+		reason: 'The m of English is a month: kk and mån',
+	},
+	{
+		locales: ['fi'],
+		key: 'finance.options.contributionAmounts.quarterly',
+		missing: [],
+		extra: ['3', '/'],
+		reason: 'Finnish has no short word for a quarter and writes 3 kk',
+	},
+	{
+		locales: ['fi'],
+		key: 'finance.options.depositAmounts.quarterly',
+		missing: [],
+		extra: ['3', '/'],
+		reason: 'Finnish has no short word for a quarter and writes 3 kk',
+	},
+	{
+		locales: ['fi'],
+		key: 'finance.options.contributionAmounts.semiAnnually',
+		missing: ['h'],
+		extra: ['6', '/'],
+		reason: 'The h of English is half a year: 6 kk',
+	},
+	{
+		locales: ['sv'],
+		key: 'finance.options.contributionAmounts.semiAnnually',
+		missing: ['h'],
+		extra: [],
+		reason: 'The h of English is half a year: halvår',
+	},
+	{
+		locales: ['sv'],
+		key: 'finance.breakEvenPoint.contributionMarginPercent',
+		missing: ['%'],
+		extra: [],
+		reason: 'Täckningsgrad is always a percentage',
+	},
+	{
+		locales: ['fi'],
+		key: 'infoFitness.caloriesBurned.whatIsAMet.p1',
+		missing: ['kg'],
+		extra: [],
+		reason: 'The kilogram is written as a word: painokilo',
+	},
+	{
+		locales: ['fi'],
+		key: 'infoPrivacy.responsible.company',
+		missing: ['ID'],
+		extra: [],
+		reason: 'A business ID is a Y-tunnus',
+	},
+	{
+		locales: ['sv'],
+		key: 'infoPrivacy.responsible.company',
+		missing: ['ID'],
+		extra: ['FO'],
+		reason: 'A business ID is an FO-nummer',
+	},
+	{
+		locales: ['sv'],
+		key: 'infoPrivacy.others.items.vercel',
+		missing: [],
+		extra: ['USA'],
+		reason: 'The usual Swedish name of the United States',
+	},
+];
+
+// Texts that are the same in English, such as formulas.
+const sameAsEnglish: { locales: Locale[]; key: string; reason: string }[] = [
+	{ locales: ['fi', 'sv'], key: 'infoFitness.oneRepMax.formulas.item1', reason: 'A formula' },
+	{ locales: ['fi', 'sv'], key: 'infoFitness.oneRepMax.formulas.item2', reason: 'A formula' },
+];
 
 const messagesDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -28,113 +141,6 @@ const flatten = (value: unknown, prefix = ''): Record<string, unknown> => {
 		{}
 	);
 };
-
-// Argument names of an ICU message, including those inside plural/select branches.
-// Apostrophe quoting ('{') isn't supported; messages don't use it.
-const parseIcuArguments = (message: string): string[] => {
-	const names = new Set<string>();
-	let index = 0;
-
-	const readUntil = (stops: string) => {
-		const start = index;
-
-		while (index < message.length && !stops.includes(message[index])) index++;
-
-		if (index >= message.length) throw new Error(`Missing "}" in "${message}"`);
-
-		return message.slice(start, index).trim();
-	};
-
-	const readArgument = () => {
-		const name = readUntil(',}');
-
-		if (!/^\w+$/.test(name)) throw new Error(`Invalid argument "${name}" in "${message}"`);
-
-		names.add(name);
-
-		if (message[index++] === '}') return;
-
-		const type = readUntil(',}');
-
-		if (message[index++] === '}') return;
-
-		if (!['plural', 'select', 'selectordinal'].includes(type)) {
-			readUntil('}');
-			index++;
-			return;
-		}
-
-		while (true) {
-			while (/\s/.test(message[index] ?? '')) index++;
-
-			if (message[index] === '}') {
-				index++;
-				return;
-			}
-
-			const selector = readUntil('{}');
-
-			if (!selector || message[index] !== '{') {
-				throw new Error(`Invalid branch in "${message}"`);
-			}
-
-			index++;
-			readText(true);
-			index++;
-		}
-	};
-
-	const readText = (nested: boolean) => {
-		while (index < message.length) {
-			const char = message[index];
-
-			if (char === '}') {
-				if (nested) return;
-
-				throw new Error(`Unexpected "}" in "${message}"`);
-			}
-
-			index++;
-
-			if (char === '{') readArgument();
-		}
-
-		if (nested) throw new Error(`Missing "}" in "${message}"`);
-	};
-
-	readText(false);
-
-	return Array.from(names).sort();
-};
-
-const parseTags = (message: string) =>
-	Array.from(new Set(message.match(/<\/?[A-Za-z]\w*>/g) ?? [])).sort();
-
-describe('parseIcuArguments', () => {
-	it.each([
-		['Save', []],
-		["Can't save", []],
-		['Saves left {count}', ['count']],
-		['{ count } of {total}', ['count', 'total']],
-		['{value, number, ::percent}', ['value']],
-		['{count, plural, =0 {None} one {# item for {name}} other {# items}}', ['count', 'name']],
-		['{side, select, left {Left} other {Right}} wind {speed}', ['side', 'speed']],
-	])('reads the arguments of "%s"', (message, expected) => {
-		expect(parseIcuArguments(message)).toEqual(expected);
-	});
-
-	it.each([
-		'Saves {count',
-		'Saves count}',
-		'{count, plural, one {#}',
-		'{count, plural, one {#} other {#}',
-		'{count, plural, {#}}',
-		'{}',
-		'{two words}',
-	])('throws on the invalid message "%s"', (message) => {
-		expect(() => parseIcuArguments(message)).toThrow();
-	});
-});
 
 describe('infoPrivacy', () => {
 	it.each(locales)('%s has no placeholder such as [COMPANY] left', (locale) => {
@@ -195,9 +201,9 @@ describe('message files', () => {
 						const translation = String(messages[key]);
 
 						return (
-							parseIcuArguments(translation).join() !==
-								parseIcuArguments(source).join() ||
-							parseTags(translation).join() !== parseTags(source).join()
+							getArgumentNames(translation).join() !==
+								getArgumentNames(source).join() ||
+							getTags(translation).join() !== getTags(source).join()
 						);
 					});
 
@@ -205,4 +211,61 @@ describe('message files', () => {
 			});
 		}
 	);
+});
+
+describe('translations', () => {
+	const readAllMessages = (locale: Locale) =>
+		Object.fromEntries(
+			readNamespaceFiles(locale).flatMap((file) =>
+				Object.entries(flatten(readMessages(locale, file))).map(([key, value]) => [
+					`${path.basename(file, '.json')}.${key}`,
+					String(value),
+				])
+			)
+		);
+	const en = readAllMessages(defaultLocale);
+	const translations = locales
+		.filter((locale) => locale !== defaultLocale)
+		.flatMap((locale) =>
+			Object.entries(readAllMessages(locale))
+				.filter(([key]) => key in en)
+				.map(([key, message]) => ({ locale, key, message }))
+		);
+
+	it('have the numbers, symbols and units of the English text', () => {
+		const found = translations.flatMap(({ locale, key, message }) =>
+			getDifferences(en[key], message).map((difference) => ({ locale, key, ...difference }))
+		);
+
+		expect(applyExceptions(found, exceptions)).toEqual({ unexpected: [], stale: [] });
+	});
+
+	it('leave no English text', () => {
+		const found = translations
+			.filter(({ key, message }) => isLeftoverEnglish(en[key], message))
+			.map(({ locale, key }) => `${locale} ${key}`);
+		const allowed = sameAsEnglish.flatMap(({ locales, key }) =>
+			locales.map((locale) => `${locale} ${key}`)
+		);
+
+		expect(found.sort()).toEqual(allowed.sort());
+	});
+
+	it.each(locales)('%s has the plural forms of the language', (locale) => {
+		const problems = Object.entries(readAllMessages(locale)).flatMap(([key, message]) =>
+			getPluralProblems(message, locale).map((problem) => `${key} ${problem}`)
+		);
+
+		expect(problems).toEqual([]);
+	});
+
+	it.each(locales)('%s has only the digits 0–9 and no invisible characters', (locale) => {
+		const problems = Object.entries(readAllMessages(locale)).flatMap(([key, message]) =>
+			[...getForeignDigits(message), ...getInvisibleCharacters(message)].map(
+				(character) => `${key} ${character}`
+			)
+		);
+
+		expect(problems).toEqual([]);
+	});
 });
