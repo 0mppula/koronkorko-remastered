@@ -39,6 +39,7 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `app/(calculators)/(<category>)/<name>-calculator/` – one route per calculator
 - `app/api/[calculations]/` – calculation CRUD for every calculator; `app/api/auth/` – user,
   preferences, subscription
+- `app/privacy/` – the privacy page: what the app stores about people (texts in `infoPrivacy`)
 - `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
   shadcn/ui in `components/ui/`. `Nav/HomeLink.tsx` (every link to `/` in the nav; it also scrolls up
@@ -48,8 +49,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys; by id: `getCalculationsApiUrl`,
   `getCalculationsQueryKey`), `calculators.ts` (ids, urls, categories; names in messages),
-  `data.ts` (currencies, limits, option values for selects and radio groups such as `windTypes`,
-  `descentSolveForOptions`; labels in messages)
+  `data.ts` (`company`, `contactEmail`, `privacyUpdatedAt`, currencies, limits, option values for
+  selects and radio groups such as `windTypes`, `descentSolveForOptions`; labels in messages)
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
@@ -260,6 +261,9 @@ opened).
   (`createCalculation` in `lib/calculations/handlers.ts`: a count before saving, and
   `fitsWithinLimit` after it, because requests that arrive together can all pass the count).
 - `params`, `searchParams`, `cookies()` and `headers()` are promises: await them.
+- A change that stores something new about a user, sets a cookie, keeps something in the browser or
+  sends data to another company also updates `infoPrivacy` in every language, and
+  `privacyUpdatedAt` in `constants/data.ts`.
 - Use the `@/` import alias.
 - New route handlers for signed-in users run inside `handleRequest`, which passes them `user` and
   `t` and answers errors: 401 without a valid user, 400 with the first zod issue message, 404 for a
@@ -292,8 +296,8 @@ opened).
   async with `getTranslations` (`Nav`, `Footer`, `BackButton`, `Info`).
 - `NextIntlClientProvider` in `app/layout.tsx` sends every namespace except `info*` to the client
   (`getClientMessages` in `i18n/messages.ts`). Namespaces read only by the server-rendered
-  Info pages are named `info<Category>` (`infoFinance`, `infoAviation`, `infoFitness`); never use
-  them in client components.
+  Info pages are named `info<Category>` (`infoFinance`, `infoAviation`, `infoFitness`), and the
+  privacy page has `infoPrivacy`; never use them in client components.
 - Page metadata uses `generateMetadata` with `getTranslations`. `app/manifest.ts` stays English:
   it is prerendered at build time, the same for everyone.
 
@@ -309,8 +313,9 @@ opened).
   pages), `calculators` (`<id>.name`, `<id>.description`, `categories`), `units` (`quantities`,
   `options.<quantity>.<unit>`), `finance`, `aviation` and `fitness` (form and report texts under
   `<id>`, option labels under `options.<list>`), `info<Category>` (Info texts under `<id>`; headings
-  shared by several Info pages at the root, e.g. `keyTakeaways`, `keyTerms`, `accuracy`) and
-  `validation` (route errors, `generic`, `calculationName`, `preferences`, `<id>`).
+  shared by several Info pages at the root, e.g. `keyTakeaways`, `keyTerms`, `accuracy`),
+  `infoPrivacy` (privacy page) and `validation` (route errors, `generic`, `calculationName`,
+  `preferences`, `<id>`).
 - `lib/` code doesn't call next-intl; components pass translated labels in. Constants and `lib/`
   keep values; labels come from messages by value (unit labels in `units.json`, currency names in
   `common.currencies`, aviation and fitness option lists in `aviation.options.<list>.<value>` and
@@ -375,7 +380,8 @@ opened).
 ### Tests
 
 - `messages/messages.test.ts`: every locale has the same files and keys as `en`, only non-empty
-  strings, and the same ICU arguments and rich-text tags.
+  strings, and the same ICU arguments and rich-text tags. `infoPrivacy` has no placeholder such as
+  `[COMPANY]`.
 - `i18n/messages.test.ts`: `loadMessages` loads every namespace file; `getClientMessages` drops
   only `info*`.
 - `lib/filterCalculators.test.ts`: an `en` name and description for every calculator, the `id`

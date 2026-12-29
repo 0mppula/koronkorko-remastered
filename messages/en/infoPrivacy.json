@@ -1,0 +1,78 @@
+{
+	"title": "Privacy",
+	"intro": "This page tells what KoronKorko stores about you, why, and what you can do about it.",
+	"updated": "Last updated: {date}",
+	"translationNote": "This is a translation. If it differs from the English text, the English text applies.",
+	"responsible": {
+		"title": "Who is responsible",
+		"company": "{company}, business ID {businessId}",
+		"contact": "Email: <link>{email}</link>"
+	},
+	"withoutAccount": {
+		"title": "You can use every calculator without an account",
+		"p1": "The values you type into a calculator stay in your browser. They are sent to us only when you save the calculation, and saving needs an account.",
+		"p2": "What you type into the search on the front page becomes part of the page address. It is therefore sent to us and can appear in our page statistics."
+	},
+	"account": {
+		"title": "What we store when you sign in",
+		"items": {
+			"profile": "Your name, email address and picture from Google or GitHub, for your account.",
+			"signIn": "Your user number at Google or GitHub and the sign-in keys they give us, so that you can sign in.",
+			"preferences": "Your theme, currency, units and language, so that you have the same settings on every device.",
+			"calculations": "The calculations you save, with their names and the dates you saved and changed them, so that you can open them again.",
+			"premium": "If you buy premium, your customer number at Stripe, your plan, its period and its dates. You give your card details to Stripe, and we don't store them."
+		}
+	},
+	"health": {
+		"title": "Health-related values",
+		"p1": "Saved heart rate zones and calorie calculations contain values such as your age, heart rate and body weight, which can count as health data. Save them only if you want us to store them."
+	},
+	"browser": {
+		"title": "Cookies and what stays in your browser",
+		"p1": "We use only cookies that signing in and the language need. None of them follows you to other websites.",
+		"items": {
+			"visit": "Two cookies for signing in are set on your first visit, even if you never sign in. They protect the sign-in and remember which page to return to. They last until you close your browser.",
+			"signIn": "When you sign in, more cookies protect the sign-in for up to 15 minutes, and one keeps you signed in for up to 30 days after your last visit.",
+			"language": "One cookie remembers the language you chose for a year.",
+			"storage": "Your browser also keeps your theme, currency and units, the payment link you chose until you have signed in, and the time of the last sign-in check, so that all your open tabs agree."
+		}
+	},
+	"statistics": {
+		"title": "Page statistics",
+		"p1": "Vercel Web Analytics counts page views without cookies. For each view it records the page address, the time, the page you came from, your approximate location (country, region and city), and your browser, operating system and type of device.",
+		"p2": "It tells visitors apart by a code made from the request. The code is thrown away after 24 hours."
+	},
+	"reasons": {
+		"title": "Why we may store it",
+		"items": {
+			"service": "Your account, your settings and your saved calculations: to provide the service you asked for.",
+			"payments": "Payment records: because accounting law requires them.",
+			"statistics": "Page statistics: because we have a legitimate interest in knowing which pages are used."
+		}
+	},
+	"others": {
+		"title": "Who else handles it",
+		"items": {
+			"vercel": "Vercel runs the website, on servers in the United States, and the page statistics. It receives your IP address, as the host of every website does.",
+			"mongodb": "MongoDB runs our database. It is in Stockholm, Sweden, in Amazon's data centre.",
+			"signIn": "Google or GitHub, whichever you choose, handles the sign-in. Your browser also loads your picture directly from them.",
+			"stripe": "Stripe handles the payments. It receives your email address when you open the payment page."
+		},
+		"p1": "These companies can also handle data outside the European Union.",
+		"p2": "We don't sell your data and show no advertising."
+	},
+	"retention": {
+		"title": "How long we keep it",
+		"items": {
+			"calculations": "Saved calculations: until you delete them, or until your account is deleted.",
+			"account": "Your account and your settings: until your account is deleted. Write to us if you want it deleted.",
+			"payments": "Payment records: six years after the end of the year, as accounting law requires."
+		}
+	},
+	"rights": {
+		"title": "Your rights",
+		"p1": "You can ask to see, correct, download or delete your data. You can also ask us to limit how we use it, or object to it.",
+		"p2": "Write to <link>{email}</link>. We answer within one month.",
+		"p3": "You can also complain to the data protection authority of your country. In Finland it is <link>the Office of the Data Protection Ombudsman</link>."
+	}
+}

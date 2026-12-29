@@ -2,6 +2,14 @@ import { FaCode, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
 
 export const appName = 'KoronKorko';
 
+export const contactEmail = 'devomarkraidie@gmail.com';
+
+// Responsible for the data of the users, named on the privacy page.
+export const company = { name: 'Kraidie Consulting Oy', businessId: '3388646-9' } as const;
+
+// The day the content of the privacy page (infoPrivacy) last changed.
+export const privacyUpdatedAt = '2026-12-29';
+
 export const XsScreen = 480;
 export const SmScreen = 640;
 export const MdScreen = 768;
@@ -143,7 +151,7 @@ export const footerSocialMedia = [
 	},
 	{
 		id: 'email',
-		url: 'mailto:devomarkraidie@gmail.com',
+		url: `mailto:${contactEmail}`,
 		Icon: FaEnvelope,
 	},
 	{

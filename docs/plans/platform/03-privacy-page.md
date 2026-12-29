@@ -2,7 +2,7 @@
 
 - Branch: `feature/privacy-page` (from an up-to-date `epic/super-app`, PR into it) · Size: S
 - Depends on: nothing · Can run alongside: 01, 02, 04, 05, 06
-- Status: waiting for the facts under "Manual steps for the owner"
+- Status: done
 
 Part of the [shared design](00-epic.md). It describes what the app stores **today**. Later plans
 that store something new add it to this page in the same pull request.
@@ -18,9 +18,11 @@ Everyone can read what the app stores, why, where, for how long, and how to get 
 - **The owner approves the English text before the merge** (default D8). The other languages are
   translated like every other text and say that the English text applies if they differ.
 - **No cookie banner.** The app sets only cookies that signing in and the language need, and Vercel
-  Web Analytics works without cookies. If a tracking cookie is ever added, this decision is no
-  longer valid.
+  Web Analytics works without cookies. The sign-in library sets two of them on the first visit, also
+  for people who never sign in; the page says so. If a tracking cookie is ever added, this decision
+  is no longer valid.
 - **No generated legal text.** The page says in plain words what the code does.
+- **No address.** The page names the company and its business ID only (the owner's decision).
 
 ## Scope
 
@@ -33,48 +35,45 @@ Everyone can read what the app stores, why, where, for how long, and how to get 
 
 ## What the app stores today
 
-The implementing agent checks this list against the code before writing, and tells the owner about
-differences.
+Checked against the code and the live site on 2026-12-29.
 
-| What                                                            | Where in the code                                                                                                    | Why                                   |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| Name, email address and picture from Google or GitHub           | `User`                                                                                                               | the account                           |
-| Sign-in tokens of the provider                                  | `Account`                                                                                                            | signing in                            |
-| Theme, currency, units and language                             | `User.preferences`                                                                                                   | the same settings on every device     |
-| Saved calculations with their names and dates                   | the 28 calculation models                                                                                            | saving, on request                    |
-| Stripe customer number, plan, period and dates. No card details | `User.customerId`, `User.plan`, `Subscription`                                                                       | premium                               |
-| Page views, without cookies                                     | `Analytics` in `app/layout.tsx`                                                                                      | seeing which pages are used           |
-| Cookies: signing in (up to 30 days), language                   | `next-auth`, `NEXT_LOCALE`                                                                                           | signing in and language               |
-| In the browser: theme, currency, units, the chosen payment link | `next-themes`, `hooks/useCurrency.ts`, `hooks/useUnits.ts`, `stripePaymentLink` in `components/Nav/PremiumModal.tsx` | settings, and paying after signing in |
+| What                                                                                                      | Where in the code                                                                                                                        | Why                                                |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Name, email address and picture from Google or GitHub                                                     | `User`                                                                                                                                   | the account                                        |
+| User number and sign-in tokens of the provider                                                            | `Account`                                                                                                                                | signing in                                         |
+| Theme, currency, units and language                                                                       | `User.preferences`                                                                                                                       | the same settings on every device                  |
+| Saved calculations with their names and dates                                                             | the 28 calculation models and the shared `Calculation`                                                                                   | saving, on request                                 |
+| Stripe customer number, plan, period and dates. No card details                                           | `User.customerId`, `User.plan`, `Subscription`                                                                                           | premium                                            |
+| Page views, without cookies: address, time, referring page, approximate location, browser, system, device | `Analytics` in `app/layout.tsx`                                                                                                          | seeing which pages are used                        |
+| Cookies on the first visit, until the browser closes                                                      | `next-auth` (`csrf-token`, `callback-url`), set by `/api/auth/session`                                                                   | signing in                                         |
+| Cookies when signing in: up to 15 minutes, and up to 30 days after the last visit                         | `next-auth` (`state`, `pkce`, `session-token`)                                                                                           | signing in                                         |
+| Cookie for the language, one year                                                                         | `NEXT_LOCALE`                                                                                                                            | language                                           |
+| In the browser: theme, currency, units, the chosen payment link, the time of the last sign-in check       | `next-themes`, `hooks/useCurrency.ts`, `hooks/useUnits.ts`, `stripePaymentLink` in `components/Nav/PremiumModal.tsx`, `nextauth.message` | settings, paying after signing in, tabs that agree |
+
+What leaves the browser without saving anything:
+
+- The text in the front page search is part of the address (`/?q=…`), so it reaches the server and
+  the page statistics. After [09](09-share-links.md) cleans the addresses that analytics gets, change
+  `withoutAccount.p2`.
+- The email address goes to Stripe when a signed-in user opens the payment page
+  (`prefilled_email` in `lib/paymentLinks.ts`).
+- The browser loads the profile picture directly from Google or GitHub.
+- Vercel runs the code in its region `iad1` (Washington, D.C.), so the page names the United States.
+  If the region changes, change `others.items.vercel`.
 
 Heart rate zones and calories burned hold age, heart rate or body weight. The page names them,
 because they can count as health data.
 
 ## Texts
 
-New namespace `infoPrivacy` (read only by the server, so it is named `info…`). Headings and content
-in English:
+Namespace `infoPrivacy` (read only by the server, so it is named `info…`). The English text is
+`messages/en/infoPrivacy.json`. Its sections, in order: who is responsible, using the calculators
+without an account, what is stored when signing in, health-related values, cookies and the browser,
+page statistics, why it may be stored, who else handles it, how long, your rights. In every language
+except English a sentence says that the English text applies if they differ.
 
-1. **Privacy** · "This page tells what KoronKorko stores about you, why, and what you can do about
-   it." and "Last updated: {date}".
-2. **Who is responsible** · `[COMPANY]`, `[BUSINESS ID]`, `[ADDRESS]`, `[CONTACT EMAIL]`.
-3. **You can use every calculator without an account** · "Nothing you type is sent to us unless you
-   save it."
-4. **What we store when you sign in** · the rows of the table above, one short sentence each.
-5. **Health-related values** · "Saved heart rate zones and calorie calculations contain values such
-   as your age, heart rate and body weight. Save them only if you want us to store them."
-6. **Why we may store it** · to provide the service you asked for; payment records because
-   accounting law requires them; page statistics because we need to know what is used.
-7. **Who else handles it** · Vercel (hosting and page statistics), MongoDB (database), Google and
-   GitHub (signing in), Stripe (payments). "We don't sell your data and show no advertising."
-   Database region: `[REGION]`.
-8. **How long** · "Until you delete it, or until your account is deleted. Payment records:
-   `[YEARS]`, as accounting law requires."
-9. **Your rights** · see, correct, download, delete, object, and complain to the data protection
-   authority of your country (in Finland the Office of the Data Protection Ombudsman,
-   `https://tietosuoja.fi`). "Write to `[CONTACT EMAIL]`. We answer within one month."
-10. In every other language: "This is a translation. If it differs from the English text, the
-    English text applies."
+The company, the email address and the date are not in the messages: they are `company`,
+`contactEmail` (also used by the footer) and `privacyUpdatedAt` in `constants/data.ts`.
 
 Other texts: `footer.links.privacy` "Privacy"; `nav.loginPrivacy` "By signing in you accept that we
 store your name, email address and picture. <link>Privacy</link>".
@@ -88,8 +87,9 @@ store your name, email address and picture. <link>Privacy</link>".
 3. `components/Footer.tsx/index.tsx`: the link in the bottom part, next to the company name.
    `footerLinks` holds only external addresses, so don't put it there.
 4. `components/Nav/LoginModal.tsx`: the line under the buttons, for visitors.
-5. `README.md` and `AGENTS.md`: a rule under "Conventions": "A change that stores something new
-   about a user also updates `infoPrivacy` in every language."
+5. `constants/data.ts`: `company`, `contactEmail`, `privacyUpdatedAt`.
+6. `README.md` and `AGENTS.md`: a rule under "Conventions": a change that stores something new about
+   a user also updates `infoPrivacy` in every language, and `privacyUpdatedAt`.
 
 ## Test cases
 
@@ -106,10 +106,6 @@ released.
 
 ## Manual steps for the owner
 
-Fill in before the agent starts: company name, business ID, address, contact email, the region of
-the database, and how long you keep payment records. Then read and approve the English text in the
-pull request. Check in the Vercel dashboard that only Web Analytics is on.
-
-## Open questions
-
-- Is the contact address the one in the footer or a new one? Default: the one in the footer.
+- [x] The facts: company and business ID, contact address (the one in the footer), database region
+      (AWS, Stockholm, `eu-north-1`), payment records (six years), only Web Analytics is on.
+- [ ] Read and approve the English text in the pull request.

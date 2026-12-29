@@ -33,7 +33,7 @@ One stage after the other. Inside a stage from top to bottom, unless "Side by si
 | ---------------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------- |
 | [platform/01](platform/01-next-security-patch.md) Security patch             | S    | Done, live since 2026-12-28. It also closed two holes in the app itself |
 | [platform/02](platform/02-next-16-upgrade.md) Next.js 16                     | L    | Done, live since 2026-12-28. Everything later is built on it            |
-| [platform/03](platform/03-privacy-page.md) Privacy page                      | S    | Any time, as soon as you have filled in the facts. Needed before 07     |
+| [platform/03](platform/03-privacy-page.md) Privacy page                      | S    | Done. Every plan that stores something new updates the page             |
 | [platform/04](platform/04-generic-save-api.md) One save API                  | L    | Done. Replaced 56 almost equal files                                    |
 | [platform/05](platform/05-shared-calculations.md) Shared collection          | M    | Done. A new calculator needs no database model and no API route         |
 | [platform/06](platform/06-split-by-area.md) One file per area                | M    | Agents can work on two areas without conflicts                          |
@@ -205,7 +205,7 @@ You check every pull request by hand, so two or three at once is a sensible limi
 - [ ] Merge `epic/super-app` into `master` once, when every plan is done.
 - [ ] Find out which database the Vercel previews use. If it is the real one, don't test saving
       there, and give the previews their own.
-- [ ] Fill in the facts for the privacy page: who is responsible, a contact address, where the
+- [x] Fill in the facts for the privacy page: who is responsible, a contact address, where the
       database is (platform/03).
 - [ ] Approve the English privacy text and the consent texts (platform/03 and 07, fitness/07 and
       10).

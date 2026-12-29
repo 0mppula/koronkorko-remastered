@@ -12,6 +12,7 @@
 	"continueWithGoogle": "Jatka Googlella",
 	"continueWithGithub": "Jatka Githubilla",
 	"loginError": "Kirjautumisessa tapahtui virhe. Yritä uudelleen.",
+	"loginPrivacy": "Kirjautumalla hyväksyt, että tallennamme nimesi, sähköpostiosoitteesi ja kuvasi. <link>Tietosuoja</link>",
 	"themeLight": "Vaalea",
 	"themeDark": "Tumma",
 	"themeSystem": "Järjestelmä"

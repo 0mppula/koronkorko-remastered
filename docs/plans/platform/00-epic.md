@@ -281,7 +281,7 @@ Update this list in the pull request of each plan.
 
 - [x] **[01 Next.js security patch](01-next-security-patch.md)** (S)
 - [x] **[02 Next.js 16 and React 19](02-next-16-upgrade.md)** (L)
-- [ ] **[03 Privacy page](03-privacy-page.md)** (S)
+- [x] **[03 Privacy page](03-privacy-page.md)** (S)
 - [x] **[04 One save API for every calculator](04-generic-save-api.md)** (L)
 - [x] **[05 Shared collection and report rows](05-shared-calculations.md)** (M)
 - [ ] **[06 One file per area, and less to load](06-split-by-area.md)** (M)
