@@ -43,6 +43,7 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   deletion) and their consents
 - `app/account/` – the account page: download, consents, deleting the account (texts in `account`)
 - `app/privacy/` – the privacy page: what the app stores about people (texts in `infoPrivacy`)
+- `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx` – for search engines and shared links
 - `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
   shadcn/ui in `components/ui/`. `Nav/HomeLink.tsx` (every link to `/` in the nav; it also scrolls up
@@ -53,15 +54,16 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys; by id: `getCalculationsApiUrl`,
   `getCalculationsQueryKey`), `calculators.ts` (ids, urls, categories; names in messages),
-  `data.ts` (`company`, `contactEmail`, `privacyUpdatedAt`, currencies, limits, option values for
-  selects and radio groups such as `windTypes`, `descentSolveForOptions`; labels in messages),
+  `data.ts` (`siteUrl`, `company`, `contactEmail`, `privacyUpdatedAt`, currencies, limits, option
+  values for selects and radio groups such as `windTypes`, `descentSolveForOptions`; labels in
+  messages),
   `consent.ts` (kinds of consent, `CONSENT_TEXT_VERSION`), `account.ts`
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns/<area>.ts`, `reportRows/<area>.ts` (reports as rows), `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
   page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts`
-  (`parseTheme`), `paymentLinks.ts` (`createPaymentUrl`), `savedInputs.ts` (`withMissingInputs`:
-  saved values for the form), `db.ts`, `stripe.ts`, `queryFns/`,
+  (`parseTheme`), `pageMetadata.ts` (`createPageMetadata`, `indexedPaths`), `paymentLinks.ts`
+  (`createPaymentUrl`), `savedInputs.ts` (`withMissingInputs`: saved values for the form), `db.ts`, `stripe.ts`, `queryFns/`,
   `api/` (`handleRequest`, `fitsWithinLimit`; for route handlers), `calculations/` (the save API:
   `registry.ts` has the store and schema of each calculator, `stores.ts` the queries,
   `handlers.ts` the requests), `account.ts` (summary, download and deletion of an account),
@@ -131,8 +133,9 @@ the rows and the API address. A new calculator adds no Prisma model, route file 
    number). `t`, `units` and `currency` only as far as the report needs them; the type of `t`
    is `ReturnType<typeof createTranslator<Messages, '<category>'>>`, once per file. Text that can
    round to a negative zero is rounded first (`-0.00`).
-9. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata` and an async
-   page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
+9. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata`, which
+   returns `createPageMetadata({ path, title, description })`, and an async page whose H1 uses
+   `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
    rendering `<Calculator><Info /></Calculator>`), `Calculator.tsx` (form + `useCalculator` +
    `useQuery(getCalculations)` + `FormControlsTop`, with `getCalculationsApiUrl('<id>')` and
    `getCalculationsQueryKey('<id>')`; `defaultValues` has every field, `null` for optional ones;
@@ -353,8 +356,12 @@ that change by country or year: the user types them.
   (`getClientMessages` in `i18n/messages.ts`). Namespaces read only by the server-rendered
   Info pages are named `info<Category>` (`infoFinance`, `infoAviation`, `infoFitness`, `infoEveryday`), and the
   privacy page has `infoPrivacy`; never use them in client components.
-- Page metadata uses `generateMetadata` with `getTranslations`. `app/manifest.ts` stays English:
-  it is prerendered at build time, the same for everyone.
+- Every `page.tsx` has a `generateMetadata` that returns `createPageMetadata` (`lib/pageMetadata.ts`)
+  with its address and texts from `getTranslations`. A page for everyone also goes into
+  `indexedPaths`: it gets a canonical address, Open Graph data and a place in the sitemap. Every
+  other page gets `noindex`; never block it in `app/robots.ts`, where `noindex` couldn't be read.
+  The layout has no title. `app/manifest.ts` stays English: it is prerendered at build time, the
+  same for everyone.
 
 ### Namespaces and keys
 
@@ -441,6 +448,8 @@ that change by country or year: the user types them.
   `[COMPANY]`.
 - `i18n/messages.test.ts`: `loadMessages` loads every namespace file; `getClientMessages` drops
   only `info*`.
+- `lib/pageMetadata.test.ts`: every `page.tsx` calls `createPageMetadata` with its own address,
+  every calculator folder is in `constants/calculators.ts`, and what the sitemap has.
 - `lib/filterCalculators.test.ts`: an `en` name and description for every calculator, the `id`
   derived from the url, and category labels. `lib/units.test.ts`: an `en` label for every quantity
   and unit option. `lib/utils.test.ts`: an `en` label for every option of each list

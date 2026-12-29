@@ -22,7 +22,7 @@ Decided by the owner on 2026-12-27. These points replace Decided 1, 3 and 5 belo
 Variants: Simplified Chinese (`zh`), neutral Spanish with "tú" (`es`), Modern Standard Arabic with
 the digits 0–9 (`ar`).
 
-- [ ] **[10 Search basics](10-search-basics.md)** (M)
+- [x] **[10 Search basics](10-search-basics.md)** (M)
 - [ ] **[11 Language in the address](11-language-urls.md)** (L)
 - [ ] **[12 Translation checks](12-translation-checks.md)** (M)
 - [ ] **[13 Spanish](13-spanish.md)** (L)
