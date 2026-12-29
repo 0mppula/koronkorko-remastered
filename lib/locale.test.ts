@@ -12,7 +12,7 @@ import {
 } from '@/lib/locale';
 
 describe('isLocale', () => {
-	it.each(['en', 'fi', 'sv'])('accepts %s', (value) => {
+	it.each(['en', 'fi', 'sv', 'es'])('accepts %s', (value) => {
 		expect(isLocale(value)).toBe(true);
 	});
 
@@ -25,7 +25,7 @@ describe('isLocale', () => {
 });
 
 describe('parseLocale', () => {
-	it.each(['en', 'fi', 'sv'] as const)('returns %s unchanged', (value) => {
+	it.each(['en', 'fi', 'sv', 'es'] as const)('returns %s unchanged', (value) => {
 		expect(parseLocale(value)).toBe(value);
 	});
 
@@ -53,6 +53,7 @@ describe('getChosenPath', () => {
 		['/', 'fi', '/fi'],
 		['/markup-calculator', 'fi', '/fi/markup-calculator'],
 		['/en', 'sv', '/sv'],
+		['/', 'es', '/es'],
 		['/en/markup-calculator', 'sv', '/sv/markup-calculator'],
 		['/EN/markup-calculator', 'sv', '/sv/markup-calculator'],
 		// Not languages, only addresses that start with the same letters.
@@ -62,10 +63,10 @@ describe('getChosenPath', () => {
 		expect(getChosenPath(path, chosen)).toBe(expected);
 	});
 
-	it.each(['/fi', '/fi/markup-calculator', '/FI', '/sv', '/sv/markup-calculator'])(
+	it.each(['/fi', '/fi/markup-calculator', '/FI', '/sv', '/sv/markup-calculator', '/es'])(
 		'leaves %s alone, whatever was chosen',
 		(path) => {
-			for (const chosen of ['en', 'fi', 'sv'] as const) {
+			for (const chosen of ['en', 'fi', 'sv', 'es'] as const) {
 				expect(getChosenPath(path, chosen)).toBeNull();
 			}
 		}
@@ -85,11 +86,14 @@ describe('buildLocaleCookie', () => {
 	});
 
 	// One year = 365 × 24 × 60 × 60 = 31,536,000 seconds.
-	it.each(['en', 'fi', 'sv'] as const)('builds a one-year, site-wide cookie for %s', (locale) => {
-		expect(buildLocaleCookie(locale)).toBe(
-			`NEXT_LOCALE=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`
-		);
-	});
+	it.each(['en', 'fi', 'sv', 'es'] as const)(
+		'builds a one-year, site-wide cookie for %s',
+		(locale) => {
+			expect(buildLocaleCookie(locale)).toBe(
+				`NEXT_LOCALE=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`
+			);
+		}
+	);
 });
 
 describe('getLocaleCookie', () => {
@@ -100,6 +104,7 @@ describe('getLocaleCookie', () => {
 	it.each([
 		['NEXT_LOCALE=fi', 'fi'],
 		['theme=dark; NEXT_LOCALE=sv; other=1', 'sv'],
+		['NEXT_LOCALE=es', 'es'],
 		['', undefined],
 		['NEXT_LOCALE=', undefined],
 		['NEXT_LOCALE=xx', undefined],

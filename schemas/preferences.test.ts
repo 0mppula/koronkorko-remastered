@@ -194,7 +194,7 @@ describe('userPreferencesSchema', () => {
 		expect(userPreferencesSchema.parse({ ...base, theme })).toEqual({ ...base, theme });
 	});
 
-	it.each(['en', 'fi', 'sv'])('accepts the locale %s', (locale) => {
+	it.each(['en', 'fi', 'sv', 'es'])('accepts the locale %s', (locale) => {
 		expect(userPreferencesSchema.parse({ ...base, locale })).toEqual({ ...base, locale });
 	});
 

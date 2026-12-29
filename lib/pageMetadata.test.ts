@@ -29,6 +29,7 @@ describe('createPageMetadata', () => {
 		['en', '/crosswind-calculator'],
 		['fi', '/fi/crosswind-calculator'],
 		['sv', '/sv/crosswind-calculator'],
+		['es', '/es/crosswind-calculator'],
 	] as const)(
 		'gives a listed page in %s its own address and all languages',
 		(locale, address) => {
@@ -48,6 +49,7 @@ describe('createPageMetadata', () => {
 						en: 'https://www.koronkorko.com/crosswind-calculator',
 						fi: 'https://www.koronkorko.com/fi/crosswind-calculator',
 						sv: 'https://www.koronkorko.com/sv/crosswind-calculator',
+						es: 'https://www.koronkorko.com/es/crosswind-calculator',
 						'x-default': 'https://www.koronkorko.com/crosswind-calculator',
 					},
 				},
@@ -123,6 +125,7 @@ describe('sitemap', () => {
 				`${site}${path}`,
 				`${site}/fi${path === '/' ? '' : path}`,
 				`${site}/sv${path === '/' ? '' : path}`,
+				`${site}/es${path === '/' ? '' : path}`,
 			])
 		);
 		expect(new Set(paths).size).toBe(paths.length);

@@ -1,0 +1,256 @@
+{
+	"keyTerms": "Términos clave",
+	"howItIsCalculated": "Cómo se calcula",
+	"enteringTheInputs": "Cómo introducir los datos",
+	"crosswind": {
+		"title": "¿Qué son las componentes de viento cruzado y de viento de frente?",
+		"p1": "El viento rara vez sopla justo a lo largo de la pista. La componente de viento cruzado es la parte del viento que sopla de través a la pista, y la componente de viento de frente es la parte que sopla a lo largo de ella, en contra del sentido de la marcha. Un viento de frente negativo es un viento de cola.",
+		"whyTheyMatter": {
+			"heading": "Por qué importan",
+			"item1": "El manual de vuelo de la mayoría de las aeronaves indica una componente máxima demostrada de viento cruzado, y los pilotos tienen sus propios límites personales. El viento cruzado decide si una pista se puede usar.",
+			"item2": "El viento de frente acorta la distancia de despegue y de aterrizaje, mientras que el viento de cola la alarga mucho. Por eso los pilotos suelen despegar y aterrizar con el viento de frente.",
+			"item3": "Las ráfagas hacen que el viento sea más fuerte durante momentos cortos. Las componentes con ráfagas muestran el viento cruzado y el viento de frente a la velocidad de la ráfaga, con la misma dirección del viento."
+		},
+		"howItIsCalculated": {
+			"p1": "El ángulo del viento es la diferencia entre la dirección del viento y el rumbo de la pista. Las componentes son entonces:",
+			"item1": "Viento cruzado = velocidad del viento × sin(ángulo del viento)",
+			"item2": "Viento de frente = velocidad del viento × cos(ángulo del viento)",
+			"p2": "Es la misma descomposición de vectores que resuelven de forma gráfica el gráfico de componentes de viento cruzado del Pilot's Handbook of Aeronautical Knowledge de la FAA y el computador de vuelo E6B."
+		},
+		"enteringTheInputs": {
+			"item1": "El dato de la pista es su rumbo, no su número. El número de la pista es más o menos el rumbo magnético dividido entre 10, así que la pista 09 tiene un rumbo de unos 090°. El rumbo publicado de la pista es más preciso.",
+			"item2": "La dirección del viento es la dirección de donde sopla. El norte se escribe como 360.",
+			"item3": "La dirección del viento y el rumbo de la pista tienen que ser los dos magnéticos. Los vientos que dan la torre de control y el ATIS son magnéticos, como los rumbos de las pistas. Los vientos de un METAR o un TAF son verdaderos y primero hay que convertirlos a magnéticos con la declinación magnética local (se resta la declinación este y se suma la declinación oeste)."
+		}
+	},
+	"windTriangle": {
+		"title": "¿Qué es el triángulo de vientos?",
+		"p1": "Una aeronave se mueve por el aire, y el propio aire se mueve con el viento. Para volar una derrota prevista sobre el suelo, el piloto apunta la aeronave un poco hacia el viento. El triángulo de vientos une los tres vectores que intervienen: el rumbo y la velocidad verdadera de la aeronave, el viento, y la derrota y la velocidad respecto al suelo que resultan.",
+		"keyTerms": {
+			"item1": "La derrota verdadera es la trayectoria prevista sobre el suelo. El rumbo verdadero es hacia donde apunta el morro de la aeronave para mantenerse en esa derrota.",
+			"item2": "La velocidad verdadera (TAS) es la velocidad por el aire. La velocidad respecto al suelo es la velocidad sobre el terreno, que decide el tiempo en ruta.",
+			"item3": "El ángulo de corrección de viento (WCA) es la diferencia entre el rumbo y la derrota. Un viento desde la derecha necesita una corrección a la derecha, y un viento desde la izquierda, una corrección a la izquierda."
+		},
+		"howItIsCalculated": {
+			"p1": "El ángulo del viento es la diferencia entre la dirección del viento y la derrota verdadera. Entonces:",
+			"item1": "WCA = asin(velocidad del viento × sin(ángulo del viento) / TAS)",
+			"item2": "Rumbo verdadero = derrota verdadera + WCA",
+			"item3": "Velocidad respecto al suelo = TAS × cos(WCA) − velocidad del viento × cos(ángulo del viento)",
+			"p2": "Es la solución exacta del triángulo de vientos que la cara de viento del computador de vuelo E6B resuelve de forma gráfica, como se describe en el capítulo de navegación del Pilot's Handbook of Aeronautical Knowledge de la FAA y en el Aviation Formulary de Ed Williams.",
+			"p3": "Si el viento que sopla de través a la derrota es más fuerte que la velocidad verdadera, ningún rumbo puede mantener la derrota. Si el viento no deja velocidad hacia delante respecto al suelo, la aeronave no puede avanzar por la derrota. En los dos casos se muestra un error en lugar de un resultado."
+		},
+		"enteringTheInputs": {
+			"item1": "Todas las direcciones son verdaderas. La derrota verdadera se mide en la carta, y los pronósticos de vientos en altura dan la dirección verdadera del viento, así que el resultado es un rumbo verdadero. Convertirlo a rumbo magnético con la declinación magnética local es tarea del piloto.",
+			"item2": "La dirección del viento es la dirección de donde sopla. El norte se escribe como 360."
+		}
+	},
+	"densityAltitude": {
+		"title": "¿Qué es la altitud de densidad?",
+		"p1": "La altitud de densidad es la altitud de la atmósfera estándar en la que el aire tiene la misma densidad que el aire en el que la aeronave vuela en realidad. Las alas, las hélices y los motores responden a la densidad del aire, así que la aeronave rinde como si estuviera a su altitud de densidad, no a la elevación del aeródromo.",
+		"keyTerms": {
+			"item1": "La altitud de presión es la altitud que muestra un altímetro ajustado a la presión estándar de 1013.25 hPa (29.92 inHg). Solo es igual a la elevación del aeródromo cuando el QNH es el estándar.",
+			"item2": "El QNH, o ajuste del altímetro, es el ajuste de presión con el que el altímetro muestra en tierra la elevación del aeródromo.",
+			"item3": "La temperatura ISA es la temperatura de la atmósfera estándar internacional a la altitud de presión: 15 °C al nivel del mar, con una bajada de 6.5 °C por cada 1,000 m (unos 2 °C por cada 1,000 ft). La desviación respecto a ISA es la temperatura exterior del aire menos la temperatura ISA."
+		},
+		"whyItMatters": {
+			"heading": "Por qué importa",
+			"p1": "Como explica el Pilot's Handbook of Aeronautical Knowledge de la FAA, una altitud de densidad alta significa un aire menos denso: el motor produce menos potencia, la hélice produce menos tracción y el ala necesita una velocidad verdadera mayor para producir la misma sustentación. Los recorridos de despegue se alargan y los regímenes de ascenso bajan. Las condiciones más exigentes son las de mucha altitud, calor y humedad."
+		},
+		"howItIsCalculated": {
+			"p1": "La calculadora usa las fórmulas exactas de la atmósfera estándar de la ICAO para la troposfera:",
+			"item1": "La presión en el aeródromo se obtiene del QNH y de la elevación del aeródromo, porque un altímetro ajustado al QNH muestra la elevación del aeródromo.",
+			"item2": "La altitud de presión es la altitud de la atmósfera estándar que tiene esa presión.",
+			"item3": "La densidad del aire se obtiene de la presión en el aeródromo y de la temperatura exterior del aire (ley de los gases ideales), y la altitud de densidad es la altitud de la atmósfera estándar que tiene esa densidad.",
+			"p2": "Una regla práctica habitual dice que la altitud de densidad sube unos 120 ft por cada 1 °C que la temperatura está por encima de ISA, y que baja cuando está por debajo. Es una comprobación mental útil, pero la calculadora no la usa, así que sus resultados difieren un poco de la regla práctica.",
+			"p3": "El cálculo supone aire seco. El aire húmedo es menos denso que el aire seco, así que la humedad eleva la altitud de densidad un poco por encima del valor calculado."
+		}
+	},
+	"fuelPlanning": {
+		"title": "¿Qué es la planificación de combustible?",
+		"p1": "Planificar el combustible es calcular, antes de un vuelo, cuánto combustible tiene que llevar la aeronave. El cálculo básico es el mismo para todas las aeronaves: el combustible gastado es el consumo de combustible multiplicado por el tiempo durante el que se consume.",
+		"keyTerms": {
+			"item1": "El combustible para el trayecto es el que se consume durante el vuelo: el consumo multiplicado por el tiempo de vuelo.",
+			"item2": "El combustible de reserva es el que permite seguir volando durante el tiempo de reserva con el mismo consumo, por ejemplo, cuando hay mucho tráfico en el destino o el tiempo es peor que el pronosticado.",
+			"item3": "El combustible para el rodaje es el que se usa en tierra para el arranque, el rodaje y las pruebas de motor antes del despegue.",
+			"item4": "El combustible extra es cualquier combustible que se añade a criterio del piloto, por ejemplo, para una espera prevista o una posible desviación a otro aeródromo.",
+			"p1": "El combustible total es la suma del combustible para el trayecto, el de reserva, el del rodaje y el extra."
+		},
+		"reserveFuel": {
+			"heading": "Combustible de reserva",
+			"p1": "Las reservas mínimas habituales son de 30 minutos para los vuelos diurnos según las reglas de vuelo visual y de 45 minutos de noche o según las reglas de vuelo por instrumentos. La reserva exigida depende del país, del tipo de operación y de la aeronave, así que comprueba siempre las normas que se aplican a tu vuelo. La calculadora no compara el tiempo de reserva con ninguna norma."
+		},
+		"volumeAndMass": {
+			"heading": "Volumen y masa",
+			"p1": "El combustible se carga por volumen, en litros o galones, pero los cálculos de peso y balance necesitan su masa. La calculadora convierte entre los dos con la densidad del combustible. Usa los pesos fijos del Aircraft Weight and Balance Handbook de la FAA (FAA-H-8083-1B): 6.0 lb por galón estadounidense (unos 0.719 kg/L) para AVGAS, que también usa el Pilot's Handbook of Aeronautical Knowledge de la FAA, y 6.68 lb por galón estadounidense (unos 0.800 kg/L) para Jet A, el valor del manual a 15 °C (59 °F). El valor de Jet A se redondea a menudo a 6.7 lb por galón estadounidense.",
+			"p2": "La densidad real varía con la temperatura y con el lote de combustible: el combustible frío es más denso que el caliente, así que el mismo volumen pesa más. Usa los documentos de la aeronave o la densidad medida cuando la masa exacta sea importante.",
+			"p3": "Cuando la unidad de combustible es de masa (kg o lb), las cantidades introducidas se convierten a volumen con la densidad del tipo de combustible elegido. Por eso, al cambiar el tipo de combustible se mantienen las masas introducidas y cambia su volumen."
+		}
+	},
+	"trueAirspeed": {
+		"title": "¿Qué es la velocidad verdadera?",
+		"p1": "La velocidad verdadera (TAS) es la velocidad de la aeronave respecto al aire en el que vuela. Es la velocidad que se usa para planificar vuelos. Como el aire es menos denso a mayor altitud, el indicador de velocidad muestra allí menos que la velocidad verdadera, y la diferencia aumenta cuanto más alto y más cálido está el aire.",
+		"keyTerms": {
+			"item1": "La velocidad indicada (IAS) es la que muestra el indicador de velocidad.",
+			"item2": "La velocidad calibrada (CAS) es la IAS corregida por los errores del instrumento y de posición. La encuentras en la tabla de calibración de velocidades del manual de operación del piloto (POH) de la aeronave. Según el Pilot's Handbook of Aeronautical Knowledge de la FAA, la IAS y la CAS son casi iguales a velocidades de crucero, pero pueden diferir en varios nudos a velocidades bajas. Introducir la IAS en lugar de la CAS es solo una aproximación.",
+			"item3": "La altitud de presión es la altitud que muestra un altímetro ajustado a 1013.25 hPa (29.92 inHg). Si no la conoces, la <link>calculadora de altitud de densidad</link> la calcula a partir de la elevación del aeródromo y el QNH.",
+			"item4": "La temperatura exterior del aire (OAT) es la temperatura estática, o verdadera, del aire. A gran velocidad, el termómetro exterior marca de más, porque el aire se calienta al comprimirse contra la sonda (ram rise). Según el Aviation Formulary, la temperatura indicada es más o menos OAT + K × TAS² / 7592 (°C y kt), donde el factor de recuperación K suele ser de 0.95 a 1.0."
+		},
+		"howItIsCalculated": {
+			"p1": "La calculadora usa las fórmulas exactas de flujo compresible del Aviation Formulary con la atmósfera estándar de la ICAO:",
+			"item1": "La presión estática se obtiene de la altitud de presión, y la presión de impacto en el tubo pitot se obtiene de la CAS.",
+			"item2": "El número de Mach se obtiene de la relación entre esas dos presiones. Solo se admiten velocidades subsónicas (por debajo de Mach 1).",
+			"item3": "La velocidad verdadera es el número de Mach multiplicado por la velocidad del sonido a la temperatura exterior del aire.",
+			"item4": "La altitud de densidad es la altitud de la atmósfera estándar con la misma densidad del aire. No se calcula por encima de la tropopausa (36,089 ft, o 11,000 m), donde no valen las fórmulas de la troposfera.",
+			"p2": "A velocidades bajas (por debajo de Mach 0.3, más o menos), la compresibilidad puede ignorarse y la velocidad verdadera es aproximadamente TAS = CAS × √(ρ₀ / ρ), donde ρ es la densidad del aire y ρ₀ la densidad estándar al nivel del mar.",
+			"p3": "Dos reglas prácticas dan estimaciones rápidas: el Pilot's Handbook of Aeronautical Knowledge de la FAA propone sumar un 2\u00a0% de la CAS por cada 1,000 ft de altitud, y el Aviation Formulary dice que la TAS aumenta aproximadamente un 1.5\u00a0% por cada 1,000 ft. Son comprobaciones mentales útiles, pero la calculadora no las usa, así que sus resultados difieren de ellas."
+		}
+	},
+	"timeSpeedDistance": {
+		"title": "¿Qué son los cálculos de tiempo, velocidad y distancia?",
+		"p1": "Antes de un vuelo de travesía, el piloto calcula cuánto dura cada tramo, qué distancia vuela la aeronave en un tiempo dado o qué velocidad respecto al suelo lleva. La distancia, la velocidad respecto al suelo y el tiempo están relacionados, así que con dos cualesquiera se obtiene el tercero.",
+		"howItIsCalculated": {
+			"p1": "El Pilot's Handbook of Aeronautical Knowledge de la FAA da tres relaciones, con el tiempo (T) en horas, la distancia (D) en millas náuticas y la velocidad respecto al suelo (GS) en nudos:",
+			"item1": "Tiempo: T = D / GS. El tiempo para volar 210 NM a una velocidad respecto al suelo de 140 nudos es 210 ÷ 140 = 1.5 horas, o 1 h 30 min.",
+			"item2": "Distancia: D = GS × T. La distancia volada en 1 hora y 45 minutos a una velocidad respecto al suelo de 120 nudos es 120 × 1.75 = 210 NM.",
+			"item3": "Velocidad respecto al suelo: GS = D / T. Si una aeronave vuela 270 NM en 3 horas, su velocidad respecto al suelo es 270 ÷ 3 = 90 nudos.",
+			"p2": "Para usar minutos en estas fórmulas, divídelos entre 60 para obtener horas: 45 minutos son 45 ÷ 60 = 0.75 horas. La calculadora lo hace por ti y funciona igual en kilómetros y en millas terrestres, siempre que la velocidad esté en la unidad correspondiente."
+		},
+		"groundspeed": {
+			"heading": "Velocidad respecto al suelo",
+			"p1": "La velocidad respecto al suelo es la velocidad de la aeronave sobre el terreno: la velocidad verdadera corregida por el viento. El viento de frente la hace menor que la velocidad verdadera, y el viento de cola, mayor. La <link>calculadora del triángulo de vientos</link> calcula la velocidad respecto al suelo a partir de la velocidad verdadera y el viento."
+		}
+	},
+	"heading": {
+		"title": "¿Qué son el rumbo verdadero, el magnético y el de la brújula?",
+		"p1": "Las cartas se dibujan con meridianos que apuntan al Polo Norte geográfico, así que una derrota medida en una carta es una dirección verdadera. La brújula magnética apunta al Polo Norte magnético, que no está en el mismo lugar, y además la desvían los campos magnéticos del interior de la aeronave. Para volar un rumbo verdadero con la brújula, el piloto lo convierte a rumbo magnético y después a rumbo de la brújula.",
+		"trueHeading": {
+			"heading": "Empieza por el rumbo verdadero",
+			"p1": "El rumbo verdadero es la derrota verdadera corregida por el viento. La <link>calculadora del triángulo de vientos</link> lo calcula a partir de la derrota verdadera, la velocidad verdadera y el viento."
+		},
+		"variation": {
+			"heading": "Declinación: de verdadero a magnético",
+			"p1": "La declinación magnética es el ángulo entre el norte verdadero y el norte magnético. Las cartas aeronáuticas la muestran con líneas isogónicas, que unen los puntos de igual declinación. A lo largo de la línea agónica, la declinación es cero. La declinación depende del lugar donde estás, no del rumbo.",
+			"p2": "Para obtener el rumbo magnético, resta la declinación si es este y súmala si es oeste. Con una declinación de 9° E, un rumbo verdadero de 360° pasa a ser un rumbo magnético de 351°, 090° pasa a 081°, 180° pasa a 171° y 270° pasa a 261°. Cerca de Washington, D.C., donde la declinación es de 10° W, un rumbo verdadero de 180° pasa a ser 190° magnético."
+		},
+		"deviation": {
+			"heading": "Desvío: de magnético a la brújula",
+			"p1": "El desvío es el error de la brújula que causa la propia aeronave: el equipo eléctrico, las radios y las piezas de metal magnetizadas. A diferencia de la declinación, cambia con el rumbo. Después de comprobar la brújula en una rosa de los vientos trazada en el suelo, las correcciones que quedan se anotan en una tabla de correcciones colocada cerca de la brújula, normalmente cada 30°.",
+			"p2": "Introduce la corrección tal como aparece en la tabla, con su signo, para el rumbo magnético que vuelas. Se suma al rumbo magnético: un rumbo magnético de 190° con una corrección de −2° da un rumbo de la brújula de 188°. Sin una corrección, la calculadora solo da el rumbo magnético."
+		},
+		"windDirection": {
+			"heading": "Dirección del viento para las pistas",
+			"p1": "Los vientos de los informes METAR y TAF se dan respecto al norte verdadero, mientras que los números de las pistas son magnéticos. Si conviertes aquí a magnética la dirección del viento de un informe, puedes usarla en la <link>calculadora de viento cruzado</link>."
+		}
+	},
+	"cloudBase": {
+		"title": "¿Cómo se estima la base de las nubes?",
+		"p1": "Cuando el aire no saturado asciende, se enfría más rápido de lo que baja su punto de rocío. A la altura en la que la temperatura alcanza el punto de rocío, el aire está saturado y empiezan a formarse nubes. Esa altura es la base de las nubes, y puede estimarse a partir de la temperatura y el punto de rocío en la superficie que da un METAR.",
+		"rule": {
+			"heading": "La regla",
+			"p1": "Como explica el Pilot's Handbook of Aeronautical Knowledge de la FAA, el aire no saturado que asciende se enfría unos 5.4 °F por cada 1,000 ft, mientras que su punto de rocío baja aproximadamente 1 °F por cada 1,000 ft. Los dos se acercan 4.4 °F por cada 1,000 ft, así que la base de las nubes sobre el nivel del terreno es la diferencia entre temperatura y punto de rocío en °F dividida entre 4.4 y multiplicada por 1,000 ft.",
+			"p2": "El ejemplo del manual: con una temperatura de 85 °F y un punto de rocío de 71 °F, la diferencia es de 14 °F, 14 ÷ 4.4 = 3.18 y la base de las nubes está a unos 3,180 ft AGL. La calculadora no redondea el cociente, así que muestra 3,182 ft.",
+			"p3": "La diferencia es una diferencia de temperaturas, así que se convierte sin sumar los 32° de la escala: una diferencia de 10 °C es de 18 °F. El resultado es el mismo en todas las unidades de temperatura."
+		},
+		"whenItApplies": {
+			"heading": "Cuándo se aplica",
+			"p1": "La regla estima la base de las nubes convectivas (cúmulos), que se forman en el aire inestable que asciende. No se aplica a los estratos, la niebla ni las nubes frontales, que se forman de otras maneras. Una diferencia de cero o de solo unos pocos grados significa que es probable que haya niebla o nubes muy bajas."
+		},
+		"aglAndMsl": {
+			"heading": "AGL y MSL",
+			"p1": "La regla da la base de las nubes sobre el nivel del terreno (AGL), medida desde el lugar donde se tomaron la temperatura y el punto de rocío. Las cartas, los altímetros y las altitudes de crucero usan alturas sobre el nivel medio del mar (MSL), así que, si se indica la elevación del aeródromo, la calculadora la suma para dar la base de las nubes MSL."
+		}
+	},
+	"glideDistance": {
+		"title": "¿Cómo se calcula la distancia de planeo?",
+		"p1": "Si falla el motor, la distancia que un avión puede planear decide qué lugares de aterrizaje están a su alcance. La calculadora estima esa distancia a partir de la altura sobre el terreno y la relación de planeo y, si quieres, el efecto de un viento de frente o de cola.",
+		"glideRatio": {
+			"heading": "Relación de planeo",
+			"p1": "Como explica el Airplane Flying Handbook de la FAA, la relación de planeo es la distancia que recorre un avión en relación con la altitud que pierde: un avión que avanza 10,000 ft mientras desciende 1,000 ft tiene una relación de planeo de 10:1. La relación de planeo es la mejor posible a la velocidad de mejor planeo, que se indica en el manual de operación del piloto (POH), y los dos valores deben tomarse de allí.",
+			"p2": "La altura es la altitud menos la elevación del terreno. Con el aire en calma, la distancia de planeo es la altura multiplicada por la relación de planeo, convertida de pies a millas náuticas (1 NM = 1,852 m = 6,076.12 ft)."
+		},
+		"wind": {
+			"heading": "Viento",
+			"p1": "Con viento de cola, el avión planea más lejos porque su velocidad respecto al suelo es mayor, y con viento de frente no llega tan lejos. El Glider Flying Handbook de la FAA da el ejemplo de un planeador que vuela a una velocidad verdadera de 60 nudos: con un viento de frente de 25 nudos, su velocidad respecto al suelo es de solo 35 nudos, y con un viento de cola de 25 nudos es de 85 nudos.",
+			"p2": "El avión desciende con el mismo régimen sea cual sea el viento, así que el tiempo en el aire es la distancia con el aire en calma dividida entre la velocidad verdadera en planeo. Ese régimen de descenso es la velocidad verdadera en planeo dividida entre la relación de planeo: el Glider Flying Handbook pone el ejemplo de un planeador que a 50 nudos desciende a 2.1 nudos, una relación de planeo de unos 24:1. El viento solo cambia cuánto avanza el avión sobre el suelo en ese tiempo: la distancia de planeo es la distancia con el aire en calma multiplicada por la velocidad respecto al suelo y dividida entre la velocidad verdadera. Por eso, si introduces un viento, también tienes que introducir la velocidad verdadera en planeo, y el viento de frente tiene que ser menor que ella. Una velocidad del viento de 0 es lo mismo que no tener viento. Introduce la componente de viento de frente o de cola; la calculadora de viento cruzado la da a partir del viento de un informe.",
+			"p3": "Con viento de frente, los pilotos vuelan un poco más rápido que la velocidad de mejor planeo para llegar lo más lejos posible (Airplane Flying Handbook; el Glider Flying Handbook propone sumar la mitad de la componente de viento de frente). Esta calculadora no lo tiene en cuenta: mantiene la relación de planeo y la velocidad verdadera que introduces."
+		},
+		"notIncluded": {
+			"heading": "Qué no se incluye",
+			"p1": "Los virajes, los flaps o el tren de aterrizaje extendidos, una hélice en molinete y un terreno ascendente acortan el planeo. El resultado es una estimación en línea recta sobre un terreno llano a la elevación indicada."
+		}
+	},
+	"turnPerformance": {
+		"title": "¿Cómo se calculan los virajes?",
+		"p1": "En un viraje coordinado y nivelado, el ángulo de inclinación lateral y la velocidad verdadera deciden lo rápido que vira el avión, cuánto espacio ocupa el viraje y cuánta carga soportan las alas. La calculadora usa la física exacta del viraje con la gravedad estándar (g = 9.80665 m/s²); no incluye el viento, los ascensos, los descensos ni los virajes no coordinados.",
+		"rateAndRadius": {
+			"heading": "Régimen y radio de viraje",
+			"p1": "El Pilot's Handbook of Aeronautical Knowledge de la FAA (PHAK) da el régimen de viraje como 1,091 veces la tangente del ángulo de inclinación lateral dividido entre la velocidad verdadera en nudos, y el radio como el cuadrado de la velocidad verdadera dividido entre 11.26 veces la tangente del ángulo de inclinación lateral. A 120 nudos y con 30° de inclinación, sus ejemplos dan 5.25° por segundo, 68.6 segundos para un círculo completo y un radio de 2,215 ft; a 240 nudos, el régimen baja a la mitad y el radio se multiplica por cuatro.",
+			"p2": "Las constantes 1,091 y 11.26 están redondeadas; los valores exactos con la gravedad estándar son 1,092.2 y 11.294. Por eso la calculadora muestra 5.25° por segundo, 1 min 9 s y 2,208 ft para el ejemplo del PHAK. El tiempo para 360° es 360° dividido entre el régimen de viraje."
+		},
+		"standardRateTurn": {
+			"heading": "Viraje estándar",
+			"p1": "Un viraje estándar es de 3° por segundo, así que un viraje completo de 360° dura 2 minutos. El ángulo de inclinación lateral que necesita aumenta con la velocidad verdadera. La calculadora da el valor exacto, y hay reglas prácticas para estimarlo en vuelo:",
+			"item1": "El Aviation Formulary: la velocidad verdadera en nudos dividida entre 7, con un error de alrededor de 1 grado a velocidades menores que 250 nudos. A 120 nudos son unos 17°.",
+			"item2": "El Instrument Flying Handbook de la FAA (p. 4-11): dividir la velocidad entre diez y sumar 7. A 120 nudos son 19°.",
+			"item3": "El Instrument Flying Handbook de la FAA (p. 7-19): el 15 por ciento de la velocidad verdadera. A 120 nudos son 18°.",
+			"p2": "El valor exacto a 120 nudos es 18.2°."
+		},
+		"loadFactor": {
+			"heading": "Factor de carga y velocidad de pérdida",
+			"p1": "En un viraje nivelado, las alas tienen que soportar más que el peso del avión: el factor de carga es 1 dividido entre el coseno del ángulo de inclinación lateral. El PHAK señala que el factor de carga con 60° de inclinación es de 2 G y que la velocidad de pérdida aumenta con la raíz cuadrada del factor de carga, así que un avión que entra en pérdida a 50 nudos en vuelo nivelado puede entrar en pérdida a 100 nudos con 4 G.",
+			"p2": "Introduce la velocidad de pérdida del manual de operación del piloto (POH) para obtener la velocidad de pérdida en el viraje. Las velocidades de pérdida del POH son velocidades indicadas o calibradas, así que compara la velocidad de pérdida en el viraje con la velocidad indicada, no con la velocidad verdadera introducida arriba: en altitud, la velocidad verdadera es mayor que la indicada, y la comparación no detectaría una pérdida."
+		}
+	},
+	"descentPlanning": {
+		"title": "¿Cómo se planifica el descenso?",
+		"p1": "Para llegar a la altitud objetivo en el lugar correcto, el piloto calcula dónde empezar el descenso (el comienzo del descenso) o la velocidad vertical necesaria para perder la altitud en una distancia dada. La calculadora usa la altitud que hay que perder, la velocidad respecto al suelo y un descenso constante, y también muestra el tiempo de descenso y el gradiente de descenso.",
+		"howItIsCalculated": {
+			"p1": "Con la altitud que hay que perder (Δh) en pies, la velocidad respecto al suelo (GS) en nudos y la velocidad vertical (VS) en pies por minuto:",
+			"item1": "Comienzo del descenso por velocidad vertical: distancia = Δh × GS / (60 × VS).",
+			"item2": "Comienzo del descenso por ángulo: el gradiente en pies por milla náutica es la tangente del ángulo multiplicada por 6,076.12 ft (1 NM); distancia = Δh / gradiente y VS = gradiente × GS / 60.",
+			"item3": "Velocidad vertical necesaria: VS = Δh × GS / (60 × distancia).",
+			"item4": "Tiempo de descenso = Δh / VS. Gradiente = Δh / distancia, que se muestra en ft/NM, en porcentaje y en grados.",
+			"p2": "El descenso se trata como una línea recta sobre una tierra plana, sin tramos de deceleración ni de vuelo nivelado."
+		},
+		"examples": {
+			"heading": "Ejemplos del Instrument Procedures Handbook de la FAA",
+			"item1": "Perder 6,000 ft a 120 nudos y 600 fpm: empieza el descenso 20 NM antes; el descenso dura 10 minutos (p. 3-4).",
+			"item2": "De 12,000 ft a 6,000 ft a 180 nudos y 500 fpm: empieza el descenso 36 NM antes (p. 3-20).",
+			"item3": "De 12,000 ft a 6,000 ft en 23 NM a 180 nudos: el manual redondea el tiempo hacia arriba a 8 minutos y pide al menos 750 fpm; el valor exacto es de 783 fpm en 7.7 minutos (p. 3-20)."
+		},
+		"rulesOfThumb": {
+			"heading": "Reglas prácticas",
+			"item1": "A qué distancia del objetivo empezar el descenso: divide entre 300 la altitud que hay que perder. 6,000 ft ÷ 300 = 20 NM (p. 3-4).",
+			"item2": "Velocidad vertical para una trayectoria de 3°: multiplica por 5 la velocidad respecto al suelo. 120 nudos × 5 = 600 fpm (p. 3-4).",
+			"item3": "Una trayectoria de 3° son unos 318 ft/NM (p. 3-12).",
+			"p1": "Son aproximaciones. La trayectoria exacta de 3° es de 318.4 ft/NM, así que perder 6,000 ft a 120 nudos en una trayectoria de 3° requiere 18.84 NM a 637 fpm."
+		},
+		"groundspeed": {
+			"heading": "La velocidad respecto al suelo, no respecto al aire",
+			"p1": "La distancia que se recorre durante el descenso depende de la velocidad respecto al suelo: la velocidad verdadera corregida por el viento. Con viento de cola, el descenso cubre más terreno, así que tiene que empezar antes o usar una velocidad vertical mayor; con viento de frente ocurre lo contrario. El viento cambia a menudo durante un descenso, así que usa la velocidad media respecto al suelo que esperas. La <link>calculadora de tiempo, velocidad y distancia</link> relaciona la velocidad respecto al suelo, la distancia y el tiempo."
+		}
+	},
+	"weightAndBalance": {
+		"title": "¿Qué es el peso y balance?",
+		"p1": "El peso y balance consiste en comprobar, antes de un vuelo, que la aeronave no pesa demasiado y que su centro de gravedad (CG) está dentro de los límites que fija el fabricante. Una aeronave cargada por encima de su peso máximo o con el CG fuera de los límites puede ser difícil o imposible de controlar y rinde peor de lo que indica su manual.",
+		"keyTerms": {
+			"item1": "El datum es un plano vertical imaginario desde el que se miden todas las distancias. Su posición la fija el fabricante y se indica en los documentos de la aeronave.",
+			"item2": "El brazo es la distancia horizontal desde el datum hasta un elemento. Los brazos por detrás del datum son positivos; los brazos por delante del datum son negativos (Pilot's Handbook of Aeronautical Knowledge de la FAA, FAA-H-8083-25C, p. 10-6).",
+			"item3": "Una estación es un lugar de la aeronave que se indica con su brazo, como una fila de asientos, una zona de equipaje o un depósito de combustible.",
+			"item4": "El momento es el peso de un elemento multiplicado por su brazo. Un índice de momento es un momento dividido entre una constante, como 100 o 1,000, para que los números sean pequeños (p. 10-5). La calculadora muestra el momento total dividido entre 1,000."
+		},
+		"howItIsCalculated": {
+			"p1": "El momento de cada estación es su peso multiplicado por su brazo. El peso total es la suma de los pesos de las estaciones, el momento total es la suma de sus momentos, y el CG es el momento total dividido entre el peso total (p. 10-7).",
+			"p2": "Por ejemplo, en el método de cálculo del manual (figura 10-5, p. 10-7), una aeronave con un peso vacío de 2,100 lb a 78.3 in, 340 lb de ocupantes de los asientos delanteros a 85.0 in, 350 lb de ocupantes de los asientos traseros a 121.0 in, 75 galones de AVGAS (450 lb) a 75.0 in y 80 lb de equipaje a 150.0 in pesa 3,320 lb, con un momento total de 281,430 lb-in. Su CG es 281,430 ÷ 3,320 = 84.8 in. Estos valores son las estaciones predeterminadas de la calculadora."
+		},
+		"fuelAndStandardWeights": {
+			"heading": "Combustible y pesos estándar",
+			"p1": "Las estaciones de combustible usan la cantidad de combustible en la unidad de combustible, convertida a peso con la densidad del tipo de combustible elegido: 6.0 lb por galón estadounidense para AVGAS y 6.68 lb por galón estadounidense para Jet A (Aircraft Weight and Balance Handbook de la FAA, FAA-H-8083-1B). El Pilot's Handbook of Aeronautical Knowledge da 6.8 lb por galón estadounidense como peso estándar de Jet A (p. 10-5).",
+			"p2": "Si es posible, usa los pesos reales de las personas y del equipaje, y el peso vacío, los brazos y las densidades del combustible de los registros de peso y balance de la aeronave y de su manual de vuelo (AFM/POH). Tienen prioridad sobre los valores de esta calculadora."
+		},
+		"cgLimits": {
+			"heading": "Cómo comprobar los límites del CG",
+			"p1": "La calculadora compara el peso total con un peso máximo de despegue opcional, pero no comprueba los límites del CG. La envolvente del CG de muchas aeronaves no es un intervalo sencillo: el límite delantero a menudo se mueve hacia atrás con pesos mayores, así que un único par de límites delantero y trasero podría mostrar una carga como dentro de los límites cuando no lo está. Comprueba en el gráfico de la envolvente del manual de vuelo de tu aeronave que el punto del peso total y el CG, o del peso total y el momento/1000, está dentro de los límites."
+		}
+	}
+}

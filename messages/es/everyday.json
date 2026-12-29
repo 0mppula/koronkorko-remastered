@@ -1,0 +1,25 @@
+{
+	"options": {
+		"percentageKinds": {
+			"percentOf": "¿Cuánto es un porcentaje de un número?",
+			"percentageShare": "¿Qué porcentaje es un número de otro?",
+			"percentageChange": "¿En qué porcentaje cambió un número?",
+			"applyChange": "¿Cuánto es un número después de un cambio porcentual?",
+			"beforeChange": "¿Cuánto era un número antes de un cambio porcentual?"
+		}
+	},
+	"percentage": {
+		"kind": "¿Qué quieres calcular?",
+		"percentage": "Porcentaje",
+		"part": "Parte",
+		"total": "Total",
+		"from": "Valor inicial",
+		"to": "Valor final",
+		"change": "Cambio porcentual",
+		"numberBefore": "Número antes del cambio",
+		"numberAfter": "Número después del cambio",
+		"changeHint": "Usa el signo menos para una disminución.",
+		"result": "Resultado",
+		"difference": "Diferencia"
+	}
+}

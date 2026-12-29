@@ -37,6 +37,7 @@ import enEveryday from '@/messages/en/everyday.json';
 import enFinance from '@/messages/en/finance.json';
 import enFitness from '@/messages/en/fitness.json';
 import enValidation from '@/messages/en/validation.json';
+import esFitness from '@/messages/es/fitness.json';
 import fiFitness from '@/messages/fi/fitness.json';
 import svFitness from '@/messages/sv/fitness.json';
 
@@ -227,6 +228,7 @@ describe('fitness option messages', () => {
 	it.each([
 		['fi', fiFitness.options.fitnessActivities],
 		['sv', svFitness.options.fitnessActivities],
+		['es', esFitness.options.fitnessActivities],
 	] as const)('keeps the numbers and units of every activity label in %s', (locale, labels) => {
 		const tokens = (label: string) => label.match(/<?\d+(?:\.\d+)?|mph|km\/h|min\/mile|\bW\b/g);
 

@@ -1,0 +1,27 @@
+{
+	"sections": {
+		"technologies": "Tecnologías",
+		"resources": "Herramientas",
+		"developer": "Desarrollador",
+		"other": "Otros"
+	},
+	"links": {
+		"portfolio": "Portafolio de Omar Kraidié",
+		"github": "GitHub de Omar Kraidié",
+		"moneyMapper": "Proyecto: Money Mapper",
+		"coinCaps": "Proyecto: CoinCaps",
+		"koronKorkoMern": "Proyecto: KoronKorko (MERN)",
+		"technologyBooks": "Libros de tecnología",
+		"compoundInterestWikipedia": "Interés compuesto (Wikipedia)",
+		"privacy": "Privacidad"
+	},
+	"social": {
+		"github": "GitHub",
+		"linkedin": "LinkedIn",
+		"email": "Correo electrónico",
+		"sourceCode": "Código fuente"
+	},
+	"developedBy": "Desarrollado por",
+	"madeInFinland": "Hecho en Finlandia",
+	"allRightsReserved": "Todos los derechos reservados."
+}

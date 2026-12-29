@@ -26,7 +26,7 @@ export const themes = ['light', 'dark', 'system'] as const;
 
 export type Theme = (typeof themes)[number];
 
-export const locales = ['en', 'fi', 'sv'] as const;
+export const locales = ['en', 'fi', 'sv', 'es'] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -37,6 +37,7 @@ export const localeNames: Record<Locale, string> = {
 	en: 'English',
 	fi: 'Suomi',
 	sv: 'Svenska',
+	es: 'Español',
 };
 
 export const featuredApps = [

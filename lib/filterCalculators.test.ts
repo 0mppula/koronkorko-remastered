@@ -9,6 +9,7 @@ import {
 } from '@/lib/filterCalculators';
 import enCalculators from '@/messages/en/calculators.json';
 import enLanding from '@/messages/en/landing.json';
+import esCalculators from '@/messages/es/calculators.json';
 
 const list = [
 	{ name: 'Markup Calculator', category: 'finance', description: 'Selling price and cost.' },
@@ -45,6 +46,13 @@ const englishCalculators = calculators.map((calculator) => ({
 	...calculator,
 	name: enCalculators[calculator.id].name,
 	description: enCalculators[calculator.id].description,
+}));
+
+const spanishCalculators = calculators.map((calculator) => ({
+	...calculator,
+	name: esCalculators[calculator.id].name,
+	englishName: enCalculators[calculator.id].name,
+	description: esCalculators[calculator.id].description,
 }));
 
 const names = (result: readonly { name: string }[]) => result.map((c) => c.name);
@@ -200,6 +208,15 @@ describe('filterCalculators', () => {
 			expect(result.every((c) => c.category === category.value)).toBe(true);
 		}
 	});
+
+	it.each(['interés compuesto', 'interes compuesto', 'compound interest'])(
+		'finds the compound interest calculator in Spanish with "%s"',
+		(query) => {
+			expect(names(filterCalculators(spanishCalculators, query, 'all'))).toEqual([
+				'Calculadora de interés compuesto',
+			]);
+		}
+	);
 });
 
 describe('splitHighlight', () => {

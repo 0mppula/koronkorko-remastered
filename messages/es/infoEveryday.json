@@ -1,0 +1,23 @@
+{
+	"percentage": {
+		"title": "¿Qué es un porcentaje?",
+		"p1": "Por ciento significa por cada cien: el 15\u00a0% de un número son 15 centésimas partes de él. La calculadora responde a las cinco preguntas más habituales sobre porcentajes.",
+		"formulas": {
+			"heading": "Fórmulas y ejemplos",
+			"percentOf": "Resultado = total × porcentaje ÷ 100. El 15\u00a0% de 80 es 80 × 15 ÷ 100 = 12.",
+			"percentageShare": "Resultado = parte ÷ total × 100. 12 de 80 es 12 ÷ 80 × 100 = 15\u00a0%.",
+			"percentageChange": "Resultado = (valor final − valor inicial) ÷ |valor inicial| × 100. De 80 a 92 es (92 − 80) ÷ 80 × 100 = 15\u00a0%.",
+			"applyChange": "Resultado = número antes del cambio × (1 + cambio ÷ 100). 80 más el 15\u00a0% es 80 × 1.15 = 92.",
+			"beforeChange": "Resultado = número después del cambio ÷ (1 + cambio ÷ 100). Un número que es 92 después de subir un 15\u00a0% era 92 ÷ 1.15 = 80.",
+			"negativeAndZero": "Un cambio se mide respecto al tamaño del primer número sin su signo, |valor inicial|. Por eso, de −80 a −60 hay una subida del 25\u00a0%, no una bajada. Un cambio desde 0 no tiene porcentaje, porque nada puede medirse respecto a cero."
+		},
+		"percentagePoints": {
+			"heading": "Por ciento y puntos porcentuales",
+			"p1": "La diferencia entre dos porcentajes se da en puntos porcentuales. Una tasa que sube del 4\u00a0% al 5\u00a0% sube 1 punto porcentual, o un 25 por ciento."
+		},
+		"undo": {
+			"heading": "Por qué −20\u00a0% no anula +20\u00a0%",
+			"p1": "100 más el 20\u00a0% es 120. 120 menos el 20\u00a0% es 96. El segundo 20\u00a0% se toma de un número mayor."
+		}
+	}
+}

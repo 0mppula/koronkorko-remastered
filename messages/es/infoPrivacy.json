@@ -1,0 +1,76 @@
+{
+	"title": "Privacidad",
+	"intro": "Esta página explica qué guarda KoronKorko sobre ti, por qué y qué puedes hacer al respecto.",
+	"updated": "Última actualización: {date}",
+	"translationNote": "Esta es una traducción. Si difiere del texto en inglés, prevalece el texto en inglés.",
+	"responsible": {
+		"title": "Quién es responsable",
+		"company": "{company}, número de identificación de empresa {businessId}"
+	},
+	"withoutAccount": {
+		"title": "Puedes usar todas las calculadoras sin una cuenta",
+		"p1": "Los valores que escribes en una calculadora se quedan en tu navegador. Solo se nos envían cuando guardas el cálculo, y para guardar se necesita una cuenta.",
+		"p2": "Lo que escribes en la búsqueda de la página de inicio pasa a formar parte de la dirección de la página. Por eso se nos envía y puede aparecer en nuestras estadísticas de páginas."
+	},
+	"account": {
+		"title": "Qué guardamos cuando inicias sesión",
+		"items": {
+			"profile": "Tu nombre, tu dirección de correo electrónico y tu imagen de Google o GitHub, para tu cuenta.",
+			"signIn": "Tu número de usuario en Google o GitHub y las claves de inicio de sesión que nos dan, para que puedas iniciar sesión.",
+			"preferences": "Tu tema, tu moneda, tus unidades y tu idioma, para que tengas los mismos ajustes en todos tus dispositivos.",
+			"calculations": "Los cálculos que guardas, con sus nombres y las fechas en que los guardaste y los cambiaste, para que puedas volver a abrirlos.",
+			"consents": "Los consentimientos que das: para qué, a qué versión del texto, en qué idioma y cuándo, y cuándo los retiraste.",
+			"premium": "Si compras Premium, tu número de cliente en Stripe, tu plan, su periodo y sus fechas. Los datos de tu tarjeta se los das a Stripe y nosotros no los guardamos."
+		},
+		"p1": "En la <link>página Cuenta</link> puedes descargar estos datos, retirar un consentimiento y eliminar tu cuenta."
+	},
+	"health": {
+		"title": "Valores relacionados con la salud",
+		"p1": "Los cálculos guardados de zonas de frecuencia cardíaca y de calorías contienen valores como tu edad, tu frecuencia cardíaca y tu peso corporal, que pueden considerarse datos relativos a la salud. Los guardamos solo con tu consentimiento. Puedes retirarlo en cualquier momento en la página Cuenta, y entonces se eliminan los valores guardados.",
+		"p2": "Los cálculos de este tipo que guardaste antes de que empezáramos a pedir el consentimiento se conservan hasta que los elimines. Te lo pedimos cuando cambias uno."
+	},
+	"browser": {
+		"title": "Las cookies y lo que se queda en tu navegador",
+		"p1": "Solo usamos las cookies que necesitan el inicio de sesión y el idioma. Ninguna te sigue a otros sitios web.",
+		"items": {
+			"visit": "En tu primera visita se crean dos cookies para el inicio de sesión, aunque nunca inicies sesión. Protegen el inicio de sesión y recuerdan a qué página volver. Duran hasta que cierras el navegador.",
+			"signIn": "Cuando inicias sesión, otras cookies protegen el inicio de sesión durante un máximo de 15 minutos, y una mantiene tu sesión abierta hasta 30 días después de tu última visita.",
+			"language": "Una cookie recuerda durante un año el idioma que elegiste.",
+			"storage": "Tu navegador también guarda tu tema, tu moneda y tus unidades, el enlace de pago que elegiste hasta que inicias sesión y la hora de la última comprobación de la sesión, para que todas tus pestañas abiertas coincidan."
+		}
+	},
+	"statistics": {
+		"title": "Estadísticas de páginas",
+		"p1": "Vercel Web Analytics cuenta las visitas a las páginas sin cookies. De cada visita registra la dirección de la página, la hora, la página de la que vienes, tu ubicación aproximada (país, región y ciudad) y tu navegador, tu sistema operativo y tu tipo de dispositivo.",
+		"p2": "Distingue a los visitantes con un código creado a partir de la solicitud. El código se descarta después de 24 horas."
+	},
+	"reasons": {
+		"title": "Por qué podemos guardarlo",
+		"items": {
+			"service": "Tu cuenta, tus ajustes y tus cálculos guardados: para prestar el servicio que pediste.",
+			"healthValues": "Los cálculos guardados de zonas de frecuencia cardíaca y de calorías: porque diste tu consentimiento.",
+			"consents": "El registro de tus consentimientos: porque la ley nos exige poder demostrarlos.",
+			"payments": "Los registros de pagos: porque los exige la legislación contable.",
+			"statistics": "Las estadísticas de páginas: porque tenemos un interés legítimo en saber qué páginas se usan."
+		}
+	},
+	"others": {
+		"title": "Quién más trata los datos",
+		"items": {
+			"vercel": "Vercel gestiona el sitio web, en servidores de Estados Unidos, y las estadísticas de páginas. Recibe tu dirección IP, como ocurre con el proveedor de alojamiento de cualquier sitio web.",
+			"mongodb": "MongoDB gestiona nuestra base de datos. Está en Estocolmo, Suecia, en el centro de datos de Amazon.",
+			"signIn": "Google o GitHub, según lo que elijas, gestiona el inicio de sesión. Tu navegador también carga tu imagen directamente desde allí.",
+			"stripe": "Stripe gestiona los pagos. Recibe tu dirección de correo electrónico cuando abres la página de pago."
+		},
+		"p1": "Estas empresas también pueden tratar datos fuera de la Unión Europea.",
+		"p2": "No vendemos tus datos ni mostramos publicidad."
+	},
+	"retention": {
+		"title": "Cuánto tiempo lo conservamos",
+		"items": {
+			"calculations": "Los cálculos guardados: hasta que los elimines, retires el consentimiento que necesitan o elimines tu cuenta.",
+			"account": "Tu cuenta, tus ajustes y tus consentimientos, también los que retiraste: hasta que elimines tu cuenta. Puedes hacerlo en la página Cuenta cuando no tengas una suscripción activa.",
+			"payments": "Los registros de pagos: seis años después del final del año, como exige la legislación contable."
+		}
+	}
+}

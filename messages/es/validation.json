@@ -1,0 +1,304 @@
+{
+	"notAuthorized": "Sin autorización",
+	"calculationLimitReached": "Has alcanzado el número máximo de cálculos que permite tu plan.",
+	"somethingWentWrong": "Algo salió mal",
+	"invalidRequestBody": "El contenido de la solicitud no es válido",
+	"consentRequired": "Se necesita tu consentimiento para guardar esto.",
+	"generic": {
+		"required": "{field}: el valor es obligatorio",
+		"notString": "{field}: el valor tiene que ser un texto",
+		"tooLong": "{field}: el valor no puede tener más de {max} caracteres",
+		"notNumber": "{field}: el valor tiene que ser un número",
+		"notFinite": "{field}: el valor tiene que ser un número finito",
+		"negative": "{field}: el valor no puede ser negativo",
+		"greaterThan": "{field}: el valor tiene que ser mayor que {limit}",
+		"min": "{field}: el valor no puede ser menor que {limit}",
+		"max": "{field}: el valor no puede ser mayor que {limit}",
+		"atLeast": "{field}: el valor tiene que ser como mínimo {limit}",
+		"between": "{field}: el valor tiene que estar entre {min} y {max}",
+		"wholeNumber": "{field}: el valor tiene que ser un número entero"
+	},
+	"calculationName": {
+		"fields": { "name": "Nombre" },
+		"empty": "El nombre no puede estar vacío"
+	},
+	"preferences": {
+		"invalidTheme": "Tema no válido",
+		"invalidCurrency": "Moneda no válida",
+		"invalidLanguage": "Idioma no válido",
+		"unitsRequired": "Las preferencias de unidades son obligatorias",
+		"invalidUnit": {
+			"speed": "Unidad de velocidad no válida",
+			"altitude": "Unidad de altitud no válida",
+			"temperature": "Unidad de temperatura no válida",
+			"pressure": "Unidad de presión no válida",
+			"fuel": "Unidad de combustible no válida",
+			"distance": "Unidad de distancia no válida",
+			"verticalSpeed": "Unidad de velocidad vertical no válida",
+			"weight": "Unidad de peso no válida",
+			"arm": "Unidad del brazo no válida",
+			"runningDistance": "Unidad de distancia de carrera no válida",
+			"pace": "Unidad de ritmo no válida"
+		}
+	},
+	"account": {
+		"invalidConfirmation": "Escribe {word} para confirmar",
+		"invalidConsent": "Consentimiento desconocido",
+		"subscriptionRunning": "No puedes eliminar tu cuenta mientras tengas una suscripción activa"
+	},
+	"markup": {
+		"fields": { "cost": "Costo", "salesPrice": "Precio de venta" }
+	},
+	"breakEvenPoint": {
+		"fields": {
+			"fixedCosts": "Costos fijos",
+			"variableCostPerUnit": "Costo variable por unidad",
+			"pricePerUnit": "Precio por unidad"
+		},
+		"priceNotAboveVariableCost": "El precio por unidad tiene que ser mayor que el costo variable por unidad"
+	},
+	"investmentTime": {
+		"fields": {
+			"startingBalance": "Capital inicial",
+			"endingBalance": "Capital final",
+			"annualInterestRate": "Tasa de interés anual"
+		},
+		"endingNotAboveStarting": "El capital final tiene que ser mayor que el capital inicial",
+		"startingNotBelowEnding": "El capital inicial tiene que ser menor que el capital final"
+	},
+	"presentValue": {
+		"fields": {
+			"startingBalance": "Valor futuro",
+			"duration": "Duración",
+			"durationMultiplier": "Unidad de tiempo",
+			"discountRate": "Tasa de descuento"
+		}
+	},
+	"annualizedReturn": {
+		"fields": {
+			"startingBalance": "Valor inicial",
+			"endingBalance": "Valor final",
+			"duration": "Duración",
+			"durationMultiplier": "Unidad de tiempo"
+		}
+	},
+	"compoundInterest": {
+		"fields": {
+			"startingBalance": "Capital inicial",
+			"contribution": "Aportaciones",
+			"contributionMultiplier": "Multiplicador de las aportaciones",
+			"contributionFrequency": "Frecuencia de las aportaciones",
+			"interestRate": "Tasa de interés",
+			"compoundFrequency": "Frecuencia de capitalización",
+			"duration": "Duración",
+			"durationMultiplier": "Unidad de tiempo"
+		},
+		"invalidContributionMultiplier": "El multiplicador de las aportaciones tiene que ser -1 o 1"
+	},
+	"eventProbability": {
+		"fields": {
+			"eventProbabilityPercent": "Probabilidad del evento",
+			"eventTries": "Número total de intentos"
+		}
+	},
+	"priceToEarningsRatio": {
+		"fields": {
+			"sharePrice": "Precio de la acción",
+			"earningsPerShare": "Ganancias por acción"
+		}
+	},
+	"dollarCostAverage": {
+		"fields": {
+			"initialInvestment": "Inversión inicial",
+			"sharePrice": "Precio de la acción",
+			"deposit": "Depósito",
+			"depositFrequency": "Frecuencia de los depósitos",
+			"interestRate": "Tasa de interés",
+			"compoundFrequency": "Frecuencia de capitalización",
+			"duration": "Duración",
+			"durationMultiplier": "Unidad de tiempo"
+		}
+	},
+	"enterpriseValue": {
+		"fields": {
+			"sharePrice": "Precio de la acción",
+			"sharesOutstanding": "Acciones en circulación",
+			"cash": "Efectivo total",
+			"debt": "Deuda total"
+		}
+	},
+	"liquidationPrice": {
+		"fields": { "entryPrice": "Precio de entrada", "leverageRatio": "Apalancamiento" },
+		"leverageBelowOne": "El apalancamiento no puede ser menor que 1"
+	},
+	"dividendYield": {
+		"fields": {
+			"dividendAmount": "Importe del dividendo",
+			"distributionFrequency": "Frecuencia de pago",
+			"sharePrice": "Precio de la acción"
+		}
+	},
+	"crosswind": {
+		"fields": {
+			"runwayHeading": "Rumbo de la pista",
+			"windDirection": "Dirección del viento",
+			"windSpeed": "Velocidad del viento",
+			"gustSpeed": "Velocidad de la ráfaga"
+		},
+		"gustNotAboveWind": "La velocidad de la ráfaga tiene que ser mayor que la velocidad del viento"
+	},
+	"windTriangle": {
+		"fields": {
+			"trueCourse": "Derrota verdadera",
+			"trueAirspeed": "Velocidad verdadera",
+			"windDirection": "Dirección del viento",
+			"windSpeed": "Velocidad del viento"
+		},
+		"crosswindExceedsTrueAirspeed": "La componente de viento cruzado es mayor que la velocidad verdadera, así que no se puede volar esta derrota",
+		"groundspeedNotPositive": "El viento es demasiado fuerte: la velocidad respecto al suelo sería cero o negativa"
+	},
+	"densityAltitude": {
+		"fields": {
+			"fieldElevation": "Elevación del aeródromo",
+			"qnh": "QNH",
+			"outsideAirTemperature": "Temperatura exterior del aire"
+		}
+	},
+	"trueAirspeed": {
+		"fields": {
+			"calibratedAirspeed": "Velocidad calibrada",
+			"pressureAltitude": "Altitud de presión",
+			"outsideAirTemperature": "Temperatura exterior del aire"
+		},
+		"machOneOrMore": "La velocidad calibrada da Mach 1 o más a esta altitud de presión; solo se admiten velocidades subsónicas"
+	},
+	"fuelPlanning": {
+		"fields": {
+			"fuelBurnRate": "Consumo de combustible",
+			"flightTime": "Tiempo de vuelo",
+			"reserveTime": "Tiempo de reserva",
+			"taxiFuel": "Combustible para el rodaje",
+			"extraFuel": "Combustible extra"
+		},
+		"invalidFuelType": "El tipo de combustible tiene que ser AVGAS o Jet A"
+	},
+	"timeSpeedDistance": {
+		"fields": {
+			"distance": "Distancia",
+			"groundspeed": "Velocidad respecto al suelo",
+			"time": "Tiempo"
+		},
+		"invalidSolveFor": "Elige qué calcular: la distancia, la velocidad respecto al suelo o el tiempo",
+		"resultingDistance": "La distancia resultante sería mayor que {limit}",
+		"resultingGroundspeed": "La velocidad respecto al suelo resultante sería mayor que {limit}",
+		"resultingTime": "El tiempo resultante sería mayor que {limit}"
+	},
+	"runningPace": {
+		"fields": { "distance": "Distancia", "time": "Tiempo", "pace": "Ritmo" },
+		"invalidSolveFor": "Elige qué calcular: el ritmo, el tiempo o la distancia",
+		"resultingDistance": "La distancia resultante sería mayor que {limit}",
+		"resultingTime": "El tiempo resultante sería mayor que {limit}",
+		"resultingPaceFaster": "El ritmo resultante sería más rápido que {limit}",
+		"resultingPaceSlower": "El ritmo resultante sería más lento que {limit}"
+	},
+	"heading": {
+		"fields": {
+			"trueHeading": "Rumbo verdadero",
+			"variation": "Declinación magnética",
+			"deviationCorrection": "Corrección del desvío"
+		},
+		"invalidVariationDirection": "La declinación magnética tiene que ser este u oeste"
+	},
+	"cloudBase": {
+		"fields": {
+			"temperature": "Temperatura",
+			"dewPoint": "Punto de rocío",
+			"elevation": "Elevación del aeródromo"
+		},
+		"dewPointAboveTemperature": "El punto de rocío no puede ser mayor que la temperatura",
+		"resultingCloudBase": "La base de las nubes resultante estaría por encima de {limit} MSL"
+	},
+	"glideDistance": {
+		"fields": {
+			"altitude": "Altitud",
+			"terrainElevation": "Elevación del terreno",
+			"glideRatio": "Relación de planeo",
+			"glideTrueAirspeed": "Velocidad verdadera en planeo",
+			"windSpeed": "Velocidad del viento"
+		},
+		"invalidWindType": "Elige viento de frente o de cola",
+		"altitudeNotAboveTerrain": "La altitud tiene que ser mayor que la elevación del terreno",
+		"trueAirspeedRequiredWithWind": "La velocidad verdadera en planeo es obligatoria cuando se indica un viento",
+		"headwindNotBelowTrueAirspeed": "El viento de frente tiene que ser menor que la velocidad verdadera en planeo"
+	},
+	"turnPerformance": {
+		"fields": {
+			"trueAirspeed": "Velocidad verdadera",
+			"bankAngle": "Ángulo de inclinación lateral",
+			"stallSpeed": "Velocidad de pérdida"
+		}
+	},
+	"descentPlanning": {
+		"fields": {
+			"currentAltitude": "Altitud actual",
+			"targetAltitude": "Altitud objetivo",
+			"groundspeed": "Velocidad respecto al suelo",
+			"verticalSpeed": "Velocidad vertical",
+			"descentAngle": "Ángulo de descenso",
+			"distance": "Distancia"
+		},
+		"invalidSolveFor": "Elige qué calcular: el comienzo del descenso o la velocidad vertical necesaria",
+		"invalidDescentInput": "Elige si el descenso es por velocidad vertical o por ángulo de descenso",
+		"targetNotBelowCurrent": "La altitud objetivo tiene que ser menor que la altitud actual",
+		"resultingDistance": "La distancia resultante sería mayor que {limit}",
+		"resultingVerticalSpeed": "La velocidad vertical resultante sería mayor que {limit}",
+		"resultingDescentAngle": "El ángulo de descenso resultante sería mayor que {limit}"
+	},
+	"weightAndBalance": {
+		"fields": {
+			"stationName": "Nombre de la estación",
+			"weight": "Peso",
+			"fuel": "Combustible",
+			"arm": "Brazo",
+			"maxTakeoffWeight": "Peso máximo de despegue",
+			"fuelWeight": "Peso del combustible",
+			"totalWeight": "Peso total"
+		},
+		"invalidStationType": "El tipo de estación tiene que ser peso o combustible",
+		"minStations": "Añade al menos una estación",
+		"maxStations": "Puedes añadir como máximo {max} estaciones",
+		"invalidFuelType": "El tipo de combustible tiene que ser AVGAS o Jet A"
+	},
+	"oneRepMax": {
+		"fields": { "weight": "Peso levantado", "reps": "Repeticiones" }
+	},
+	"heartRateZones": {
+		"fields": {
+			"age": "Edad",
+			"restingHeartRate": "Frecuencia cardíaca en reposo",
+			"maxHeartRate": "Frecuencia cardíaca máxima"
+		},
+		"restingNotBelowMax": "La frecuencia cardíaca en reposo tiene que ser menor que la máxima ({maxHeartRate})"
+	},
+	"caloriesBurned": {
+		"fields": { "bodyWeight": "Peso corporal", "duration": "Duración" },
+		"invalidActivity": "Elige una actividad de la lista"
+	},
+	"percentage": {
+		"fields": {
+			"percentage": "Porcentaje",
+			"part": "Parte",
+			"total": "Total",
+			"from": "Valor inicial",
+			"to": "Valor final",
+			"change": "Cambio porcentual",
+			"numberBefore": "Número antes del cambio",
+			"numberAfter": "Número después del cambio"
+		},
+		"invalidKind": "Elige una de las preguntas de la lista",
+		"shareOfZero": "No se puede calcular un porcentaje de cero",
+		"changeFromZero": "Un cambio desde cero no tiene porcentaje",
+		"nothingLeft": "Después de un cambio de −100\u00a0% no queda nada, así que no se puede calcular el número anterior",
+		"resultTooLarge": "El resultado es demasiado grande"
+	}
+}

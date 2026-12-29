@@ -1,0 +1,67 @@
+{
+	"options": {
+		"runningPaceSolveForOptions": {
+			"pace": "Ritmo",
+			"time": "Tiempo",
+			"distance": "Distancia"
+		},
+		"fitnessActivities": {
+			"walkingModerate": "Caminar, 2.8 a 3.4 mph / 4.5–5.5 km/h, ritmo moderado",
+			"walkingBrisk": "Caminar, 3.5 a 3.9 mph / 5.6–6.3 km/h, a paso ligero, como ejercicio",
+			"hiking": "Senderismo, ritmo normal, campos y laderas, sin carga",
+			"runningSlow": "Correr, 5.0 a 5.2 mph / 8.0–8.4 km/h (12 min/mile)",
+			"runningModerate": "Correr, 6-6.3 mph / 9.7–10.1 km/h (10 min/mile)",
+			"runningFast": "Correr, 7.5 mph / 12.1 km/h (8 min/mile)",
+			"cyclingLeisure": "Ciclismo, <10 mph / <16.1 km/h, de paseo",
+			"cyclingModerate": "Ciclismo, 12-13.9 mph / 19.3–22.4 km/h, de paseo, esfuerzo moderado",
+			"swimmingSlow": "Natación en piscina, estilo libre, lenta, recreativa",
+			"swimmingFast": "Natación en piscina, estilo libre, rápida, esfuerzo vigoroso",
+			"weightTraining": "Entrenamiento con pesas, varios ejercicios, 8–15 repeticiones",
+			"weightTrainingVigorous": "Levantamiento de pesas, powerlifting o culturismo, vigoroso",
+			"ellipticalModerate": "Bicicleta elíptica, esfuerzo moderado",
+			"rowingMachineModerate": "Remo, en máquina de remo, <100 W, moderado",
+			"yoga": "Yoga, en general"
+		}
+	},
+	"oneRepMax": {
+		"weightLifted": "Peso levantado",
+		"reps": "Repeticiones",
+		"estimatedOneRepMaxEpley": "1RM estimada (Epley)",
+		"estimatedOneRepMaxBrzycki": "1RM estimada (Brzycki)",
+		"accuracy": "Precisión",
+		"accuracyNote": "Con más de unas 10 repeticiones, las fórmulas difieren mucho entre sí y las estimaciones son menos fiables.",
+		"percentOfOneRepMax": "% de la 1RM (Epley)",
+		"load": "Carga"
+	},
+	"heartRateZones": {
+		"age": "Edad",
+		"restingHeartRate": "Frecuencia cardíaca en reposo",
+		"restingHeartRateOptional": "Frecuencia cardíaca en reposo (opcional)",
+		"maxHeartRateOptional": "Frecuencia cardíaca máxima (opcional)",
+		"maxHeartRateMeasured": "Frecuencia cardíaca máxima (medida)",
+		"maxHeartRateEstimated": "Frecuencia cardíaca máxima (estimada)",
+		"method": "Método",
+		"methods": {
+			"heartRateReserve": "Reserva de frecuencia cardíaca (Karvonen)",
+			"maxHeartRate": "Porcentaje de la frecuencia cardíaca máxima"
+		},
+		"zone": "Zona",
+		"zoneNumber": "Zona {zone}",
+		"heartRateRange": "Intervalo de frecuencia cardíaca"
+	},
+	"caloriesBurned": {
+		"activity": "Actividad",
+		"selectActivity": "Elige una actividad",
+		"bodyWeight": "Peso corporal",
+		"duration": "Duración",
+		"met": "MET",
+		"metValue": "{met} MET, código {code}",
+		"caloriesBurned": "Calorías quemadas"
+	},
+	"runningPace": {
+		"solveFor": "Qué calcular",
+		"distance": "Distancia",
+		"time": "Tiempo",
+		"pace": "Ritmo"
+	}
+}

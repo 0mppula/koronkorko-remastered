@@ -1,0 +1,26 @@
+{
+	"title": "Elige una calculadora",
+	"searchLabel": "Buscar calculadoras",
+	"searchPlaceholder": "Buscar calculadoras...",
+	"filterLabel": "Filtrar por categoría",
+	"allCategories": "Todas",
+	"calculatorCount": "{count, plural, one {# calculadora} other {# calculadoras}}",
+	"categoryCalculator": {
+		"finance": "Calculadora de finanzas",
+		"aviation": "Calculadora de aviación",
+		"fitness": "Calculadora de fitness",
+		"everyday": "Calculadora para la vida diaria"
+	},
+	"featuredApps": "Aplicaciones destacadas",
+	"appDescriptions": {
+		"moneyMapper": "Una aplicación para llevar todas tus finanzas personales. Permite seguir y visualizar el dinero, los ingresos, el patrimonio neto, las deudas y todo lo demás.",
+		"coinCaps": "Una aplicación web para consultar las 250 criptomonedas más valiosas por capitalización de mercado.",
+		"koronKorkoMern": "Una versión anterior de KoronKorko creada con las tecnologías MERN. Hace lo mismo que la actual: permite usar varias calculadoras financieras y guardar los resultados. La versión actual tiene, sin embargo, pequeñas mejoras.",
+		"wsbTickers": "Consulta la opinión sobre las 50 acciones más mencionadas en reddit.com/r/wallstreetbets antes del cierre de su API el 14 de octubre de 2023."
+	},
+	"homeTitle": "Inicio",
+	"description": "Una aplicación web con calculadoras fáciles de usar para finanzas, aviación, fitness y la vida diaria.",
+	"redirectingTitle": "Redirigiendo",
+	"thankYouTitle": "Gracias",
+	"thankYouMessage": "Felicidades. Ya tienes KoronKorko Premium. 🎉"
+}
