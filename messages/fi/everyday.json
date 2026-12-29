@@ -1,0 +1,25 @@
+{
+	"options": {
+		"percentageKinds": {
+			"percentOf": "Paljonko on tietty prosenttiosuus luvusta?",
+			"percentageShare": "Kuinka monta prosenttia luku on toisesta luvusta?",
+			"percentageChange": "Kuinka monta prosenttia luku muuttui?",
+			"applyChange": "Mikä luku on prosentuaalisen muutoksen jälkeen?",
+			"beforeChange": "Mikä luku oli ennen prosentuaalista muutosta?"
+		}
+	},
+	"percentage": {
+		"kind": "Mitä haluat laskea?",
+		"percentage": "Prosentti",
+		"part": "Osa",
+		"total": "Kokonaismäärä",
+		"from": "Alkuarvo",
+		"to": "Loppuarvo",
+		"change": "Muutos prosentteina",
+		"numberBefore": "Luku ennen muutosta",
+		"numberAfter": "Luku muutoksen jälkeen",
+		"changeHint": "Merkitse vähennys miinusmerkillä.",
+		"result": "Tulos",
+		"difference": "Erotus"
+	}
+}

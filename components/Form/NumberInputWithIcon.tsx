@@ -8,7 +8,7 @@ import CurrencyIcon from '../CurrencyIcon';
 import { InputProps } from '../ui/input';
 
 interface NumberInputWithIconProps extends InputProps {
-	iconType?: 'currency' | 'percentage' | 'unit';
+	iconType?: 'currency' | 'percentage' | 'unit' | 'none';
 	unitSymbol?: string;
 	// The unit's display digits (getUnitFractionDigits); inputs show at least 2.
 	fractionDigits?: number;
@@ -91,9 +91,11 @@ const NumberInputWithIcon = React.forwardRef<HTMLInputElement, NumberInputWithIc
 					{...props}
 				/>
 
-				<div className="absolute top-[4px] right-[4px] pointer-events-none flex items-center justify-center p-2 transition-all text-neutral-700 dark:text-neutral-300">
-					{getIcon()}
-				</div>
+				{iconType !== 'none' && (
+					<div className="absolute top-[4px] right-[4px] pointer-events-none flex items-center justify-center p-2 transition-all text-neutral-700 dark:text-neutral-300">
+						{getIcon()}
+					</div>
+				)}
 			</div>
 		);
 	}

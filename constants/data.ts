@@ -232,6 +232,47 @@ export const runningPaceSolveForOptions = [
 	{ value: 'distance' },
 ] as const;
 
+// Labels of the everyday option lists are in messages/<locale>/everyday.json (options), by value.
+// Each question asks for two numbers, in this order. A label is a key of everyday.percentage and of
+// validation.percentage.fields: the same number has another name in another question.
+export const percentageKinds = [
+	{
+		value: 'percentOf',
+		fields: [
+			{ name: 'percentage', label: 'percentage' },
+			{ name: 'total', label: 'total' },
+		],
+	},
+	{
+		value: 'percentageShare',
+		fields: [
+			{ name: 'part', label: 'part' },
+			{ name: 'total', label: 'total' },
+		],
+	},
+	{
+		value: 'percentageChange',
+		fields: [
+			{ name: 'from', label: 'from' },
+			{ name: 'to', label: 'to' },
+		],
+	},
+	{
+		value: 'applyChange',
+		fields: [
+			{ name: 'from', label: 'numberBefore' },
+			{ name: 'percentage', label: 'change' },
+		],
+	},
+	{
+		value: 'beforeChange',
+		fields: [
+			{ name: 'to', label: 'numberAfter' },
+			{ name: 'percentage', label: 'change' },
+		],
+	},
+] as const;
+
 // 2024 Adult Compendium (pacompendium.com: walking, running, bicycling, water-activities,
 // conditioning-exercise), measured values only. The km/h in the labels = mph × 1.609344, rounded
 // to 1 decimal.

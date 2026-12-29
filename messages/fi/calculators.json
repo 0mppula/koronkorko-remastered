@@ -2,7 +2,8 @@
 	"categories": {
 		"finance": "Talous",
 		"aviation": "Ilmailu",
-		"fitness": "Kuntoilu"
+		"fitness": "Kuntoilu",
+		"everyday": "Arki"
 	},
 	"compoundInterest": {
 		"name": "Korkoa korolle -laskuri",
@@ -115,5 +116,9 @@
 	"runningPace": {
 		"name": "Juoksuvauhtilaskuri",
 		"description": "Laske juoksuvauhtisi, aikasi tai matkasi, kun kaksi muuta tunnetaan. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+	},
+	"percentage": {
+		"name": "Prosenttilaskuri",
+		"description": "Laske prosenttiosuus luvusta, luvun osuus toisesta luvusta tai muutos prosentteina. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	}
 }

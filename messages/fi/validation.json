@@ -270,5 +270,22 @@
 	"caloriesBurned": {
 		"fields": { "bodyWeight": "Kehonpaino", "duration": "Kesto" },
 		"invalidActivity": "Valitse laji listasta"
+	},
+	"percentage": {
+		"fields": {
+			"percentage": "Prosentti",
+			"part": "Osa",
+			"total": "Kokonaismäärä",
+			"from": "Alkuarvo",
+			"to": "Loppuarvo",
+			"change": "Muutos prosentteina",
+			"numberBefore": "Luku ennen muutosta",
+			"numberAfter": "Luku muutoksen jälkeen"
+		},
+		"invalidKind": "Valitse jokin luettelon kysymyksistä",
+		"shareOfZero": "Nollasta ei voi laskea prosenttiosuutta",
+		"changeFromZero": "Nollasta alkavaa muutosta ei voi ilmaista prosentteina",
+		"nothingLeft": "Kun muutos on −100\u00a0%, mitään ei jää jäljelle, joten lukua ennen muutosta ei voi laskea",
+		"resultTooLarge": "Tulos on liian suuri"
 	}
 }

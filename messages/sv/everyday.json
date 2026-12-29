@@ -1,0 +1,25 @@
+{
+	"options": {
+		"percentageKinds": {
+			"percentOf": "Hur mycket är en viss procent av ett tal?",
+			"percentageShare": "Hur många procent är ett tal av ett annat?",
+			"percentageChange": "Med hur många procent har ett tal förändrats?",
+			"applyChange": "Vad blir ett tal efter en förändring i procent?",
+			"beforeChange": "Vad var ett tal före en förändring i procent?"
+		}
+	},
+	"percentage": {
+		"kind": "Vad vill du beräkna?",
+		"percentage": "Procent",
+		"part": "Del",
+		"total": "Helhet",
+		"from": "Startvärde",
+		"to": "Slutvärde",
+		"change": "Förändring i procent",
+		"numberBefore": "Talet före förändringen",
+		"numberAfter": "Talet efter förändringen",
+		"changeHint": "Använd minustecken för en minskning.",
+		"result": "Resultat",
+		"difference": "Skillnad"
+	}
+}

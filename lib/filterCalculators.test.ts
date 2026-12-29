@@ -16,6 +16,7 @@ const list = [
 	{ name: 'Wind Triangle Calculator', category: 'aviation', description: 'Heading and speed.' },
 	{ name: 'Dividend Yield Calculator', category: 'finance', description: 'Yield of a stock.' },
 	{ name: 'One-Rep Max Calculator', category: 'fitness', description: 'Maximum lift.' },
+	{ name: 'Percentage Calculator', category: 'everyday', description: 'Share of a number.' },
 ] as const;
 
 // Example Finnish texts, not the real messages.
@@ -87,6 +88,10 @@ describe('filterCalculators', () => {
 		expect(names(filterCalculators(list, '', 'fitness'))).toEqual(['One-Rep Max Calculator']);
 	});
 
+	it('returns only the everyday calculators', () => {
+		expect(names(filterCalculators(list, '', 'everyday'))).toEqual(['Percentage Calculator']);
+	});
+
 	it('matches the query in the name or description, ignoring case', () => {
 		expect(names(filterCalculators(list, 'WIND', 'all'))).toEqual([
 			'Crosswind Calculator',
@@ -107,6 +112,10 @@ describe('filterCalculators', () => {
 			'One-Rep Max Calculator',
 		]);
 		expect(filterCalculators(list, 'max', 'aviation')).toEqual([]);
+		expect(names(filterCalculators(list, 'share', 'everyday'))).toEqual([
+			'Percentage Calculator',
+		]);
+		expect(filterCalculators(list, 'share', 'finance')).toEqual([]);
 	});
 
 	it('treats an unknown category as all', () => {

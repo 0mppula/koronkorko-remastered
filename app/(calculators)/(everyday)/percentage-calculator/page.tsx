@@ -1,0 +1,40 @@
+import BackButton from '@/components/Form/BackButton';
+import CalculatorContainer from '@/components/Form/CalculatorContainer';
+import TypographyH1 from '@/components/TypographyH1';
+import { appName } from '@/constants/data';
+import { getCalculatorWithPathname } from '@/lib/utils';
+import { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
+import Calculator from './Calculator';
+import Info from './Info';
+
+const calculator = getCalculatorWithPathname('percentage-calculator');
+
+export async function generateMetadata(): Promise<Metadata> {
+	const t = await getTranslations('calculators');
+
+	return {
+		title: `${t(`${calculator.id}.name`)} - ${appName}`,
+		description: t(`${calculator.id}.description`),
+	};
+}
+
+const page = async () => {
+	const t = await getTranslations('calculators');
+
+	return (
+		<>
+			<TypographyH1>{t(`${calculator.id}.name`)}</TypographyH1>
+
+			<CalculatorContainer>
+				<BackButton />
+
+				<Calculator>
+					<Info />
+				</Calculator>
+			</CalculatorContainer>
+		</>
+	);
+};
+
+export default page;

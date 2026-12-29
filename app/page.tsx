@@ -11,7 +11,7 @@ import { featuredApps } from '@/constants/data';
 import { loadMessages } from '@/i18n/messages';
 import { filterCalculators, parseCategory, splitHighlight } from '@/lib/filterCalculators';
 import { cn } from '@/lib/utils';
-import { Coins, Dumbbell, ExternalLink, Plane, type LucideIcon } from 'lucide-react';
+import { Coins, Dumbbell, ExternalLink, Percent, Plane, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import CalculatorSearch from './CalculatorSearch';
@@ -20,6 +20,7 @@ const categoryIcons: Record<CalculatorCategory, LucideIcon> = {
 	finance: Coins,
 	aviation: Plane,
 	fitness: Dumbbell,
+	everyday: Percent,
 };
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => {
@@ -107,7 +108,7 @@ export default async function page(props: {
 									<Link
 										key={`calculator-${calculator.url}`}
 										href={`/${calculator.url}`}
-										// No route has a loading.tsx, so 28 prefetches wouldn't speed up a click.
+										// No route has a loading.tsx, so prefetching them all wouldn't speed up a click.
 										prefetch={false}
 										className="p-4 hover:bg-muted focus-visible:bg-muted transition-all border-2 relative rounded-lg bg-card group"
 									>

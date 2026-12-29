@@ -2,7 +2,8 @@
 	"categories": {
 		"finance": "Finance",
 		"aviation": "Aviation",
-		"fitness": "Fitness"
+		"fitness": "Fitness",
+		"everyday": "Everyday"
 	},
 	"compoundInterest": {
 		"name": "Compound Interest Calculator",
@@ -115,5 +116,9 @@
 	"runningPace": {
 		"name": "Running Pace Calculator",
 		"description": "Calculate your running pace, time or distance, given the other two. Additionally, logged in users can save their calculations."
+	},
+	"percentage": {
+		"name": "Percentage Calculator",
+		"description": "Calculate a percentage of a number, a share, or a change in percent. Additionally, logged in users can save their calculations."
 	}
 }

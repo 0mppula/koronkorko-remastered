@@ -8,7 +8,8 @@
 	"categoryCalculator": {
 		"finance": "Ekonomikalkylator",
 		"aviation": "Flygkalkylator",
-		"fitness": "Träningskalkylator"
+		"fitness": "Träningskalkylator",
+		"everyday": "Vardagskalkylator"
 	},
 	"featuredApps": "Utvalda appar",
 	"appDescriptions": {
@@ -18,7 +19,7 @@
 		"wsbTickers": "Se sentimentet för de 50 mest omnämnda aktierna på reddit.com/r/wallstreetbets innan dess API stängdes den 14 oktober 2023."
 	},
 	"homeTitle": "Startsida",
-	"description": "En webbapplikation med lättanvända kalkylatorer för ekonomi, flyg och träning.",
+	"description": "En webbapplikation med lättanvända kalkylatorer för ekonomi, flyg, träning och vardag.",
 	"redirectingTitle": "Omdirigerar",
 	"thankYouTitle": "Tack",
 	"thankYouMessage": "Grattis! Du är nu premiummedlem i KoronKorko! 🎉"

@@ -266,5 +266,22 @@
 	"caloriesBurned": {
 		"fields": { "bodyWeight": "Kroppsvikt", "duration": "Tid" },
 		"invalidActivity": "Välj en aktivitet i listan"
+	},
+	"percentage": {
+		"fields": {
+			"percentage": "Procent",
+			"part": "Del",
+			"total": "Helhet",
+			"from": "Startvärde",
+			"to": "Slutvärde",
+			"change": "Förändring i procent",
+			"numberBefore": "Talet före förändringen",
+			"numberAfter": "Talet efter förändringen"
+		},
+		"invalidKind": "Välj en av frågorna i listan",
+		"shareOfZero": "Det går inte att beräkna en procentandel av noll",
+		"changeFromZero": "En förändring från noll kan inte anges i procent",
+		"nothingLeft": "Efter en förändring på −100\u00a0% finns inget kvar, så talet före förändringen kan inte beräknas",
+		"resultTooLarge": "Resultatet är för stort"
 	}
 }

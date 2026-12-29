@@ -23,6 +23,7 @@ import {
 	createLiquidationPriceFormDataSchema,
 	createMarkupFormDataSchema,
 	createOneRepMaxFormDataSchema,
+	createPercentageFormDataSchema,
 	createPresentValueFormDataSchema,
 	createPriceToEarningsRatioFormDataSchema,
 	createRunningPaceFormDataSchema,
@@ -181,6 +182,7 @@ const calculationRegistry: Record<CalculatorId, CalculationRegistryEntry> = {
 		db.runningPaceCalculation,
 		parseInBaseUnits(createRunningPaceFormDataSchema)
 	),
+	percentage: sharedEntry('percentage', parseWith(createPercentageFormDataSchema)),
 };
 
 // The name comes from the address: it is looked up in the list and never used as an object key.

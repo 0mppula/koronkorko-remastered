@@ -1,0 +1,25 @@
+{
+	"options": {
+		"percentageKinds": {
+			"percentOf": "What is a percentage of a number?",
+			"percentageShare": "What percentage is one number of another?",
+			"percentageChange": "By how many percent did a number change?",
+			"applyChange": "What is a number after a change in percent?",
+			"beforeChange": "What was a number before a change in percent?"
+		}
+	},
+	"percentage": {
+		"kind": "What do you want to calculate?",
+		"percentage": "Percentage",
+		"part": "Part",
+		"total": "Total",
+		"from": "From",
+		"to": "To",
+		"change": "Change in percent",
+		"numberBefore": "Number before the change",
+		"numberAfter": "Number after the change",
+		"changeHint": "Use a minus sign for a decrease.",
+		"result": "Result",
+		"difference": "Difference"
+	}
+}

@@ -2,6 +2,7 @@ export const calculatorCategories = [
 	{ value: 'finance' },
 	{ value: 'aviation' },
 	{ value: 'fitness' },
+	{ value: 'everyday' },
 ] as const;
 
 export type CalculatorCategory = (typeof calculatorCategories)[number]['value'];
@@ -146,6 +147,11 @@ export const calculators = [
 		id: 'runningPace',
 		url: 'running-pace-calculator',
 		category: 'fitness',
+	},
+	{
+		id: 'percentage',
+		url: 'percentage-calculator',
+		category: 'everyday',
 	},
 ] as const;
 
