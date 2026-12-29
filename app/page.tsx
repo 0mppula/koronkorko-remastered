@@ -10,8 +10,10 @@ import {
 import { featuredApps } from '@/constants/data';
 import { loadMessages } from '@/i18n/messages';
 import { filterCalculators, parseCategory, splitHighlight } from '@/lib/filterCalculators';
+import { createPageMetadata, websiteStructuredData } from '@/lib/pageMetadata';
 import { cn } from '@/lib/utils';
 import { Coins, Dumbbell, ExternalLink, Percent, Plane, type LucideIcon } from 'lucide-react';
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import CalculatorSearch from './CalculatorSearch';
@@ -32,6 +34,16 @@ const SectionHeading = ({ children }: { children: React.ReactNode }) => {
 		</div>
 	);
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+	const t = await getTranslations('landing');
+
+	return createPageMetadata({
+		path: '/',
+		title: t('homeTitle'),
+		description: t('description'),
+	});
+}
 
 export default async function page(props: {
 	searchParams: Promise<{ q?: string; category?: string }>;
@@ -83,6 +95,11 @@ export default async function page(props: {
 
 	return (
 		<>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }}
+			/>
+
 			<TypographyH1 className="mb-6">{t('title')}</TypographyH1>
 
 			<CalculatorSearch filteredCound={filteredCalculators.length} />

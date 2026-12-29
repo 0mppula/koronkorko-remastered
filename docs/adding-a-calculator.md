@@ -79,7 +79,8 @@ you think is wrong or risky.
 Before saying "go", check that it:
 
 - Lists every file from the plan's "Files to create or change", and nothing outside the scope.
-- Reuses existing helpers and components instead of new ones (see AGENTS.md).
+- Reuses existing helpers and components instead of new ones (see AGENTS.md), such as
+  `createPageMetadata` for the title, the description and the address of the page.
 - Adds no Prisma model, route file or API constant, only a `sharedEntry` in the registry, and gives
   the report as rows (`lib/reportRows/`).
 - Names where each error message appears (field path) and how hidden or optional fields are stored.

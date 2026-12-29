@@ -1,7 +1,7 @@
 import BackButton from '@/components/Form/BackButton';
 import CalculatorContainer from '@/components/Form/CalculatorContainer';
 import TypographyH1 from '@/components/TypographyH1';
-import { appName } from '@/constants/data';
+import { createPageMetadata } from '@/lib/pageMetadata';
 import { getCalculatorWithPathname } from '@/lib/utils';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -13,10 +13,11 @@ const calculator = getCalculatorWithPathname('turn-performance-calculator');
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('calculators');
 
-	return {
-		title: `${t(`${calculator.id}.name`)} - ${appName}`,
+	return createPageMetadata({
+		path: `/${calculator.url}`,
+		title: t(`${calculator.id}.name`),
 		description: t(`${calculator.id}.description`),
-	};
+	});
 }
 
 const page = async () => {

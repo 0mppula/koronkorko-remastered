@@ -44,7 +44,7 @@ One stage after the other. Inside a stage from top to bottom, unless "Side by si
 
 | Plan                                                            | Size | Why here                                                    |
 | --------------------------------------------------------------- | ---- | ----------------------------------------------------------- |
-| [i18n/10](i18n/10-search-basics.md) Search basics               | M    | Search engines find every page                              |
+| [i18n/10](i18n/10-search-basics.md) Search basics               | M    | Done. Search engines find every page                        |
 | [i18n/11](i18n/11-language-urls.md) Language in the address     | L    | Until then only the English pages can be found              |
 | [i18n/12](i18n/12-translation-checks.md) Translation checks     | M    | The process that replaces checking by hand                  |
 | [i18n/13](i18n/13-spanish.md) Spanish                           | L    |                                                             |

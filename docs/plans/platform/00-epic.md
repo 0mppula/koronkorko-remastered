@@ -254,8 +254,9 @@ be bypassed; that is accepted.
     `app/[locale]/(calculators)/(<area>)/<x>-calculator/`. `Link`, `useRouter`, `usePathname` and
     `redirect` then come from `@/i18n/navigation`. New pages: `/finance`, `/aviation`, `/fitness`,
     `/everyday`, `/practice-problems`, `/my-calculations`, `/profiles`, `/training-log`, `/account`,
-    `/privacy`. Every page builds its metadata with `createPageMetadata` (i18n/10); pages for one
-    person get `noindex`. API routes have no language; the page sends its own in the header
+    `/privacy`. Every page builds its metadata with `createPageMetadata` (i18n/10). A page for
+    everyone goes into `indexedPaths` in `lib/pageMetadata.ts`, which also fills the sitemap; every
+    other page gets `noindex`. API routes have no language; the page sends its own in the header
     `X-Locale` (i18n/11).
 23. **Database changes:** adding a model needs `npx prisma generate`. MongoDB creates a collection
     on first insert, so features work without `prisma db push`; only `@@index` and `@@unique` lines

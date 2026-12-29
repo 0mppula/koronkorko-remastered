@@ -1,6 +1,6 @@
 import CalculatorContainer from '@/components/Form/CalculatorContainer';
 import TypographyH1 from '@/components/TypographyH1';
-import { appName } from '@/constants/data';
+import { createPageMetadata } from '@/lib/pageMetadata';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getAuthSession } from '../actions/auth';
@@ -10,11 +10,11 @@ import SignedOut from './SignedOut';
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('account');
 
-	return {
-		title: `${t('title')} - ${appName}`,
+	return createPageMetadata({
+		path: '/account',
+		title: t('title'),
 		description: t('description'),
-		robots: { index: false },
-	};
+	});
 }
 
 const page = async () => {

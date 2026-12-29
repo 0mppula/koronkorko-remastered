@@ -1,7 +1,8 @@
 import CalculatorContainer from '@/components/Form/CalculatorContainer';
 import ReportSection from '@/components/Report/ReportSection';
 import TypographyH1 from '@/components/TypographyH1';
-import { appName, company, defaultLocale, privacyUpdatedAt } from '@/constants/data';
+import { company, defaultLocale, privacyUpdatedAt } from '@/constants/data';
+import { createPageMetadata } from '@/lib/pageMetadata';
 import { Metadata } from 'next';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
@@ -41,10 +42,11 @@ const PrivacyList = ({ items }: { items: string[] }) => (
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('infoPrivacy');
 
-	return {
-		title: `${t('title')} - ${appName}`,
+	return createPageMetadata({
+		path: '/privacy',
+		title: t('title'),
 		description: t('intro'),
-	};
+	});
 }
 
 const page = async () => {
