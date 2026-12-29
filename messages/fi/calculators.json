@@ -43,7 +43,7 @@
 	},
 	"enterpriseValue": {
 		"name": "Yritysarvolaskuri",
-		"description": "Laske yrityksen yritysarvo sen markkina-arvon, kokonaisvelkojen ja käteisvarojen perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Laske yrityksen yritysarvo sen markkina-arvon, korollisten velkojen ja käteisvarojen perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"liquidationPrice": {
 		"name": "Likvidaatiohintalaskuri",

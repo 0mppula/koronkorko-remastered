@@ -12,7 +12,7 @@
 	},
 	"annualizedReturn": {
 		"title": "Vad är annualiserad avkastning?",
-		"p1": "En annualiserad totalavkastning är det geometriska medelvärdet av en investerings årliga avkastning under en given period. Formeln för annualiserad avkastning beräknas som ett geometriskt medelvärde för att visa vad en investerare skulle tjäna under en viss tid om den årliga avkastningen gav ränta på ränta.",
+		"p1": "En annualiserad totalavkastning är det geometriska medelvärdet av en investerings årliga avkastning under en given period. Formeln för annualiserad avkastning använder ett geometriskt medelvärde för att visa vad en investerare skulle tjäna under en viss tid om den årliga avkastningen gav ränta på ränta.",
 		"p2": "En annualiserad totalavkastning ger bara en ögonblicksbild av en investerings utveckling och säger inget om dess volatilitet eller kurssvängningar.",
 		"takeaway1": "En annualiserad totalavkastning är det geometriska medelvärdet av en investerings årliga avkastning under en given period.",
 		"takeaway2": "Formeln för annualiserad avkastning visar vad en investerare skulle tjäna under en tidsperiod om den årliga avkastningen gav ränta på ränta.",
@@ -105,7 +105,7 @@
 		"takeaway1": "Direktavkastningen är det belopp som ett företag betalar aktieägarna för att äga en aktie, dividerat med aktiens aktuella kurs.",
 		"takeaway2": "Mogna företag är de som mest sannolikt betalar utdelning.",
 		"takeaway3": "Företag inom kraftförsörjning och dagligvaror har ofta relativt hög direktavkastning.",
-		"takeaway4": "Real estate investment trusts, master limited partnerships och business development companies betalar högre utdelningar än genomsnittet, men i USA beskattas utdelningarna från dessa bolag ofta hårdare.",
+		"takeaway4": "Real estate investment trusts, master limited partnerships och business development companies betalar högre utdelningar än genomsnittet, men i USA beskattas utdelningarna från real estate investment trusts och business development companies ofta hårdare.",
 		"takeaway5": "Hög direktavkastning betyder inte alltid att investeringen är attraktiv, eftersom en akties direktavkastning kan vara förhöjd på grund av en fallande aktiekurs."
 	}
 }

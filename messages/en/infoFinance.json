@@ -86,10 +86,10 @@
 	},
 	"enterpriseValue": {
 		"title": "What Is Enterprise Value?",
-		"p1": "Enterprise value (EV) measures a company’s total value, often used as a more comprehensive alternative to market capitalization. EV is calculated by adding a company’s short-term and long-term debt to its market capitalization and subtracting any cash or cash equivalents on its balance sheet.",
-		"takeaway1": "Enterprise value (EV) measures a company’s total value, often used as a more comprehensive alternative to equity market capitalization.",
-		"takeaway2": "Enterprise value is calculated by adding a company’s short-term and long-term debt to its market capitalization and subtracting any cash on its balance sheet.",
-		"takeaway3": "Enterprise value is used as the basis for many financial ratios that measure a company’s performance."
+		"p1": "Enterprise value (EV) measures a company's total value and is often used as a more comprehensive alternative to market capitalization. EV is calculated by adding a company's short-term and long-term debt to its market capitalization and subtracting any cash and cash equivalents on its balance sheet.",
+		"takeaway1": "Enterprise value (EV) measures a company's total value and is often used as a more comprehensive alternative to equity market capitalization.",
+		"takeaway2": "Enterprise value is calculated by adding a company's short-term and long-term debt to its market capitalization and subtracting any cash on its balance sheet.",
+		"takeaway3": "Enterprise value is used as the basis for many financial ratios that measure a company's performance."
 	},
 	"liquidationPrice": {
 		"title": "What Is the Liquidation Price?",
@@ -105,7 +105,7 @@
 		"takeaway1": "The dividend yield is the amount of money a company pays shareholders for owning a share of its stock divided by its current stock price.",
 		"takeaway2": "Mature companies are the most likely to pay dividends.",
 		"takeaway3": "Companies in the utility and consumer staple industries often have relatively higher dividend yields.",
-		"takeaway4": "Real estate investment trusts, master limited partnerships, and business development companies pay higher-than-average dividends; however, in the United States the dividends from these companies are often taxed at a higher rate.",
+		"takeaway4": "Real estate investment trusts, master limited partnerships, and business development companies pay higher-than-average dividends; however, in the United States the dividends from real estate investment trusts and business development companies are often taxed at a higher rate.",
 		"takeaway5": "Higher dividend yields don't always indicate attractive investment opportunities because the dividend yield of a stock may be elevated as a result of a declining stock price."
 	}
 }

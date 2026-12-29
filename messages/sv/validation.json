@@ -120,7 +120,7 @@
 		"fields": {
 			"sharePrice": "Aktiekurs",
 			"sharesOutstanding": "Utestående aktier",
-			"cash": "Kassa",
+			"cash": "Total kassa",
 			"debt": "Räntebärande skulder"
 		}
 	},

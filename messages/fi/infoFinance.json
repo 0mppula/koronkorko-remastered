@@ -12,7 +12,7 @@
 	},
 	"annualizedReturn": {
 		"title": "Mikä on vuotuinen tuotto?",
-		"p1": "Vuotuinen kokonaistuotto on sijoituksen vuosituottojen geometrinen keskiarvo tietyllä ajanjaksolla. Vuotuisen tuoton kaava lasketaan geometrisena keskiarvona, jotta nähdään, mitä sijoittaja ansaitsisi tietyssä ajassa, jos vuosituotto kasvaisi korkoa korolle.",
+		"p1": "Vuotuinen kokonaistuotto on sijoituksen vuosituottojen geometrinen keskiarvo tietyllä ajanjaksolla. Vuotuisen tuoton kaavassa käytetään geometrista keskiarvoa, jotta nähdään, mitä sijoittaja ansaitsisi tietyssä ajassa, jos vuosituotto kasvaisi korkoa korolle.",
 		"p2": "Vuotuinen kokonaistuotto antaa vain tilannekuvan sijoituksen kehityksestä eikä kerro sijoittajille mitään sen volatiliteetista tai hintavaihteluista.",
 		"takeaway1": "Vuotuinen kokonaistuotto on sijoituksen vuosituottojen geometrinen keskiarvo tietyllä ajanjaksolla.",
 		"takeaway2": "Vuotuisen tuoton kaava näyttää, mitä sijoittaja ansaitsisi tietyn ajanjakson aikana, jos vuosituotto kasvaisi korkoa korolle.",
@@ -55,8 +55,8 @@
 		"takeaway6": "Arvopaperikauppiaiden ei kuitenkaan aina tarvitse ilmoittaa voittolisää asiakkaille."
 	},
 	"eventProbability": {
-		"title": "Mikä on todennäköisyys?",
-		"p1": "Todennäköisyys mittaa, kuinka todennäköisesti mahdollinen mutta ei varma tapahtuma toteutuu.",
+		"title": "Mitä todennäköisyys on?",
+		"p1": "Todennäköisyys mittaa, kuinka todennäköistä on, että mahdollinen mutta ei varma tapahtuma toteutuu.",
 		"p2": "Todennäköisyysteoria on matematiikan ala, joka keskittyy satunnaisten tapahtumien analysointiin. Britannican mukaan satunnaisen tapahtuman lopputulosta ei voida ennustaa, ennen kuin se tapahtuu. Se voi kuitenkin olla mikä tahansa mahdollisista lopputuloksista. Todellisen lopputuloksen katsotaan määräytyvän sattumalta.",
 		"takeaway1": "Todennäköisyys kuvaa, kuinka todennäköisesti tapahtuma toteutuu.",
 		"takeaway2": "Tapahtuman todennäköisyys voidaan ilmaista prosentteina tai murtolukuna.",
@@ -86,9 +86,9 @@
 	},
 	"enterpriseValue": {
 		"title": "Mikä on yritysarvo?",
-		"p1": "Yritysarvo (EV) mittaa yrityksen kokonaisarvoa, ja sitä käytetään usein kattavampana vaihtoehtona markkina-arvolle. EV lasketaan lisäämällä yrityksen markkina-arvoon lyhyt- ja pitkäaikaiset velat ja vähentämällä siitä taseen käteisvarat tai niihin rinnastettavat erät.",
+		"p1": "Yritysarvo (EV) mittaa yrityksen kokonaisarvoa, ja sitä käytetään usein kattavampana vaihtoehtona markkina-arvolle. EV lasketaan lisäämällä yrityksen markkina-arvoon lyhyt- ja pitkäaikaiset korolliset velat ja vähentämällä siitä taseen käteisvarat ja niihin rinnastettavat erät.",
 		"takeaway1": "Yritysarvo (EV) mittaa yrityksen kokonaisarvoa, ja sitä käytetään usein kattavampana vaihtoehtona osakekannan markkina-arvolle.",
-		"takeaway2": "Yritysarvo lasketaan lisäämällä yrityksen markkina-arvoon lyhyt- ja pitkäaikaiset velat ja vähentämällä siitä taseen käteisvarat.",
+		"takeaway2": "Yritysarvo lasketaan lisäämällä yrityksen markkina-arvoon lyhyt- ja pitkäaikaiset korolliset velat ja vähentämällä siitä taseen käteisvarat.",
 		"takeaway3": "Yritysarvo on monien yrityksen suoriutumista mittaavien tunnuslukujen perusta."
 	},
 	"liquidationPrice": {
@@ -105,7 +105,7 @@
 		"takeaway1": "Osinkotuotto on rahamäärä, jonka yritys maksaa osakkeenomistajille yhden osakkeen omistamisesta, jaettuna osakkeen nykyisellä kurssilla.",
 		"takeaway2": "Vakiintuneet yritykset maksavat todennäköisimmin osinkoja.",
 		"takeaway3": "Yhdyskuntapalveluja ja päivittäistavaroita tarjoavilla yrityksillä on usein suhteellisen korkea osinkotuotto.",
-		"takeaway4": "Kiinteistösijoitusyhtiöt, master limited partnership -yhtiöt ja business development company -yhtiöt maksavat keskimääräistä suurempia osinkoja, mutta Yhdysvalloissa näiden yhtiöiden osinkoja verotetaan usein korkeammalla verokannalla.",
+		"takeaway4": "Kiinteistösijoitusyhtiöt, master limited partnership -yhtiöt ja business development company -yhtiöt maksavat keskimääräistä suurempia osinkoja, mutta Yhdysvalloissa kiinteistösijoitusyhtiöiden ja business development company -yhtiöiden osinkoja verotetaan usein korkeammalla verokannalla.",
 		"takeaway5": "Korkea osinkotuotto ei aina tarkoita houkuttelevaa sijoitusmahdollisuutta, koska osakkeen osinkotuotto voi olla koholla laskeneen osakekurssin vuoksi."
 	}
 }
