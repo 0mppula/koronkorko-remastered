@@ -21,7 +21,7 @@ it uses, or which new one it adds.>
   <limits>, rejected on `<field>` (a field always involved).
 - **Rules of thumb** (`Info.tsx` only, from sources actually opened): <rule, source, page>.
 - **Terminology (fi/sv):** <main terms in `en`, `fi` and `sv`; aviation: official
-  Traficom/Transportstyrelsen terms, a source only if opened; uncertain terms flagged for review>.
+  Traficom/Transportstyrelsen terms, a source only if opened>. They go into `docs/glossary/`.
 
 ## Scope
 

@@ -11,7 +11,7 @@
 	"login": "Kirjaudu",
 	"loginTitle": "Kirjaudu KoronKorkoon",
 	"continueWithGoogle": "Jatka Googlella",
-	"continueWithGithub": "Jatka Githubilla",
+	"continueWithGithub": "Jatka GitHubilla",
 	"loginError": "Kirjautumisessa tapahtui virhe. Yritä uudelleen.",
 	"loginPrivacy": "Kirjautumalla hyväksyt, että tallennamme nimesi, sähköpostiosoitteesi ja kuvasi. <link>Tietosuoja</link>",
 	"themeLight": "Vaalea",

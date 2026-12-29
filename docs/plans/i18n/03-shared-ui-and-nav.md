@@ -69,9 +69,9 @@ id).`plans[].features` are keys (`premium.features.<key>`); titles and intervals
 ## Translations
 
 The `en`/`fi`/`sv` texts are in `messages/<locale>/{common,nav,preferences,premium,footer,units}.json`
-(reviewed by the owner before implementing; Swedish still needs the native review in Decided 5).
-Aviation unit terms (Momenttivarsi/Hävarm, Maamailit/Engelska mil, Pystynopeus/Vertikalhastighet)
-were reviewed in 06 and kept.
+(reviewed by the owner before implementing, checked again in 12). Aviation unit terms
+(Momenttivarsi/Hävarm, Maamailit/Engelska mil, Pystynopeus/Vertikalhastighet) were reviewed in 06;
+12 changed Hävarm to Momentarm.
 
 ## Findings
 

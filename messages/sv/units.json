@@ -8,8 +8,8 @@
 		"distance": "Avstånd",
 		"verticalSpeed": "Vertikalhastighet",
 		"weight": "Vikt",
-		"arm": "Hävarm",
-		"runningDistance": "Löpdistans",
+		"arm": "Momentarm",
+		"runningDistance": "Löpsträcka",
 		"pace": "Tempo"
 	},
 	"options": {

@@ -39,7 +39,8 @@ repeating conventions. Read the code only where needed.
 Before writing anything, ask me the domain and design questions (inputs, outputs, formulas,
 limits including limits on computed results, new unit preferences, what's in and out of scope).
 Then write my answers into the plan as decisions. Propose the main Finnish and Swedish terms
-(aviation: official Traficom/Transportstyrelsen terms) and flag the ones you aren't sure of.
+from docs/glossary. For a new term look for a source (aviation: the official texts named in
+docs/translating.md); if there is none, choose one and write why.
 
 Don't guess formulas or reference values. Only cite a source as confirming a value if you opened
 it and checked the number; otherwise say it wasn't opened.
@@ -55,8 +56,8 @@ Review the plan before implementing:
 - Limits are in base units and include limits on computed results.
 - Each test row names its source, and there is an independent verification method.
 - Where a source rounds, the plan states the exact value and the tolerance to the source's figure.
-- The main `fi` and `sv` terms are listed for review, with a source only if it was opened;
-  uncertain Swedish terms are flagged for a native speaker.
+- The main terms of every language are listed, with a source only if it was opened, else with the
+  reason for the choice.
 
 ## 3. Implement (one chat per calculator)
 
@@ -87,6 +88,8 @@ Before saying "go", check that it:
 - Computes expected test values independently, not by running the new code.
 - Lists the message keys it adds in `en`, `fi` and `sv` (`calculators`, `<category>` including
   option labels, `info<Category>`, `validation`, and `units` for a new quantity).
+- Puts new terms into `docs/glossary/` first, and has the new texts checked by a second agent
+  ([translating.md](translating.md), steps 1–6).
 - Flags differences between the plan and the code instead of silently choosing one.
 
 Reply with corrections as a numbered list and ask the agent to update the plan file accordingly,

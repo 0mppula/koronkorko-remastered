@@ -36,8 +36,8 @@
 			"distance": "Ogiltig avståndsenhet",
 			"verticalSpeed": "Ogiltig enhet för vertikalhastighet",
 			"weight": "Ogiltig viktenhet",
-			"arm": "Ogiltig enhet för hävarm",
-			"runningDistance": "Ogiltig enhet för löpdistans",
+			"arm": "Ogiltig enhet för momentarm",
+			"runningDistance": "Ogiltig enhet för löpsträcka",
 			"pace": "Ogiltig tempoenhet"
 		}
 	},
@@ -121,7 +121,7 @@
 			"sharePrice": "Aktiekurs",
 			"sharesOutstanding": "Utestående aktier",
 			"cash": "Kassa",
-			"debt": "Skulder"
+			"debt": "Räntebärande skulder"
 		}
 	},
 	"liquidationPrice": {
@@ -147,11 +147,11 @@
 	"windTriangle": {
 		"fields": {
 			"trueCourse": "Rättvisande kurs",
-			"trueAirspeed": "Sann flyghastighet",
+			"trueAirspeed": "Verklig fart",
 			"windDirection": "Vindriktning",
 			"windSpeed": "Vindhastighet"
 		},
-		"crosswindExceedsTrueAirspeed": "Vindens sidvindskomponent är större än den sanna flyghastigheten, så kursen kan inte flygas",
+		"crosswindExceedsTrueAirspeed": "Vindens sidvindskomposant är större än den verkliga farten, så kursen kan inte flygas",
 		"groundspeedNotPositive": "Vinden är för stark: markfarten skulle bli noll eller negativ"
 	},
 	"densityAltitude": {
@@ -163,19 +163,19 @@
 	},
 	"trueAirspeed": {
 		"fields": {
-			"calibratedAirspeed": "Kalibrerad flyghastighet",
+			"calibratedAirspeed": "Kalibrerad fart",
 			"pressureAltitude": "Tryckhöjd",
 			"outsideAirTemperature": "Utetemperatur"
 		},
-		"machOneOrMore": "Den kalibrerade flyghastigheten ger Mach 1 eller mer på den här tryckhöjden; endast underljudshastigheter stöds"
+		"machOneOrMore": "Den kalibrerade farten ger Mach 1 eller mer på den här tryckhöjden; endast underljudsfarter stöds"
 	},
 	"fuelPlanning": {
 		"fields": {
 			"fuelBurnRate": "Bränsleförbrukning",
 			"flightTime": "Flygtid",
 			"reserveTime": "Reservtid",
-			"taxiFuel": "Taxibränsle",
-			"extraFuel": "Extrabränsle"
+			"taxiFuel": "Taxningsbränsle",
+			"extraFuel": "Extra bränsle"
 		},
 		"invalidFuelType": "Bränsletypen måste vara AVGAS eller Jet A"
 	},
@@ -212,19 +212,19 @@
 			"altitude": "Höjd",
 			"terrainElevation": "Terränghöjd",
 			"glideRatio": "Glidtal",
-			"glideTrueAirspeed": "Sann flyghastighet i glidflykt",
+			"glideTrueAirspeed": "Verklig fart i glidflykt",
 			"windSpeed": "Vindhastighet"
 		},
 		"invalidWindType": "Välj motvind eller medvind",
 		"altitudeNotAboveTerrain": "Höjden måste vara högre än terränghöjden",
-		"trueAirspeedRequiredWithWind": "Sann flyghastighet i glidflykt krävs när en vind anges",
-		"headwindNotBelowTrueAirspeed": "Motvinden måste vara lägre än den sanna flyghastigheten i glidflykt"
+		"trueAirspeedRequiredWithWind": "Verklig fart i glidflykt krävs när en vind anges",
+		"headwindNotBelowTrueAirspeed": "Motvindens hastighet måste vara lägre än den verkliga farten i glidflykt"
 	},
 	"turnPerformance": {
 		"fields": {
-			"trueAirspeed": "Sann flyghastighet",
-			"bankAngle": "Krängningsvinkel",
-			"stallSpeed": "Stallhastighet"
+			"trueAirspeed": "Verklig fart",
+			"bankAngle": "Bankningsvinkel",
+			"stallSpeed": "Stallfart"
 		}
 	},
 	"descentPlanning": {
@@ -246,20 +246,20 @@
 	"weightAndBalance": {
 		"fields": {
 			"stationName": "Lastplatsens namn",
-			"weight": "Vikt",
+			"weight": "Massa",
 			"fuel": "Bränsle",
-			"arm": "Hävarm",
-			"maxTakeoffWeight": "Maximal startvikt",
-			"fuelWeight": "Bränslets vikt",
-			"totalWeight": "Total vikt"
+			"arm": "Momentarm",
+			"maxTakeoffWeight": "Maximal startmassa",
+			"fuelWeight": "Bränslets massa",
+			"totalWeight": "Total massa"
 		},
-		"invalidStationType": "Lastplatsens typ måste vara vikt eller bränsle",
+		"invalidStationType": "Lastplatsens typ måste vara massa eller bränsle",
 		"minStations": "Lägg till minst en lastplats",
 		"maxStations": "Du kan lägga till högst {max} lastplatser",
 		"invalidFuelType": "Bränsletypen måste vara AVGAS eller Jet A"
 	},
 	"oneRepMax": {
-		"fields": { "weight": "Lyft vikt", "reps": "Repetitioner" }
+		"fields": { "weight": "Vikt som lyfts", "reps": "Repetitioner" }
 	},
 	"heartRateZones": {
 		"fields": {

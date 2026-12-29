@@ -13,7 +13,7 @@
 		},
 		"percentagePoints": {
 			"heading": "Prosentti ja prosenttiyksikkö",
-			"p1": "Kahden prosenttiluvun erotus ilmoitetaan prosenttiyksikköinä. Kun korko nousee 4 prosentista 5 prosenttiin, se nousee 1 prosenttiyksikön, mutta prosentteina nousu on 25\u00a0%."
+			"p1": "Kahden prosenttiluvun erotus ilmoitetaan prosenttiyksikköinä. Kun korko nousee 4\u00a0%:sta 5\u00a0%:iin, se nousee 1 prosenttiyksikön eli 25 prosenttia."
 		},
 		"undo": {
 			"heading": "Miksi −20\u00a0% ei kumoa muutosta +20\u00a0%?",

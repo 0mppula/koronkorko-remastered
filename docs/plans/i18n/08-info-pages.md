@@ -140,7 +140,7 @@ fixes (a script compared the old JSX text with the `en` messages: exactly these 
 ### Translations
 
 The texts are in `messages/<locale>/infoFinance.json` (compound interest reviewed by the owner as
-a sample; Swedish still needs the native review in Decided 5). Terms follow `finance.json` and
+a sample; checked again in 12). Terms follow `finance.json` and
 `calculators.json`:
 
 | en                                      | fi                                                           | sv                                                             |
@@ -148,11 +148,11 @@ a sample; Swedish still needs the native review in Decided 5). Terms follow `fin
 | Key Takeaways                           | Keskeiset asiat                                              | Viktiga punkter                                                |
 | compound interest; compounding period   | korkoa korolle; pääomitusjakso                               | ränta på ränta; kapitaliseringsperiod                          |
 | simple interest; principal              | yksinkertainen korko; pääoma                                 | enkel ränta; kapital                                           |
-| annualized return; geometric average    | vuotuinen tuotto; geometrinen keskiarvo                      | årlig avkastning; geometriskt medelvärde                       |
+| annualized return; geometric average    | vuotuinen tuotto; geometrinen keskiarvo                      | annualiserad avkastning; geometriskt medelvärde                |
 | present / future value; discount rate   | nykyarvo / tuleva arvo; diskonttauskorko                     | nuvärde / framtida värde; diskonteringsränta                   |
 | time horizon                            | sijoitushorisontti                                           | placeringshorisont                                             |
 | breakeven point; breakeven analysis     | kannattavuusraja; kannattavuusanalyysi                       | nollpunkt; nollpunktsanalys                                    |
-| markup; cost price                      | kate; hankintahinta                                          | påslag; kostnadspris                                           |
+| markup; cost price                      | voittolisä; hankintahinta                                    | påslag; kostnadspris                                           |
 | broker; dealer; broker-dealer           | välittäjä; kauppias; välittäjä-kauppias                      | mäklare; handlare; mäklare-handlare                            |
 | P/E ratio; EPS; forward / trailing P/E  | P/E-luku; osakekohtainen tulos; ennuste-P/E / toteutunut P/E | P/E-tal; vinst per aktie; framåtblickande / historiskt P/E-tal |
 | dollar-cost averaging; lump sum         | keskihintamenetelmä; kertasijoitus                           | genomsnittskostnadsmetoden; engångsinvestering                 |
@@ -211,30 +211,31 @@ JSX text with the `en` messages block by block: exactly these 2 of 191 differ):
 ### Translations
 
 The texts are in `messages/<locale>/infoAviation.json` (true airspeed reviewed by the owner as a
-sample; Swedish still needs the native review in Decided 5). Terms follow `aviation.json` (06),
+sample; checked again in 12). Terms follow `aviation.json` (06),
 `units.json` and `calculators.json`; the owner changed IAS to "mittarinopeus". Terms new in the
-Info pages (⚑ = uncertain, for the owner and the native review):
+Info pages. 12 decided the uncertain ones, with sources; the words are now kept in the glossaries
+[fi](../../glossary/fi.md) and [sv](../../glossary/sv.md):
 
-| en                                                   | fi                                                                  | sv                                                              |
-| ---------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Key Terms; How It Is Calculated; Entering the Inputs | Keskeiset käsitteet; Näin se lasketaan; Arvojen syöttäminen         | Viktiga begrepp; Så beräknas det; Att ange värdena              |
-| aircraft / airplane / glider                         | ilma-alus / lentokone / purjelentokone                              | luftfartyg / flygplan / segelflygplan                           |
-| crosswind / headwind component                       | sivutuulikomponentti / vastatuulikomponentti                        | sidvindskomponent / motvindskomponent                           |
-| maximum demonstrated crosswind component             | suurin osoitettu sivutuulikomponentti                               | högsta demonstrerade sidvindskomponent                          |
-| wind angle; E6B flight computer ⚑                    | tuulikulma; E6B-navigointilaskin                                    | vindvinkel; E6B-navigationsräknare                              |
-| true / magnetic north                                | maantieteellinen / magneettinen pohjoinen                           | rättvisande / magnetisk nord                                    |
-| isogonic lines / agonic line ⚑; compass rose         | isogonit / agoni; kompassiruusu                                     | isogoner / agonen; kompassros                                   |
-| indicated airspeed; airspeed indicator               | mittarinopeus; ilmanopeusmittari                                    | indikerad flyghastighet; fartmätare                             |
-| position error; POH; AFM/POH                         | asennusvirhe; lentokäsikirja (POH); (AFM/POH)                       | installationsfel; flyghandbok (POH); (AFM/POH)                  |
-| impact pressure ⚑; recovery factor ⚑; ram rise       | patopaine; palautumiskerroin; (engl. ram rise)                      | stautryck; återvinningsfaktor; (eng. ram rise)                  |
-| ICAO / International Standard Atmosphere             | ICAO:n / kansainvälinen standardi-ilmakehä                          | ICAO:s / internationella standardatmosfären                     |
-| station pressure; ideal gas law; tropopause          | asemapaine; ideaalikaasun tilanyhtälö; tropopaussi                  | stationstryck; allmänna gaslagen; tropopausen                   |
-| visual / instrument flight rules; run-ups            | näkölentosäännöt / mittarilentosäännöt; koekäyttö                   | visuellflygregler / instrumentflygregler; motorprov             |
-| (un)saturated; cumulus; stratus; frontal clouds      | kyllästymätön / kyllästynyt; kumpupilvet; sumupilvet; rintamapilvet | omättad / mättad; cumulusmoln; stratusmoln; frontmoln           |
-| best glide speed; windmilling propeller ⚑            | paras liitonopeus; tuulimyllynä pyörivä potkuri                     | bästa glidfart; väderkvarnande propeller                        |
-| coordinated level turn; standard gravity             | koordinoitu vaakakaarto; normaaliputoamiskiihtyvyys                 | koordinerad sväng i horisontalplanet; standardtyngdacceleration |
-| datum ⚑; moment index; empty weight; CG envelope     | vertailutaso; momentti-indeksi; tyhjämassa; CG-rajakaavio           | referensplan; momentindex; tomvikt; CG-diagram                  |
-| cross-country flight / leg; rule of thumb; 3° path   | matkalento / osuus; nyrkkisääntö; 3°:n liukupolku                   | navigationsflygning / etapp; tumregel; 3°-glidbana              |
+| en                                                   | fi                                                                             | sv                                                                                           |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Key Terms; How It Is Calculated; Entering the Inputs | Keskeiset käsitteet; Näin se lasketaan; Arvojen syöttäminen                    | Viktiga begrepp; Så beräknas det; Att ange värdena                                           |
+| aircraft / airplane / glider                         | ilma-alus / lentokone / purjelentokone                                         | luftfartyg / flygplan / segelflygplan                                                        |
+| crosswind / headwind component                       | sivutuulikomponentti / vastatuulikomponentti                                   | sidvindskomposant / motvindskomposant                                                        |
+| maximum demonstrated crosswind component             | suurin osoitettu sivutuulikomponentti                                          | högsta demonstrerade sidvindskomposant                                                       |
+| wind angle; E6B flight computer                      | tuulikulma; E6B-navigointilaskin                                               | vindvinkel; navskivan E6B                                                                    |
+| true / magnetic north                                | maantieteellinen / magneettinen pohjoinen                                      | rättvisande / magnetisk nord                                                                 |
+| isogonic lines / agonic line; compass rose           | isogonit / agoninen viiva; kompassiruusu                                       | isogoner / agonisk linje; kompassros                                                         |
+| indicated airspeed; airspeed indicator               | mittarinopeus; ilmanopeusmittari                                               | indikerad fart; fartmätare                                                                   |
+| position error; POH; AFM/POH                         | asennusvirhe; lentokäsikirja (POH); (AFM/POH)                                  | positionsfel; flyghandbok (POH); (AFM/POH)                                                   |
+| impact pressure; recovery factor; ram rise           | kokonaispaineen ja staattisen paineen ero; palautumiskerroin; (engl. ram rise) | skillnaden mellan totaltrycket och det statiska trycket; återvinningsfaktor; (eng. ram rise) |
+| ICAO / International Standard Atmosphere             | ICAO:n / kansainvälinen standardi-ilmakehä                                     | ICAO:s / internationella standardatmosfären                                                  |
+| station pressure; ideal gas law; tropopause          | asemapaine; ideaalikaasun tilanyhtälö; tropopaussi                             | stationstryck; allmänna gaslagen; tropopausen                                                |
+| visual / instrument flight rules; run-ups            | näkölentosäännöt / mittarilentosäännöt; koekäyttö                              | visuellflygregler / instrumentflygregler; motorprov                                          |
+| (un)saturated; cumulus; stratus; frontal clouds      | kyllästymätön / kyllästynyt; kumpupilvet; sumupilvet; rintamapilvet            | omättad / mättad; cumulusmoln; stratusmoln; frontmoln                                        |
+| best glide speed; windmilling propeller              | paras liitonopeus; tuulimyllynä pyörivä potkuri                                | bästa glidfart; propeller som drivs runt av fartvinden                                       |
+| coordinated level turn; standard gravity             | koordinoitu vaakakaarto; normaaliputoamiskiihtyvyys                            | koordinerad sväng i horisontalplanet; standardtyngdacceleration                              |
+| datum; moment index; empty weight; CG envelope       | perustaso; momentti-indeksi; tyhjämassa; CG-rajakaavio                         | referensplan; momentindex; tommassa; CG-diagram                                              |
+| cross-country flight / leg; rule of thumb; 3° path   | matkalento / osuus; nyrkkisääntö; 3°:n liukupolku                              | distansflygning / etapp; tumregel; 3°-glidbana                                               |
 
 Kept as they are: source titles (FAA handbooks, Aviation Formulary), abbreviations (also CG where
 `en` uses it, "Mach"), the mnemonic "east is least, west is best" (introduced as an English
@@ -291,22 +292,22 @@ Zones section gives the exact percentages).
 ### Translations
 
 The texts are in `messages/<locale>/infoFitness.json` (one-rep max shown to the owner as a sample;
-Swedish still needs the native review in Decided 5). Terms follow `fitness.json` (07),
+checked again in 12). Terms follow `fitness.json` (07),
 `units.json`, `calculators.json` and the aviation Info pages ("How It Is Calculated"). Terms new in
-the Info pages (⚑ = uncertain, for the owner and the native review):
+the Info pages (12 decided the uncertain ones, see the glossaries):
 
-| en                                             | fi                                                              | sv                                                 |
-| ---------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------- |
-| one-rep max; number of reps                    | ykkösmaksimi (1RM); toistomäärä                                 | maxlyft (1RM) ⚑; antal repetitioner                |
-| heart rate zone; zone 1                        | sykealue; alue 1                                                | pulszon; zon 1                                     |
-| very light / light / moderate / hard / maximum | erittäin kevyt / kevyt / kohtalainen / raskas / maksimaalinen ⚑ | mycket lätt / lätt / måttlig / hård / maximal ⚑    |
-| heart rate reserve (Karvonen method)           | sykereservi (Karvosen menetelmä)                                | pulsreserv (Karvonens metod)                       |
-| standard deviation; maximal exercise test      | keskihajonta; maksimaalinen rasitustesti ⚑                      | standardavvikelse; maximalt arbetsprov ⚑           |
-| MET (metabolic equivalent)                     | MET (metabolinen ekvivalentti)                                  | MET (metabol ekvivalent) ⚑                         |
-| work / resting metabolic rate                  | työn aikainen aineenvaihdunta / lepoaineenvaihdunta ⚑           | ämnesomsättning under arbete / i vila ⚑            |
-| Compendium code; major heading                 | Compendium-koodi; pääluokka                                     | Compendium-kod; huvudkategori                      |
-| mile; minutes per mile                         | maili; minuuttia maililla                                       | engelsk mil; minuter per engelsk mil               |
-| decimal minutes; minutes box; unit preferences | desimaaliminuutit; minuuttikenttä; yksikköasetukset             | decimalminuter; minutfältet; enhetsinställningarna |
+| en                                             | fi                                                            | sv                                                 |
+| ---------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------- |
+| one-rep max; number of reps                    | ykkösmaksimi (1RM); toistomäärä                               | maxlyft (1RM); antal repetitioner                  |
+| heart rate zone; zone 1                        | sykealue; alue 1                                              | pulszon; zon 1                                     |
+| very light / light / moderate / hard / maximum | erittäin kevyt / kevyt / kohtalainen / raskas / maksimaalinen | mycket lätt / lätt / måttlig / hård / maximal      |
+| heart rate reserve (Karvonen method)           | sykereservi (Karvosen menetelmä)                              | pulsreserv (Karvonens metod)                       |
+| standard deviation; maximal exercise test      | keskihajonta; maksimaalinen rasituskoe                        | standardavvikelse; maximalt arbetsprov             |
+| MET (metabolic equivalent)                     | MET (metabolinen ekvivalentti)                                | MET (metabol ekvivalent)                           |
+| work / resting metabolic rate                  | työn aikainen aineenvaihdunta / lepoaineenvaihdunta           | ämnesomsättning under arbete / i vila              |
+| Compendium code; major heading                 | Compendium-koodi; pääluokka                                   | Compendium-kod; huvudkategori                      |
+| mile; minutes per mile                         | maili; minuuttia maililla                                     | engelsk mil; minuter per engelsk mil               |
+| decimal minutes; minutes box; unit preferences | desimaaliminuutit; minuuttikenttä; yksikköasetukset           | decimalminuter; minutfältet; enhetsinställningarna |
 
 Kept as they are: formulas, numbers (en-US), unit symbols, 1RM, MET, bpm, kcal, HRmax, the formula
 and author names (Epley, Brzycki, Tanaka, Monahan, Seals, Karvonen, Polar; Finnish inflects them

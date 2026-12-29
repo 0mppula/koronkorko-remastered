@@ -25,6 +25,10 @@ const categoryIcons: Record<CalculatorCategory, LucideIcon> = {
 	everyday: Percent,
 };
 
+// The size follows the column, so that the longest names (Kannattavuusrajalaskuri) stay on one line.
+const cardTitleClass =
+	'mb-2 pr-8 leading-snug text-[clamp(1rem,5vw,1.5rem)] sm:text-[clamp(1rem,2.7vw,1.5rem)]';
+
 const SectionHeading = ({ children }: { children: React.ReactNode }) => {
 	return (
 		<div className="flex justify-center items-center my-6 gap-8 w-full">
@@ -135,7 +139,7 @@ export default async function page(props: {
 												calculator.name,
 												query,
 												TypographyH2,
-												'mb-2 pr-10'
+												cardTitleClass
 											)}
 
 											<div className="absolute top-[20px] right-[20px]">
@@ -177,7 +181,7 @@ export default async function page(props: {
 						rel="noreferrer"
 						target="_blank"
 					>
-						<TypographyH2 className="mb-2 pr-10">{app.name}</TypographyH2>
+						<TypographyH2 className={cardTitleClass}>{app.name}</TypographyH2>
 
 						<div className="absolute top-[20px] right-[20px]">
 							<ExternalLink className="w-[1.25rem] h-[1.25rem]" />

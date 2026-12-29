@@ -7,7 +7,7 @@ const TypographyH2 = ({ children, className, ...props }: TypographyH2Props) => {
 	return (
 		<h2
 			className={cn(
-				'scroll-m-20 text-2xl font-bold tracking-tight transition-colors first:mt-0',
+				'scroll-m-20 text-2xl font-bold tracking-tight break-words transition-colors first:mt-0',
 				className
 			)}
 			{...props}

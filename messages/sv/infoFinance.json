@@ -11,12 +11,12 @@
 		"takeaway5": "Ju fler kapitaliseringsperioder, desto större blir effekten av ränta på ränta."
 	},
 	"annualizedReturn": {
-		"title": "Vad är årlig avkastning?",
-		"p1": "En årlig totalavkastning är det geometriska medelvärdet av det belopp som en investering tjänar varje år under en given period. Formeln för årlig avkastning beräknas som ett geometriskt medelvärde för att visa vad en investerare skulle tjäna under en viss tid om den årliga avkastningen gav ränta på ränta.",
-		"p2": "En årlig totalavkastning ger bara en ögonblicksbild av en investerings utveckling och säger inget om dess volatilitet eller kurssvängningar.",
-		"takeaway1": "En årlig totalavkastning är det geometriska medelvärdet av det belopp som en investering tjänar varje år under en given period.",
-		"takeaway2": "Formeln för årlig avkastning visar vad en investerare skulle tjäna under en tidsperiod om den årliga avkastningen gav ränta på ränta.",
-		"takeaway3": "För att beräkna den årliga avkastningen behövs bara två variabler: avkastningen (Slutvärde - Startvärde) under en given period och den tid som investeringen har innehafts."
+		"title": "Vad är annualiserad avkastning?",
+		"p1": "En annualiserad totalavkastning är det geometriska medelvärdet av det belopp som en investering ger varje år under en given period. Formeln för annualiserad avkastning beräknas som ett geometriskt medelvärde för att visa vad en investerare skulle tjäna under en viss tid om den årliga avkastningen gav ränta på ränta.",
+		"p2": "En annualiserad totalavkastning ger bara en ögonblicksbild av en investerings utveckling och säger inget om dess volatilitet eller kurssvängningar.",
+		"takeaway1": "En annualiserad totalavkastning är det geometriska medelvärdet av det belopp som en investering ger varje år under en given period.",
+		"takeaway2": "Formeln för annualiserad avkastning visar vad en investerare skulle tjäna under en tidsperiod om den årliga avkastningen gav ränta på ränta.",
+		"takeaway3": "För att beräkna den annualiserade avkastningen behövs bara två variabler: avkastningen (slutvärde - startvärde) under en given period och den tid som investeringen har innehafts."
 	},
 	"presentValue": {
 		"title": "Vad är nuvärde?",
@@ -30,7 +30,7 @@
 		"title": "Vad är en placeringshorisont?",
 		"p1": "En placeringshorisont, eller bara tidshorisont, är den tid som man räknar med att behålla en investering tills man behöver pengarna tillbaka eller vill nå ett visst ekonomiskt mål. Placeringshorisonten styrs till stor del av investeringsmål och strategier. Att spara till kontantinsatsen för en bostad i kanske två år räknas till exempel som en kort placeringshorisont, medan sparande till studier är en medellång och investering för pensionen en lång placeringshorisont.",
 		"takeaway1": "Placeringshorisonten är den tid som investeringar behålls tills pengarna behövs.",
-		"takeaway2": "Placeringshorisonten varierar med investeringsmålet, kort eller långt.",
+		"takeaway2": "Placeringshorisonten varierar med investeringsmålet, som kan vara kortsiktigt eller långsiktigt.",
 		"takeaway3": "Placeringshorisonten varierar också med när du börjar investera.",
 		"takeaway4": "Ju längre placeringshorisont, desto längre tid har ränta på ränta-effekten på sig att verka.",
 		"takeaway5": "Generellt gäller att ju längre placeringshorisont, desto mer risk kan en investerare ta i sin portfölj, och vice versa."
@@ -41,18 +41,18 @@
 		"takeaway1": "Inom redovisning beräknas nollpunkten genom att produktionens fasta kostnader divideras med priset per enhet minus produktionens rörliga kostnader.",
 		"takeaway2": "Nollpunkten är den produktionsnivå där produktionskostnaderna är lika stora som intäkterna för en produkt.",
 		"takeaway3": "Vid investeringar sägs nollpunkten vara nådd när marknadspriset på en tillgång är detsamma som dess ursprungliga kostnad.",
-		"takeaway4": "En nollpunktsanalys kan hjälpa till att hitta saknade kostnader, begränsa känslostyrda beslut, sätta upp mål, säkra finansiering och sätta rätt priser."
+		"takeaway4": "En nollpunktsanalys kan hjälpa till att hitta förbisedda kostnader, begränsa känslostyrda beslut, sätta upp mål, säkra finansiering och sätta rätt priser."
 	},
 	"markup": {
 		"title": "Vad är ett påslag?",
 		"p1": "Inom finans avser påslag skillnaden mellan kostnaden för en produkt eller tjänst och dess försäljningspris. Det är i princip det belopp som läggs på kostnadspriset för varor eller tjänster för att täcka kostnader och ge vinst.",
-		"p2": "Påslag kan också avse skillnaden mellan det lägsta aktuella utbudspriset för en investering bland mäklare-handlare och det pris som kunden debiteras för investeringen. Påslag uppstår när mäklare handlar för egen räkning, det vill säga köper och säljer värdepapper från sina egna konton på egen risk i stället för att ta ut en avgift för att förmedla en transaktion. De flesta handlare är också mäklare och vice versa, och därför är termen mäklare-handlare (broker-dealer) vanlig.",
+		"p2": "Påslag kan också avse skillnaden mellan den lägsta aktuella säljkursen för en investering bland mäklare-handlare och det pris som kunden debiteras för investeringen. Påslag uppstår när mäklare handlar för egen räkning, det vill säga köper och säljer värdepapper från sina egna konton på egen risk i stället för att ta ut en avgift för att förmedla en transaktion. De flesta handlare är också mäklare och vice versa, och därför är termen mäklare-handlare (broker-dealer) vanlig.",
 		"takeaway1": "Påslag är skillnaden mellan kostnaden för en produkt eller tjänst och dess försäljningspris.",
 		"takeaway2": "Påslaget uttrycks vanligtvis i procent av kostnadspriset.",
 		"takeaway3": "Inom detaljhandeln uppstår påslag när handlare höjer försäljningspriset på varor med ett visst belopp eller en viss procentsats för att gå med vinst.",
 		"takeaway4": "Ett påslag är skillnaden mellan marknadspriset på ett värdepapper som en mäklare-handlare själv äger och det pris som en kund betalar.",
 		"takeaway5": "Påslag är ett legitimt sätt för mäklare-handlare att tjäna pengar på försäljning av värdepapper.",
-		"takeaway6": "Handlare är dock inte alltid skyldiga att redovisa påslaget för kunderna."
+		"takeaway6": "Värdepappershandlare är dock inte alltid skyldiga att redovisa påslaget för kunderna."
 	},
 	"eventProbability": {
 		"title": "Vad är sannolikhet?",
@@ -72,9 +72,9 @@
 		"takeaway5": "P/E-tal är mest användbara när man jämför liknande företag i samma bransch eller ett enskilt företag över tid."
 	},
 	"dollarCostAverage": {
-		"title": "Vad är genomsnittskostnadsmetoden?",
+		"title": "Vad är dollar cost averaging?",
 		"p1": "Att investera kan vara utmanande. Även erfarna investerare som försöker tajma marknaden för att köpa vid de mest gynnsamma tillfällena kan misslyckas.",
-		"p2": "Genomsnittskostnadsmetoden är en strategi som kan göra det lättare att hantera osäkra marknader genom att göra köpen automatiska. Den stöder också investerarens strävan att investera regelbundet.",
+		"p2": "Genomsnittskostnadsmetoden (dollar cost averaging) är en strategi som kan göra det lättare att hantera osäkra marknader genom att göra köpen automatiska. Den stöder också investerarens strävan att investera regelbundet.",
 		"p3": "Genomsnittskostnadsmetoden innebär att samma belopp investeras i ett utvalt värdepapper med jämna mellanrum under en viss tidsperiod, oavsett pris. Med genomsnittskostnadsmetoden kan investerare sänka sin genomsnittliga kostnad per aktie och minska volatilitetens påverkan på sina portföljer.",
 		"p4": "I praktiken tar strategin bort behovet av att försöka tajma marknaden för att köpa till de bästa priserna.",
 		"p5": "Genomsnittskostnadsmetoden kallas även constant dollar plan.",
@@ -86,14 +86,14 @@
 	},
 	"enterpriseValue": {
 		"title": "Vad är företagsvärde?",
-		"p1": "Företagsvärdet (EV) mäter ett företags totala värde och används ofta som ett mer heltäckande alternativ till börsvärdet. I beräkningen av EV ingår inte bara företagets börsvärde utan också kortfristiga och långfristiga skulder samt kassa och likvida medel i företagets balansräkning.",
+		"p1": "Företagsvärdet (EV) mäter ett företags totala värde och används ofta som ett mer heltäckande alternativ till börsvärdet. I beräkningen av EV ingår inte bara företagets börsvärde utan också kortfristiga och långfristiga räntebärande skulder samt kassa och likvida medel i företagets balansräkning.",
 		"takeaway1": "Företagsvärdet (EV) mäter ett företags totala värde och används ofta som ett mer heltäckande alternativ till aktiernas börsvärde.",
-		"takeaway2": "I beräkningen av företagsvärdet ingår inte bara företagets börsvärde utan också kortfristiga och långfristiga skulder samt kassan i företagets balansräkning.",
-		"takeaway3": "Företagsvärdet används som grund för många nyckeltal som mäter ett företags resultat."
+		"takeaway2": "I beräkningen av företagsvärdet ingår inte bara företagets börsvärde utan också kortfristiga och långfristiga räntebärande skulder samt kassan i företagets balansräkning.",
+		"takeaway3": "Företagsvärdet används som grund för många nyckeltal som mäter hur ett företag presterar."
 	},
 	"liquidationPrice": {
 		"title": "Vad är likvidationspriset?",
-		"p1": "Likvidationspriset är det pris då mäklaren tvångsstänger en handlares position för att förhindra ytterligare förluster. Dessförinnan kommer vanligtvis en varning i form av ett krav på ytterligare säkerhet (margin call) om att sätta in mer pengar, som inte har uppfyllts. Mäklaren bestämmer gränsen innan en kund börjar handla på ett marginalkonto.",
+		"p1": "Likvidationspriset är det pris vid vilket mäklaren tvångsstänger en handlares position för att förhindra ytterligare förluster. Dessförinnan har handlaren vanligtvis fått en varning, ett krav på att sätta in mer pengar som säkerhet (margin call), men inte uppfyllt det. Mäklaren bestämmer gränsen innan en kund börjar handla på ett marginalkonto.",
 		"takeaway1": "Likvidationsnivån, som vanligtvis uttrycks i procent, är den gräns som, när den nås, startar en automatisk stängning av positioner.",
 		"takeaway2": "Likvidationsnivån bestäms vanligtvis i förväg av mäklarfirman.",
 		"takeaway3": "Likvidationsnivåer förknippas oftast med marginalkonton för valutahandel (forex) och handel med kryptovalutor, men de gäller alla värdepapper som handlas på marginal, även aktier och andra värdepapper.",
@@ -105,7 +105,7 @@
 		"takeaway1": "Direktavkastningen är det belopp som ett företag betalar aktieägarna för att äga en aktie, dividerat med aktiens aktuella kurs.",
 		"takeaway2": "Mogna företag är de som mest sannolikt betalar utdelning.",
 		"takeaway3": "Företag inom kraftförsörjning och dagligvaror har ofta relativt hög direktavkastning.",
-		"takeaway4": "Fastighetsinvesteringsbolag, master limited partnerships och business development companies betalar högre utdelningar än genomsnittet, men utdelningarna från dessa bolag beskattas hårdare.",
+		"takeaway4": "Real estate investment trusts, master limited partnerships och business development companies betalar högre utdelningar än genomsnittet, men utdelningarna från dessa bolag beskattas hårdare.",
 		"takeaway5": "Hög direktavkastning betyder inte alltid att investeringen är attraktiv, eftersom en akties direktavkastning kan vara förhöjd på grund av en fallande aktiekurs."
 	}
 }

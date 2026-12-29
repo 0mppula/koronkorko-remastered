@@ -26,7 +26,9 @@ const ReportSection = ({
 			className={cn('mt-10', className)}
 			id={title.toLowerCase().replaceAll(' ', '-')}
 		>
-			<TypographyH2 className="mb-3 text-3xl">{title}</TypographyH2>
+			<TypographyH2 className="mb-3 leading-tight text-[clamp(1.25rem,6.6vw,1.875rem)]">
+				{title}
+			</TypographyH2>
 
 			<Separator className="h-[2px] bg-primary dark:bg-primary" />
 

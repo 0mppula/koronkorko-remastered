@@ -16,11 +16,11 @@
 		"moneyMapper": "Kaikki yhdessä -sovellus oman talouden seurantaan. Käyttäjät voivat seurata ja havainnollistaa rahojaan, tulojaan, nettovarallisuuttaan, velkojaan ja kaikkea siltä väliltä.",
 		"coinCaps": "Verkkosovellus, jolla voi tarkastella 250:tä markkina-arvoltaan suurinta kryptovaluuttaa.",
 		"koronKorkoMern": "KoronKorkon aiempi versio, joka on rakennettu MERN-pinolla. Sen toiminnot vastaavat nykyistä versiota: käyttäjät voivat käyttää erilaisia talouslaskureita ja tallentaa tuloksensa. Nykyisessä versiossa on kuitenkin pieniä parannuksia.",
-		"wsbTickers": "Katso, millainen sentimentti vallitsi reddit.com/r/wallstreetbets-palstan 50 mainituimman osakkeen ympärillä ennen palstan rajapinnan sulkemista 14.10.2023."
+		"wsbTickers": "Katso, millainen sentimentti vallitsi reddit.com/r/wallstreetbets-palstan 50 mainituimman osakkeen ympärillä ennen palstan API-rajapinnan sulkemista 14. lokakuuta 2023."
 	},
 	"homeTitle": "Etusivu",
 	"description": "Verkkosovellus, jossa on helppokäyttöisiä talous-, ilmailu- ja kuntoilulaskureita sekä arjen laskureita.",
-	"redirectingTitle": "Uudelleenohjataan",
+	"redirectingTitle": "Ohjataan uudelleen",
 	"thankYouTitle": "Kiitos",
 	"thankYouMessage": "Onnittelut! Olet nyt KoronKorkon premium-jäsen! 🎉"
 }

@@ -26,12 +26,12 @@
 		"description": "Laske piste, jossa kokonaiskustannukset ja kokonaistuotot ovat yhtä suuret, eli yrityksesi ei tee voittoa eikä tappiota. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"markup": {
-		"name": "Katelaskuri",
+		"name": "Voittolisälaskuri",
 		"description": "Laske tuotteesi hankintahinnan ja myyntihinnan välinen ero. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"eventProbability": {
 		"name": "Todennäköisyyslaskuri",
-		"description": "Laske todennäköisyys sille, että tapahtuma sattuu vähintään kerran, useammin kuin kerran tai täsmälleen kerran tietyllä yritysmäärällä. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Laske todennäköisyys sille, että tapahtuma toteutuu vähintään kerran, useammin kuin kerran tai täsmälleen kerran, kun yrityskertoja on tietty määrä. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"priceToEarningsRatio": {
 		"name": "P/E-luvun laskuri",
@@ -59,7 +59,7 @@
 	},
 	"windTriangle": {
 		"name": "Tuulikolmiolaskuri",
-		"description": "Laske tosi ohjaussuunta, tuulikorjauskulma ja maanopeus tosi suunnan, tosi ilmanopeuden sekä tuulen suunnan ja nopeuden perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Laske tosiohjaussuunta, tuulikorjauskulma ja maanopeus tosilentosuunnan, tosi-ilmanopeuden sekä tuulen suunnan ja nopeuden perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"densityAltitude": {
 		"name": "Tiheyskorkeuslaskuri",
@@ -67,11 +67,11 @@
 	},
 	"fuelPlanning": {
 		"name": "Polttoainelaskuri",
-		"description": "Laske matkapolttoaine, varapolttoaine ja kokonaispolttoaine tilavuutena tai massana kulutuksen, lentoajan, varalentoajan, valinnaisen rullaus- ja lisäpolttoaineen sekä polttoainetyypin perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Laske reittipolttoaine, varapolttoaine ja kokonaispolttoaine tilavuutena tai massana kulutuksen, lentoajan, varalentoajan ja polttoainetyypin sekä halutessasi rullauspolttoaineen ja ylimääräisen polttoaineen perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"trueAirspeed": {
 		"name": "Tosi-ilmanopeuslaskuri",
-		"description": "Laske tosi ilmanopeus, Mach-luku ja tiheyskorkeus kalibroidun ilmanopeuden, painekorkeuden ja ulkoilman lämpötilan perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Laske tosi-ilmanopeus, Mach-luku ja tiheyskorkeus kalibroidun ilmanopeuden, painekorkeuden ja ulkoilman lämpötilan perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"timeSpeedDistance": {
 		"name": "Aika-, nopeus- ja matkalaskuri",
@@ -79,11 +79,11 @@
 	},
 	"heading": {
 		"name": "Ohjaussuuntalaskuri",
-		"description": "Laske magneettinen ohjaussuunta ja kompassiohjaussuunta tosi ohjaussuunnan, erannon ja kompassin eksymäkorjauksen perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Laske magneettinen ohjaussuunta ja kompassiohjaussuunta tosiohjaussuunnan, erannon ja kompassin eksymäkorjauksen perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"cloudBase": {
-		"name": "Pilvikorkeuslaskuri",
-		"description": "Arvioi pilvikorkeus maanpinnan ja keskimerenpinnan yläpuolella lämpötilan, kastepisteen ja kentän korkeuden perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"name": "Pilven alarajan laskuri",
+		"description": "Arvioi pilven alaraja maanpinnan ja keskimääräisen merenpinnan yläpuolella lämpötilan, kastepisteen ja kentän korkeuden perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"glideDistance": {
 		"name": "Liitomatkalaskuri",
@@ -91,7 +91,7 @@
 	},
 	"turnPerformance": {
 		"name": "Kaartolaskuri",
-		"description": "Laske kääntymisnopeus, kaartosäde, kuormitusmonikerta ja vakiokaarron kallistuskulma tosi ilmanopeuden ja kallistuskulman perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Laske kääntymisnopeus, kaartosäde, kuormitusmonikerta ja vakiokaarron kallistuskulma tosi-ilmanopeuden ja kallistuskulman perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"descentPlanning": {
 		"name": "Laskeutumislaskuri",
@@ -99,11 +99,11 @@
 	},
 	"weightAndBalance": {
 		"name": "Massa ja painopiste -laskuri",
-		"description": "Laske ilma-aluksen kokonaismassa, momentti ja painopiste kuormauspaikoittain, polttoaine tilavuutena tai massana. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Laske ilma-aluksen kokonaismassa, momentti ja painopiste kuormauspaikkojen perusteella. Polttoaineen voi antaa tilavuutena tai massana. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"oneRepMax": {
 		"name": "Ykkösmaksimilaskuri",
-		"description": "Arvioi ykkösmaksimisi (1RM) Epleyn ja Brzyckin kaavoilla ja katso harjoituskuormat sen prosenttiosuuksina nostetun painon ja toistomäärän perusteella. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
+		"description": "Arvioi ykkösmaksimisi (1RM) nostetun painon ja toistomäärän perusteella Epleyn ja Brzyckin kaavoilla ja katso harjoituskuormat ykkösmaksimin prosenttiosuuksina. Lisäksi kirjautuneet käyttäjät voivat tallentaa laskelmansa."
 	},
 	"heartRateZones": {
 		"name": "Sykealuelaskuri",

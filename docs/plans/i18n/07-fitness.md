@@ -59,7 +59,7 @@ Size: 49 `en` keys (one-rep max 8, heart rate zones 12, calories burned 7, runni
 4. **Short table words** so the heart rate zones table fits at 320 px: "Alue {zone}"/"Zon {zone}"
    instead of "Sykealue"/"Pulszon".
 5. **Calculator names and descriptions (04):** the form terms follow them (nostettu paino,
-   toistomäärä, harjoituskuorma; lyft vikt, repetitioner, träningsvikt; leposyke, maksimisyke;
+   toistomäärä, harjoituskuorma; vikt som lyfts, repetitioner, träningsvikt; leposyke, maksimisyke;
    vilopuls, maxpuls; laji, kehonpaino, kesto; aktivitet, kroppsvikt, tid; vauhti, aika, matka;
    tempo, tid, sträcka). Only change: the Finnish one-rep max description now says "ykkösmaksimisi
    (1RM)", linking the name to the "1RM" in the report.
@@ -68,20 +68,21 @@ Size: 49 `en` keys (one-rep max 8, heart rate zones 12, calories burned 7, runni
 ## Translations
 
 The `en`/`fi`/`sv` texts are in `messages/<locale>/fitness.json` (reviewed by the owner before
-implementing; Swedish still needs the native review in Decided 5 of `00-epic.md`). Main terms:
+implementing, checked again in 12; the words in use are in the glossaries
+[fi](../../glossary/fi.md) and [sv](../../glossary/sv.md)). Main terms:
 
-| en                                           | fi                                             | sv                                          |
-| -------------------------------------------- | ---------------------------------------------- | ------------------------------------------- |
-| Weight lifted / reps / load                  | Nostettu paino / toistot / kuorma              | Lyft vikt / repetitioner / träningsvikt     |
-| Estimated 1RM / % of 1RM                     | Arvioitu 1RM / % 1RM:stä                       | Uppskattat 1RM / % av 1RM                   |
-| Resting / maximum heart rate                 | Leposyke / maksimisyke                         | Vilopuls / maxpuls                          |
-| Heart rate reserve / zone / range            | Sykereservi / alue / sykeväli                  | Pulsreserv / zon / pulsintervall            |
-| Activity / body weight / duration            | Laji / kehonpaino / kesto                      | Aktivitet / kroppsvikt / tid                |
-| Calories burned                              | Kulutetut kalorit                              | Förbrända kalorier                          |
-| Solve for / pace / time / distance           | Laskettava / vauhti / aika / matka             | Lös ut / tempo / tid / sträcka              |
-| Walking / hiking / running / bicycling       | Kävely / patikointi / juoksu / pyöräily        | Gång / vandring / löpning / cykling         |
-| Swimming laps, freestyle                     | Ratauinti, vapaauinti                          | Bassängsimning, crawl                       |
-| Weight training / moderate / vigorous effort | Voimaharjoittelu / kohtuullinen / kova rasitus | Styrketräning / måttlig / hård ansträngning |
+| en                                           | fi                                            | sv                                           |
+| -------------------------------------------- | --------------------------------------------- | -------------------------------------------- |
+| Weight lifted / reps / load                  | Nostettu paino / toistot / kuorma             | Vikt som lyfts / repetitioner / träningsvikt |
+| Estimated 1RM / % of 1RM                     | Arvioitu 1RM / % 1RM:stä                      | Uppskattat 1RM / % av 1RM                    |
+| Resting / maximum heart rate                 | Leposyke / maksimisyke                        | Vilopuls / maxpuls                           |
+| Heart rate reserve / zone / range            | Sykereservi / alue / sykeväli                 | Pulsreserv / zon / pulsintervall             |
+| Activity / body weight / duration            | Laji / kehonpaino / kesto                     | Aktivitet / kroppsvikt / tid                 |
+| Calories burned                              | Kulutetut kalorit                             | Förbrända kalorier                           |
+| Solve for / pace / time / distance           | Laskettava / vauhti / aika / matka            | Lös ut / tempo / tid / sträcka               |
+| Walking / hiking / running / bicycling       | Kävely / patikointi / juoksu / pyöräily       | Gång / vandring / löpning / cykling          |
+| Swimming laps, freestyle                     | Ratauinti, vapaauinti                         | Bassängsimning, crawl                        |
+| Weight training / moderate / vigorous effort | Voimaharjoittelu / kohtalainen / kova rasitus | Styrketräning / måttlig / hård ansträngning  |
 
 ## Files changed
 

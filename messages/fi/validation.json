@@ -1,6 +1,6 @@
 {
 	"notAuthorized": "Ei käyttöoikeutta",
-	"calculationLimitReached": "Olet saavuttanut tilauksesi sallimien laskelmien enimmäismäärän.",
+	"calculationLimitReached": "Olet saavuttanut tilillesi sallittujen laskelmien enimmäismäärän.",
 	"somethingWentWrong": "Jokin meni vikaan",
 	"invalidRequestBody": "Virheellinen pyynnön sisältö",
 	"consentRequired": "Tallentamiseen tarvitaan suostumuksesi.",
@@ -98,7 +98,7 @@
 	"eventProbability": {
 		"fields": {
 			"eventProbabilityPercent": "Tapahtuman todennäköisyys",
-			"eventTries": "Yritysten määrä"
+			"eventTries": "Yrityskertojen määrä"
 		}
 	},
 	"priceToEarningsRatio": {
@@ -146,12 +146,12 @@
 	},
 	"windTriangle": {
 		"fields": {
-			"trueCourse": "Tosi suunta",
-			"trueAirspeed": "Tosi ilmanopeus",
+			"trueCourse": "Tosilentosuunta",
+			"trueAirspeed": "Tosi-ilmanopeus",
 			"windDirection": "Tuulen suunta",
 			"windSpeed": "Tuulen nopeus"
 		},
-		"crosswindExceedsTrueAirspeed": "Tuulen sivutuulikomponentti on suurempi kuin tosi ilmanopeus, joten tätä suuntaa ei voi lentää",
+		"crosswindExceedsTrueAirspeed": "Tuulen sivutuulikomponentti on suurempi kuin tosi-ilmanopeus, joten tätä suuntaa ei voi lentää",
 		"groundspeedNotPositive": "Tuuli on liian voimakas: maanopeus olisi nolla tai negatiivinen"
 	},
 	"densityAltitude": {
@@ -175,7 +175,7 @@
 			"flightTime": "Lentoaika",
 			"reserveTime": "Varalentoaika",
 			"taxiFuel": "Rullauspolttoaine",
-			"extraFuel": "Lisäpolttoaine"
+			"extraFuel": "Ylimääräinen polttoaine"
 		},
 		"invalidFuelType": "Polttoainetyypin on oltava AVGAS tai Jet A"
 	},
@@ -196,7 +196,7 @@
 	},
 	"heading": {
 		"fields": {
-			"trueHeading": "Tosi ohjaussuunta",
+			"trueHeading": "Tosiohjaussuunta",
 			"variation": "Eranto",
 			"deviationCorrection": "Eksymäkorjaus"
 		},
@@ -209,24 +209,24 @@
 			"elevation": "Kentän korkeus"
 		},
 		"dewPointAboveTemperature": "Kastepiste ei voi olla lämpötilaa korkeampi",
-		"resultingCloudBase": "Laskettu pilvikorkeus ylittäisi {limit} MSL"
+		"resultingCloudBase": "Laskettu pilven alaraja ylittäisi {limit} MSL"
 	},
 	"glideDistance": {
 		"fields": {
 			"altitude": "Korkeus",
 			"terrainElevation": "Maaston korkeus",
 			"glideRatio": "Liitosuhde",
-			"glideTrueAirspeed": "Tosi ilmanopeus liidossa",
+			"glideTrueAirspeed": "Tosi-ilmanopeus liidossa",
 			"windSpeed": "Tuulen nopeus"
 		},
 		"invalidWindType": "Valitse vasta- tai myötätuuli",
 		"altitudeNotAboveTerrain": "Korkeuden on oltava maaston korkeutta suurempi",
-		"trueAirspeedRequiredWithWind": "Tosi ilmanopeus liidossa on pakollinen, kun tuuli on annettu",
-		"headwindNotBelowTrueAirspeed": "Vastatuulen on oltava pienempi kuin tosi ilmanopeus liidossa"
+		"trueAirspeedRequiredWithWind": "Tosi-ilmanopeus liidossa on pakollinen, kun tuuli on annettu",
+		"headwindNotBelowTrueAirspeed": "Vastatuulen on oltava pienempi kuin tosi-ilmanopeus liidossa"
 	},
 	"turnPerformance": {
 		"fields": {
-			"trueAirspeed": "Tosi ilmanopeus",
+			"trueAirspeed": "Tosi-ilmanopeus",
 			"bankAngle": "Kallistuskulma",
 			"stallSpeed": "Sakkausnopeus"
 		}

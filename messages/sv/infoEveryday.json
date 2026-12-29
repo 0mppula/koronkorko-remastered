@@ -1,7 +1,7 @@
 {
 	"percentage": {
 		"title": "Vad är procent?",
-		"p1": "Procent betyder hundradel: 15\u00a0% av ett tal är 15 hundradelar av det. Kalkylatorn svarar på de fem vanligaste frågorna om procent.",
+		"p1": "Procent betyder hundradel: 15\u00a0% av ett tal är 15 hundradelar av det. Kalkylatorn svarar på de fem vanliga frågorna om procent.",
 		"formulas": {
 			"heading": "Formler och exempel",
 			"percentOf": "Resultat = helhet × procent ÷ 100. 15\u00a0% av 80 är 80 × 15 ÷ 100 = 12.",
@@ -17,7 +17,7 @@
 		},
 		"undo": {
 			"heading": "Varför −20\u00a0% inte upphäver +20\u00a0%",
-			"p1": "100 plus 20\u00a0% är 120. 120 minus 20\u00a0% är 96. De senare 20 procenten räknas på ett större tal."
+			"p1": "100 plus 20\u00a0% är 120. 120 minus 20\u00a0% är 96. Den andra gången räknas 20\u00a0% på ett större tal."
 		}
 	}
 }

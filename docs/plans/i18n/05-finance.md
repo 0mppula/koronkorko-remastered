@@ -81,8 +81,8 @@ Size: about 150 `en` keys (compound interest with its breakdown 38, options 24),
 ## Translations
 
 The `en`/`fi`/`sv` texts are in `messages/<locale>/finance.json` (reviewed by the owner before
-implementing; Swedish still needs the native review in Decided 5 of `00-epic.md`). Terms follow
-the calculator names and descriptions from 04 (Katelaskuri, Kannattavuusraja, Keskihinta,
+implementing, checked again in 12). Terms follow
+the calculator names and descriptions from 04 (Voittolisälaskuri, Kannattavuusraja, Keskihinta,
 Påslag, Nollpunkt, Genomsnittskostnad, Börsvärde, Ingångspris). Owner decisions: "Total
 Principal" is the cumulative principal ("Sijoitettu pääoma", "Investerat kapital"); Swedish
 "Contribution Margin %" is "Täckningsgrad"; the EPS short label stays "EPS".

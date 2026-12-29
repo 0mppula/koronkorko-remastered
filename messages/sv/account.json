@@ -23,7 +23,7 @@
 	"deleteWarning": "Detta tar bort ditt konto och allt du har sparat. Det går inte att ångra.",
 	"deleteConfirmLabel": "Skriv {word} för att bekräfta",
 	"deleteButton": "Ta bort mitt konto",
-	"deleteBlocked": "Du har en pågående prenumeration. Säg först upp den i faktureringsportalen. Du kan ta bort ditt konto när den betalda perioden har löpt ut. Skriv till oss om du vill att det tas bort tidigare.",
+	"deleteBlocked": "Du har en pågående prenumeration. Avsluta den först i faktureringsportalen. Du kan ta bort ditt konto när den betalda perioden har löpt ut. Skriv till oss om du vill att det tas bort tidigare.",
 	"deleteError": "Något gick fel när kontot skulle tas bort. Försök igen senare.",
 	"consent": {
 		"accept": "Ja, spara dem",

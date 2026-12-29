@@ -67,7 +67,7 @@
 		"chartError": "Det gick inte att ladda diagrammet. Tabellen visar samma siffror.",
 		"table": "Tabell",
 		"downloadXlsx": "Ladda ner uppdelningen som .xlsx",
-		"exportSuccess": "Data exporterad i Excel-format",
+		"exportSuccess": "Data har exporterats i Excel-format",
 		"signInToDownload": "Logga in för att ladda ner dina data.",
 		"exportError": "Det gick inte att exportera data till Excel. Försök igen.",
 		"sheetName": "Ränta på ränta-uppdelning",
@@ -90,7 +90,7 @@
 		"selectDurationType": "Välj tidsenhet",
 		"totalReturnAmount": "Total avkastning {symbol}",
 		"totalReturnPercent": "Total avkastning %",
-		"annualizedReturn": "Årlig avkastning"
+		"annualizedReturn": "Annualiserad avkastning"
 	},
 	"presentValue": {
 		"futureValue": "Framtida värde",
@@ -168,7 +168,7 @@
 		"sharePrice": "Aktiekurs",
 		"sharesOutstanding": "Utestående aktier",
 		"totalCash": "Total kassa",
-		"totalDebt": "Totala skulder",
+		"totalDebt": "Räntebärande skulder",
 		"marketCapitalization": "Börsvärde",
 		"enterpriseValue": "Företagsvärde"
 	},

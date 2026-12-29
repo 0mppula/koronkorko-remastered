@@ -31,7 +31,7 @@ describe('Finnish messages', () => {
 					.createEventProbabilityFormDataSchema(tFi)
 					.safeParse({ eventProbabilityPercent: 50, eventTries: 1.5 })
 			)
-		).toEqual(['Yritysten määrä: arvon on oltava kokonaisluku']);
+		).toEqual(['Yrityskertojen määrä: arvon on oltava kokonaisluku']);
 		expect(
 			issueMessages(schemas.createCalculationNameStringSchema(tFi).safeParse('a'.repeat(31)))
 		).toEqual(['Nimi: arvo voi olla enintään 30 merkkiä pitkä']);

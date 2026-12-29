@@ -17,14 +17,14 @@
 			"swimmingSlow": "Bassängsimning, crawl, långsamt, motionsnivå",
 			"swimmingFast": "Bassängsimning, crawl, snabbt, hård ansträngning",
 			"weightTraining": "Styrketräning, flera övningar, 8–15 repetitioner",
-			"weightTrainingVigorous": "Tyngdlyftning, styrkelyft eller kroppsbyggning, hård",
+			"weightTrainingVigorous": "Tyngdlyftning, styrkelyft eller kroppsbyggning, hård ansträngning",
 			"ellipticalModerate": "Crosstrainer, måttlig ansträngning",
 			"rowingMachineModerate": "Rodd, roddmaskin, <100 W, måttlig",
 			"yoga": "Yoga, allmänt"
 		}
 	},
 	"oneRepMax": {
-		"weightLifted": "Lyft vikt",
+		"weightLifted": "Vikt som lyfts",
 		"reps": "Repetitioner",
 		"estimatedOneRepMaxEpley": "Uppskattat 1RM (Epley)",
 		"estimatedOneRepMaxBrzycki": "Uppskattat 1RM (Brzycki)",
