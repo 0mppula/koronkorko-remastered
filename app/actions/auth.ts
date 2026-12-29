@@ -23,16 +23,17 @@ export const authOptions: AuthOptions = {
 	},
 	callbacks: {
 		async jwt({ token }) {
-			const db_user = await db.user.findFirst({
-				where: {
-					email: token?.email as string,
-				},
+			// By id: an email address can be missing, and then it would match another user.
+			const db_user = await db.user.findUnique({
+				where: { id: token.sub ?? token.id },
 			});
 
-			if (db_user) {
-				token.id = db_user.id;
-				token.plan = db_user.plan || 'free';
-			}
+			// A deleted user. After an error next-auth clears the cookie and the session is
+			// empty; a token without an id would keep them signed in for up to 30 days.
+			if (!db_user) throw new Error('The user no longer exists');
+
+			token.id = db_user.id;
+			token.plan = db_user.plan || 'free';
 
 			return token;
 		},

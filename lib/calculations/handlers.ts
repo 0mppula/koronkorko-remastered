@@ -8,6 +8,7 @@ import {
 	readJsonBody,
 	RequestContext,
 } from '@/lib/api/handleRequest';
+import { consentRequiredResponse, hasConsent } from '@/lib/consent';
 import { createCalculationNameStringSchema } from '@/schemas';
 import { NextResponse } from 'next/server';
 import { CalculationRegistryEntry, getCalculationEntry } from './registry';
@@ -28,7 +29,7 @@ export const listCalculations = (collection: string) =>
 	);
 
 export const createCalculation = (collection: string, req: Request) =>
-	handleCalculationRequest(collection, async ({ user, t, store, parseFormData }) => {
+	handleCalculationRequest(collection, async ({ user, t, store, parseFormData, consent }) => {
 		const body = await readJsonBody(req);
 		const formData = parseFormData(body.formData, t);
 		const name = createCalculationNameStringSchema(t).parse(body.name);
@@ -38,6 +39,10 @@ export const createCalculation = (collection: string, req: Request) =>
 
 		if (limit !== null && (await store.count(user.id)) >= limit) {
 			return errorResponse(t('calculationLimitReached'), 400);
+		}
+
+		if (consent && !(await hasConsent(user.id, consent))) {
+			return consentRequiredResponse(consent, t);
 		}
 
 		const calculation = await store.create(user.id, { name, formData });
@@ -53,12 +58,17 @@ export const createCalculation = (collection: string, req: Request) =>
 	});
 
 export const updateCalculation = (collection: string, id: string, req: Request) =>
-	handleCalculationRequest(collection, async ({ user, t, store, parseFormData }) => {
+	handleCalculationRequest(collection, async ({ user, t, store, parseFormData, consent }) => {
 		if (!isRecordId(id)) return notFoundResponse();
 
 		const body = await readJsonBody(req);
 		const formData = body.formData === undefined ? undefined : parseFormData(body.formData, t);
 		const name = createCalculationNameStringSchema(t).optional().parse(body.name);
+
+		// A new name alone needs no consent.
+		if (formData !== undefined && consent && !(await hasConsent(user.id, consent))) {
+			return consentRequiredResponse(consent, t);
+		}
 
 		return NextResponse.json(await store.update(user.id, id, { name, formData }));
 	});

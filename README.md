@@ -35,6 +35,9 @@ Authenticated users can:
 - rename and update existing calculations
 - import previously saved calculations
 - delete previously saved calculations
+- download everything that is stored about them, and delete their account (`/account`)
+
+Heart rate zones and calories burned contain health-related values. They are saved only after the user has agreed to it, and withdrawing the consent on the account page deletes them. Calculating never needs a consent.
 
 Users on the free plan can save a limited number of calculations per calculator. A premium plan (weekly, monthly or yearly, paid with Stripe) removes the limit.
 

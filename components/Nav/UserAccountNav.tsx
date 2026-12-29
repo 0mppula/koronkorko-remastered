@@ -68,7 +68,11 @@ const UserAccountNav = ({ user }: UserAccountNavProps) => {
 					)}
 				</DropdownMenuLabel>
 
-				<DropdownMenuSeparator className="md:hidden" />
+				<DropdownMenuSeparator />
+
+				<DropdownMenuItem asChild>
+					<Link href="/account">{t('account')}</Link>
+				</DropdownMenuItem>
 
 				<DropdownMenuItem className="md:hidden" asChild>
 					<HomeLink>{t('calculators')}</HomeLink>

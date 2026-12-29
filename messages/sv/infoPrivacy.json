@@ -19,12 +19,15 @@
 			"signIn": "Ditt användarnummer hos Google eller GitHub och de inloggningsnycklar som de ger oss, så att du kan logga in.",
 			"preferences": "Ditt tema, din valuta, dina enheter och ditt språk, så att du har samma inställningar på alla enheter.",
 			"calculations": "Beräkningarna du sparar, med deras namn och datumen då du sparade och ändrade dem, så att du kan öppna dem igen.",
+			"consents": "Samtyckena du ger: till vad, till vilken version av texten, på vilket språk och när, samt när du återkallade dem.",
 			"premium": "Om du köper Premium: ditt kundnummer hos Stripe, din plan, dess period och dess datum. Du ger dina kortuppgifter till Stripe, och vi sparar dem inte."
-		}
+		},
+		"p1": "På <link>sidan Konto</link> kan du ladda ner de här uppgifterna, återkalla ett samtycke och ta bort ditt konto."
 	},
 	"health": {
 		"title": "Hälsorelaterade värden",
-		"p1": "Sparade beräkningar av pulszoner och kaloriförbrukning innehåller värden som din ålder, puls och kroppsvikt, som kan räknas som hälsouppgifter. Spara dem bara om du vill att vi lagrar dem."
+		"p1": "Sparade beräkningar av pulszoner och kaloriförbrukning innehåller värden som din ålder, puls och kroppsvikt, som kan räknas som hälsouppgifter. Vi sparar dem bara med ditt samtycke. Du kan återkalla det när som helst på sidan Konto, och de sparade värdena tas då bort.",
+		"p2": "Sådana beräkningar som du sparade innan vi började fråga finns kvar tills du tar bort dem. Vi frågar när du ändrar en av dem."
 	},
 	"browser": {
 		"title": "Kakor och det som stannar i din webbläsare",
@@ -45,6 +48,8 @@
 		"title": "Varför vi får spara det",
 		"items": {
 			"service": "Ditt konto, dina inställningar och dina sparade beräkningar: för att ge dig tjänsten du bad om.",
+			"healthValues": "Sparade beräkningar av pulszoner och kaloriförbrukning: eftersom du gav ditt samtycke.",
+			"consents": "Uppgiften om dina samtycken: eftersom lagen kräver att vi kan visa dem.",
 			"payments": "Betalningsuppgifter: eftersom bokföringslagen kräver dem.",
 			"statistics": "Sidstatistik: eftersom vi har ett berättigat intresse av att veta vilka sidor som används."
 		}
@@ -63,8 +68,8 @@
 	"retention": {
 		"title": "Hur länge vi sparar det",
 		"items": {
-			"calculations": "Sparade beräkningar: tills du tar bort dem eller tills ditt konto tas bort.",
-			"account": "Ditt konto och dina inställningar: tills ditt konto tas bort. Skriv till oss om du vill att det tas bort.",
+			"calculations": "Sparade beräkningar: tills du tar bort dem, återkallar samtycket de kräver eller tar bort ditt konto.",
+			"account": "Ditt konto, dina inställningar och dina samtycken, även de återkallade: tills du tar bort ditt konto. Det kan du göra på sidan Konto när ingen prenumeration pågår.",
 			"payments": "Betalningsuppgifter: sex år efter årets slut, som bokföringslagen kräver."
 		}
 	}

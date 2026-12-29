@@ -1,0 +1,39 @@
+{
+	"title": "Account",
+	"description": "See, download and delete what KoronKorko stores about you.",
+	"signInHint": "Sign in to see, download and delete what we store about you.",
+	"loadError": "Your account could not be loaded. Please try again later.",
+	"yourData": "Your data",
+	"name": "Name",
+	"email": "Email address",
+	"savedCalculations": "Saved calculations",
+	"notGiven": "Not given",
+	"downloadHint": "The file contains everything we store about you except the keys that sign you in. Its format is JSON.",
+	"download": "Download my data",
+	"consentTitle": "Consent",
+	"noConsents": "You haven't given any consent. We ask for it when you save health-related values for the first time.",
+	"givenOn": "Given on {date}",
+	"withdraw": "Withdraw",
+	"withdrawTitle": "Withdraw your consent?",
+	"withdrawWarning": "{count, plural, =0 {You have no saved records that need this consent.} one {This also deletes # saved record that needs this consent.} other {This also deletes # saved records that need this consent.}}",
+	"withdrawDownloadHint": "Download your data first if you want to keep it.",
+	"withdrawn": "Consent withdrawn",
+	"withdrawError": "Something went wrong while withdrawing your consent. Please try again later.",
+	"deleteTitle": "Delete account",
+	"deleteWarning": "This deletes your account and everything you have saved. It can't be undone.",
+	"deleteConfirmLabel": "Type {word} to confirm",
+	"deleteButton": "Delete my account",
+	"deleteBlocked": "You have a running subscription. Cancel it in the billing portal first. You can delete your account when the paid period has ended. If you want it deleted sooner, write to us.",
+	"deleteError": "Something went wrong while deleting your account. Please try again later.",
+	"consent": {
+		"accept": "Yes, store them",
+		"decline": "No, don't save",
+		"error": "Something went wrong while storing your consent. Nothing was saved.",
+		"translationNote": "This is a translation. If it differs from the English text, the English text applies.",
+		"body": {
+			"name": "Health-related values",
+			"title": "Save health-related values?",
+			"text": "This calculation contains values about your body, such as age, heart rate or weight. We store them only so that you can open them again, and nobody else sees them. You can withdraw this at any time under Account; the saved values are then deleted."
+		}
+	}
+}

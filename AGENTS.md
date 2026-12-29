@@ -39,18 +39,23 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `app/(calculators)/(<category>)/<name>-calculator/` – one route per calculator
 - `app/api/[calculations]/` – calculation CRUD for every calculator; `app/api/auth/` – user,
   preferences, subscription
+- `app/api/account/`, `app/api/consents/` – what is stored about the user (summary, download,
+  deletion) and their consents
+- `app/account/` – the account page: download, consents, deleting the account (texts in `account`)
 - `app/privacy/` – the privacy page: what the app stores about people (texts in `infoPrivacy`)
 - `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
   shadcn/ui in `components/ui/`. `Nav/HomeLink.tsx` (every link to `/` in the nav; it also scrolls up
   on the front page), `Nav/PreferencesModal.tsx` (Preferences button + modal: language,
   currency and theme in the General tab, units in the Units tab),
+  `Modals/ConsentModal.tsx` (rendered once in `app/layout.tsx`, opened with `useConsentModal`),
   `Report/CalculatorDisclaimer.tsx`, `Report/ReportRows.tsx` (shows a `ReportRow[]`),
   `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys; by id: `getCalculationsApiUrl`,
   `getCalculationsQueryKey`), `calculators.ts` (ids, urls, categories; names in messages),
   `data.ts` (`company`, `contactEmail`, `privacyUpdatedAt`, currencies, limits, option values for
-  selects and radio groups such as `windTypes`, `descentSolveForOptions`; labels in messages)
+  selects and radio groups such as `windTypes`, `descentSolveForOptions`; labels in messages),
+  `consent.ts` (kinds of consent, `CONSENT_TEXT_VERSION`), `account.ts`
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns/<area>.ts`, `reportRows/<area>.ts` (reports as rows), `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
@@ -59,11 +64,13 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   saved values for the form), `db.ts`, `stripe.ts`, `queryFns/`,
   `api/` (`handleRequest`, `fitsWithinLimit`; for route handlers), `calculations/` (the save API:
   `registry.ts` has the store and schema of each calculator, `stores.ts` the queries,
-  `handlers.ts` the requests)
+  `handlers.ts` the requests), `account.ts` (summary, download and deletion of an account),
+  `consent.ts` (`hasConsent`, `consentRequiredResponse`, giving and withdrawing), `memoryDb.ts`
+  (Prisma in memory, only for tests)
 - `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `server.ts`
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
-- `schemas/` – zod schemas: `finance.ts`, `aviation.ts`, `fitness.ts`, `everyday.ts`,
+- `schemas/` – zod schemas: `finance.ts`, `aviation.ts`, `fitness.ts`, `everyday.ts`, `account.ts`,
   `preferences.ts`, `shared.ts` (field helpers, the calculation name) · `types/calculations.ts` – form/report/calculation types ·
   `types/report.ts` – `ReportRow`, `ReportTable`
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; `00-roadmap.md`
@@ -114,7 +121,8 @@ the rows and the API address. A new calculator adds no Prisma model, route file 
 7. `lib/calculations/registry.ts`: one entry,
    `<id>: sharedEntry('<id>', parseWith(create<X>FormDataSchema))`. With it,
    `app/api/[calculations]/` saves, lists, changes and deletes the calculations. A missing entry is
-   a type error.
+   a type error. Health-related values need a third argument, `{ consent: 'body' }` (see
+   "Personal data").
 8. `lib/reportRows/<category>.ts` and its test: `get<X>Rows(report, { t, units, currency })` returns
    the report as `ReportRow[]` (`types/report.ts`): the inputs, then the results (or the order in
    the plan), with `startsGroup` on the first row of the second group. A pure function; `lib/` doesn't call next-intl, so the component passes the
@@ -154,6 +162,26 @@ the rows and the API address. A new calculator adds no Prisma model, route file 
 - `calculate<X>` can get typed text instead of numbers: `useCalculationMutations` keeps it in the
   list after an update, until the page is reloaded (a known bug, see "Any time" in the roadmap).
   Read the values with `Number(...)`; `100 + '15'` is `'10015'`.
+
+## Personal data
+
+- A registry entry or profile type that holds health-related data sets `consent` (a value of
+  `consentKinds`). Creating a record and changing its values then answer 403 with
+  `code: 'consentRequired'` until the user agrees; renaming, reading and deleting never ask.
+  `useCalculationMutations` answers the 403 with the consent window and repeats the save.
+- Other route handlers use `hasConsent` and `consentRequiredResponse` from `lib/consent.ts`, and
+  their forms `getMissingConsent` (`lib/queryFns/account.ts`) and `useConsentModal`. A new kind also
+  needs its texts in `account.consent.<kind>`.
+- `withdrawConsent` deletes every record the consent covers, and `getAccount` counts them for the
+  warning. Both know the calculators; other data has to be added there.
+- `CONSENT_TEXT_VERSION` goes up when the meaning of a consent text changes. Everyone is then asked
+  again. The owner approves the English text.
+- Create consents with `withdrawnAt: null`: in MongoDB, Prisma's filter for `null` doesn't find
+  records without the field.
+- A model with a `userId` has a `user` relation with `onDelete: Cascade`, and `getAccountData`
+  (the download) reads it. Tests in `app/api/account/route.test.ts` check both.
+- The `jwt` callback looks users up by id and throws when there is none, which signs a deleted user
+  out. Never return the token instead.
 
 ## Adding an aviation calculator
 
@@ -336,7 +364,8 @@ that change by country or year: the user types them.
 - Namespaces: `common` (shared buttons and labels, toasts such as `calculationCreated` and
   `calculationImported` with `{name}`, `disclaimers.<category>`, `currencies.<value>`), `nav` (nav
   bar, login modal, account menu, theme names), `preferences` (Preferences modal), `premium` (premium modal and
-  plans), `footer`, `landing` (landing page and search, site metadata, thank-you and auth callback
+  plans), `account` (account page, consent questions), `footer`, `landing` (landing page and search,
+  site metadata, thank-you and auth callback
   pages), `calculators` (`<id>.name`, `<id>.description`, `categories`), `units` (`quantities`,
   `options.<quantity>.<unit>`), `finance`, `aviation`, `fitness` and `everyday` (form and report texts under
   `<id>`, option labels under `options.<list>`), `info<Category>` (Info texts under `<id>`; headings
@@ -432,8 +461,8 @@ that change by country or year: the user types them.
 - Mock external calls the way `lib/queryFns/calculations.test.ts` mocks axios. Never call the
   real database, Stripe or auth providers in tests. Route tests mock `next/headers` for the locale
   cookie (`app/api/[calculations]/route.test.ts`).
-- Stripe (checkout, webhook, customer portal) and auth flows are intentionally not tested. Don't
-  add tests for them unless asked; mock subscription status where needed.
+- Stripe (checkout, webhook, customer portal) and auth flows are intentionally not tested, except
+  the `jwt` callback (`app/actions/auth.test.ts`). Don't add tests for them unless asked; mock subscription status where needed.
 - If you find a bug you aren't fixing in the current task, add an `it.fails` test named
   `BUG: ...` instead of changing the code.
 - Known bugs are `it.fails` tests named `BUG: ...`. When fixing a bug, change its `it.fails` to

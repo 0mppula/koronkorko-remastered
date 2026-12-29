@@ -3,6 +3,7 @@
 	"calculationLimitReached": "Du har nått det högsta antalet beräkningar som din plan tillåter.",
 	"somethingWentWrong": "Något gick fel",
 	"invalidRequestBody": "Ogiltigt innehåll i begäran",
+	"consentRequired": "Ditt samtycke behövs för att spara detta.",
 	"generic": {
 		"required": "{field}: ett värde krävs",
 		"notString": "{field}: värdet måste vara text",
@@ -39,6 +40,11 @@
 			"runningDistance": "Ogiltig enhet för löpdistans",
 			"pace": "Ogiltig tempoenhet"
 		}
+	},
+	"account": {
+		"invalidConfirmation": "Skriv {word} för att bekräfta",
+		"invalidConsent": "Okänt samtycke",
+		"subscriptionRunning": "Du kan inte ta bort ditt konto medan en prenumeration pågår"
 	},
 	"markup": {
 		"fields": { "cost": "Kostnad", "salesPrice": "Försäljningspris" }

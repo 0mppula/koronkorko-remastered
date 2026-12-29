@@ -118,8 +118,9 @@ be bypassed; that is accepted.
    (platform/07) and `savesCurrency: true` (finance/01). Names from the request are looked up in the
    `calculators` list, never as object keys.
 5. **Two kinds of store, one interface** (`lib/calculations/stores.ts`): `count`, `findMany`,
-   `findOldestIds(userId, limit)`, `create`, `update`, `remove`, and `findSummaries(userId)` from
-   platform/08, always scoped by `userId: string`.
+   `findOldestIds(userId, limit)`, `create`, `update`, `remove`, `removeAll(userId)` (for
+   transactions), `findAllAsStored(userId)` (for the download, also when Prisma can't read a
+   record), and `findSummaries(userId)` from platform/08, always scoped by `userId: string`.
     - The 28 existing calculators keep their own Prisma models and data:
       `createModelStore(db.crosswindCalculation)`. No migration.
     - **Every new calculator uses one shared collection** and adds no Prisma model, route file or
@@ -225,7 +226,12 @@ be bypassed; that is accepted.
     profile; `'training'` covers the training log. Consent is asked once per kind, before the first
     save, in its own dialog with nothing pre-selected. Without it the server answers 403 with
     `code: 'consentRequired'`. Withdrawing deletes the data it covers, after a warning and an offer
-    to download it. Older saves stay; the question comes at the next save.
+    to download it. Older saves stay; the question comes at the next save. The server side is
+    `lib/consent.ts`, the window `components/Modals/ConsentModal.tsx`, opened with `useConsentModal`
+    (`kind`, `onAccept` repeats the save, `onDecline`). `consentKinds` in `constants/consent.ts` has
+    only `body` until fitness/07 adds `training` with its texts. Data outside the calculators
+    (profiles, log) is added to `withdrawConsent`, and to `getAccount` and `getAccountData` in
+    `lib/account.ts`.
 19. **Account deletion** (platform/07): refused while `plan` is `'premium'` or `customerId` is set,
     with a link to the billing portal. Otherwise
     `$transaction([subscription.deleteMany, user.delete])`, because `Subscription` has no cascade.
@@ -287,7 +293,7 @@ Update this list in the pull request of each plan.
 - [x] **[04 One save API for every calculator](04-generic-save-api.md)** (L)
 - [x] **[05 Shared collection and report rows](05-shared-calculations.md)** (M)
 - [x] **[06 One file per area, and less to load](06-split-by-area.md)** (M)
-- [ ] **[07 Account page and consent](07-account-and-consent.md)** (L)
+- [x] **[07 Account page and consent](07-account-and-consent.md)** (L)
 - [ ] **[08 My calculations](08-my-calculations.md)** (L)
 - [ ] **[09 Share links and the actions menu](09-share-links.md)** (M)
 - [ ] **[10 Area pages and navigation](10-area-pages.md)** (M)

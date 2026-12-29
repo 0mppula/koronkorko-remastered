@@ -37,9 +37,13 @@ export const ONE_REP_MAX_CALCULATIONS_API_URL = '/api/one-rep-max-calculations' 
 export const HEART_RATE_ZONES_CALCULATIONS_API_URL = '/api/heart-rate-zones-calculations' as const;
 export const CALORIES_BURNED_CALCULATIONS_API_URL = '/api/calories-burned-calculations' as const;
 export const RUNNING_PACE_CALCULATIONS_API_URL = '/api/running-pace-calculations' as const;
+export const ACCOUNT_API_URL = '/api/account' as const;
+export const ACCOUNT_DATA_API_URL = '/api/account/data' as const;
+export const CONSENTS_API_URL = '/api/consents' as const;
 
 // Tanstack query keys
 export const USER_QUERY_KEY = 'user' as const;
+export const ACCOUNT_QUERY_KEY = 'account' as const;
 export const SUBSCRIPTION_QUERY_KEY = 'subscription' as const;
 export const MARKUP_CALCULATIONS_QUERY_KEY = 'markup-calculations' as const;
 export const ANNUALIZED_RETURN_CALCULATIONS_QUERY_KEY = 'annualized-return-calculations' as const;

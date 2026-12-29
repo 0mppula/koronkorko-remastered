@@ -10,6 +10,8 @@ import type { Prisma } from '@prisma/client';
 export interface CalculationStore<TFormData = unknown> {
 	count(userId: string): Promise<number>;
 	findMany(userId: string): Promise<SavedCalculation[]>;
+	// For the download: also records that Prisma can't read, which make findMany fail.
+	findAllAsStored(userId: string): Promise<unknown>;
 	// By createdAt and then id, as fitsWithinLimit needs them.
 	findOldestIds(userId: string, limit: number): Promise<string[]>;
 	create(userId: string, data: { name: string; formData: TFormData }): Promise<SavedCalculation>;
@@ -20,6 +22,8 @@ export interface CalculationStore<TFormData = unknown> {
 		data: { name?: string; formData?: TFormData }
 	): Promise<SavedCalculation>;
 	remove(userId: string, id: string): Promise<SavedCalculation>;
+	// Not sent before it is awaited or passed to db.$transaction.
+	removeAll(userId: string): Prisma.PrismaPromise<Prisma.BatchPayload>;
 }
 
 // The calls a store makes on a Prisma model. A union of the models' delegates can't be called, so
@@ -42,6 +46,10 @@ export interface CalculationDelegate<TFormData, TScope = unknown> {
 		data: { name?: string; formData?: TFormData };
 	}) => Promise<SavedCalculation>;
 	delete: (args: { where: TScope & { id: string; userId: string } }) => Promise<SavedCalculation>;
+	deleteMany: (args: {
+		where: TScope & { userId: string };
+	}) => Prisma.PrismaPromise<Prisma.BatchPayload>;
+	findRaw: (args: { filter: TScope & { userId: { $oid: string } } }) => Promise<unknown>;
 }
 
 // Leaves out empty optional values and the form-only row ids. A model of its own reads what is
@@ -64,6 +72,13 @@ const createStore = <TFormData, TScope extends object>(
 ): CalculationStore<TFormData> => ({
 	count: (userId) => delegate.count({ where: { ...scope, userId } }),
 	findMany: (userId) => delegate.findMany({ where: { ...scope, userId } }),
+	findAllAsStored: async (userId) => {
+		try {
+			return await delegate.findMany({ where: { ...scope, userId } });
+		} catch {
+			return delegate.findRaw({ filter: { ...scope, userId: { $oid: userId } } });
+		}
+	},
 	// Only the ids: Prisma can't read a whole record that lacks a required field.
 	findOldestIds: async (userId, limit) => {
 		const records = await delegate.findMany({
@@ -85,6 +100,7 @@ const createStore = <TFormData, TScope extends object>(
 			data: { name, formData: toStoredFormData(formData) },
 		}),
 	remove: (userId, id) => delegate.delete({ where: { ...scope, id, userId } }),
+	removeAll: (userId) => delegate.deleteMany({ where: { ...scope, userId } }),
 });
 
 // For a calculator with a Prisma model of its own.

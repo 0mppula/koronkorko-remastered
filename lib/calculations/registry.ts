@@ -1,5 +1,6 @@
 import { getCalculationsQueryKey } from '@/constants/api';
 import { CalculatorId, calculators } from '@/constants/calculators';
+import type { ConsentKind } from '@/constants/consent';
 import db from '@/lib/db';
 import { BASE_UNITS, UnitPreferences } from '@/lib/units';
 import {
@@ -46,7 +47,13 @@ import {
 type ParseFormData<TFormData> = (formData: unknown, t: ValidationTranslator) => TFormData;
 type FormDataSchema<TFormData> = z.ZodType<TFormData, z.ZodTypeDef, unknown>;
 
-export interface CalculationRegistryEntry<TFormData = unknown> {
+interface EntryOptions {
+	// For health-related values: saving and changing them needs this consent, and withdrawing it
+	// deletes them.
+	consent?: ConsentKind;
+}
+
+export interface CalculationRegistryEntry<TFormData = unknown> extends EntryOptions {
 	store: CalculationStore<TFormData>;
 	// Throws a ZodError. Only what it returns is stored, never the request body.
 	parseFormData: ParseFormData<TFormData>;
@@ -71,17 +78,24 @@ export const parseInBaseUnits =
 // is a type error.
 export const modelEntry = <TFormData>(
 	delegate: CalculationDelegate<TFormData>,
-	parseFormData: ParseFormData<TFormData>
-): CalculationRegistryEntry => ({ store: createModelStore(delegate), parseFormData });
+	parseFormData: ParseFormData<TFormData>,
+	options?: EntryOptions
+): CalculationRegistryEntry => ({
+	store: createModelStore(delegate),
+	parseFormData,
+	...options,
+});
 
 // For every new calculator: it needs no Prisma model. The schema is the only check of what is
 // saved.
 export const sharedEntry = <TFormData extends Prisma.InputJsonObject>(
 	calculator: CalculatorId,
-	parseFormData: ParseFormData<TFormData>
+	parseFormData: ParseFormData<TFormData>,
+	options?: EntryOptions
 ): CalculationRegistryEntry => ({
 	store: createSharedStore<TFormData>(calculator),
 	parseFormData,
+	...options,
 });
 
 const calculationRegistry: Record<CalculatorId, CalculationRegistryEntry> = {
@@ -172,11 +186,13 @@ const calculationRegistry: Record<CalculatorId, CalculationRegistryEntry> = {
 	oneRepMax: modelEntry(db.oneRepMaxCalculation, parseInBaseUnits(createOneRepMaxFormDataSchema)),
 	heartRateZones: modelEntry(
 		db.heartRateZonesCalculation,
-		parseWith(createHeartRateZonesFormDataSchema)
+		parseWith(createHeartRateZonesFormDataSchema),
+		{ consent: 'body' }
 	),
 	caloriesBurned: modelEntry(
 		db.caloriesBurnedCalculation,
-		parseInBaseUnits(createCaloriesBurnedFormDataSchema)
+		parseInBaseUnits(createCaloriesBurnedFormDataSchema),
+		{ consent: 'body' }
 	),
 	runningPace: modelEntry(
 		db.runningPaceCalculation,
@@ -184,6 +200,12 @@ const calculationRegistry: Record<CalculatorId, CalculationRegistryEntry> = {
 	),
 	percentage: sharedEntry('percentage', parseWith(createPercentageFormDataSchema)),
 };
+
+// Every calculator, for what concerns all of a user's calculations.
+export const calculationEntries = calculators.map(({ id }) => ({
+	id,
+	...calculationRegistry[id],
+}));
 
 // The name comes from the address: it is looked up in the list and never used as an object key.
 export const getCalculationEntry = (collection: string): CalculationRegistryEntry | undefined => {

@@ -3,6 +3,7 @@
 	"calculationLimitReached": "You have reached the maximum number of calculations allowed for your plan.",
 	"somethingWentWrong": "Something went wrong",
 	"invalidRequestBody": "Invalid request body",
+	"consentRequired": "Your consent is needed to save this.",
 	"generic": {
 		"required": "{field} is required",
 		"notString": "{field} has to be a string",
@@ -39,6 +40,11 @@
 			"runningDistance": "Invalid running distance unit",
 			"pace": "Invalid pace unit"
 		}
+	},
+	"account": {
+		"invalidConfirmation": "Type {word} to confirm",
+		"invalidConsent": "Unknown consent",
+		"subscriptionRunning": "You can't delete your account while a subscription is running"
 	},
 	"markup": {
 		"fields": { "cost": "Cost", "salesPrice": "Sales price" }

@@ -1,4 +1,5 @@
 import { CalculationsCollection, SAVE_CALCULATION_MUTATION_KEY } from '@/constants/api';
+import { getMissingConsent } from '@/lib/queryFns/account';
 import {
 	IDeleteCalculationParam,
 	IRenameCalculationParam,
@@ -9,9 +10,10 @@ import { IHasFormDataAndName } from '@/types/calculations';
 import { MutationFunction, useMutation, useQueryClient } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useEffect } from 'react';
 import { FieldValues, UseFormReturn } from 'react-hook-form';
 import { toast } from 'sonner';
+import useConsentModal from './useConsentModal';
 import useLoadingStore from './useLoadingStore';
 
 // Changes are sent one after another, so that a slow request can't bring back an older value.
@@ -59,7 +61,11 @@ const useCalculationMutations = <
 }: IUseCalculationMutations<TFormData, TReportProps, TCalculation>) => {
 	const queryClient = useQueryClient();
 	const { setIsGlobalLoading } = useLoadingStore();
+	const { ask: askForConsent, close: closeConsentModal } = useConsentModal();
 	const t = useTranslations('common');
+
+	// The question belongs to this calculator: don't leave it open on the next page.
+	useEffect(() => closeConsentModal, [closeConsentModal]);
 
 	const saveMutation = useMutation<TCalculation, unknown, ISaveCalculationParam<TFormData>>({
 		mutationKey: [SAVE_CALCULATION_MUTATION_KEY],
@@ -72,7 +78,18 @@ const useCalculationMutations = <
 			setActiveCalculation(calculation);
 			setSaveModalOpen(false);
 		},
-		onError: (err: any) => {
+		onError: (err: any, params) => {
+			const kind = getMissingConsent(err);
+
+			if (kind) {
+				askForConsent({
+					kind,
+					onAccept: () => saveMutation.mutate(params),
+					onDecline: () => setSaveModalOpen(false),
+				});
+				return;
+			}
+
 			toast.error(err?.response?.data?.error || err.message || t('saveCalculationError'));
 		},
 		onSettled: () => {
@@ -184,12 +201,18 @@ const useCalculationMutations = <
 		onSuccess: () => {
 			toast.success(t('calculationUpdated'));
 		},
-		onError: (err, _, context) => {
-			toast.error(
-				isAxiosError(err) && err.response?.status === 400
-					? err.response.data.error
-					: t('updateCalculationError')
-			);
+		onError: (err, params, context) => {
+			const kind = getMissingConsent(err);
+
+			if (kind) {
+				askForConsent({ kind, onAccept: () => updateMutation.mutate(params) });
+			} else {
+				toast.error(
+					isAxiosError(err) && err.response?.status === 400
+						? err.response.data.error
+						: t('updateCalculationError')
+				);
+			}
 
 			setActiveCalculation(context?.uneditedCalculation || null);
 

@@ -1,4 +1,5 @@
 import type { Locale } from '@/constants/data';
+import type enAccount from '@/messages/en/account.json';
 import type enAviation from '@/messages/en/aviation.json';
 import type enCalculators from '@/messages/en/calculators.json';
 import type enCommon from '@/messages/en/common.json';
@@ -19,6 +20,7 @@ import type enUnits from '@/messages/en/units.json';
 import type enValidation from '@/messages/en/validation.json';
 
 export type Messages = {
+	account: typeof enAccount;
 	aviation: typeof enAviation;
 	calculators: typeof enCalculators;
 	common: typeof enCommon;
@@ -40,6 +42,7 @@ export type Messages = {
 };
 
 export const loadMessages = async (locale: Locale): Promise<Messages> => ({
+	account: (await import(`../messages/${locale}/account.json`)).default,
 	aviation: (await import(`../messages/${locale}/aviation.json`)).default,
 	calculators: (await import(`../messages/${locale}/calculators.json`)).default,
 	common: (await import(`../messages/${locale}/common.json`)).default,

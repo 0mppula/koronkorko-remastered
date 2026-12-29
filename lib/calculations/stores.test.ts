@@ -16,6 +16,8 @@ vi.mock('@/lib/db', () => ({
 			create: vi.fn(),
 			update: vi.fn(),
 			delete: vi.fn(),
+			deleteMany: vi.fn(),
+			findRaw: vi.fn(),
 		},
 	},
 }));
@@ -66,6 +68,8 @@ describe('createModelStore', () => {
 		create: vi.fn(),
 		update: vi.fn(),
 		delete: vi.fn(),
+		deleteMany: vi.fn(),
+		findRaw: vi.fn(),
 	};
 	const store = createModelStore(
 		delegate as CalculationDelegate<{ price: number; fee?: number | null }>
@@ -125,6 +129,30 @@ describe('createModelStore', () => {
 			name: 'New name',
 			formData: undefined,
 		});
+	});
+
+	it('removes all records of the user, and of nobody else', async () => {
+		await store.removeAll(USER_ID);
+
+		expect(delegate.deleteMany.mock.calls).toStrictEqual([[{ where: { userId: USER_ID } }]]);
+	});
+
+	it('returns the records as they are stored when Prisma can read them', async () => {
+		delegate.findMany.mockResolvedValue([{ id: ID }]);
+
+		expect(await store.findAllAsStored(USER_ID)).toEqual([{ id: ID }]);
+		expect(delegate.findMany.mock.calls).toStrictEqual([[{ where: { userId: USER_ID } }]]);
+		expect(delegate.findRaw).not.toHaveBeenCalled();
+	});
+
+	it("asks MongoDB directly when Prisma can't read one of them", async () => {
+		delegate.findMany.mockRejectedValue(new Error('Missing a required value'));
+		delegate.findRaw.mockResolvedValue([{ _id: { $oid: ID } }]);
+
+		expect(await store.findAllAsStored(USER_ID)).toEqual([{ _id: { $oid: ID } }]);
+		expect(delegate.findRaw.mock.calls).toStrictEqual([
+			[{ filter: { userId: { $oid: USER_ID } } }],
+		]);
 	});
 });
 
@@ -191,5 +219,20 @@ describe('createSharedStore', () => {
 			[{ where, data: { name: undefined, formData: { price: 2 } } }],
 		]);
 		expect(delegate.delete.mock.calls).toStrictEqual([[{ where }]]);
+	});
+
+	it('removes and downloads only the records of the user in this calculator', async () => {
+		delegate.findMany.mockRejectedValue(new Error('Missing a required value'));
+
+		await store.removeAll(USER_ID);
+		await store.findAllAsStored(USER_ID);
+
+		const where = { userId: USER_ID, calculator: 'markup' };
+
+		expect(delegate.deleteMany.mock.calls).toStrictEqual([[{ where }]]);
+		expect(delegate.findMany.mock.calls).toStrictEqual([[{ where }]]);
+		expect(delegate.findRaw.mock.calls).toStrictEqual([
+			[{ filter: { userId: { $oid: USER_ID }, calculator: 'markup' } }],
+		]);
 	});
 });

@@ -4,10 +4,18 @@ import TypographyH1 from '@/components/TypographyH1';
 import { appName, company, defaultLocale, privacyUpdatedAt } from '@/constants/data';
 import { Metadata } from 'next';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 
-const accountItems = ['profile', 'signIn', 'preferences', 'calculations', 'premium'] as const;
+const accountItems = [
+	'profile',
+	'signIn',
+	'preferences',
+	'calculations',
+	'consents',
+	'premium',
+] as const;
 const browserItems = ['visit', 'signIn', 'language', 'storage'] as const;
-const reasonItems = ['service', 'payments', 'statistics'] as const;
+const reasonItems = ['service', 'healthValues', 'consents', 'payments', 'statistics'] as const;
 const otherItems = ['vercel', 'mongodb', 'signIn', 'stripe'] as const;
 const retentionItems = ['calculations', 'account', 'payments'] as const;
 
@@ -80,10 +88,25 @@ const page = async () => {
 
 				<PrivacySection title={t('account.title')}>
 					<PrivacyList items={accountItems.map((item) => t(`account.items.${item}`))} />
+
+					<p>
+						{t.rich('account.p1', {
+							link: (chunks) => (
+								<Link
+									href="/account"
+									className="underline hover:text-primary dark:hover:text-primary"
+								>
+									{chunks}
+								</Link>
+							),
+						})}
+					</p>
 				</PrivacySection>
 
 				<PrivacySection title={t('health.title')}>
 					<p>{t('health.p1')}</p>
+
+					<p>{t('health.p2')}</p>
 				</PrivacySection>
 
 				<PrivacySection title={t('browser.title')}>

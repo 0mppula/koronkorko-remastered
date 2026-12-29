@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getAuthSession } from '@/app/actions/auth';
 import { getCalculationsQueryKey } from '@/constants/api';
 import { calculators } from '@/constants/calculators';
+import { CONSENT_TEXT_VERSION } from '@/constants/consent';
 import {
 	createCalculation,
 	deleteCalculation,
@@ -40,7 +41,11 @@ vi.mock('@/lib/db', async () => {
 
 	const getRecords = (model: string) => (memory.records[model] ??= []);
 	const matches = (where: Fields) => (record: Fields) =>
-		Object.entries(where).every(([field, value]) => record[field] === value);
+		Object.entries(where).every(([field, value]) => {
+			const { gte } = Object(value) as { gte?: number };
+
+			return gte === undefined ? record[field] === value : (record[field] as number) >= gte;
+		});
 	const findOne = (model: string, where: Fields) => {
 		const record = getRecords(model).find(matches(where));
 
@@ -66,6 +71,8 @@ vi.mock('@/lib/db', async () => {
 
 			return count;
 		},
+		findFirst: async ({ where }: { where: Fields }) =>
+			getRecords(model).find(matches(where)) ?? null,
 		findMany: async ({
 			where,
 			orderBy = [],
@@ -455,5 +462,100 @@ describe('what is stored', () => {
 		expect(response.status).toBe(200);
 		expect(await response.json()).toMatchObject({ id: first });
 		expect(memory.records.markupCalculation.map(({ id }) => id)).toEqual([second]);
+	});
+});
+
+describe('consent to health-related values', () => {
+	const heartRateZones = { age: 40, restingHeartRate: 60 };
+	const consentRequired = {
+		error: 'Your consent is needed to save this.',
+		code: 'consentRequired',
+		kind: 'body',
+	};
+	const consent = { kind: 'body', textVersion: CONSENT_TEXT_VERSION, withdrawnAt: null };
+
+	const storeConsent = (fields: Fields = {}) => {
+		memory.records.consent = [
+			{ id: 'consent', createdAt: new Date(0), userId: USER_ID, ...consent, ...fields },
+		];
+	};
+	const save = (formData: unknown = heartRateZones) =>
+		createCalculation('heart-rate-zones-calculations', createRequest({ name: 'Me', formData }));
+	const update = (id: string, body: unknown) =>
+		updateCalculation('heart-rate-zones-calculations', id, createRequest(body));
+
+	it.each([
+		['no consent', () => {}],
+		[
+			'a consent to an older text',
+			() => storeConsent({ textVersion: CONSENT_TEXT_VERSION - 1 }),
+		],
+		['a withdrawn consent', () => storeConsent({ withdrawnAt: new Date() })],
+		['the consent of another user', () => storeConsent({ userId: OTHER_USER_ID })],
+		['a consent of another kind', () => storeConsent({ kind: 'training' })],
+	])('answers 403 with %s and stores nothing', async (_, prepare) => {
+		prepare();
+
+		const response = await save();
+
+		expect(response.status).toBe(403);
+		expect(await response.json()).toEqual(consentRequired);
+		expect(memory.lastId).toBe(0);
+	});
+
+	it('saves and changes with a consent', async () => {
+		storeConsent();
+
+		const response = await save();
+		const { id } = await response.json();
+
+		expect(response.status).toBe(200);
+		expect((await update(id, { formData: { age: 41 } })).status).toBe(200);
+		expect(memory.records.heartRateZonesCalculation).toMatchObject([{ formData: { age: 41 } }]);
+	});
+
+	it('asks for calories burned too', async () => {
+		const formData = { activity: 'runningSlow', bodyWeight: 70, duration: 30 };
+		const response = await createCalculation(
+			'calories-burned-calculations',
+			createRequest({ name: 'Run', formData })
+		);
+
+		expect(response.status).toBe(403);
+	});
+
+	it('asks only after the values and the limit are checked', async () => {
+		expect((await save({ age: 1 })).status).toBe(400);
+
+		storeRecords('heartRateZonesCalculation', 3);
+		const response = await save();
+
+		expect(response.status).toBe(400);
+		expect(await response.json()).toEqual({ error: LIMIT_MESSAGE });
+	});
+
+	it('needs none to list, rename and delete, but to change the values', async () => {
+		const [id] = storeRecords('heartRateZonesCalculation', 1);
+
+		const refused = await update(id, { name: 'New name', formData: heartRateZones });
+		expect(refused.status).toBe(403);
+		expect(await refused.json()).toEqual(consentRequired);
+		expect(memory.records.heartRateZonesCalculation).toMatchObject([
+			{ name: 'Stored', formData: {} },
+		]);
+
+		expect((await update(id, { name: 'New name' })).status).toBe(200);
+		expect((await listCalculations('heart-rate-zones-calculations')).status).toBe(200);
+		expect((await deleteCalculation('heart-rate-zones-calculations', id)).status).toBe(200);
+		expect(memory.records.heartRateZonesCalculation).toEqual([]);
+	});
+
+	it('never asks for other calculators', async () => {
+		const response = await createCalculation(
+			'crosswind-calculations',
+			createRequest({ name: 'Runway 27', formData: crosswind })
+		);
+
+		expect(response.status).toBe(200);
 	});
 });
