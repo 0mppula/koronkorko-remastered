@@ -89,6 +89,7 @@ model User {
   CaloriesBurnedCalculations       CaloriesBurnedCalculation[]
   RunningPaceCalculations          RunningPaceCalculation[]
   Calculations                     Calculation[]
+  Consents                         Consent[]
 }
 
 enum Plan {
@@ -703,4 +704,25 @@ model Calculation {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, calculator])
+}
+
+enum ConsentKind {
+  body
+  training
+}
+
+// One record per given consent; it stays after a withdrawal. Always create it with
+// withdrawnAt: null, because a filter for null doesn't find records without the field.
+model Consent {
+  id          String      @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String      @db.ObjectId
+  kind        ConsentKind
+  textVersion Int
+  locale      String
+  grantedAt   DateTime    @default(now())
+  withdrawnAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, kind])
 }
