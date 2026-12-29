@@ -48,7 +48,7 @@ One stage after the other. Inside a stage from top to bottom, unless "Side by si
 | [i18n/11](i18n/11-language-urls.md) Language in the address     | L    | Done. Every language has its own addresses                  |
 | [i18n/12](i18n/12-translation-checks.md) Translation checks     | M    | Done. A second agent and tests check every translation      |
 | [i18n/13](i18n/13-spanish.md) Spanish                           | L    | Done. The whole app is in Spanish at `/es`                  |
-| [i18n/14](i18n/14-chinese.md) Chinese                           | L    |                                                             |
+| [i18n/14](i18n/14-chinese.md) Chinese                           | L    | Done. The whole app is in Simplified Chinese at `/zh`       |
 | [i18n/15](i18n/15-right-to-left-layout.md) Right-to-left layout | L    | Changes many files a little, so better before the new pages |
 | [i18n/16](i18n/16-arabic.md) Arabic                             | L    |                                                             |
 

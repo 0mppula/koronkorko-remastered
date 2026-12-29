@@ -2,7 +2,7 @@
 
 - Branch: `feature/chinese` (from an up-to-date `epic/super-app`, PR into it) · Size: L
 - Depends on: 11, 12 · Can run alongside: 13
-- Status: not started
+- Status: done
 
 Follow `docs/translating.md` (12), which also has "What a new language needs". Part of
 the second wave of the [language epic](00-epic.md) and the [shared design](../platform/00-epic.md).
@@ -65,20 +65,21 @@ All namespaces, the glossary, the font settings, the difference between the lang
   Test 30 of them.
 - **File names** of downloads use the address, not the title, so they stay plain.
 
-| English             | Choose                 | Not      |
-| ------------------- | ---------------------- | -------- |
-| calculator          | 计算器                 | –        |
-| compound interest   | 复利                   | –        |
-| loan                | 贷款                   | –        |
-| crosswind           | 侧风                   | –        |
-| headwind / tailwind | 逆风 / 顺风            | –        |
-| true airspeed       | 真空速 (TAS)           | 真实空速 |
-| density altitude    | 密度高度               | –        |
-| weight and balance  | 重量与平衡             | –        |
-| one-rep max         | 最大单次重复重量 (1RM) | –        |
-| pace                | 配速                   | 速度     |
+| English             | Choose              | Not              |
+| ------------------- | ------------------- | ---------------- |
+| calculator          | 计算器              | –                |
+| compound interest   | 复利                | –                |
+| loan                | 贷款                | –                |
+| crosswind           | 侧风                | –                |
+| headwind / tailwind | 逆风 / 顺风         | –                |
+| true airspeed       | 真空速（TAS）       | 真实空速         |
+| density altitude    | 密度高度            | –                |
+| weight and balance  | 重量与平衡          | –                |
+| wind triangle       | 航行速度三角形      | –                |
+| one-rep max         | 单次最大重量（1RM） | 最大单次重复重量 |
+| pace                | 配速                | 速度             |
 
-First suggestions; the glossary decides, with sources for the aviation terms.
+The glossary has all words, with sources for the aviation terms.
 
 ## Files to create or change
 
@@ -95,7 +96,8 @@ The tests of 12 run by themselves. In addition:
 - `filterCalculators`: "复利" finds compound interest; "crosswind" still finds the crosswind
   calculator.
 - `hreflang` is `zh-Hans` and the address begins with `/zh`.
-- A share link and a saved name with 30 Chinese characters come back unchanged.
+- A saved name with 30 Chinese characters comes back unchanged. The share link waits for
+  [platform/09](../platform/09-share-links.md).
 
 ## Acceptance criteria
 
@@ -103,6 +105,25 @@ The tests of 12 run by themselves. In addition:
 - Characters look right on a Mac, on Windows and on a phone; no empty boxes.
 - The page downloads no extra font: compare the font files of `/` and `/zh`.
 - Printing and the spreadsheet (if merged) show the characters.
+
+## Built differently
+
+- **One commit for all texts.** The tests of 12 want a folder for every language in `locales` and the
+  other way round, and no English text left. Half a language can't pass them.
+- **"单次最大重量（1RM）"** instead of "最大单次重复重量": a page with such a calculator uses it, and it
+  is shorter. The other words of the table are the first suggestions.
+- **Brackets after a Chinese word are full-width**, also around Latin letters: "真空速（TAS）".
+- **Balanced headings.** Chinese may break after any character, so a heading often left a single one
+  on its last line. `text-wrap-style: balance` prevents it for `h1` to `h3`. Not for `h4`: there it
+  separated report values from their units.
+- **`app/sitemap.ts` didn't change.** It takes its languages from `getLanguageUrls`, which uses
+  `htmlLang`. Nothing in the app is italic today; the rule is there for later.
+- **The saved name is tested, the share link isn't**, because share links don't exist yet.
+- **UNTERM and the PDF files of the Chinese aviation authority could not be opened.** The aviation
+  terms come from the regulations CCAR-91 and CCAR-121, an advisory circular and the syllabus and
+  exam questions for pilots.
+- **Looked at on a Mac only.** For Windows and phones the font list names their built-in Chinese
+  fonts, but nobody has looked at the pages there.
 
 ## Open questions
 

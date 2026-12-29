@@ -110,8 +110,8 @@ Run `npm run dev` and check:
 - Signed in: save with the optional fields empty, reload the page and open it. They are still empty,
   and saving again without a change sends no request (Network tab of the browser).
 - Light and dark mode, 320 px, 375 px and desktop. Report and `Info.tsx` end with the disclaimer.
-- Form, validation messages, toasts, report, Info page and page title under `/fi/…`, `/sv/…` and
-  `/es/…`: no English left except abbreviations and proper names; `en` unchanged.
+- Form, validation messages, toasts, report, Info page and page title under `/fi/…`, `/sv/…`, `/es/…`
+  and `/zh/…`: no English left except abbreviations and proper names; `en` unchanged.
 
 If the dev overlay blocks clicks on the first compile, reload the page.
 
