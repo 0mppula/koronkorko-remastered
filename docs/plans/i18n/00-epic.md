@@ -23,7 +23,7 @@ Variants: Simplified Chinese (`zh`), neutral Spanish with "tú" (`es`), Modern S
 the digits 0–9 (`ar`).
 
 - [x] **[10 Search basics](10-search-basics.md)** (M)
-- [ ] **[11 Language in the address](11-language-urls.md)** (L)
+- [x] **[11 Language in the address](11-language-urls.md)** (L)
 - [ ] **[12 Translation checks](12-translation-checks.md)** (M)
 - [ ] **[13 Spanish](13-spanish.md)** (L)
 - [ ] **[14 Chinese](14-chinese.md)** (L)

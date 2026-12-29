@@ -88,8 +88,8 @@ Saved calculations go in the shared collection: no Prisma model, route file or A
    `<id>: sharedEntry('<id>', parseInBaseUnits(create<X>FormDataSchema))` (`parseWith` without unit
    fields; `{ consent: 'body' }` as third argument for health-related values).
 6. `lib/reportRows/<category>.ts` + test: `get<X>Rows`.
-7. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`, `Info.tsx`;
-   texts under `<id>` in `messages/{en,fi,sv}/<category>.json` and `info<Category>.json`.
+7. `app/[locale]/(calculators)/(<category>)/<x>-calculator/`: `page.tsx`, `Calculator.tsx`,
+   `Report.tsx`, `Info.tsx`; texts under `<id>` in `messages/{en,fi,sv}/<category>.json` and `info<Category>.json`.
 8. (Select or radio options) `constants/data.ts` values, labels in
    `messages/{en,fi,sv}/<category>.json` (`options.<list>`), the list in the
    `<category> option messages` test in `lib/utils.test.ts`.

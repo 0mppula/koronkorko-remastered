@@ -12,7 +12,8 @@ calculations. Free-plan users are limited to `FREE_PLAN_CALCULATION_LIMIT` saves
 premium is bought via Stripe. Currency and unit preferences (speed, altitude, temperature,
 pressure, fuel, distance, vertical speed, weight, arm, running distance, pace; `unitQuantities` in `lib/units.ts`) are kept
 in persisted Zustand stores (localStorage) and synced to `User.preferences` for signed-in users.
-The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced the same way.
+The language (`en`, `fi`, `sv`) is part of the address (`/fi/…`, `/sv/…`, English without a prefix).
+The language someone chose is kept in the `NEXT_LOCALE` cookie and synced the same way.
 
 ## Stack
 
@@ -21,7 +22,7 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - Tailwind CSS + shadcn/ui (Radix, `components.json`), lucide-react / react-icons, next-themes
 - TanStack Query v5 + axios (server state), Zustand (client state)
 - react-hook-form + zod; sonner (toasts)
-- next-intl 4 without i18n routing (locale from a cookie, no locale in URLs, no middleware)
+- next-intl 4 with i18n routing (locale in the address, `proxy.ts`)
 - Stripe (payment links + `app/api/webhooks/stripe` webhook); `@vercel/analytics`
 - recharts, json-as-xlsx and date-fns (only in the compound interest breakdown)
 
@@ -36,20 +37,24 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 
 ## Structure
 
-- `app/(calculators)/(<category>)/<name>-calculator/` – one route per calculator
+- `app/[locale]/` – every page and the layout. Files and API routes stay in `app/`
+- `app/[locale]/(calculators)/(<category>)/<name>-calculator/` – one route per calculator
+- `app/[locale]/[...rest]/`, `app/[locale]/not-found.tsx` – the 404 page
+- `proxy.ts` – sends an address without a language to the language the visitor chose
 - `app/api/[calculations]/` – calculation CRUD for every calculator; `app/api/auth/` – user,
   preferences, subscription
 - `app/api/account/`, `app/api/consents/` – what is stored about the user (summary, download,
   deletion) and their consents
-- `app/account/` – the account page: download, consents, deleting the account (texts in `account`)
-- `app/privacy/` – the privacy page: what the app stores about people (texts in `infoPrivacy`)
+- `app/[locale]/account/` – the account page: download, consents, deleting the account (texts in `account`)
+- `app/[locale]/privacy/` – the privacy page: what the app stores about people (texts in `infoPrivacy`)
 - `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx` – for search engines and shared links
 - `app/actions/` – `auth.ts` (`authOptions`, `getAuthSession`)
 - `components/` – shared components by area (`Form/`, `Report/`, `Modals/`, `Nav/`, `providers/`);
   shadcn/ui in `components/ui/`. `Nav/HomeLink.tsx` (every link to `/` in the nav; it also scrolls up
   on the front page), `Nav/PreferencesModal.tsx` (Preferences button + modal: language,
   currency and theme in the General tab, units in the Units tab),
-  `Modals/ConsentModal.tsx` (rendered once in `app/layout.tsx`, opened with `useConsentModal`),
+  `Modals/ConsentModal.tsx` (rendered once in `app/[locale]/layout.tsx`, opened with
+  `useConsentModal`),
   `Report/CalculatorDisclaimer.tsx`, `Report/ReportRows.tsx` (shows a `ReportRow[]`),
   `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys; by id: `getCalculationsApiUrl`,
@@ -61,15 +66,17 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
 - `lib/` – `calculatorFns/<area>.ts`, `reportRows/<area>.ts` (reports as rows), `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
-  page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts`
-  (`parseTheme`), `pageMetadata.ts` (`createPageMetadata`, `indexedPaths`), `paymentLinks.ts`
+  page search and category filter), `locale.ts` (locale cookie, `parseLocale`,
+  `getLocalizedPath`, `getChosenPath`), `theme.ts` (`parseTheme`), `pageMetadata.ts`
+  (`createPageMetadata`, `indexedPaths`, `getLanguageUrls`), `paymentLinks.ts`
   (`createPaymentUrl`), `savedInputs.ts` (`withMissingInputs`: saved values for the form), `db.ts`, `stripe.ts`, `queryFns/`,
   `api/` (`handleRequest`, `fitsWithinLimit`; for route handlers), `calculations/` (the save API:
   `registry.ts` has the store and schema of each calculator, `stores.ts` the queries,
   `handlers.ts` the requests), `account.ts` (summary, download and deletion of an account),
   `consent.ts` (`hasConsent`, `consentRequiredResponse`, giving and withdrawing), `memoryDb.ts`
   (Prisma in memory, only for tests)
-- `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `server.ts`
+- `i18n/` – `routing.ts` (next-intl routing), `navigation.ts` (`Link`, `useRouter`, `usePathname`,
+  `redirect`, `getPathname`), `request.ts` (next-intl request config: locale from the address), `server.ts`
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
 - `schemas/` – zod schemas: `finance.ts`, `aviation.ts`, `fitness.ts`, `everyday.ts`, `account.ts`,
@@ -133,8 +140,8 @@ the rows and the API address. A new calculator adds no Prisma model, route file 
    number). `t`, `units` and `currency` only as far as the report needs them; the type of `t`
    is `ReturnType<typeof createTranslator<Messages, '<category>'>>`, once per file. Text that can
    round to a negative zero is rounded first (`-0.00`).
-9. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata`, which
-   returns `createPageMetadata({ path, title, description })`, and an async page whose H1 uses
+9. `app/[locale]/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata`, which
+   returns `createPageMetadata({ path, locale, title, description })`, and an async page whose H1 uses
    `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
    rendering `<Calculator><Info /></Calculator>`), `Calculator.tsx` (form + `useCalculator` +
    `useQuery(getCalculations)` + `FormControlsTop`, with `getCalculationsApiUrl('<id>')` and
@@ -298,7 +305,7 @@ that change by country or year: the user types them.
   before `ReportSource`. Adding a category to `calculatorCategories` requires adding its text to
   `common.disclaimers` in `en`, `fi` and `sv` (a missing `en` text is a type error in
   `CalculatorDisclaimer`), its labels in `calculators.categories` and `landing.categoryCalculator`
-  (checked in `lib/filterCalculators.test.ts`), its icon in `categoryIcons` in `app/page.tsx` (a
+  (checked in `lib/filterCalculators.test.ts`), its icon in `categoryIcons` in `app/[locale]/page.tsx` (a
   missing one is a type error), its name in `landing.description` and `app/manifest.ts`, the
   `<category>` and `info<Category>` namespaces, and `<category>.ts` in `schemas/`,
   `lib/calculatorFns/` (both also in their `index.ts`) and `lib/reportRows/`. A category needs at
@@ -336,10 +343,20 @@ that change by country or year: the user types them.
 
 ### Locale
 
-- Locales: `locales`, `Locale`, `defaultLocale` (`en`) in `constants/data.ts`. The server reads the
-  `NEXT_LOCALE` cookie only in `getRequestLocale` (`i18n/server.ts`, used by `i18n/request.ts` and
-  `getValidationTranslator`) through `parseLocale` (anything invalid is `en`); the
-  cookie is never trusted as is. First visits are English (no `Accept-Language` detection).
+- Locales: `locales`, `Locale`, `defaultLocale` (`en`) in `constants/data.ts`. First visits are
+  English (no `Accept-Language` detection).
+- A page's language comes only from its address. `/fi/…` is Finnish for everybody, whatever the
+  cookie says. `proxy.ts` reads the `NEXT_LOCALE` cookie: an address without a language opens in the
+  chosen one, with one redirect (`getChosenPath`). `/en/…` leads to the address without it.
+- Only `setLocale` of `useLanguage()` writes the cookie, so that a shared link never changes a
+  choice. next-intl's own cookie, language detection and `Link` header stay off (`i18n/routing.ts`).
+- The matcher in `proxy.ts` skips addresses with a dot. A route in `app/` that isn't a page and has
+  no dot, such as `opengraph-image`, has to be named there, or it gets a language and is not found.
+- API addresses have no language. The page sends its own in the header `X-Locale` (an axios default,
+  set in `components/providers/index.tsx`). `getRequestLocale` (`i18n/server.ts`) reads the header,
+  then the cookie. It is only for route handlers; neither value is trusted as is.
+- Stored preferences change the language only in a browser without the cookie
+  (`UserPreferencesProvider`), otherwise they would fight against every shared link.
 - `User.preferences.locale` is optional in Prisma (older users have none) but required by
   `createUserPreferencesSchema`. A missing stored locale must not trigger a preferences write.
 
@@ -347,18 +364,25 @@ that change by country or year: the user types them.
 
 - Server components: `getTranslations('<namespace>')` / `getLocale()` from `next-intl/server`.
   Client components: `useTranslations('<namespace>')`; the locale and `setLocale` (writes the
-  cookie, then `router.refresh()`) come from `useLanguage()`. Don't read or write the cookie elsewhere.
+  cookie and opens the page in the new language) come from `useLanguage()`.
+- `Link`, `useRouter`, `usePathname`, `redirect` and `getPathname` come from `@/i18n/navigation`, never
+  from `next/link` or `next/navigation` (a lint rule checks it). Write and compare addresses without a
+  language (`href="/privacy"`, `pathname === '/'`). `redirect` takes `{ href, locale }`. Another
+  website gets an `<a>`. Addresses for `signIn` and `signOut` go through `getPathname`.
+- A change of the language starts the whole page again, the layout too: forms are empty, and stored
+  preferences are read again. Finish a save before calling `setLocale` (`PreferencesModal`).
 - Components without `'use client'` that render on both sides (`ReportSection`, `ReportSource`:
   server in Info pages, client in reports) or only inside client components use
   `useTranslations`, which works in both; only components rendered by server components may be
   async with `getTranslations` (`Nav`, `Footer`, `BackButton`, `Info`).
-- `NextIntlClientProvider` in `app/layout.tsx` sends every namespace except `info*` to the client
+- `NextIntlClientProvider` in `app/[locale]/layout.tsx` sends every namespace except `info*` to the client
   (`getClientMessages` in `i18n/messages.ts`). Namespaces read only by the server-rendered
   Info pages are named `info<Category>` (`infoFinance`, `infoAviation`, `infoFitness`, `infoEveryday`), and the
   privacy page has `infoPrivacy`; never use them in client components.
 - Every `page.tsx` has a `generateMetadata` that returns `createPageMetadata` (`lib/pageMetadata.ts`)
-  with its address and texts from `getTranslations`. A page for everyone also goes into
-  `indexedPaths`: it gets a canonical address, Open Graph data and a place in the sitemap. Every
+  with its address without a language, `locale: await getLocale()` and texts from `getTranslations`. A
+  page for everyone also goes into `indexedPaths`: it gets a canonical address, the addresses of its
+  other languages, Open Graph data and a place in the sitemap for every language. Every
   other page gets `noindex`; never block it in `app/robots.ts`, where `noindex` couldn't be read.
   The layout has no title. `app/manifest.ts` stays English: it is prerendered at build time, the
   same for everyone.
@@ -450,13 +474,15 @@ that change by country or year: the user types them.
   only `info*`.
 - `lib/pageMetadata.test.ts`: every `page.tsx` calls `createPageMetadata` with its own address,
   every calculator folder is in `constants/calculators.ts`, and what the sitemap has.
+- `proxy.test.ts`: where an address leads with and without a chosen language, and which addresses
+  `proxy.ts` skips.
 - `lib/filterCalculators.test.ts`: an `en` name and description for every calculator, the `id`
   derived from the url, and category labels. `lib/units.test.ts`: an `en` label for every quantity
   and unit option. `lib/utils.test.ts`: an `en` label for every option of each list
   (`<category> option messages`; add new lists there), and Compendium numbers and units unchanged
   in `fi` and `sv`.
 - `schemas/<area>.test.ts` build the schemas with the English `t` (step 5 of "Adding a
-  calculator"), `schemas/index.test.ts` checks Finnish messages of every area; route tests mock `next/headers` for the locale cookie (see Testing).
+  calculator"), `schemas/index.test.ts` checks Finnish messages of every area; route tests mock `next/headers` for the locale (see Testing).
 
 ## Testing
 
@@ -468,8 +494,8 @@ that change by country or year: the user types them.
 - Vitest runs in a Node environment. Don't add React component tests or new test dependencies
   (jsdom, Testing Library, Playwright) without asking.
 - Mock external calls the way `lib/queryFns/calculations.test.ts` mocks axios. Never call the
-  real database, Stripe or auth providers in tests. Route tests mock `next/headers` for the locale
-  cookie (`app/api/[calculations]/route.test.ts`).
+  real database, Stripe or auth providers in tests. Route tests mock `cookies` and `headers` of
+  `next/headers` for the locale (`app/api/[calculations]/route.test.ts`).
 - Stripe (checkout, webhook, customer portal) and auth flows are intentionally not tested, except
   the `jwt` callback (`app/actions/auth.test.ts`). Don't add tests for them unless asked; mock subscription status where needed.
 - If you find a bug you aren't fixing in the current task, add an `it.fails` test named

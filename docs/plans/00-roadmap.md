@@ -45,7 +45,7 @@ One stage after the other. Inside a stage from top to bottom, unless "Side by si
 | Plan                                                            | Size | Why here                                                    |
 | --------------------------------------------------------------- | ---- | ----------------------------------------------------------- |
 | [i18n/10](i18n/10-search-basics.md) Search basics               | M    | Done. Search engines find every page                        |
-| [i18n/11](i18n/11-language-urls.md) Language in the address     | L    | Until then only the English pages can be found              |
+| [i18n/11](i18n/11-language-urls.md) Language in the address     | L    | Done. Every language has its own addresses                  |
 | [i18n/12](i18n/12-translation-checks.md) Translation checks     | M    | The process that replaces checking by hand                  |
 | [i18n/13](i18n/13-spanish.md) Spanish                           | L    |                                                             |
 | [i18n/14](i18n/14-chinese.md) Chinese                           | L    |                                                             |
@@ -124,7 +124,8 @@ languages at once, and nothing has to be translated later.
       Do this one first.
     - **An old choice comes back.** Choose a plan, close the login window or cancel at GitHub, and
       sign in later: the payment page opens. In `components/Nav/LoginModal.tsx`, pass `'/'` instead of
-      `''`, and forget the chosen link when the window closes.
+      `''`, and forget the chosen link when the window closes. (The epic passes the current address
+      since i18n/11, so there only the second half is missing.)
     - **Error on the front page** when a search parameter appears twice (`/?q=a&q=b`).
     - **Two Node versions.** CI uses 24, the owner's computer 22. An `.nvmrc` that CI reads too keeps
       the lockfile stable.

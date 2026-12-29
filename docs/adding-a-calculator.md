@@ -80,7 +80,7 @@ Before saying "go", check that it:
 
 - Lists every file from the plan's "Files to create or change", and nothing outside the scope.
 - Reuses existing helpers and components instead of new ones (see AGENTS.md), such as
-  `createPageMetadata` for the title, the description and the address of the page.
+  `createPageMetadata` for the title, the description and the addresses of the page.
 - Adds no Prisma model, route file or API constant, only a `sharedEntry` in the registry, and gives
   the report as rows (`lib/reportRows/`).
 - Names where each error message appears (field path) and how hidden or optional fields are stored.
@@ -107,8 +107,8 @@ Run `npm run dev` and check:
 - Signed in: save with the optional fields empty, reload the page and open it. They are still empty,
   and saving again without a change sends no request (Network tab of the browser).
 - Light and dark mode, 320 px, 375 px and desktop. Report and `Info.tsx` end with the disclaimer.
-- Form, validation messages, toasts, report, Info page and page title in `fi` and `sv` (language in
-  the Preferences modal): no English left except abbreviations and proper names; `en` unchanged.
+- Form, validation messages, toasts, report, Info page and page title under `/fi/…` and `/sv/…`: no
+  English left except abbreviations and proper names; `en` unchanged.
 
 If the dev overlay blocks clicks on the first compile, reload the page.
 

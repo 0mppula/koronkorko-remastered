@@ -23,7 +23,7 @@ The users of KoronKorko can select a preferred currency in which all the monetar
 
 Users can also choose their preferred units (speed, altitude, temperature, pressure, fuel, distance, vertical speed, weight, arm, running distance and pace) for the aviation and fitness calculators. The unit preferences are stored the same way as the preferred currency, and so is the preferred theme (light, dark or system).
 
-KoronKorko is available in English, Finnish and Swedish. The language, currency, theme and units are chosen in the Preferences modal in the navigation bar. The preferred language is kept in a cookie and, for authenticated users, saved in their preferences. The first visit is in English, and the URLs are the same in every language.
+KoronKorko is available in English, Finnish and Swedish. The language, currency, theme and units are chosen in the Preferences modal in the navigation bar. Every language has its own URLs: English pages have no prefix, Finnish ones start with `/fi` and Swedish ones with `/sv`, so a Finnish or Swedish link shows its language to everybody. The chosen language is kept in a cookie and, for authenticated users, saved in their preferences: a URL without a prefix opens in it. The first visit is in English.
 
 The privacy page (`/privacy`, linked in the footer and in the login window) tells what KoronKorko stores about its users, why, where and for how long. A change that stores something new about a user also updates that page in every language.
 
@@ -345,7 +345,7 @@ The [CI workflow](.github/workflows/ci.yml) runs the same checks (after `npx pri
 - [Tailwind CSS](https://tailwindcss.com/) 3, [shadcn/ui](https://ui.shadcn.com/) (Radix UI), lucide-react, React Icons 5 and next-themes
 - [TanStack Query](https://tanstack.com/query) 5 and axios 1
 - [Zustand](https://zustand-demo.pmnd.rs/) 4
-- [next-intl](https://next-intl.dev/) 4 (English, Finnish and Swedish, without locale routing)
+- [next-intl](https://next-intl.dev/) 4 (English, Finnish and Swedish, with the language in the URL)
 - [React Hook Form](https://react-hook-form.com/) 7 and [Zod](https://zod.dev/) 3
 - [Stripe](https://stripe.com/) (stripe-node 16)
 - [Recharts](https://recharts.org/) 2, date-fns 3, json-as-xlsx 2 and Sonner 1
