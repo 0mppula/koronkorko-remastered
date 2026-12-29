@@ -7,10 +7,10 @@ import sitemap from '@/app/sitemap';
 import { calculators } from '@/constants/calculators';
 import { createPageMetadata } from '@/lib/pageMetadata';
 
-const appFolder = join(__dirname, '../app');
+const pagesFolder = join(__dirname, '../app/[locale]');
 
 // Every page.tsx with its address, without the `(folders)` that aren't in the address.
-const pages = readdirSync(appFolder, { recursive: true, encoding: 'utf8' })
+const pages = readdirSync(pagesFolder, { recursive: true, encoding: 'utf8' })
 	.filter((file) => /(^|[\\/])page\.tsx$/.test(file))
 	.map((file) => ({
 		path: `/${dirname(file)
@@ -18,7 +18,7 @@ const pages = readdirSync(appFolder, { recursive: true, encoding: 'utf8' })
 			.filter((folder) => folder !== '.' && !folder.startsWith('('))
 			.join('/')}`,
 		isCalculator: file.startsWith('(calculators)'),
-		source: readFileSync(join(appFolder, file), 'utf8'),
+		source: readFileSync(join(pagesFolder, file), 'utf8'),
 	}));
 
 describe('createPageMetadata', () => {

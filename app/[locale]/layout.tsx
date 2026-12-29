@@ -12,7 +12,7 @@ import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import { Poppins } from 'next/font/google';
-import './globals.css';
+import '../globals.css';
 
 const poppins = Poppins({
 	weight: ['100', '200', '300', '400', '500', '600', '700'],

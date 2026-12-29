@@ -1,9 +1,9 @@
+import { getAuthSession } from '@/app/actions/auth';
 import CalculatorContainer from '@/components/Form/CalculatorContainer';
 import TypographyH1 from '@/components/TypographyH1';
 import { createPageMetadata } from '@/lib/pageMetadata';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { getAuthSession } from '../actions/auth';
 import Account from './Account';
 import SignedOut from './SignedOut';
 
