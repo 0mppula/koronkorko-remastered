@@ -9,6 +9,25 @@ two separate passes find the mistakes, and tests make wrong numbers, units and f
 
 New texts of an existing language go through the same steps, only for those texts.
 
+## What a new language needs
+
+1. `docs/glossary/<locale>.md` (step 1) and `messages/<locale>/*.json`, one file per namespace
+   (step 2). `i18n/messages.ts` finds them by the name of the folder.
+2. `constants/data.ts`: the code in `locales` and the language's own name in `localeNames`, in the
+   order en, fi, sv, es, zh, ar. The proxy, the sitemap, `hreflang`, the setting and the API follow
+   from `locales`. A place that still misses the language is a type error (`Record<Locale, …>`).
+3. `messages/messages.test.ts`: the tests run for the language by themselves. They want a folder for
+   every language in `locales` and the other way round, and no English text left, so the settings and
+   all the files go into one commit.
+4. The tests with a list of languages: `lib/locale`, `lib/pageMetadata`, `lib/utils` (Compendium
+   labels), `lib/filterCalculators` (search), `schemas/preferences`, `app/api/[calculations]/route`
+   (the header `X-Locale`) and `proxy`. `getPluralProblems` in `lib/messageChecks.ts` knows the plural
+   forms of every language already.
+5. The lists of languages in `README.md`, `AGENTS.md` (also the generic validation messages and the
+   percent sign) and `docs/adding-a-calculator.md`.
+6. The privacy page and the consent text say that the English text applies (`translationNote`). They
+   are only translated: nobody asks the users again, and `privacyUpdatedAt` stays.
+
 ## 1. Glossary first
 
 Write `docs/glossary/<locale>.md` before the first text. Copy the English column of an existing
@@ -38,8 +57,11 @@ Good sources:
 
 - Aviation: exam questions and learning objectives of the country's aviation authority. They have the
   words pilots use, which can differ from the EU text.
-- Aviation in Spanish, Chinese and Arabic: UNTERM, the term database of the United Nations, and
-  ICAO's texts in those languages. Nobody has opened them for this app yet.
+- Aviation in Spanish: the sources at the end of `docs/glossary/es.md`. National rules that repeat
+  ICAO's annexes (Spain's RD 57/2002, Bolivia's RAB 121) have ICAO's own words and can be opened.
+- Aviation in Chinese and Arabic: UNTERM, the term database of the United Nations, and ICAO's texts
+  in those languages. For Spanish, a program could open neither. Look for national rules that repeat
+  the annexes instead.
 - Health and fitness: national guidelines and medical journals.
 - Wikipedia in the language, through the language links of the English article, when nothing better
   opens.
@@ -104,3 +126,6 @@ The pull request shows the list and what was done about each point.
 Open every page in the language, at 320 px and on a wide screen. Look for texts that are cut off,
 overlap, or push something out of its place, and for words cut in the middle by a line break. Long
 labels and names are the usual reason.
+
+Look at every select with each of its choices: a text that doesn't fit ends in “…”, and two choices
+can then look the same. Shorten the words, not the letters.

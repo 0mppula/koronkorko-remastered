@@ -38,7 +38,7 @@ repeating conventions. Read the code only where needed.
 
 Before writing anything, ask me the domain and design questions (inputs, outputs, formulas,
 limits including limits on computed results, new unit preferences, what's in and out of scope).
-Then write my answers into the plan as decisions. Propose the main Finnish and Swedish terms
+Then write my answers into the plan as decisions. Propose the main terms of every language
 from docs/glossary. For a new term look for a source (aviation: the official texts named in
 docs/translating.md); if there is none, choose one and write why.
 
@@ -86,7 +86,7 @@ Before saying "go", check that it:
   the report as rows (`lib/reportRows/`).
 - Names where each error message appears (field path) and how hidden or optional fields are stored.
 - Computes expected test values independently, not by running the new code.
-- Lists the message keys it adds in `en`, `fi` and `sv` (`calculators`, `<category>` including
+- Lists the message keys it adds in every language (`calculators`, `<category>` including
   option labels, `info<Category>`, `validation`, and `units` for a new quantity).
 - Puts new terms into `docs/glossary/` first, and has the new texts checked by a second agent
   ([translating.md](translating.md), steps 1–6).
@@ -110,8 +110,8 @@ Run `npm run dev` and check:
 - Signed in: save with the optional fields empty, reload the page and open it. They are still empty,
   and saving again without a change sends no request (Network tab of the browser).
 - Light and dark mode, 320 px, 375 px and desktop. Report and `Info.tsx` end with the disclaimer.
-- Form, validation messages, toasts, report, Info page and page title under `/fi/…` and `/sv/…`: no
-  English left except abbreviations and proper names; `en` unchanged.
+- Form, validation messages, toasts, report, Info page and page title under `/fi/…`, `/sv/…` and
+  `/es/…`: no English left except abbreviations and proper names; `en` unchanged.
 
 If the dev overlay blocks clicks on the first compile, reload the page.
 

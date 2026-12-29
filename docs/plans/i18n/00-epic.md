@@ -25,7 +25,7 @@ the digits 0–9 (`ar`).
 - [x] **[10 Search basics](10-search-basics.md)** (M)
 - [x] **[11 Language in the address](11-language-urls.md)** (L)
 - [x] **[12 Translation checks](12-translation-checks.md)** (M)
-- [ ] **[13 Spanish](13-spanish.md)** (L)
+- [x] **[13 Spanish](13-spanish.md)** (L)
 - [ ] **[14 Chinese](14-chinese.md)** (L)
 - [ ] **[15 Right-to-left layout](15-right-to-left-layout.md)** (L)
 - [ ] **[16 Arabic](16-arabic.md)** (L)
