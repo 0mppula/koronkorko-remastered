@@ -112,11 +112,11 @@ const ImportCalculationModal = <
 							{calculations.map((calculation) => (
 								<Fragment key={calculation.id}>
 									<li className="flex items-center gap-x-4 gap-y-2 flex-wrap justify-between">
-										<div className="text-ellipsis whitespace-nowrap overflow-hidden w-56 xs:w-auto">
-											{calculation.name}
+										<div className="flex overflow-hidden w-56 xs:w-auto">
+											<bdi className="truncate">{calculation.name}</bdi>
 										</div>
 
-										<div className="flex gap-2 pr-1">
+										<div className="flex gap-2 pe-1">
 											<Tooltip>
 												<TooltipTrigger asChild>
 													<Button

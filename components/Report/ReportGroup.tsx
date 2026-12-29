@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import ReportValue from './ReportValue';
 
 interface ReportGroupProps {
 	header: string;
@@ -19,7 +20,7 @@ const ReportGroup = ({ header, value, fullWidth = false }: ReportGroupProps) => 
 			</h3>
 
 			<h4 className="scroll-m-20 text-3xl max-[374px]:text-2xl font-bold transition-colors first:mt-0 sm:max-w-[672px] break-words sm:break-keep">
-				{value}
+				<ReportValue>{value}</ReportValue>
 			</h4>
 		</div>
 	);

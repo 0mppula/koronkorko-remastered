@@ -205,7 +205,7 @@ const PreferencesModal = () => {
 												>
 													<FormControl>
 														{/* Buttons center text; a truncated value would sit centered. */}
-														<SelectTrigger className="text-left">
+														<SelectTrigger className="text-start">
 															<SelectValue
 																placeholder={t('selectLanguage')}
 															/>
@@ -239,7 +239,7 @@ const PreferencesModal = () => {
 												>
 													<FormControl>
 														{/* Buttons center text; a truncated value would sit centered. */}
-														<SelectTrigger className="text-left">
+														<SelectTrigger className="text-start">
 															<SelectValue
 																placeholder={t('selectTheme')}
 															/>
@@ -259,7 +259,7 @@ const PreferencesModal = () => {
 																	{/* Tailwind makes SVGs blocks; keeps the icon and label on one line. */}
 																	<span className="flex items-center">
 																		<Icon
-																			className="mr-2 h-4 w-4"
+																			className="me-2 h-4 w-4"
 																			aria-hidden
 																		/>
 
@@ -291,7 +291,7 @@ const PreferencesModal = () => {
 												>
 													<FormControl>
 														{/* Buttons center text; a truncated value would sit centered. */}
-														<SelectTrigger className="text-left">
+														<SelectTrigger className="text-start">
 															<SelectValue
 																placeholder={t('selectCurrency')}
 															/>
@@ -307,7 +307,7 @@ const PreferencesModal = () => {
 																{/* Tailwind makes SVGs blocks; keeps the icon and code on one line. */}
 																<span className="flex items-center">
 																	<CurrencyIcon
-																		className="mr-2"
+																		className="me-2"
 																		currency={c.value}
 																	/>
 
@@ -352,7 +352,7 @@ const PreferencesModal = () => {
 															>
 																<FormControl>
 																	{/* Buttons center text; a truncated value would sit centered. */}
-																	<SelectTrigger className="text-left">
+																	<SelectTrigger className="text-start">
 																		<SelectValue
 																			placeholder={t(
 																				'selectUnit'

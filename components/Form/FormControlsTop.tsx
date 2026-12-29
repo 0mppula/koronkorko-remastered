@@ -70,8 +70,8 @@ const FormControlsTop = <
 				<div className="flex flex-wrap gap-1 items-center order-1 xs:order-none w-full xs:w-auto justify-between xs:justify-normal">
 					{activeCalculation && (
 						<>
-							<p className="font-medium text-ellipsis whitespace-nowrap overflow-hidden w-56 xs:w-auto">
-								{activeCalculation.name}
+							<p className="flex font-medium overflow-hidden w-56 xs:w-auto">
+								<bdi className="truncate">{activeCalculation.name}</bdi>
 							</p>
 
 							<div className="flex gap-1">

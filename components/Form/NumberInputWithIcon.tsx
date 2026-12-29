@@ -54,11 +54,12 @@ const NumberInputWithIcon = React.forwardRef<HTMLInputElement, NumberInputWithIc
 		};
 
 		return (
-			<div className="relative">
+			// Numbers are written from left to right in every language, with the unit after them.
+			<div className="relative" dir="ltr">
 				<input
 					className={cn(
 						'text-base flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 ring-offset-background file:border-0 file:bg-transparent file:text-base file:font-medium placeholder:text-neutral-700 dark:placeholder:text-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-						iconType === 'unit' && 'pr-14',
+						iconType === 'unit' && 'pe-14',
 						className
 					)}
 					{...(iconType === 'unit'
@@ -92,7 +93,7 @@ const NumberInputWithIcon = React.forwardRef<HTMLInputElement, NumberInputWithIc
 				/>
 
 				{iconType !== 'none' && (
-					<div className="absolute top-[4px] right-[4px] pointer-events-none flex items-center justify-center p-2 transition-all text-neutral-700 dark:text-neutral-300">
+					<div className="absolute top-[4px] end-[4px] pointer-events-none flex items-center justify-center p-2 transition-all text-neutral-700 dark:text-neutral-300">
 						{getIcon()}
 					</div>
 				)}

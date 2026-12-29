@@ -3,6 +3,7 @@ import {
 	contributionFrequencies,
 	currencies,
 	depositFrequencies,
+	type Direction,
 	durationMultipliers,
 	fitnessActivities,
 	fuelTypes,
@@ -14,6 +15,10 @@ import { twMerge } from 'tailwind-merge';
 export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
+
+// A value with only numbers, units and Latin letters reads from left to right on every page.
+export const getTextDirection = (text: string): Direction =>
+	/\p{Script=Arabic}|\p{Script=Hebrew}/u.test(text) ? 'rtl' : 'ltr';
 
 export function getCalculatorWithPathname(path: (typeof calculators)[number]['url']) {
 	return calculators.find((calculator) => calculator.url === path)!;

@@ -12,7 +12,7 @@ const ReportSource = ({ href, text, className, ...props }: ReportSourceProps) =>
 	const t = useTranslations('common');
 
 	return (
-		<p {...props} className={cn('ml-auto', className)}>
+		<p {...props} className={cn('ms-auto', className)}>
 			{t('learnMoreAt')}{' '}
 			<a
 				className={cn(

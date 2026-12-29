@@ -16,6 +16,7 @@ import {
 	getFuelDensity,
 	getFuelTypeLabel,
 	getFuelUnitContext,
+	getTextDirection,
 } from '@/lib/utils';
 import {
 	compoundFrequencies,
@@ -44,6 +45,22 @@ import zhFitness from '@/messages/zh/fitness.json';
 
 // Intl uses non-breaking spaces (e.g. fi-FI), so compare with plain spaces.
 const normalize = (value: string) => value.replace(/\s/g, ' ');
+
+describe('getTextDirection', () => {
+	it.each(['−5.00 °C', '1:23:45', 'Boeing 737', '270° / 15 kt', '€1,250.00', '侧风', ''])(
+		'reads "%s" from left to right',
+		(text) => {
+			expect(getTextDirection(text)).toBe('ltr');
+		}
+	);
+
+	it.each(['15 kt من اليمين', 'غير متاح', '15 kt מימין'])(
+		'reads "%s" from right to left',
+		(text) => {
+			expect(getTextDirection(text)).toBe('rtl');
+		}
+	);
+});
 
 describe('formatCurrency', () => {
 	it('defaults to USD', () => {
