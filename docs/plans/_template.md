@@ -48,7 +48,7 @@ that was not opened as **not opened** and don't rely on it.
 
 - `<output> = <formula>` (base units).
 
-## Zod schema rules (`schemas/index.ts`)
+## Zod schema rules (`schemas/<category>.ts`)
 
 - `create<X>FormDataSchema(units, t)` (`(t)` without unit fields): <field> (`unitNumberFieldSchema`,
   `min`, `max`), optional fields, enums (options in `constants/data.ts`, messages).
@@ -76,10 +76,10 @@ that was not opened as **not opened** and don't rely on it.
 
 Saved calculations go in the shared collection: no Prisma model, route file or API constant.
 
-1. `schemas/index.ts` + test; `messages/{en,fi,sv}/validation.json` (field names and messages).
+1. `schemas/<category>.ts` + test; `messages/{en,fi,sv}/validation.json` (field names and messages).
 2. `types/calculations.ts`: `I<X>FormData`, `<X>ReportProps`,
    `<X>Calculation = SavedCalculation<I<X>FormData>`.
-3. `lib/calculatorFns.ts` + test: `calculate<X>`.
+3. `lib/calculatorFns/<category>.ts` + test: `calculate<X>`.
 4. `constants/calculators.ts`: `{ id: '<id>', url: '<x>-calculator', category: '<category>' }`
    (`id` is the url without `-calculator` in camelCase); `"name": "<Name> Calculator"` and
    `"description": "<...> Additionally, logged in users can save their calculations."` under

@@ -38,17 +38,17 @@ The area, the calculator with saving and opening, report rows.
 
 ## The area
 
-| Where                                                        | What                                                                                  |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| `constants/calculators.ts`                                   | `{ value: 'everyday' }` last in `calculatorCategories`                                |
-| `app/page.tsx`                                               | `categoryIcons`: `Percent` from lucide-react                                          |
-| `common.disclaimers.everyday`                                | "For informational purposes only. Check important results yourself."                  |
-| `calculators.categories.everyday`                            | "Everyday"                                                                            |
-| `landing.categoryCalculator.everyday`, `landing.description` | "Everyday calculator"; "… finance, aviation, fitness and everyday calculators."       |
-| `app/manifest.ts`                                            | the same description                                                                  |
-| `i18n/messages.ts`                                           | namespaces `everyday` and `infoEveryday`                                              |
-| `schemas/`, `lib/calculatorFns/`, `lib/reportRows/`          | `everyday.ts` with a test; add the first two to `index.ts` and to the lint rule of 06 |
-| `lib/filterCalculators.test.ts`, `README.md`, `AGENTS.md`    | the new category                                                                      |
+| Where                                                        | What                                                                            |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `constants/calculators.ts`                                   | `{ value: 'everyday' }` last in `calculatorCategories`                          |
+| `app/page.tsx`                                               | `categoryIcons`: `Percent` from lucide-react                                    |
+| `common.disclaimers.everyday`                                | "For informational purposes only. Check important results yourself."            |
+| `calculators.categories.everyday`                            | "Everyday"                                                                      |
+| `landing.categoryCalculator.everyday`, `landing.description` | "Everyday calculator"; "… finance, aviation, fitness and everyday calculators." |
+| `app/manifest.ts`                                            | the same description                                                            |
+| `i18n/messages.ts`                                           | namespaces `everyday` and `infoEveryday`                                        |
+| `schemas/`, `lib/calculatorFns/`, `lib/reportRows/`          | `everyday.ts` with a test; add the first two to `index.ts`                      |
+| `lib/filterCalculators.test.ts`, `README.md`, `AGENTS.md`    | the new category                                                                |
 
 ## Inputs and results
 
