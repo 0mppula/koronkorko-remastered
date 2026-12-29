@@ -3,6 +3,7 @@
 	"calculationLimitReached": "Olet saavuttanut tilauksesi sallimien laskelmien enimmäismäärän.",
 	"somethingWentWrong": "Jokin meni vikaan",
 	"invalidRequestBody": "Virheellinen pyynnön sisältö",
+	"consentRequired": "Tallentamiseen tarvitaan suostumuksesi.",
 	"generic": {
 		"required": "{field}: arvo on pakollinen",
 		"notString": "{field}: arvon on oltava tekstiä",
@@ -39,6 +40,11 @@
 			"runningDistance": "Virheellinen juoksumatkan yksikkö",
 			"pace": "Virheellinen vauhdin yksikkö"
 		}
+	},
+	"account": {
+		"invalidConfirmation": "Vahvista kirjoittamalla {word}",
+		"invalidConsent": "Tuntematon suostumus",
+		"subscriptionRunning": "Et voi poistaa tiliäsi, kun tilaus on voimassa"
 	},
 	"markup": {
 		"fields": { "cost": "Hankintahinta", "salesPrice": "Myyntihinta" }

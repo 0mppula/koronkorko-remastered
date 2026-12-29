@@ -6,6 +6,7 @@ import { calculators } from '@/constants/calculators';
 import db from '@/lib/db';
 import { createCrosswindFormDataSchema, createMarkupFormDataSchema } from '@/schemas';
 import {
+	calculationEntries,
 	getCalculationEntry,
 	modelEntry,
 	parseInBaseUnits,
@@ -51,6 +52,22 @@ describe('getCalculationEntry', () => {
 	});
 });
 
+describe('calculationEntries', () => {
+	it('has every calculator once', () => {
+		expect(calculationEntries.map(({ id }) => id)).toEqual(calculators.map(({ id }) => id));
+	});
+
+	// Add a calculator with health-related values here and in the registry.
+	it('needs consent for health-related values only', () => {
+		const withConsent = calculationEntries.filter(({ consent }) => consent);
+
+		expect(withConsent.map(({ id, consent }) => [id, consent])).toEqual([
+			['heartRateZones', 'body'],
+			['caloriesBurned', 'body'],
+		]);
+	});
+});
+
 describe('modelEntry', () => {
 	// `npm run typecheck` fails when one of these stops being a type error.
 	it('accepts only a schema that fits the model', () => {
@@ -70,6 +87,8 @@ describe('sharedEntry', () => {
 		const entry = sharedEntry('markup', parseFormData);
 
 		expect(entry.parseFormData).toBe(parseFormData);
+		expect(entry.consent).toBeUndefined();
+		expect(sharedEntry('markup', parseFormData, { consent: 'body' }).consent).toBe('body');
 		expect(await entry.store.findMany('a'.repeat(24))).toEqual([
 			{ model: 'calculation', calculator: 'markup' },
 		]);
