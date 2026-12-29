@@ -10,8 +10,8 @@
 			"west": "Oeste"
 		},
 		"windTypes": {
-			"headwind": "Viento de frente",
-			"tailwind": "Viento de cola"
+			"headwind": "Frente",
+			"tailwind": "Cola"
 		},
 		"descentSolveForOptions": {
 			"topOfDescent": "Comienzo del descenso",
@@ -110,7 +110,7 @@
 		"variationDirection": "Dirección de la declinación",
 		"direction": "Dirección",
 		"selectEastOrWest": "Elige este u oeste",
-		"deviationCorrectionFromCompassCard": "Corrección del desvío según la tabla de correcciones de la brújula",
+		"deviationCorrectionFromCompassCard": "Corrección del desvío (tabla de la brújula)",
 		"deviationCorrection": "Corrección del desvío",
 		"optional": "Opcional",
 		"magneticHeading": "Rumbo magnético",
@@ -133,8 +133,8 @@
 		"glideTrueAirspeedOptional": "Velocidad verdadera en planeo (opcional)",
 		"windSpeedOptional": "Velocidad del viento (opcional)",
 		"windType": "Tipo de viento",
-		"type": "Tipo",
-		"headwindOrTailwind": "Viento de frente o de cola",
+		"type": "Viento",
+		"headwindOrTailwind": "Frente o cola",
 		"glideTrueAirspeed": "Velocidad verdadera en planeo",
 		"heightAboveTerrain": "Altura sobre el terreno",
 		"glideDistance": "Distancia de planeo",

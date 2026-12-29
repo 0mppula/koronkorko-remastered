@@ -12,7 +12,7 @@
 			"negativeAndZero": "Un cambio se mide respecto al tamaño del primer número sin su signo, |valor inicial|. Por eso, de −80 a −60 hay una subida del 25\u00a0%, no una bajada. Un cambio desde 0 no tiene porcentaje, porque nada puede medirse respecto a cero."
 		},
 		"percentagePoints": {
-			"heading": "Por ciento y puntos porcentuales",
+			"heading": "Porcentajes y puntos porcentuales",
 			"p1": "La diferencia entre dos porcentajes se da en puntos porcentuales. Una tasa que sube del 4\u00a0% al 5\u00a0% sube 1 punto porcentual, o un 25 por ciento."
 		},
 		"undo": {

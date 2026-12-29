@@ -23,7 +23,7 @@
 	},
 	"breakEvenPoint": {
 		"name": "Calculadora de punto de equilibrio",
-		"description": "Calcula el punto en el que el costo total es igual al ingreso total, es decir, en el que tu negocio no tiene ni ganancias ni pérdidas. Además, si inicias sesión, puedes guardar tus cálculos."
+		"description": "Calcula el punto en el que el costo total es igual a los ingresos totales, es decir, en el que tu negocio no tiene ni ganancias ni pérdidas. Además, si inicias sesión, puedes guardar tus cálculos."
 	},
 	"markup": {
 		"name": "Calculadora de margen sobre el costo",
@@ -103,11 +103,11 @@
 	},
 	"oneRepMax": {
 		"name": "Calculadora de repetición máxima (1RM)",
-		"description": "Estima tu repetición máxima (1RM) con las fórmulas de Epley y Brzycki a partir del peso levantado y el número de repeticiones, y consulta las cargas de entrenamiento en porcentajes de ella. Además, si inicias sesión, puedes guardar tus cálculos."
+		"description": "Estima tu repetición máxima (1RM) con las fórmulas de Epley y Brzycki a partir del peso levantado y el número de repeticiones, y consulta las cargas de entrenamiento como porcentajes de ese máximo. Además, si inicias sesión, puedes guardar tus cálculos."
 	},
 	"heartRateZones": {
 		"name": "Calculadora de zonas de frecuencia cardíaca",
-		"description": "Calcula tu frecuencia cardíaca máxima y cinco zonas de entrenamiento a partir de tu edad y, si quieres, de tu frecuencia cardíaca en reposo y de tu máxima medida. Además, si inicias sesión, puedes guardar tus cálculos."
+		"description": "Calcula tu frecuencia cardíaca máxima y cinco zonas de entrenamiento a partir de tu edad y, si quieres, de tu frecuencia cardíaca en reposo y de la máxima que hayas medido. Además, si inicias sesión, puedes guardar tus cálculos."
 	},
 	"caloriesBurned": {
 		"name": "Calculadora de calorías quemadas",

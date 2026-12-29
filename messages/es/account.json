@@ -8,7 +8,7 @@
 	"email": "Dirección de correo electrónico",
 	"savedCalculations": "Cálculos guardados",
 	"notGiven": "Sin indicar",
-	"downloadHint": "El archivo contiene todo lo que guardamos sobre ti, excepto las claves con las que inicias sesión. Su formato es JSON.",
+	"downloadHint": "El archivo contiene todo lo que guardamos sobre ti, excepto las claves técnicas de inicio de sesión (tokens). Su formato es JSON.",
 	"download": "Descargar mis datos",
 	"consentTitle": "Consentimiento",
 	"noConsents": "No has dado ningún consentimiento. Te lo pedimos cuando guardas por primera vez valores relacionados con la salud.",

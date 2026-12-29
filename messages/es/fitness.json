@@ -47,7 +47,7 @@
 		},
 		"zone": "Zona",
 		"zoneNumber": "Zona {zone}",
-		"heartRateRange": "Intervalo de frecuencia cardíaca"
+		"heartRateRange": "Frecuencia cardíaca"
 	},
 	"caloriesBurned": {
 		"activity": "Actividad",

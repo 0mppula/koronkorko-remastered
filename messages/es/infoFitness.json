@@ -2,7 +2,7 @@
 	"accuracy": "Precisión",
 	"oneRepMax": {
 		"title": "¿Cómo se calcula la repetición máxima?",
-		"p1": "La repetición máxima (1RM) es el mayor peso que puedes levantar en una sola repetición de un ejercicio. En lugar de probarla directamente, puede estimarse a partir de un peso menor levantado varias veces. La calculadora usa las dos fórmulas más comunes, la de Epley y la de Brzycki, con el peso levantado (w) y el número de repeticiones (r).",
+		"p1": "La repetición máxima (1RM) es el mayor peso que puedes levantar en una sola repetición de un ejercicio. En lugar de medirla directamente, puede estimarse a partir de un peso menor levantado varias veces. La calculadora usa las dos fórmulas más comunes, la de Epley y la de Brzycki, con el peso levantado (w) y el número de repeticiones (r).",
 		"formulas": {
 			"heading": "Fórmulas de Epley y Brzycki",
 			"item1": "Epley: 1RM = w × (1 + r / 30)",
@@ -39,7 +39,7 @@
 		"p1": "La calculadora estima la energía que consume una actividad a partir de su valor MET, tu peso corporal y la duración. Los valores MET provienen del 2024 Adult Compendium of Physical Activities, que recoge el gasto de energía de más de 1,100 actividades.",
 		"whatIsAMet": {
 			"heading": "¿Qué es un MET?",
-			"p1": "Un MET (equivalente metabólico) es la relación entre la tasa metabólica durante la actividad y la tasa metabólica en reposo. El Compendium define un MET como 1 kcal por kg de peso corporal y hora, más o menos la energía que se gasta al estar en reposo en una silla. Una actividad de 4 MET consume unas cuatro veces más energía que ese reposo."
+			"p1": "Un MET (equivalente metabólico) es la relación entre la tasa metabólica durante la actividad y la tasa metabólica en reposo. El Compendium define un MET como 1 kcal por kg de peso corporal y hora, más o menos la energía que se gasta al estar en reposo en una silla. Una actividad de 4 MET consume unas cuatro veces esa energía."
 		},
 		"formula": {
 			"heading": "La fórmula",
@@ -70,7 +70,7 @@
 		},
 		"kilometresAndMiles": {
 			"heading": "Kilómetros y millas",
-			"p1": "Una milla son exactamente 1.609344 km. A la misma velocidad, se tarda 1.609344 veces más en recorrer una milla que un kilómetro, así que un ritmo de 5 min 0 s /km es 5 × 1.609344 = 8.04672 minutos por milla, u 8 min 3 s /mi. Las unidades de distancia y de ritmo pueden elegirse por separado en las preferencias de unidades."
+			"p1": "Una milla son exactamente 1.609344 km. A la misma velocidad, el tiempo para recorrer una milla es 1.609344 veces el de un kilómetro, así que un ritmo de 5 min 0 s /km es 5 × 1.609344 = 8.04672 minutos por milla, u 8 min 3 s /mi. Las unidades de distancia y de ritmo pueden elegirse por separado en las preferencias de unidades."
 		}
 	}
 }

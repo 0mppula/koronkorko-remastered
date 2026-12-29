@@ -16,7 +16,7 @@
 		"title": "Qué guardamos cuando inicias sesión",
 		"items": {
 			"profile": "Tu nombre, tu dirección de correo electrónico y tu imagen de Google o GitHub, para tu cuenta.",
-			"signIn": "Tu número de usuario en Google o GitHub y las claves de inicio de sesión que nos dan, para que puedas iniciar sesión.",
+			"signIn": "Tu número de usuario en Google o GitHub y las claves técnicas de inicio de sesión (tokens) que nos dan, para que puedas iniciar sesión.",
 			"preferences": "Tu tema, tu moneda, tus unidades y tu idioma, para que tengas los mismos ajustes en todos tus dispositivos.",
 			"calculations": "Los cálculos que guardas, con sus nombres y las fechas en que los guardaste y los cambiaste, para que puedas volver a abrirlos.",
 			"consents": "Los consentimientos que das: para qué, a qué versión del texto, en qué idioma y cuándo, y cuándo los retiraste.",
@@ -36,12 +36,12 @@
 			"visit": "En tu primera visita se crean dos cookies para el inicio de sesión, aunque nunca inicies sesión. Protegen el inicio de sesión y recuerdan a qué página volver. Duran hasta que cierras el navegador.",
 			"signIn": "Cuando inicias sesión, otras cookies protegen el inicio de sesión durante un máximo de 15 minutos, y una mantiene tu sesión abierta hasta 30 días después de tu última visita.",
 			"language": "Una cookie recuerda durante un año el idioma que elegiste.",
-			"storage": "Tu navegador también guarda tu tema, tu moneda y tus unidades, el enlace de pago que elegiste hasta que inicias sesión y la hora de la última comprobación de la sesión, para que todas tus pestañas abiertas coincidan."
+			"storage": "Tu navegador también guarda tu tema, tu moneda y tus unidades, el enlace de pago que elegiste (solo hasta que inicies sesión) y la hora de la última comprobación de la sesión, para que todas tus pestañas abiertas estén sincronizadas."
 		}
 	},
 	"statistics": {
 		"title": "Estadísticas de páginas",
-		"p1": "Vercel Web Analytics cuenta las visitas a las páginas sin cookies. De cada visita registra la dirección de la página, la hora, la página de la que vienes, tu ubicación aproximada (país, región y ciudad) y tu navegador, tu sistema operativo y tu tipo de dispositivo.",
+		"p1": "Vercel Web Analytics cuenta las visitas a las páginas sin usar cookies. De cada visita registra la dirección de la página, la hora, la página de la que vienes, tu ubicación aproximada (país, región y ciudad) y tu navegador, tu sistema operativo y tu tipo de dispositivo.",
 		"p2": "Distingue a los visitantes con un código creado a partir de la solicitud. El código se descarta después de 24 horas."
 	},
 	"reasons": {

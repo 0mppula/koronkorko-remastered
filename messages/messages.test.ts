@@ -145,6 +145,27 @@ const exceptions: MessageException[] = [
 		extra: [],
 		reason: 'A US gallon is a galón estadounidense',
 	},
+	{
+		locales: ['es'],
+		key: 'infoFinance.dollarCostAverage.p2',
+		missing: [],
+		extra: ['DCA'],
+		reason: 'The short name that the name of the calculator has',
+	},
+	{
+		locales: ['es'],
+		key: 'infoAviation.densityAltitude.howItIsCalculated.p1',
+		missing: ['ICAO'],
+		extra: ['OACI'],
+		reason: 'The official Spanish name of ICAO',
+	},
+	{
+		locales: ['es'],
+		key: 'infoAviation.trueAirspeed.howItIsCalculated.p1',
+		missing: ['ICAO'],
+		extra: ['OACI'],
+		reason: 'The official Spanish name of ICAO',
+	},
 ];
 
 // Texts that are the same in English, such as formulas.

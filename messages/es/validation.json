@@ -36,7 +36,7 @@
 			"distance": "Unidad de distancia no válida",
 			"verticalSpeed": "Unidad de velocidad vertical no válida",
 			"weight": "Unidad de peso no válida",
-			"arm": "Unidad del brazo no válida",
+			"arm": "Unidad de brazo de momento no válida",
 			"runningDistance": "Unidad de distancia de carrera no válida",
 			"pace": "Unidad de ritmo no válida"
 		}
@@ -190,7 +190,7 @@
 		},
 		"invalidSolveFor": "Elige qué calcular: la distancia, la velocidad respecto al suelo o el tiempo",
 		"resultingDistance": "La distancia resultante sería mayor que {limit}",
-		"resultingGroundspeed": "La velocidad respecto al suelo resultante sería mayor que {limit}",
+		"resultingGroundspeed": "La velocidad resultante respecto al suelo sería mayor que {limit}",
 		"resultingTime": "El tiempo resultante sería mayor que {limit}"
 	},
 	"runningPace": {
@@ -296,9 +296,9 @@
 			"numberAfter": "Número después del cambio"
 		},
 		"invalidKind": "Elige una de las preguntas de la lista",
-		"shareOfZero": "No se puede calcular un porcentaje de cero",
+		"shareOfZero": "No se puede calcular el porcentaje si el total es cero",
 		"changeFromZero": "Un cambio desde cero no tiene porcentaje",
-		"nothingLeft": "Después de un cambio de −100\u00a0% no queda nada, así que no se puede calcular el número anterior",
+		"nothingLeft": "Después de un cambio del −100\u00a0% no queda nada, así que no se puede calcular el número anterior",
 		"resultTooLarge": "El resultado es demasiado grande"
 	}
 }

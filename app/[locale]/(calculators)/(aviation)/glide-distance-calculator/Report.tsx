@@ -61,7 +61,8 @@ const Report = ({ report }: ReportProps) => {
 
 			{windSpeed != null && windSpeed > 0 && windTypeOption && (
 				<ReportGroup
-					header={t(`options.windTypes.${windTypeOption.value}`)}
+					// The option label can be shorter than the name of the wind ("Frente").
+					header={t(`crosswind.${windTypeOption.value}`)}
 					value={formatSpeed(windSpeed)}
 				/>
 			)}
