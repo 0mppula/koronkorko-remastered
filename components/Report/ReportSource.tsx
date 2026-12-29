@@ -20,7 +20,7 @@ const ReportSource = ({ href, text, className, ...props }: ReportSourceProps) =>
 						variant: 'link',
 						size: 'sm',
 					}),
-					'p-0 h-auto transition-none'
+					'inline p-0 h-auto whitespace-normal transition-none'
 				)}
 				href={href}
 				target="_blank"
