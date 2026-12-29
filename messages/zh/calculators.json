@@ -11,7 +11,7 @@
 	},
 	"annualizedReturn": {
 		"name": "年化收益率计算器",
-		"description": "计算一项投资的年化收益率（CAGR）、以百分比表示的总收益率和总利润。登录后还可以保存计算记录。"
+		"description": "计算一项投资的年化收益率（CAGR）、总收益率和总利润。登录后还可以保存计算记录。"
 	},
 	"presentValue": {
 		"name": "现值计算器",
@@ -63,7 +63,7 @@
 	},
 	"densityAltitude": {
 		"name": "密度高度计算器",
-		"description": "根据机场标高、QNH 和外界大气温度，计算气压高度、与 ISA 温度的偏差和密度高度。登录后还可以保存计算记录。"
+		"description": "根据机场标高、QNH 和外界大气温度，计算气压高度、ISA 温度偏差和密度高度。登录后还可以保存计算记录。"
 	},
 	"fuelPlanning": {
 		"name": "燃油计划计算器",

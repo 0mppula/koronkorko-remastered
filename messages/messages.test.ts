@@ -203,6 +203,20 @@ const exceptions: MessageException[] = [
 	},
 	{
 		locales: ['zh'],
+		key: 'infoAviation.turnPerformance.standardRateTurn.item3',
+		missing: [],
+		extra: ['%'],
+		reason: 'Chinese has no word for "percent" that stands beside digits',
+	},
+	{
+		locales: ['zh'],
+		key: 'infoEveryday.percentage.percentagePoints.p1',
+		missing: [],
+		extra: ['%'],
+		reason: 'Chinese has no word for "percent" that stands beside digits',
+	},
+	{
+		locales: ['zh'],
 		key: 'landing.appDescriptions.wsbTickers',
 		missing: [],
 		extra: ['10'],

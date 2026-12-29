@@ -67,14 +67,14 @@
 		"outsideAirTemperature": "外界大气温度",
 		"pressureAltitude": "气压高度",
 		"isaTemperature": "ISA 温度",
-		"isaDeviation": "与 ISA 的偏差",
+		"isaDeviation": "ISA 偏差",
 		"densityAltitude": "密度高度"
 	},
 	"fuelPlanning": {
 		"fuelType": "燃油类型",
 		"selectFuelType": "选择燃油类型",
 		"fuelBurnRate": "小时耗油量",
-		"burnRate": "耗油量",
+		"burnRate": "小时耗油量",
 		"flightTime": "飞行时间",
 		"reserveTime": "储备时间",
 		"taxiFuelOptional": "滑行燃油（选填）",
@@ -194,7 +194,7 @@
 		"momentPer1000": "力矩/1000",
 		"maxTakeoffWeight": "最大起飞重量",
 		"weightCheck": "重量检查",
-		"exceedsMaxTakeoffWeight": "超出最大起飞重量 {amount}",
+		"exceedsMaxTakeoffWeight": "超过最大起飞重量，超出 {amount}",
 		"withinMaxTakeoffWeight": "未超出最大起飞重量（剩余 {amount}）",
 		"defaultStations": {
 			"emptyAircraft": "空机",

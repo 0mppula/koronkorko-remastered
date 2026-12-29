@@ -117,7 +117,7 @@
 		"pricePerUnit": "单价",
 		"contributionMarginPercent": "边际贡献率（%）",
 		"contributionMarginAmount": "单位边际贡献（{symbol}）",
-		"breakEvenPointUnits": "盈亏平衡点（数量）",
+		"breakEvenPointUnits": "盈亏平衡点销量",
 		"breakEvenPointRevenue": "盈亏平衡点销售额"
 	},
 	"markup": {
@@ -130,7 +130,7 @@
 		"eventProbability": "事件概率",
 		"totalAttempts": "尝试次数",
 		"atLeastOnce": "至少发生一次的概率",
-		"neverOccurs": "从未发生的概率",
+		"neverOccurs": "一次都不发生的概率",
 		"moreThanOnce": "发生超过一次的概率",
 		"exactlyOnce": "恰好发生一次的概率"
 	},

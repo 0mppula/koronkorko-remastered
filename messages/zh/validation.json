@@ -26,7 +26,7 @@
 		"invalidTheme": "主题无效",
 		"invalidCurrency": "货币无效",
 		"invalidLanguage": "语言无效",
-		"unitsRequired": "单位设置为必填项",
+		"unitsRequired": "必须提供单位偏好设置",
 		"invalidUnit": {
 			"speed": "速度单位无效",
 			"altitude": "高度单位无效",
@@ -43,7 +43,7 @@
 	},
 	"account": {
 		"invalidConfirmation": "输入 {word} 以确认",
-		"invalidConsent": "未知的同意",
+		"invalidConsent": "未知的同意类型",
 		"subscriptionRunning": "订阅仍在生效时，无法删除账户"
 	},
 	"markup": {
@@ -154,7 +154,7 @@
 	"densityAltitude": {
 		"fields": {
 			"fieldElevation": "机场标高",
-			"qnh": "修正海平面气压（QNH）",
+			"qnh": "高度表设定值（QNH）",
 			"outsideAirTemperature": "外界大气温度"
 		}
 	},
@@ -164,7 +164,7 @@
 			"pressureAltitude": "气压高度",
 			"outsideAirTemperature": "外界大气温度"
 		},
-		"machOneOrMore": "在此气压高度，这个校正空速会达到或超过马赫数 1；仅支持亚音速"
+		"machOneOrMore": "在此气压高度，这个校正空速对应的马赫数会达到或超过 1；仅支持亚音速"
 	},
 	"fuelPlanning": {
 		"fields": {

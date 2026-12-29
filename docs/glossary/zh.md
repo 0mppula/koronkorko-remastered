@@ -20,7 +20,7 @@ The words the app uses in `messages/zh`. How to translate and check: [translatin
   `%`, `°` or full-width punctuation. After `%` or `°` a space again: "80 的 15%", "30° 坡度".
 - Full-width punctuation in sentences and labels: ，。：；？（）. So a bracket after a Chinese word is
   full-width also around Latin letters: "真空速（TAS）", "地速（GS）". Half-width only inside formulas,
-  numbers and Latin text: `asin(…)`, `1,852`, `CCAR-91`.
+  numbers and Latin text: `asin(…)`, `1,852`, `Handbook (FAA-H-8083-1B)`.
 - Lists inside a sentence use the enumeration comma: "距离、地速和时间".
 - Quotation marks are “like this”. No exclamation marks and no italics. A range has an en dash:
   `1–20`. A minus is `−`.
@@ -63,7 +63,9 @@ The words the app uses in `messages/zh`. How to translate and check: [translatin
 | withdraw money             | 取出                                   | compound interest   | own choice                               | 撤回, 提现                                         |
 | health-related values      | 与健康有关的数值                       | account, privacy    | own choice; PIPL art. 28 has 医疗健康    |                                                    |
 | privacy                    | 隐私                                   | privacy page        | own choice                               |                                                    |
-| financial advice           | 理财建议                               | disclaimer          | own choice                               |                                                    |
+| financial advice           | 财务建议                               | disclaimer          | own choice                               | 理财建议 (only for one’s own money)                |
+| accounting law             | 会计法律                               | privacy page        | own choice                               | 会计法 (the name of a Chinese law)                 |
+| legitimate interest        | 正当利益                               | privacy page        | own choice                               |                                                    |
 | resources (code libraries) | 资源                                   | footer              | own choice                               |                                                    |
 | cookie                     | Cookie                                 | privacy page        | own choice                               |                                                    |
 | business ID                | 企业编号                               | privacy page        | own choice                               | 统一社会信用代码 (the Chinese number)              |
@@ -120,10 +122,11 @@ The words the app uses in `messages/zh`. How to translate and check: [translatin
 | broker; dealer; broker-dealer                                                          | 经纪商; 交易商; 经纪交易商                                                 | markup, liquidation Info | own choice                                                   |                                               |
 | event; attempts                                                                        | 事件; 尝试次数                                                             | event probability        | own choice                                                   |                                               |
 | at least / exactly / more than once                                                    | 至少一次 / 恰好一次 / 超过一次                                             | event probability        | own choice                                                   | 一次以上 (can include once)                   |
-| never occurs                                                                           | 从未发生                                                                   | event probability        | own choice                                                   |                                               |
+| never occurs                                                                           | 一次都不发生                                                               | event probability        | own choice                                                   | 从未发生 (about the past)                     |
 | share price                                                                            | 股价                                                                       | P/E, dividend yield      | own choice                                                   |                                               |
 | earnings per share (EPS)                                                               | 每股收益（EPS）                                                            | P/E ratio                | CSRC                                                         | 每股盈利                                      |
 | P/E ratio                                                                              | 市盈率（P/E）                                                              | P/E ratio                | CSRC                                                         | 本益比 (Taiwan)                               |
+| forward / trailing P/E                                                                 | 前瞻市盈率 / 滚动市盈率                                                    | P/E Info                 | moomoo                                                       | 历史市盈率 (of earlier years)                 |
 | dollar-cost averaging                                                                  | 定投 (定期定额投资); also 平均成本法                                       | dollar cost average      | moomoo                                                       | 美元成本平均法 (a word-for-word translation)  |
 | dollar cost average (the price)                                                        | 平均成本                                                                   | dollar cost average      | own choice                                                   |                                               |
 | initial investment; total invested                                                     | 初始投资; 累计投入                                                         | dollar cost average      | own choice                                                   |                                               |
@@ -135,6 +138,7 @@ The words the app uses in `messages/zh`. How to translate and check: [translatin
 | market capitalization                                                                  | 市值                                                                       | enterprise value         | moomoo                                                       |                                               |
 | shares outstanding                                                                     | 发行在外股数                                                               | enterprise value         | moomoo (发行在外的股票)                                      | 流通股 (only the tradable ones)               |
 | total cash; total debt                                                                 | 现金总额; 债务总额                                                         | enterprise value         | own choice                                                   |                                               |
+| liquidation level                                                                      | 强平线                                                                     | liquidation Info         | own choice                                                   |                                               |
 | liquidation price                                                                      | 强平价格 (强制平仓价格)                                                    | liquidation price        | Bitsgap                                                      | 清算价格                                      |
 | entry price                                                                            | 开仓价格                                                                   | liquidation price        | Bitsgap                                                      | 入场价                                        |
 | leverage ratio                                                                         | 杠杆倍数                                                                   | liquidation price        | own choice                                                   | 杠杆率 (of a bank)                            |
@@ -154,7 +158,7 @@ The words the app uses in `messages/zh`. How to translate and check: [translatin
 
 | English                                                | Chinese                                              | Where                         | Source                                                      | Avoid                                     |
 | ------------------------------------------------------ | ---------------------------------------------------- | ----------------------------- | ----------------------------------------------------------- | ----------------------------------------- |
-| aircraft / airplane / glider                           | 航空器 / 飞机 / 滑翔机                               | everywhere                    | CCAR-91; in running text aircraft is mostly 飞机            |                                           |
+| aircraft / airplane / glider                           | 航空器 / 飞机 / 滑翔机                               | everywhere                    | CCAR-91; airplane is 飞机 only where English has airplane   |                                           |
 | pilot                                                  | 飞行员                                               | everywhere                    | own choice                                                  | 驾驶员 (the word of the law)              |
 | runway; runway heading                                 | 跑道; 跑道方向                                       | crosswind                     | sport pilot exam p. 174                                     | 跑道航向 (a heading that is flown)        |
 | wind direction (from)                                  | 风向（来向）                                         | crosswind, wind triangle      | sport pilot exam p. 73                                      |                                           |
@@ -192,13 +196,13 @@ The words the app uses in `messages/zh`. How to translate and check: [translatin
 | field elevation                                        | 机场标高                                             | density altitude, cloud base  | CCAR-91 p. 28                                               |                                           |
 | mean sea level (MSL)                                   | 平均海平面（MSL）                                    | cloud base                    | AC-91-FS-027 p. 34                                          |                                           |
 | terrain elevation; height above terrain                | 地形标高; 离地高度                                   | glide                         | AC-91-FS-027 p. 18; CCAR-91 p. 24                           |                                           |
-| altimeter setting                                      | 高度表设定值                                         | density altitude              | CCAR-91 p. 65                                               |                                           |
+| altimeter setting                                      | 高度表设定值; in messages 高度表设定值（QNH）        | density altitude              | CCAR-91 p. 65                                               |                                           |
 | outside air temperature (OAT)                          | 外界大气温度（OAT）                                  | density altitude, airspeed    | own choice                                                  | 环境温度                                  |
 | pressure altitude                                      | 气压高度                                             | many                          | CCAR-121 p. 55                                              | 压力高度                                  |
 | density altitude                                       | 密度高度                                             | many                          | PPL syllabus, sport pilot exam p. 51                        |                                           |
-| ISA temperature / deviation                            | ISA 温度 / 与 ISA 的偏差                             | density altitude              | own choice                                                  |                                           |
+| ISA temperature / deviation                            | ISA 温度 / ISA 偏差                                  | density altitude              | own choice                                                  |                                           |
 | fuel type                                              | 燃油类型                                             | fuel, weight and balance      | own choice                                                  |                                           |
-| fuel burn rate; flight time                            | 小时耗油量, 耗油量; 飞行时间                         | fuel                          | sport pilot exam p. 92                                      | 燃烧率                                    |
+| fuel burn rate; flight time                            | 小时耗油量; 飞行时间                                 | fuel                          | sport pilot exam p. 92                                      | 耗油量 (the amount used)                  |
 | taxi fuel                                              | 滑行燃油                                             | fuel                          | CCAR-121 p. 255                                             |                                           |
 | trip fuel                                              | 航程燃油                                             | fuel                          | CCAR-121 p. 255                                             |                                           |
 | reserve fuel; reserve time                             | 储备燃油; 储备时间                                   | fuel                          | CCAR-121 p. 212 (fuel); own choice (time)                   |                                           |
@@ -242,6 +246,7 @@ The words the app uses in `messages/zh`. How to translate and check: [translatin
 | total moment                                           | 总力矩                                               | weight and balance            | weighing article                                            |                                           |
 | datum                                                  | 基准面                                               | weight and balance Info       | weighing article                                            |                                           |
 | flight manual (POH, AFM)                               | 飞行手册; 飞行员操作手册（POH）, 飞机飞行手册（AFM） | Info pages                    | CCAR-121 p. 48 (AFM)                                        |                                           |
+| wind side (of the E6B)                                 | 计算风的那一面                                       | wind triangle Info            | own choice                                                  | 风面 (reads like 锋面, a front)           |
 | E6B flight computer                                    | E6B 飞行计算尺                                       | Info pages                    | sport pilot exam p. 81 (计算尺)                             | 飞行计算机                                |
 | US gallon                                              | 美制加仑                                             | fuel, units                   | CCAR-91 p. 82                                               |                                           |
 | lift; thrust                                           | 升力; 拉力                                           | density altitude Info         | sport pilot exam p. 33                                      | 推力 (of a jet)                           |
@@ -255,34 +260,34 @@ The words the app uses in `messages/zh`. How to translate and check: [translatin
 | hold; diversion                                        | 等待; 备降                                           | fuel Info                     | CCAR-91                                                     |                                           |
 | visual / instrument flight rules                       | 目视飞行规则 / 仪表飞行规则                          | fuel Info                     | CCAR-91                                                     |                                           |
 | run-up                                                 | 试车                                                 | fuel Info                     | sport pilot exam p. 92                                      |                                           |
-| compass rose (on the ground)                           | 地面罗盘校准圆                                       | heading Info                  | own choice                                                  | 罗经花 (on a chart)                       |
+| compass rose (on the ground)                           | 罗盘校准场地                                         | heading Info                  | own choice; says what the place is for                      | 罗经花 (on a chart)                       |
 | CG envelope                                            | 重心包线                                             | weight and balance Info       | own choice                                                  |                                           |
 
 ## Fitness
 
-| English                                    | Chinese                                      | Where             | Source                                                         | Avoid                              |
-| ------------------------------------------ | -------------------------------------------- | ----------------- | -------------------------------------------------------------- | ---------------------------------- |
-| one-rep max (1RM)                          | 单次最大重量（1RM）                          | one-rep max       | miniwebtool                                                    | 最大单次重复重量 (long, and stiff) |
-| rep; weight lifted                         | 次, 次数; 举起的重量                         | one-rep max       | own choice                                                     | 代表 (the other meaning of rep)    |
-| training load                              | 训练重量                                     | one-rep max       | own choice                                                     | 负载                               |
-| heart rate; resting / maximum heart rate   | 心率; 静息心率 / 最大心率                    | heart rate zones  | miniwebtool                                                    | 安静心率                           |
-| heart rate reserve (Karvonen)              | 储备心率（Karvonen）                         | heart rate zones  | miniwebtool                                                    |                                    |
-| heart rate zone; zone                      | 心率区间; 区间                               | heart rate zones  | own choice                                                     | 心率区域                           |
-| heart rate range                           | 心率范围                                     | heart rate zones  | own choice                                                     |                                    |
-| measured / estimated                       | 实测 / 估算                                  | heart rate zones  | own choice                                                     |                                    |
-| age; method                                | 年龄; 方法                                   | heart rate zones  | own choice                                                     |                                    |
-| very light, light, moderate, hard, maximum | 极低强度、低强度、中等强度、高强度、最大强度 | zones             | fitness guide (中等强度), WHO (高强度), miniwebtool (最大强度) |                                    |
-| maximal exercise test                      | 极量运动测试                                 | heart rate Info   | own choice                                                     |                                    |
-| MET (metabolic equivalent)                 | MET（代谢当量）                              | calories burned   | own choice                                                     | 梅脱                               |
-| work / resting metabolic rate              | 活动时的代谢率 / 静息代谢率                  | calories Info     | own choice                                                     |                                    |
-| activity (exercise)                        | 运动项目, 活动                               | calories burned   | own choice                                                     |                                    |
-| vigorous effort                            | 高强度                                       | activity list     | WHO                                                            |                                    |
-| body weight; duration                      | 体重; 时长                                   | calories burned   | own choice                                                     | 持续时间                           |
-| calories burned                            | 热量消耗, 消耗的热量                         | calories burned   | own choice                                                     | 卡路里燃烧                         |
-| running pace; pace                         | 跑步配速; 配速                               | running pace      | rundida.com                                                    | 速度                               |
-| minutes per kilometre / mile               | 每公里分钟数 / 每英里分钟数                  | running pace Info | own choice                                                     |                                    |
-| time; distance                             | 时间; 距离                                   | running pace      | own choice                                                     |                                    |
-| mile                                       | 英里                                         | running pace      | own choice                                                     |                                    |
+| English                                    | Chinese                                      | Where             | Source                                                         | Avoid                                       |
+| ------------------------------------------ | -------------------------------------------- | ----------------- | -------------------------------------------------------------- | ------------------------------------------- |
+| one-rep max (1RM)                          | 单次最大重量（1RM）                          | one-rep max       | miniwebtool                                                    | 最大单次重复重量 (long, and stiff)          |
+| rep; weight lifted                         | 次, 次数; 举起的重量                         | one-rep max       | own choice                                                     | 代表 (the other meaning of rep)             |
+| training load                              | 训练重量                                     | one-rep max       | own choice                                                     | 负载                                        |
+| heart rate; resting / maximum heart rate   | 心率; 静息心率 / 最大心率                    | heart rate zones  | miniwebtool                                                    | 安静心率                                    |
+| heart rate reserve (Karvonen)              | 储备心率（Karvonen）                         | heart rate zones  | miniwebtool                                                    |                                             |
+| heart rate zone; zone                      | 心率区间; 区间                               | heart rate zones  | own choice                                                     | 心率区域                                    |
+| heart rate range                           | 心率范围                                     | heart rate zones  | own choice                                                     |                                             |
+| measured / estimated                       | 实测 / 估算                                  | heart rate zones  | own choice                                                     |                                             |
+| age; method                                | 年龄; 方法                                   | heart rate zones  | own choice                                                     |                                             |
+| very light, light, moderate, hard, maximum | 极低强度、低强度、中等强度、高强度、最大强度 | zones             | fitness guide (中等强度), WHO (高强度), miniwebtool (最大强度) |                                             |
+| maximal exercise test                      | 极量运动试验                                 | heart rate Info   | own choice                                                     |                                             |
+| MET (metabolic equivalent)                 | MET（代谢当量）                              | calories burned   | own choice                                                     | 梅脱                                        |
+| work / resting metabolic rate              | 活动时的代谢率 / 静息代谢率                  | calories Info     | own choice                                                     |                                             |
+| activity (exercise)                        | 运动项目, 活动                               | calories burned   | own choice                                                     |                                             |
+| vigorous effort                            | 高强度                                       | activity list     | WHO                                                            |                                             |
+| body weight; duration                      | 体重; 时长                                   | calories burned   | own choice                                                     | 持续时间                                    |
+| calories burned                            | 热量消耗, 消耗的热量                         | calories burned   | own choice                                                     | 卡路里燃烧                                  |
+| running pace; pace                         | 跑步配速; 配速                               | running pace      | rundida.com                                                    | 速度                                        |
+| minutes per kilometre / mile               | 每公里 … 分钟 / 每英里 … 分钟                | running pace Info | rundida.com (每公里)                                           | 千米 (it is the word in the aviation texts) |
+| time; distance                             | 时间; 距离                                   | running pace      | own choice                                                     |                                             |
+| mile                                       | 英里                                         | running pace      | own choice                                                     |                                             |
 
 ## Everyday
 
@@ -320,9 +325,10 @@ Opened in December 2026.
   <https://www.chinaacc.com/upload/resources/file/2021/03/24/1244844.pdf>.
 - **Stripe**: the break-even point,
   <https://stripe.com/cn/resources/more/how-to-calculate-the-break-even-point>.
-- **moomoo**: enterprise value and investing at regular intervals,
+- **moomoo**: enterprise value, investing at regular intervals and kinds of P/E ratios,
   <https://www.moomoo.com/us/hans/learn/what-is-enterprise-value-ev>,
-  <https://www.moomoo.com/au/hans/learn/how-to-set-up-recurring-investment>.
+  <https://www.moomoo.com/au/hans/learn/how-to-set-up-recurring-investment>,
+  <https://www.moomoo.com/sg/hans/learn/09-pe-ratio-explained-calculating-with-lfy-ttm-and-forward-methods>.
 - **Bitsgap**: the liquidation price,
   <https://bitsgap.com/zh/xueyuan/heyue-jiaoyi/qiangping-jiage>.
 - **Shopify**: the profit margin calculator,

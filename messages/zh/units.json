@@ -57,11 +57,11 @@
 			"in": "英寸（{symbol}）"
 		},
 		"runningDistance": {
-			"km": "千米（{symbol}）",
+			"km": "公里（{symbol}）",
 			"mi": "英里（{symbol}）"
 		},
 		"pace": {
-			"minkm": "分钟每千米（{symbol}）",
+			"minkm": "分钟每公里（{symbol}）",
 			"minmi": "分钟每英里（{symbol}）"
 		}
 	}

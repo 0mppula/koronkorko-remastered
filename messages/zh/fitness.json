@@ -14,13 +14,13 @@
 			"runningFast": "跑步，7.5 mph / 12.1 km/h (8 min/mile)",
 			"cyclingLeisure": "骑自行车，<10 mph / <16.1 km/h，休闲",
 			"cyclingModerate": "骑自行车，12-13.9 mph / 19.3–22.4 km/h，休闲，中等强度",
-			"swimmingSlow": "游泳往返，自由泳，慢速，休闲",
-			"swimmingFast": "游泳往返，自由泳，快速，高强度",
+			"swimmingSlow": "泳池往返游，自由泳，慢速，休闲",
+			"swimmingFast": "泳池往返游，自由泳，快速，高强度",
 			"weightTraining": "重量训练，多种动作，8–15 次",
 			"weightTrainingVigorous": "举重、力量举或健美，高强度",
 			"ellipticalModerate": "椭圆机，中等强度",
-			"rowingMachineModerate": "划船，固定式测功仪，<100 W，中等强度",
-			"yoga": "瑜伽，一般"
+			"rowingMachineModerate": "划船机，<100 W，中等强度",
+			"yoga": "瑜伽，一般练习"
 		}
 	},
 	"oneRepMax": {

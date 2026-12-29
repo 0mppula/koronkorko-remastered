@@ -4,8 +4,8 @@
 			"percentOf": "一个数的百分之几是多少？",
 			"percentageShare": "一个数是另一个数的百分之几？",
 			"percentageChange": "一个数变化了百分之几？",
-			"applyChange": "按百分比变化后，一个数是多少？",
-			"beforeChange": "按百分比变化前，一个数是多少？"
+			"applyChange": "一个数按百分比变化后是多少？",
+			"beforeChange": "一个数按百分比变化前是多少？"
 		}
 	},
 	"percentage": {

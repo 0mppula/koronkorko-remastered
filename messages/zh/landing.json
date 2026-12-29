@@ -16,7 +16,7 @@
 		"moneyMapper": "一站式个人财务记录工具。用户可以记录并直观地查看自己的资金、收入、净资产、债务以及其他各种财务状况。",
 		"coinCaps": "一款网页应用，可以查看市值最高的 250 种加密货币。",
 		"koronKorkoMern": "KoronKorko 的早期版本，使用 MERN 技术栈开发。它的功能与当前版本相同，用户可以使用各种金融计算器并保存结果。不过，当前版本有一些小的改进。",
-		"wsbTickers": "查看在 reddit.com/r/wallstreetbets 上被提及最多的 50 只股票的市场情绪，数据截至其 API 于 2023 年 10 月 14 日关闭之前。"
+		"wsbTickers": "查看在 reddit.com/r/wallstreetbets 上被提及最多的 50 只股票的市场情绪，数据截至其 API 于 2023 年 10 月 14 日关闭时。"
 	},
 	"homeTitle": "首页",
 	"description": "一款网页应用，提供简单易用的金融、航空、健身和日常计算器。",
