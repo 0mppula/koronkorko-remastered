@@ -17,7 +17,7 @@
 		"items": {
 			"profile": "Ditt namn, din e-postadress och din bild från Google eller GitHub, för ditt konto.",
 			"signIn": "Ditt användarnummer hos Google eller GitHub och de inloggningsnycklar som de ger oss, så att du kan logga in.",
-			"preferences": "Ditt tema, din valuta, dina enheter och ditt språk, så att du har samma inställningar på alla enheter.",
+			"preferences": "Ditt tema, din valuta, dina måttenheter och ditt språk, så att du har samma inställningar på alla dina enheter.",
 			"calculations": "Beräkningarna du sparar, med deras namn och datumen då du sparade och ändrade dem, så att du kan öppna dem igen.",
 			"consents": "Samtyckena du ger: till vad, till vilken version av texten, på vilket språk och när, samt när du återkallade dem.",
 			"premium": "Om du köper Premium: ditt kundnummer hos Stripe, din plan, dess period och dess datum. Du ger dina kortuppgifter till Stripe, och vi sparar dem inte."
@@ -35,14 +35,14 @@
 		"items": {
 			"visit": "Två kakor för inloggningen sätts vid ditt första besök, även om du aldrig loggar in. De skyddar inloggningen och minns vilken sida du ska tillbaka till. De finns kvar tills du stänger webbläsaren.",
 			"signIn": "När du loggar in skyddar fler kakor inloggningen i högst 15 minuter, och en håller dig inloggad i högst 30 dagar efter ditt senaste besök.",
-			"language": "En kaka minns språket du valde i ett år.",
-			"storage": "Din webbläsare sparar också ditt tema, din valuta och dina enheter, betalningslänken du valde tills du har loggat in och tiden för den senaste inloggningskontrollen, så att alla dina öppna flikar stämmer överens."
+			"language": "En kaka minns i ett år vilket språk du har valt.",
+			"storage": "Din webbläsare sparar också ditt tema, din valuta och dina måttenheter, betalningslänken du valde (bara tills du har loggat in) och tiden för den senaste inloggningskontrollen, så att alla dina öppna flikar stämmer överens."
 		}
 	},
 	"statistics": {
 		"title": "Sidstatistik",
 		"p1": "Vercel Web Analytics räknar sidvisningar utan kakor. För varje visning registreras sidans adress, tiden, sidan du kom från, din ungefärliga plats (land, region och stad) samt din webbläsare, ditt operativsystem och din typ av enhet.",
-		"p2": "Besökare skiljs åt med en kod som skapas av sidförfrågan. Koden kastas efter 24 timmar."
+		"p2": "Besökare skiljs åt med en kod som skapas utifrån webbläsarens begäran. Koden kastas efter 24 timmar."
 	},
 	"reasons": {
 		"title": "Varför vi får spara det",
@@ -50,14 +50,14 @@
 			"service": "Ditt konto, dina inställningar och dina sparade beräkningar: för att ge dig tjänsten du bad om.",
 			"healthValues": "Sparade beräkningar av pulszoner och kaloriförbrukning: eftersom du gav ditt samtycke.",
 			"consents": "Uppgiften om dina samtycken: eftersom lagen kräver att vi kan visa dem.",
-			"payments": "Betalningsuppgifter: eftersom bokföringslagen kräver dem.",
+			"payments": "Uppgifter om dina betalningar: eftersom bokföringslagen kräver dem.",
 			"statistics": "Sidstatistik: eftersom vi har ett berättigat intresse av att veta vilka sidor som används."
 		}
 	},
 	"others": {
 		"title": "Vilka andra som hanterar det",
 		"items": {
-			"vercel": "Vercel driver webbplatsen, på servrar i USA, och sidstatistiken. Vercel får din IP-adress, precis som värden för varje webbplats.",
+			"vercel": "Vercel driver webbplatsen, på servrar i USA, och sidstatistiken. Vercel får din IP-adress, precis som webbhotellet bakom varje annan webbplats.",
 			"mongodb": "MongoDB driver vår databas. Den finns i Amazons datacenter i Stockholm i Sverige.",
 			"signIn": "Google eller GitHub, beroende på vad du väljer, sköter inloggningen. Din webbläsare hämtar också din bild direkt därifrån.",
 			"stripe": "Stripe sköter betalningarna. Stripe får din e-postadress när du öppnar betalningssidan."
@@ -70,7 +70,7 @@
 		"items": {
 			"calculations": "Sparade beräkningar: tills du tar bort dem, återkallar samtycket de kräver eller tar bort ditt konto.",
 			"account": "Ditt konto, dina inställningar och dina samtycken, även de återkallade: tills du tar bort ditt konto. Det kan du göra på sidan Konto när ingen prenumeration pågår.",
-			"payments": "Betalningsuppgifter: sex år efter årets slut, som bokföringslagen kräver."
+			"payments": "Uppgifter om dina betalningar: sex år efter årets slut, som bokföringslagen kräver."
 		}
 	}
 }

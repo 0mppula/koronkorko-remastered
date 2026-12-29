@@ -115,20 +115,20 @@
 		"fixedCosts": "Kiinteät kustannukset",
 		"variableCostPerUnit": "Muuttuva kustannus / kpl",
 		"pricePerUnit": "Myyntihinta / kpl",
-		"contributionMarginPercent": "Myyntikate %",
-		"contributionMarginAmount": "Myyntikate {symbol}",
+		"contributionMarginPercent": "Katetuotto %",
+		"contributionMarginAmount": "Katetuotto {symbol}",
 		"breakEvenPointUnits": "Kannattavuusraja (kpl)",
 		"breakEvenPointRevenue": "Kannattavuusrajan myynti"
 	},
 	"markup": {
 		"cost": "Hankintahinta",
 		"salesPrice": "Myyntihinta",
-		"markup": "Kate",
+		"markup": "Voittolisä",
 		"profit": "Voitto"
 	},
 	"eventProbability": {
 		"eventProbability": "Tapahtuman todennäköisyys",
-		"totalAttempts": "Yritysten määrä",
+		"totalAttempts": "Yrityskertojen määrä",
 		"atLeastOnce": "Todennäköisyys vähintään kerran",
 		"neverOccurs": "Todennäköisyys ei kertaakaan",
 		"moreThanOnce": "Todennäköisyys useammin kuin kerran",

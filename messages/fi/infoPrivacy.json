@@ -27,7 +27,7 @@
 	"health": {
 		"title": "Terveyteen liittyvät arvot",
 		"p1": "Tallennetut sykealue- ja kalorilaskelmat sisältävät esimerkiksi ikäsi, sykkeesi ja kehonpainosi, jotka voidaan katsoa terveystiedoiksi. Tallennamme ne vain suostumuksellasi. Voit perua suostumuksen milloin tahansa Tili-sivulla, ja tallennetut arvot poistetaan silloin.",
-		"p2": "Tällaiset laskelmat, jotka tallensit ennen kuin aloimme pyytää suostumusta, säilyvät, kunnes poistat ne. Pyydämme suostumuksen, kun muutat niitä."
+		"p2": "Tällaiset laskelmat, jotka tallensit, ennen kuin aloimme pyytää suostumusta, säilyvät, kunnes poistat ne. Pyydämme suostumuksen, kun muutat niitä."
 	},
 	"browser": {
 		"title": "Evästeet ja selaimeesi jäävät tiedot",

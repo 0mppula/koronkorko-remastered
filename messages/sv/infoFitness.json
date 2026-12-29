@@ -26,11 +26,11 @@
 		},
 		"zones": {
 			"heading": "Zoner",
-			"p1": "De fem zonerna följer Polars indelning: zon 1 (mycket lätt) är 50–60% av maxpulsen, zon 2 (lätt) 60–70%, zon 3 (måttlig) 70–80%, zon 4 (hård) 80–90% och zon 5 (maximal) 90–100%. Med en maxpuls på 180 bpm är zon 2 108–126 bpm."
+			"p1": "De fem zonerna följer Polars indelning: zon 1 (mycket lätt) är 50–60% av maxpulsen, zon 2 (lätt) 60–70%, zon 3 (måttlig) 70–80%, zon 4 (hård) 80–90% och zon 5 (maximal) 90–100%. Med en maxpuls på 180 bpm ligger zon 2 på 108–126 bpm."
 		},
 		"heartRateReserve": {
 			"heading": "Pulsreserv (Karvonens metod)",
-			"p1": "Om du anger din vilopuls tillämpas samma procentsatser på din pulsreserv, skillnaden mellan maxpuls och vilopuls: puls = vilopuls + % × (maxpuls − vilopuls). Till exempel, med en maxpuls på 180 bpm och en vilopuls på 70 bpm är 50% 70 + 0.5 × 110 = 125 bpm. Utan vilopuls är zonerna procent av maxpulsen.",
+			"p1": "Om du anger din vilopuls tillämpas samma procentsatser på din pulsreserv, skillnaden mellan maxpuls och vilopuls: puls = vilopuls + % × (maxpuls − vilopuls). Med en maxpuls på 180 bpm och en vilopuls på 70 bpm motsvarar till exempel 50% en puls på 70 + 0.5 × 110 = 125 bpm. Utan vilopuls beräknas zonerna i procent av maxpulsen.",
 			"p2": "Zonerna avrundas till hela slag per minut, så den övre gränsen för en zon är den nedre gränsen för nästa."
 		}
 	},

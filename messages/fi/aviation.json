@@ -47,9 +47,9 @@
 		"gustTailwind": "Myötätuuli puuskissa"
 	},
 	"windTriangle": {
-		"trueCourse": "Tosi suunta",
-		"trueAirspeed": "Tosi ilmanopeus",
-		"windDirectionTrueFrom": "Tuulen suunta (tosi, tulosuunta)",
+		"trueCourse": "Tosilentosuunta",
+		"trueAirspeed": "Tosi-ilmanopeus",
+		"windDirectionTrueFrom": "Tuulen tosisuunta (tulosuunta)",
 		"windDirection": "Tuulen suunta",
 		"windSpeed": "Tuulen nopeus",
 		"wind": "Tuuli",
@@ -57,7 +57,7 @@
 		"windCorrectionAngle": "Tuulikorjauskulma",
 		"correctionRight": "{angle} oikealle",
 		"correctionLeft": "{angle} vasemmalle",
-		"trueHeading": "Tosi ohjaussuunta",
+		"trueHeading": "Tosiohjaussuunta",
 		"groundspeed": "Maanopeus"
 	},
 	"densityAltitude": {
@@ -78,11 +78,11 @@
 		"flightTime": "Lentoaika",
 		"reserveTime": "Varalentoaika",
 		"taxiFuelOptional": "Rullauspolttoaine (valinnainen)",
-		"extraFuelOptional": "Lisäpolttoaine (valinnainen)",
-		"tripFuel": "Matkapolttoaine",
+		"extraFuelOptional": "Ylimääräinen polttoaine (valinnainen)",
+		"tripFuel": "Reittipolttoaine",
 		"reserveFuel": "Varapolttoaine",
 		"taxiFuel": "Rullauspolttoaine",
-		"extraFuel": "Lisäpolttoaine",
+		"extraFuel": "Ylimääräinen polttoaine",
 		"totalFuel": "Kokonaispolttoaine",
 		"totalFuelMass": "Kokonaispolttoaine (massa)",
 		"totalFuelVolume": "Kokonaispolttoaine (tilavuus)"
@@ -93,7 +93,7 @@
 		"pressureAltitude": "Painekorkeus",
 		"outsideAirTemperature": "Ulkoilman lämpötila",
 		"calibratedAirspeed": "Kalibroitu ilmanopeus",
-		"trueAirspeed": "Tosi ilmanopeus",
+		"trueAirspeed": "Tosi-ilmanopeus",
 		"machNumber": "Mach-luku",
 		"densityAltitude": "Tiheyskorkeus",
 		"aboveNotCalculated": "Yli {altitude} (ei laskettu)"
@@ -105,7 +105,7 @@
 		"time": "Aika"
 	},
 	"heading": {
-		"trueHeading": "Tosi ohjaussuunta",
+		"trueHeading": "Tosiohjaussuunta",
 		"variation": "Eranto",
 		"variationDirection": "Erannon suunta",
 		"direction": "Suunta",
@@ -123,19 +123,19 @@
 		"fieldElevation": "Kentän korkeus",
 		"optional": "Valinnainen",
 		"spread": "Lämpötilan ja kastepisteen ero",
-		"cloudBaseAgl": "Pilvikorkeus (AGL)",
-		"cloudBaseMsl": "Pilvikorkeus (MSL)"
+		"cloudBaseAgl": "Pilven alaraja (AGL)",
+		"cloudBaseMsl": "Pilven alaraja (MSL)"
 	},
 	"glideDistance": {
 		"altitude": "Korkeus",
 		"terrainElevation": "Maaston korkeus",
 		"glideRatio": "Liitosuhde",
-		"glideTrueAirspeedOptional": "Tosi ilmanopeus liidossa (valinnainen)",
+		"glideTrueAirspeedOptional": "Tosi-ilmanopeus liidossa (valinnainen)",
 		"windSpeedOptional": "Tuulen nopeus (valinnainen)",
 		"windType": "Tuulen tyyppi",
 		"type": "Tyyppi",
 		"headwindOrTailwind": "Vasta- tai myötätuuli",
-		"glideTrueAirspeed": "Tosi ilmanopeus liidossa",
+		"glideTrueAirspeed": "Tosi-ilmanopeus liidossa",
 		"heightAboveTerrain": "Korkeus maaston yläpuolella",
 		"glideDistance": "Liitomatka",
 		"groundspeed": "Maanopeus",
@@ -143,11 +143,11 @@
 		"descentRate": "Vajoamisnopeus"
 	},
 	"turnPerformance": {
-		"trueAirspeedTas": "Tosi ilmanopeus (TAS)",
+		"trueAirspeedTas": "Tosi-ilmanopeus (TAS)",
 		"tas": "TAS",
 		"bankAngle": "Kallistuskulma",
 		"stallSpeedOptional": "Sakkausnopeus (valinnainen)",
-		"trueAirspeed": "Tosi ilmanopeus",
+		"trueAirspeed": "Tosi-ilmanopeus",
 		"stallSpeed": "Sakkausnopeus",
 		"rateOfTurn": "Kääntymisnopeus",
 		"turnRadius": "Kaartosäde",

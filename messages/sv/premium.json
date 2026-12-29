@@ -1,5 +1,5 @@
 {
-	"pricingTitle": "Premiumpriser",
+	"pricingTitle": "Priser för Premium",
 	"upgradeTitle": "Uppgradera till Premium",
 	"currentPlan": "Nuvarande plan",
 	"switchPlan": "Byt till denna plan",
@@ -12,8 +12,8 @@
 	"features": {
 		"unlimitedCalculations": "Obegränsat antal beräkningar",
 		"prioritySupport": "Prioriterad support",
-		"save50": "Spara 50%",
-		"save65": "Spara 65%",
+		"save50": "Spara 50\u00a0%",
+		"save65": "Spara 65\u00a0%",
 		"cancelAnytime": "Avsluta när som helst"
 	}
 }

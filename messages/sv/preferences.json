@@ -9,5 +9,5 @@
 	"selectCurrency": "Välj valuta",
 	"selectTheme": "Välj tema",
 	"selectUnit": "Välj enhet",
-	"saveError": "Något gick fel när inställningarna sparades. Försök igen"
+	"saveError": "Något gick fel när inställningarna skulle sparas. Försök igen"
 }
