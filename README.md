@@ -15,9 +15,9 @@
 
 Check out the [previous version][KoronKorkoOld] of KoronKorko or its [source code][KoronKorkoCodeOld].
 
-[KoronKorko][site] is a full-stack web-app developed by [Omar Kraidié][dev]. KoronKorko has 12 finance calculators (investing, business and trading), 12 aviation calculators (for pilots and student pilots) and 4 fitness calculators (strength training and cardio). Anyone can use the calculators without an account. All the available calculators are listed below in this `README.md` file.
+[KoronKorko][site] is a full-stack web-app developed by [Omar Kraidié][dev]. KoronKorko has 12 finance calculators (investing, business and trading), 12 aviation calculators (for pilots and student pilots), 4 fitness calculators (strength training and cardio) and 1 everyday calculator (percentages). Anyone can use the calculators without an account. All the available calculators are listed below in this `README.md` file.
 
-The calculators on the home page can be searched by name or description and filtered by category (All, Finance, Aviation or Fitness). The search and the selected category are kept in the URL (e.g. `/?q=wind&category=aviation`), so a filtered list can be shared as a link.
+The calculators on the home page can be searched by name or description and filtered by category (All, Finance, Aviation, Fitness or Everyday). The search and the selected category are kept in the URL (e.g. `/?q=wind&category=aviation`), so a filtered list can be shared as a link.
 
 The users of KoronKorko can select a preferred currency in which all the monetary values are printed. The preferred currency will be saved either in local storage or in the authenticated users preferences.
 
@@ -27,7 +27,7 @@ KoronKorko is available in English, Finnish and Swedish. The language, currency,
 
 The privacy page (`/privacy`, linked in the footer and in the login window) tells what KoronKorko stores about its users, why, where and for how long. A change that stores something new about a user also updates that page in every language.
 
-Every calculator shows a disclaimer: the finance calculators are for informational and educational purposes only and are not financial advice, and the aviation calculators are for training and educational use only and not for flight planning or navigation. The fitness calculators are for informational and educational purposes only and are not medical advice.
+Every calculator shows a disclaimer: the finance calculators are for informational and educational purposes only and are not financial advice, and the aviation calculators are for training and educational use only and not for flight planning or navigation. The fitness calculators are for informational and educational purposes only and are not medical advice. The everyday calculators are for informational purposes only: check important results yourself.
 
 Authenticated users can:
 
@@ -220,6 +220,16 @@ Calculate the running pace, time or distance, given the other two, in kilometres
 
 ---
 
+## Everyday Calculators
+
+Calculators for questions that come up every day.
+
+### [Percentage Calculator][29]
+
+Calculate a percentage of a number, what percentage one number is of another, by how many percent a number changed, or a number after or before a change in percent.
+
+---
+
 ## How to set up the project locally
 
 ### Prerequisites
@@ -369,5 +379,6 @@ The [CI workflow](.github/workflows/ci.yml) runs the same checks (after `npx pri
 [26]: https://www.koronkorko.com/heart-rate-zones-calculator
 [27]: https://www.koronkorko.com/calories-burned-calculator
 [28]: https://www.koronkorko.com/running-pace-calculator
+[29]: https://www.koronkorko.com/percentage-calculator
 [KoronKorkoOld]: https://koronkorko.herokuapp.com/
 [KoronKorkoCodeOld]: https://github.com/0mppula/KoronKorko

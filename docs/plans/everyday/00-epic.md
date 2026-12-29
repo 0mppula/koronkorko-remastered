@@ -34,6 +34,6 @@ addresses are live, add nothing more to this area.
 
 ## Plans and status
 
-- [ ] **[01 The area and the percentage calculator](01-category-and-percentage-calculator.md)** (M)
+- [x] **[01 The area and the percentage calculator](01-category-and-percentage-calculator.md)** (M)
 - [ ] **[02 Date calculator](02-date-calculator.md)** (M)
 - [ ] **[03 VAT calculator](03-vat-calculator.md)** (S)

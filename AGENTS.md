@@ -2,12 +2,12 @@
 
 ## Project
 
-KoronKorko is a full-stack web app (www.koronkorko.com) with finance, aviation and fitness
-calculators.
+KoronKorko is a full-stack web app (www.koronkorko.com) with finance, aviation, fitness
+and everyday calculators.
 Finance (12): compound interest, annualized return/CAGR, present value, investment time,
 break-even point, markup, event probability, P/E ratio, dollar cost average, enterprise value,
-liquidation price, dividend yield. Aviation and fitness calculators are listed in
-`constants/calculators.ts` (`category: 'aviation'`, `category: 'fitness'`). Anyone can use them; signed-in users can save, rename, update, import and delete
+liquidation price, dividend yield. Aviation, fitness and everyday calculators are listed in
+`constants/calculators.ts` (`category: 'aviation'`, `'fitness'`, `'everyday'`). Anyone can use them; signed-in users can save, rename, update, import and delete
 calculations. Free-plan users are limited to `FREE_PLAN_CALCULATION_LIMIT` saves per calculator;
 premium is bought via Stripe. Currency and unit preferences (speed, altitude, temperature,
 pressure, fuel, distance, vertical speed, weight, arm, running distance, pace; `unitQuantities` in `lib/units.ts`) are kept
@@ -52,7 +52,7 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
   `data.ts` (`company`, `contactEmail`, `privacyUpdatedAt`, currencies, limits, option values for
   selects and radio groups such as `windTypes`, `descentSolveForOptions`; labels in messages)
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
-- `lib/` – `calculatorFns/<area>.ts`, `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
+- `lib/` – `calculatorFns/<area>.ts`, `reportRows/<area>.ts` (reports as rows), `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
   page search and category filter), `locale.ts` (locale cookie, `parseLocale`), `theme.ts`
   (`parseTheme`), `paymentLinks.ts` (`createPaymentUrl`), `savedInputs.ts` (`withMissingInputs`:
@@ -63,8 +63,8 @@ The language (`en`, `fi`, `sv`) is kept in the `NEXT_LOCALE` cookie and synced t
 - `i18n/` – `request.ts` (next-intl request config: locale from the cookie), `server.ts`
   (`getRequestLocale`, `getValidationTranslator` for route handlers), `messages.ts`
   (`loadMessages`, `Messages` type, `getClientMessages`) · `messages/<locale>/<namespace>.json` – translations
-- `schemas/` – zod schemas: `finance.ts`, `aviation.ts`, `fitness.ts`, `preferences.ts`, `shared.ts`
-  (field helpers, the calculation name) · `types/calculations.ts` – form/report/calculation types ·
+- `schemas/` – zod schemas: `finance.ts`, `aviation.ts`, `fitness.ts`, `everyday.ts`,
+  `preferences.ts`, `shared.ts` (field helpers, the calculation name) · `types/calculations.ts` – form/report/calculation types ·
   `types/report.ts` – `ReportRow`, `ReportTable`
 - `prisma/schema.prisma` · `public/assets/images/` · `docs/plans/` (plan files; `00-roadmap.md`
   has the order, `platform/00-epic.md` the design shared by all areas; one folder per area, whose
@@ -86,7 +86,8 @@ Workflow (plans, prompts, review, PR): `docs/adding-a-calculator.md`; new plans 
 New calculators share one collection (the Prisma model `Calculation`, `sharedEntry`) and show their
 report as rows. The 28 older ones keep a Prisma model of their own (`modelEntry`), constants in
 `constants/api.ts` and reports written with `ReportGroup`: mirror their form and pages, not these
-parts. A new calculator adds no Prisma model, route file or API constant.
+parts. The first one built the new way is `percentage-calculator`: mirror it for the registry entry,
+the rows and the API address. A new calculator adds no Prisma model, route file or API constant.
 
 1. `schemas/<category>.ts`: `create<X>FormDataSchema(t)` (use helpers from `schemas/shared.ts` like
    `positiveNumberFieldSchema(t, field)`).
@@ -95,7 +96,8 @@ parts. A new calculator adds no Prisma model, route file or API constant.
    messages in `validation.<id>` of `messages/<locale>/validation.json` (see Translations).
 2. `types/calculations.ts`: `I<X>FormData = z.infer<ReturnType<typeof create<X>FormDataSchema>>`,
    `<X>ReportProps`, `<X>Calculation = SavedCalculation<I<X>FormData>` (`CalculationType` covers it
-   already).
+   already). A helper that the schema's `.transform` calls takes its types from the option list, not
+   from `I<X>FormData`: that type comes from the schema and would refer to itself.
 3. `lib/calculatorFns/<category>.ts`: `calculate<X>(formData): <X>ReportProps`.
 4. `lib/calculatorFns/<category>.test.ts`: add a `describe` block with normal and edge cases. Expected values
    must come from standard formulas or worked examples, not from running the code.
@@ -114,11 +116,13 @@ parts. A new calculator adds no Prisma model, route file or API constant.
    `app/api/[calculations]/` saves, lists, changes and deletes the calculations. A missing entry is
    a type error.
 8. `lib/reportRows/<category>.ts` and its test: `get<X>Rows(report, { t, units, currency })` returns
-   the report as `ReportRow[]` (`types/report.ts`): the inputs, then the results with `startsGroup`
-   on the first one. A pure function; `lib/` doesn't call next-intl, so the component passes the
+   the report as `ReportRow[]` (`types/report.ts`): the inputs, then the results (or the order in
+   the plan), with `startsGroup` on the first row of the second group. A pure function; `lib/` doesn't call next-intl, so the component passes the
    translator in. A row's `id` names its meaning and never changes, `value` is the shown text, and
    `number` the unrounded value behind it in the shown unit or currency (none if the text isn't one
-   number). `t`, `units` and `currency` only as far as the report needs them.
+   number). `t`, `units` and `currency` only as far as the report needs them; the type of `t`
+   is `ReturnType<typeof createTranslator<Messages, '<category>'>>`, once per file. Text that can
+   round to a negative zero is rounded first (`-0.00`).
 9. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx` (`generateMetadata` and an async
    page whose H1 uses `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
    rendering `<Calculator><Info /></Calculator>`), `Calculator.tsx` (form + `useCalculator` +
@@ -130,10 +134,9 @@ parts. A new calculator adds no Prisma model, route file or API constant.
    with `<CalculatorDisclaimer category="<category>" />`), `Info.tsx` (server component: static
    explanation, then the disclaimer paragraph, then `ReportSource`). Form and report texts go in
    `messages/<locale>/<category>.json` under `<id>` (`useTranslations('finance')`,
-   `useTranslations('aviation')`, `useTranslations('fitness')`). Info texts go in
+   `useTranslations('aviation')` and so on). Info texts go in
    `messages/<locale>/info<Category>.json` under `<id>` (async `Info` with
-   `getTranslations('infoFinance')`, `getTranslations('infoAviation')` or
-   `getTranslations('infoFitness')`). Select and radio options keep their values in
+   `getTranslations('infoFinance')`, `getTranslations('infoAviation')` and so on). Select and radio options keep their values in
    `constants/data.ts`; labels go in `<category>.options.<list>.<value>` (finance: by `id`), and
    a new list goes into the `<category> option messages` test in `lib/utils.test.ts`.
 
@@ -148,6 +151,9 @@ parts. A new calculator adds no Prisma model, route file or API constant.
   without a type error.
 - Numbers come back rounded to 16 digits (30.416666666666668 as 30.41666666666667). A select with
   such values saves a text id instead: the number would no longer be in its list.
+- `calculate<X>` can get typed text instead of numbers: `useCalculationMutations` keeps it in the
+  list after an update, until the page is reloaded (a known bug, see "Any time" in the roadmap).
+  Read the values with `Number(...)`; `100 + '15'` is `'10015'`.
 
 ## Adding an aviation calculator
 
@@ -201,6 +207,15 @@ an aviation calculator" (base units, `unitNumberFieldSchema`, module-level `unit
 worked examples and expected test values follow the aviation pitfalls (only cite sources that were
 opened).
 
+## Adding an everyday calculator
+
+Follow "Adding a calculator". Numbers are formatted like the finance numbers, in the browser locale
+with 2 decimals (`formatNumber(value, 2)`, `formatPercentage`), also the limits in messages. Plain
+numbers use `NumberInputWithIcon iconType="none"`. Reports end with
+`<CalculatorDisclaimer category="everyday" />`; `Info.tsx` (texts in `infoEveryday.<id>`) has
+`<p>{tCommon('disclaimers.everyday')}</p>` before `ReportSource`. No rates, holidays or other facts
+that change by country or year: the user types them.
+
 ## Pitfalls in aviation calculators
 
 - Reports use `formatBaseValue`, never `formatUnitValue` on base values; 2 decimals, altitudes whole, headings whole degrees.
@@ -252,8 +267,11 @@ opened).
   before `ReportSource`. Adding a category to `calculatorCategories` requires adding its text to
   `common.disclaimers` in `en`, `fi` and `sv` (a missing `en` text is a type error in
   `CalculatorDisclaimer`), its labels in `calculators.categories` and `landing.categoryCalculator`
-  (checked in `lib/filterCalculators.test.ts`), and the `<category>` and `info<Category>`
-  namespaces.
+  (checked in `lib/filterCalculators.test.ts`), its icon in `categoryIcons` in `app/page.tsx` (a
+  missing one is a type error), its name in `landing.description` and `app/manifest.ts`, the
+  `<category>` and `info<Category>` namespaces, and `<category>.ts` in `schemas/`,
+  `lib/calculatorFns/` (both also in their `index.ts`) and `lib/reportRows/`. A category needs at
+  least one calculator, so both come in the same pull request.
 - `PUT /api/auth/preferences` replaces the whole preferences object: every
   `updateUserPreferences` call sends `theme`, `currency`, `locale` and `units`.
   `theme` is the user's choice (`theme` from `useTheme`, through `parseTheme`), never
@@ -305,7 +323,7 @@ opened).
   async with `getTranslations` (`Nav`, `Footer`, `BackButton`, `Info`).
 - `NextIntlClientProvider` in `app/layout.tsx` sends every namespace except `info*` to the client
   (`getClientMessages` in `i18n/messages.ts`). Namespaces read only by the server-rendered
-  Info pages are named `info<Category>` (`infoFinance`, `infoAviation`, `infoFitness`), and the
+  Info pages are named `info<Category>` (`infoFinance`, `infoAviation`, `infoFitness`, `infoEveryday`), and the
   privacy page has `infoPrivacy`; never use them in client components.
 - Page metadata uses `generateMetadata` with `getTranslations`. `app/manifest.ts` stays English:
   it is prerendered at build time, the same for everyone.
@@ -320,15 +338,15 @@ opened).
   bar, login modal, account menu, theme names), `preferences` (Preferences modal), `premium` (premium modal and
   plans), `footer`, `landing` (landing page and search, site metadata, thank-you and auth callback
   pages), `calculators` (`<id>.name`, `<id>.description`, `categories`), `units` (`quantities`,
-  `options.<quantity>.<unit>`), `finance`, `aviation` and `fitness` (form and report texts under
+  `options.<quantity>.<unit>`), `finance`, `aviation`, `fitness` and `everyday` (form and report texts under
   `<id>`, option labels under `options.<list>`), `info<Category>` (Info texts under `<id>`; headings
   shared by several Info pages at the root, e.g. `keyTakeaways`, `keyTerms`, `accuracy`),
   `infoPrivacy` (privacy page) and `validation` (route errors, `generic`, `calculationName`,
   `preferences`, `<id>`).
 - `lib/` code doesn't call next-intl; components pass translated labels in. Constants and `lib/`
   keep values; labels come from messages by value (unit labels in `units.json`, currency names in
-  `common.currencies`, aviation and fitness option lists in `aviation.options.<list>.<value>` and
-  `fitness.options.<list>.<value>`). Constants without a `value`, or whose values can't be keys
+  `common.currencies`, aviation, fitness and everyday option lists in
+  `<category>.options.<list>.<value>`). Constants without a `value`, or whose values can't be keys
   (decimals such as `depositFrequencies` 91.25), get a camelCase `id` for the lookup
   (`calculators`, `featuredApps`, `footerLinks`, `footerSocialMedia`, `plans[].features`, the four
   finance option lists in `finance.options`); remove English fields no longer read.
@@ -373,7 +391,8 @@ opened).
   English.
 - Info messages keep numbers (en-US format), unit symbols, formulas, abbreviations and source
   titles exactly as in English; unit words and "p." are translated, and quotations from English
-  sources are paraphrased without quotation marks.
+  sources are paraphrased without quotation marks. Everyday texts in Finnish and Swedish write a
+  non-breaking space before the percent sign (`15\u00a0%` in the JSON file).
 - Language names in the Preferences modal (`localeNames` in `constants/data.ts`) are shown in their
   own language and not translated.
 - Aviation terms: prefer the official Finnish (Traficom) and Swedish (Transportstyrelsen) terms
@@ -383,7 +402,7 @@ opened).
 ### Formatting
 
 - Number formatting doesn't change with the language: aviation and fitness values in fixed
-  `en-US`, money by currency (`formatCurrency`), other finance numbers and percentages in the
+  `en-US`, money by currency (`formatCurrency`), other finance numbers, everyday numbers and percentages in the
   browser locale (`formatNumber`, `formatPercentage`).
 
 ### Tests

@@ -4,7 +4,7 @@
   M
 - Depends on: [platform/06](../platform/06-split-by-area.md) · Can run alongside: platform/03,
   aviation, fitness
-- Status: not started
+- Status: done
 
 The first calculator built by "A new calculator after platform/06" in the
 [shared design](../platform/00-epic.md). Mirror [the fitness category](../fitness/01-category.md)
@@ -65,6 +65,14 @@ The area, the calculator with saving and opening, report rows.
 The last three also show the difference between the two numbers.
 
 `calculatePercentage(formData)` returns `{ kind, inputs, result, difference: number | null }`.
+`inputs` holds the two fields of the question in order, each with its name, label and value. The
+question list `percentageKinds` in `constants/data.ts` says which fields a question shows and what
+they are called there, for the form, the messages and the report.
+
+The code multiplies before it divides (`from × (100 + percentage) / 100`), so that 80 + 15% is
+exactly 92 without rounding noise. It reads the values with `Number(...)`, because a calculation
+that was changed and opened again without reloading still holds the typed text (a known bug, see
+"Any time" in the [roadmap](../00-roadmap.md)).
 
 ## Zod schema rules
 
@@ -74,19 +82,21 @@ The last three also show the difference between the two numbers.
   so the inputs use `min0={false}`.
 - An empty shown field is required; it never becomes 0. Use `z.unknown()` and check in
   `superRefine`, as the weight and balance rows do.
-- `total` 0 with `percentageShare`: "A percentage of zero can't be calculated."
-- `from` 0 with `percentageChange`: "A change from zero has no percentage."
+- Messages have no full stop at the end, like the others in `validation.json`.
+- `total` 0 with `percentageShare`: "A percentage of zero can't be calculated"
+- `from` 0 with `percentageChange`: "A change from zero has no percentage"
 - `percentage` −100 with `beforeChange`: "After a change of −100% nothing is left, so the number
-  before can't be calculated."
-- A result beyond 10¹⁵: "The result is too large." on the second field.
+  before can't be calculated"
+- A result beyond 10¹⁵: "The result is too large" on the second field.
 
 ## UI
 
 - Defaults: `percentOf`, 15% of 80. Switching the question keeps values with the same field name and
   clears errors.
-- Percentage fields use the `%` icon of `NumberInputWithIcon`; the other fields have none. If the
-  component needs an icon type, add `none`.
-- The report starts with the result as one row, then the inputs.
+- Percentage fields use the `%` icon of `NumberInputWithIcon`; the other fields have none
+  (`iconType="none"`).
+- The report starts with the result and, for a change, the difference; after a divider come the
+  inputs, with the names they have in the form.
 - `CalculatorDisclaimer category="everyday"` at the end.
 
 ## Texts
@@ -101,7 +111,7 @@ The last three also show the difference between the two numbers.
   "Percent and percentage points": "A rate that rises from 4% to 5% rises by 1 percentage point, or
   by 25 percent."; "Why −20% doesn't undo +20%": "100 plus 20% is 120. 120 minus 20% is 96."
 - Terms: fi "prosenttilaskuri", "prosenttiyksikkö"; sv "procenträknare", "procentenhet"; Finnish and
-  Swedish write a space before `%` in running text.
+  Swedish write a (non-breaking) space before `%` in running text. The area is "Arki" and "Vardag".
 
 ## Files to create or change
 
