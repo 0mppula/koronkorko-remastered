@@ -53,6 +53,8 @@ import becomes `import type`.
 
 - `BreakdownChart` through `next/dynamic` without server rendering, with a placeholder of the same
   height so that the page doesn't jump.
+- The cards of the front page get `prefetch={false}`. Next 16 asks for 56 small previews there, and
+  they don't make a click faster, because no route has a `loading.tsx`.
 - `json-as-xlsx` with `await import('json-as-xlsx')` when the button is pressed
   (`BreakdownControls.tsx`). If loading fails: `toast.error` with the text below.
 
@@ -76,7 +78,7 @@ units change, so typed numbers keep their meaning. Check this by hand.
 4. `eslint.config.mjs`.
 5. `app/(calculators)/(finance)/compound-interest-calculator/Breakdown.tsx` and
    `BreakdownControls.tsx`, with the text in every language.
-6. `UserPreferencesProvider.tsx`.
+6. `UserPreferencesProvider.tsx` and `app/page.tsx` (the cards).
 7. `AGENTS.md`, `docs/adding-a-calculator.md`, `docs/plans/_template.md`: the new file names.
 
 Move with `git mv` where possible and in commits of their own, so that the review shows moves and

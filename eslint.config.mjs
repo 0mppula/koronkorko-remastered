@@ -13,7 +13,7 @@ const withoutCompilerRules = (config) => {
 	return { ...config, rules: Object.fromEntries(rules) };
 };
 
-// eslint-config-next already ignores .next and next-env.d.ts.
-const eslintConfig = nextCoreWebVitals.map(withoutCompilerRules);
+// eslint-config-next already ignores .next and next-env.d.ts. Worktrees live in .claude.
+const eslintConfig = [...nextCoreWebVitals.map(withoutCompilerRules), { ignores: ['.claude/**'] }];
 
 export default eslintConfig;

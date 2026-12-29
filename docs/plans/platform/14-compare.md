@@ -73,7 +73,8 @@ readers, not with colour alone. Rows of type `hidden` are shown. `ReportTable` d
   except in the first, "Open in the form".
 
 **Chart:** for compound interest, and later the financial plan and the loan: one line per result for
-the balance. The lines have different dash patterns as well as colours. It is loaded on demand.
+the balance. The lines have different dash patterns as well as colours. It is loaded on demand. Pass
+the lines as an array: with React 19, Recharts 2 leaves out parts inside a fragment (`<>…</>`).
 
 **Limit:** `comparedResults` (11). At the limit the item stays enabled and opens the limit window.
 

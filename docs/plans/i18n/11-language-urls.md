@@ -96,7 +96,8 @@ with a title, a sentence and a link to the calculators.
 **Links.** Replace `next/link` everywhere, and `useRouter`, `usePathname`, `redirect` from
 `next/navigation`, with `@/i18n/navigation`. `useSearchParams` and `notFound` stay. `redirect` needs
 `{ href, locale }`. External links (billing portal, Stripe) use a plain `<a>`. A lint rule
-(`no-restricted-imports`) keeps `next/link` out.
+(`no-restricted-imports`) keeps `next/link` out. `components/Nav/HomeLink.tsx` compares
+`usePathname()` from `@/i18n/navigation` with `/`, so that it also scrolls up on `/fi` and `/sv`.
 
 **Language setting.** `useLanguage().setLocale` writes the cookie and calls
 `router.replace(pathname + search + hash, { locale })`.
@@ -169,6 +170,7 @@ moved."
   without a reload, the cookie is `fi`; `/` then opens `/fi`; a link to `/sv` shows Swedish and the
   cookie stays `fi`.
 - `curl /fi | grep 'href="/'` shows no link without `/fi`, apart from files.
+- On a scrolled `/fi`, the logo scrolls up.
 - Signing in with GitHub and Google from `/fi/…` comes back to the same page (by the owner on the
   preview).
 - No page redirects more than once.

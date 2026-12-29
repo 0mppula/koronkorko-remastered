@@ -12,7 +12,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
 		<Sonner
 			duration={5000}
 			theme={theme as ToasterProps['theme']}
-			className="toaster group"
+			// Sonner lifts hovered messages by 10 px. At their lower edge they would jump without end.
+			className="toaster group transform-none"
 			toastOptions={{
 				classNames: {
 					icon: 'group-data-[type=error]:text-destructive group-data-[type=success]:text-success group-data-[type=info]:text-foreground',
