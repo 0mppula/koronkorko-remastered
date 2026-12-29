@@ -12,11 +12,11 @@
 	},
 	"annualizedReturn": {
 		"title": "Mikä on vuotuinen tuotto?",
-		"p1": "Vuotuinen kokonaistuotto on geometrinen keskiarvo siitä rahamäärästä, jonka sijoitus tuottaa vuosittain tietyn ajanjakson aikana. Vuotuisen tuoton kaava lasketaan geometrisena keskiarvona, jotta nähdään, mitä sijoittaja ansaitsisi tietyssä ajassa, jos vuosituotto kasvaisi korkoa korolle.",
+		"p1": "Vuotuinen kokonaistuotto on sijoituksen vuosituottojen geometrinen keskiarvo tietyllä ajanjaksolla. Vuotuisen tuoton kaava lasketaan geometrisena keskiarvona, jotta nähdään, mitä sijoittaja ansaitsisi tietyssä ajassa, jos vuosituotto kasvaisi korkoa korolle.",
 		"p2": "Vuotuinen kokonaistuotto antaa vain tilannekuvan sijoituksen kehityksestä eikä kerro sijoittajille mitään sen volatiliteetista tai hintavaihteluista.",
-		"takeaway1": "Vuotuinen kokonaistuotto on geometrinen keskiarvo siitä rahamäärästä, jonka sijoitus tuottaa vuosittain tietyn ajanjakson aikana.",
+		"takeaway1": "Vuotuinen kokonaistuotto on sijoituksen vuosituottojen geometrinen keskiarvo tietyllä ajanjaksolla.",
 		"takeaway2": "Vuotuisen tuoton kaava näyttää, mitä sijoittaja ansaitsisi tietyn ajanjakson aikana, jos vuosituotto kasvaisi korkoa korolle.",
-		"takeaway3": "Vuotuisen tuottoasteen laskemiseen tarvitaan vain kaksi muuttujaa: ajanjakson tuotto (loppuarvo - alkuarvo) ja aika, jonka sijoitusta pidettiin."
+		"takeaway3": "Vuotuisen tuottoasteen laskemiseen tarvitaan vain kolme muuttujaa: alkuarvo, loppuarvo ja aika, jonka sijoitusta pidettiin."
 	},
 	"presentValue": {
 		"title": "Mikä on nykyarvo?",
@@ -38,7 +38,7 @@
 	"breakEvenPoint": {
 		"title": "Mikä on kannattavuusraja?",
 		"p1": "Yrityksen laskentatoimessa kannattavuusraja (BEP) on hetki, jolloin yrityksen toiminta lakkaa olemasta tappiollista ja alkaa tuottaa voittoa. Kannattavuusraja on se tuotantotaso, jolla tuotteen kokonaistuotot ovat yhtä suuret kuin kokonaiskustannukset. Kannattavuusrajaa voidaan käyttää rahoitusalalla muutenkin, esimerkiksi kaupankäynnissä.",
-		"takeaway1": "Laskentatoimessa kannattavuusraja lasketaan jakamalla tuotannon kiinteät kustannukset kappalekohtaisen myyntihinnan ja tuotannon muuttuvien kustannusten erotuksella.",
+		"takeaway1": "Laskentatoimessa kannattavuusraja lasketaan jakamalla tuotannon kiinteät kustannukset kappalekohtaisen myyntihinnan ja kappalekohtaisen muuttuvan kustannuksen erotuksella.",
 		"takeaway2": "Kannattavuusraja on se tuotantotaso, jolla tuotantokustannukset ovat yhtä suuret kuin tuotteen tuotot.",
 		"takeaway3": "Sijoittamisessa kannattavuusraja katsotaan saavutetuksi, kun omaisuuserän markkinahinta on sama kuin sen alkuperäinen hankintahinta.",
 		"takeaway4": "Kannattavuusraja-analyysi voi auttaa löytämään puuttuvia kuluja, vähentämään tunteisiin perustuvia päätöksiä, asettamaan tavoitteita, hankkimaan rahoitusta ja hinnoittelemaan oikein."
@@ -67,7 +67,7 @@
 		"p1": "P/E-luku (hinta-voittosuhde) vertaa yrityksen osakekurssia sen osakekohtaiseen tulokseen (EPS). P/E-lukua kutsutaan usein myös voittokertoimeksi, ja se auttaa arvioimaan yrityksen osakkeen suhteellista arvoa. Se on kätevä, kun yrityksen arvostusta verrataan sen omaan historiaan, muihin saman toimialan yrityksiin tai koko markkinaan.",
 		"takeaway1": "P/E-luku (hinta-voittosuhde) on yrityksen osakekurssin ja osakekohtaisen tuloksen suhde.",
 		"takeaway2": "Korkea P/E-luku voi tarkoittaa, että yrityksen osake on yliarvostettu tai että sijoittajat odottavat nopeaa kasvua.",
-		"takeaway3": "Yrityksillä, joilla ei ole tulosta tai jotka tekevät tappiota, ei ole P/E-lukua, koska nimittäjään ei ole mitään laitettavaa.",
+		"takeaway3": "Yrityksellä, jonka tulos on nolla, ei ole P/E-lukua, koska nollalla ei voi jakaa. Tappiollisen yrityksen P/E-luku on negatiivinen, eikä se kerro mitään hyödyllistä.",
 		"takeaway4": "Kaksi yleisimmin käytettyä P/E-lukua ovat ennuste-P/E ja toteutunut P/E.",
 		"takeaway5": "P/E-luvut ovat hyödyllisimpiä, kun verrataan samankaltaisia yrityksiä samalla toimialalla tai saman yrityksen lukuja eri aikoina."
 	},
@@ -86,9 +86,9 @@
 	},
 	"enterpriseValue": {
 		"title": "Mikä on yritysarvo?",
-		"p1": "Yritysarvo (EV) mittaa yrityksen kokonaisarvoa, ja sitä käytetään usein kattavampana vaihtoehtona markkina-arvolle. EV:n laskennassa otetaan huomioon yrityksen markkina-arvon lisäksi lyhyt- ja pitkäaikaiset velat sekä taseen käteisvarat tai niihin rinnastettavat erät.",
+		"p1": "Yritysarvo (EV) mittaa yrityksen kokonaisarvoa, ja sitä käytetään usein kattavampana vaihtoehtona markkina-arvolle. EV lasketaan lisäämällä yrityksen markkina-arvoon lyhyt- ja pitkäaikaiset velat ja vähentämällä siitä taseen käteisvarat tai niihin rinnastettavat erät.",
 		"takeaway1": "Yritysarvo (EV) mittaa yrityksen kokonaisarvoa, ja sitä käytetään usein kattavampana vaihtoehtona osakekannan markkina-arvolle.",
-		"takeaway2": "Yritysarvon laskennassa otetaan huomioon yrityksen markkina-arvon lisäksi lyhyt- ja pitkäaikaiset velat sekä taseen käteisvarat.",
+		"takeaway2": "Yritysarvo lasketaan lisäämällä yrityksen markkina-arvoon lyhyt- ja pitkäaikaiset velat ja vähentämällä siitä taseen käteisvarat.",
 		"takeaway3": "Yritysarvo on monien yrityksen suoriutumista mittaavien tunnuslukujen perusta."
 	},
 	"liquidationPrice": {
@@ -96,7 +96,7 @@
 		"p1": "Likvidaatiohinta on hinta, jolla välittäjä sulkee kaupankävijän position pakolla estääkseen lisätappiot. Sitä ennen välittäjä yleensä varoittaa lisävakuusvaatimuksella (margin call) eli pyytää tallettamaan lisää varoja, ja positio suljetaan, jos vaatimusta ei täytetä. Välittäjä määrittää rajan, ennen kuin asiakas aloittaa kaupankäynnin marginaalitilillä.",
 		"takeaway1": "Likvidaatiotaso, joka ilmaistaan yleensä prosentteina, on raja, jonka saavuttaminen käynnistää positioiden automaattisen sulkemisen.",
 		"takeaway2": "Välittäjä määrittää likvidaatiotason yleensä etukäteen.",
-		"takeaway3": "Likvidaatiotasot liittyvät tyypillisesti valuuttakaupan (forex) ja kryptovaluuttakaupan marginaalitileihin, mutta ne koskevat kaikkia marginaalilla kaupattavia arvopapereita, myös osakkeita ja muita arvopapereita.",
+		"takeaway3": "Likvidaatiotasot liittyvät tyypillisesti valuuttakaupan (forex) ja kryptovaluuttakaupan marginaalitileihin, mutta ne koskevat kaikkia marginaalilla kaupattavia arvopapereita, myös osakkeita.",
 		"takeaway4": "Likvidaatiotaso on varmistus- eli riskienhallintakeino, joka suojaa kaupankävijöitä ja välittäjiä merkittäviltä tappioilta tietyn rajan jälkeen."
 	},
 	"dividendYield": {
@@ -105,7 +105,7 @@
 		"takeaway1": "Osinkotuotto on rahamäärä, jonka yritys maksaa osakkeenomistajille yhden osakkeen omistamisesta, jaettuna osakkeen nykyisellä kurssilla.",
 		"takeaway2": "Vakiintuneet yritykset maksavat todennäköisimmin osinkoja.",
 		"takeaway3": "Yhdyskuntapalveluja ja päivittäistavaroita tarjoavilla yrityksillä on usein suhteellisen korkea osinkotuotto.",
-		"takeaway4": "Kiinteistösijoitusyhtiöt, master limited partnership -yhtiöt ja business development company -yhtiöt maksavat keskimääräistä suurempia osinkoja, mutta näiden yhtiöiden osinkoja verotetaan korkeammalla verokannalla.",
+		"takeaway4": "Kiinteistösijoitusyhtiöt, master limited partnership -yhtiöt ja business development company -yhtiöt maksavat keskimääräistä suurempia osinkoja, mutta Yhdysvalloissa näiden yhtiöiden osinkoja verotetaan usein korkeammalla verokannalla.",
 		"takeaway5": "Korkea osinkotuotto ei aina tarkoita houkuttelevaa sijoitusmahdollisuutta, koska osakkeen osinkotuotto voi olla koholla laskeneen osakekurssin vuoksi."
 	}
 }

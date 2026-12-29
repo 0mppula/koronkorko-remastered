@@ -135,7 +135,7 @@
 		"deviation": {
 			"heading": "Deviation: missvisande till kompass",
 			"p1": "Deviation är det kompassfel som luftfartyget självt orsakar: elektrisk utrustning, radioapparater och magnetiserade metalldelar. Till skillnad från missvisningen ändras den med kursen. När kompassen har kontrollerats på en kompassros skrivs de återstående korrektionerna in i en deviationstabell som sitter nära kompassen, vanligen för var 30°.",
-			"p2": "Ange korrektionen som den står i tabellen, med tecken, för den missvisande styrda kurs du flyger. Den läggs till den missvisande styrda kursen: en missvisande styrd kurs på 190° med korrektionen -2° ger en kompasskurs på 188°. Utan korrektion ger kalkylatorn bara den missvisande styrda kursen."
+			"p2": "Ange korrektionen som den står i tabellen, med tecken, för den missvisande styrda kurs du flyger. Den läggs till den missvisande styrda kursen: en missvisande styrd kurs på 190° med korrektionen −2° ger en kompasskurs på 188°. Utan korrektion ger kalkylatorn bara den missvisande styrda kursen."
 		},
 		"windDirection": {
 			"heading": "Vindriktning för banor",
@@ -220,7 +220,7 @@
 		},
 		"rulesOfThumb": {
 			"heading": "Tumregler",
-			"item1": "Avstånd för att påbörja nedstigningen: dela höjden som ska förloras med 300. 6,000 ft ÷ 300 = 20 NM (s. 3-4).",
+			"item1": "Hur långt från målet nedstigningen ska påbörjas: dela höjden som ska förloras med 300. 6,000 ft ÷ 300 = 20 NM (s. 3-4).",
 			"item2": "Vertikalhastighet för en 3°-glidbana: multiplicera markfarten med 5. 120 knop × 5 = 600 fpm (s. 3-4).",
 			"item3": "En 3°-glidbana är ungefär 318 ft/NM (s. 3-12).",
 			"p1": "Detta är närmevärden. Den exakta 3°-glidbanan är 318.4 ft/NM, så en höjdförlust på 6,000 ft vid 120 knop på en 3°-glidbana kräver 18.84 NM vid 637 fpm."

@@ -19,7 +19,7 @@
 		},
 		"contributionAmounts": {
 			"annually": "{amount}/y",
-			"semiAnnually": "{amount}/h",
+			"semiAnnually": "{amount}/half-year",
 			"quarterly": "{amount}/q",
 			"monthly": "{amount}/m"
 		},
@@ -67,9 +67,9 @@
 		"chartError": "The chart could not be loaded. The table shows the same numbers.",
 		"table": "Table",
 		"downloadXlsx": "Download breakdown as .xlsx",
-		"exportSuccess": "Data exported in excel format",
+		"exportSuccess": "Data exported in Excel format",
 		"signInToDownload": "Please sign in to download your data.",
-		"exportError": "Error exporting data to excel. Please try again.",
+		"exportError": "Error exporting data to Excel. Please try again.",
 		"sheetName": "Compound Interest Breakdown",
 		"year": "Year",
 		"month": "Month",
@@ -170,7 +170,7 @@
 		"totalCash": "Total Cash",
 		"totalDebt": "Total Debt",
 		"marketCapitalization": "Market Capitalization",
-		"enterpriseValue": "Enterprise value"
+		"enterpriseValue": "Enterprise Value"
 	},
 	"liquidationPrice": {
 		"entryPrice": "Entry Price",

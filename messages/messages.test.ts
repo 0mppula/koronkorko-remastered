@@ -64,16 +64,9 @@ const exceptions: MessageException[] = [
 	{
 		locales: ['fi'],
 		key: 'finance.options.contributionAmounts.semiAnnually',
-		missing: ['h'],
+		missing: [],
 		extra: ['6', '/'],
-		reason: 'The h of English is half a year: 6 kk',
-	},
-	{
-		locales: ['sv'],
-		key: 'finance.options.contributionAmounts.semiAnnually',
-		missing: ['h'],
-		extra: [],
-		reason: 'The h of English is half a year: halvår',
+		reason: 'Finnish has no short word for half a year and writes 6 kk',
 	},
 	{
 		locales: ['sv'],
@@ -102,6 +95,13 @@ const exceptions: MessageException[] = [
 		missing: ['ID'],
 		extra: ['FO'],
 		reason: 'A business ID is an FO-nummer',
+	},
+	{
+		locales: ['sv'],
+		key: 'infoFinance.dividendYield.takeaway4',
+		missing: [],
+		extra: ['USA'],
+		reason: 'The usual Swedish name of the United States',
 	},
 	{
 		locales: ['sv'],

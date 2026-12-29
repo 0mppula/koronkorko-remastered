@@ -7,7 +7,7 @@
 			"heading": "Epley and Brzycki Formulas",
 			"item1": "Epley: 1RM = w × (1 + r / 30)",
 			"item2": "Brzycki: 1RM = w × 36 / (37 − r)",
-			"p1": "The Epley formula applies to more than one rep; for a single rep it would give slightly more than the weight lifted, so the calculator shows the weight lifted itself. Brzycki gives the weight lifted for one rep. Both formulas give the same result at 10 reps; from 2 to 9 reps, Epley gives a slightly higher estimate. For example, 100 lb lifted for 10 reps gives about 133 lb with both formulas, and 100 lb for 6 reps gives about 120 lb with Epley and 116 lb with Brzycki."
+			"p1": "The Epley formula applies to more than one rep; for a single rep it would give slightly more than the weight lifted, so the calculator shows the weight lifted itself. Brzycki gives the weight lifted for one rep. Both formulas give the same result at 10 reps; from 2 to 9 reps, Epley gives a slightly higher estimate. For example, 100 lb lifted for 10 reps gives about 133 lb with both formulas, and 100 lb for 6 reps gives 120 lb with Epley and about 116 lb with Brzycki."
 		},
 		"trainingLoads": {
 			"heading": "Training Loads",

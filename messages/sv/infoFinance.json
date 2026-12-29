@@ -12,11 +12,11 @@
 	},
 	"annualizedReturn": {
 		"title": "Vad är annualiserad avkastning?",
-		"p1": "En annualiserad totalavkastning är det geometriska medelvärdet av det belopp som en investering ger varje år under en given period. Formeln för annualiserad avkastning beräknas som ett geometriskt medelvärde för att visa vad en investerare skulle tjäna under en viss tid om den årliga avkastningen gav ränta på ränta.",
+		"p1": "En annualiserad totalavkastning är det geometriska medelvärdet av en investerings årliga avkastning under en given period. Formeln för annualiserad avkastning beräknas som ett geometriskt medelvärde för att visa vad en investerare skulle tjäna under en viss tid om den årliga avkastningen gav ränta på ränta.",
 		"p2": "En annualiserad totalavkastning ger bara en ögonblicksbild av en investerings utveckling och säger inget om dess volatilitet eller kurssvängningar.",
-		"takeaway1": "En annualiserad totalavkastning är det geometriska medelvärdet av det belopp som en investering ger varje år under en given period.",
+		"takeaway1": "En annualiserad totalavkastning är det geometriska medelvärdet av en investerings årliga avkastning under en given period.",
 		"takeaway2": "Formeln för annualiserad avkastning visar vad en investerare skulle tjäna under en tidsperiod om den årliga avkastningen gav ränta på ränta.",
-		"takeaway3": "För att beräkna den annualiserade avkastningen behövs bara två variabler: avkastningen (slutvärde - startvärde) under en given period och den tid som investeringen har innehafts."
+		"takeaway3": "För att beräkna den annualiserade avkastningen behövs bara tre variabler: startvärdet, slutvärdet och den tid som investeringen har innehafts."
 	},
 	"presentValue": {
 		"title": "Vad är nuvärde?",
@@ -38,7 +38,7 @@
 	"breakEvenPoint": {
 		"title": "Vad är nollpunkten?",
 		"p1": "Inom företagsekonomisk redovisning är nollpunkten (BEP) den tidpunkt då ett företags verksamhet slutar gå med förlust och börjar gå med vinst. Nollpunkten är den produktionsnivå där de totala intäkterna för en produkt är lika stora som de totala kostnaderna. Nollpunkten kan också användas på andra sätt inom finans, till exempel inom värdepappershandel.",
-		"takeaway1": "Inom redovisning beräknas nollpunkten genom att produktionens fasta kostnader divideras med priset per enhet minus produktionens rörliga kostnader.",
+		"takeaway1": "Inom redovisning beräknas nollpunkten genom att produktionens fasta kostnader divideras med priset per enhet minus den rörliga kostnaden per enhet.",
 		"takeaway2": "Nollpunkten är den produktionsnivå där produktionskostnaderna är lika stora som intäkterna för en produkt.",
 		"takeaway3": "Vid investeringar sägs nollpunkten vara nådd när marknadspriset på en tillgång är detsamma som dess ursprungliga kostnad.",
 		"takeaway4": "En nollpunktsanalys kan hjälpa till att hitta förbisedda kostnader, begränsa känslostyrda beslut, sätta upp mål, säkra finansiering och sätta rätt priser."
@@ -67,7 +67,7 @@
 		"p1": "P/E-talet (pris i förhållande till vinst) mäter ett företags aktiekurs i förhållande till dess vinst per aktie (EPS). P/E-talet kallas ofta pris- eller vinstmultipel och hjälper till att bedöma det relativa värdet av ett företags aktie. Det är användbart för att jämföra ett företags värdering med dess historiska utveckling, med andra företag i samma bransch eller med marknaden som helhet.",
 		"takeaway1": "P/E-talet (pris i förhållande till vinst) är förhållandet mellan ett företags aktiekurs och dess vinst per aktie.",
 		"takeaway2": "Ett högt P/E-tal kan betyda att ett företags aktie är övervärderad eller att investerarna förväntar sig hög tillväxt.",
-		"takeaway3": "Företag som saknar vinst eller går med förlust har inget P/E-tal, eftersom det inte finns något att sätta i nämnaren.",
+		"takeaway3": "Ett företag vars resultat är noll har inget P/E-tal, eftersom det inte går att dela med noll. För ett företag som går med förlust är talet negativt och säger inget användbart.",
 		"takeaway4": "De två vanligaste P/E-talen är framåtblickande och historiskt P/E-tal.",
 		"takeaway5": "P/E-tal är mest användbara när man jämför liknande företag i samma bransch eller ett enskilt företag över tid."
 	},
@@ -86,9 +86,9 @@
 	},
 	"enterpriseValue": {
 		"title": "Vad är företagsvärde?",
-		"p1": "Företagsvärdet (EV) mäter ett företags totala värde och används ofta som ett mer heltäckande alternativ till börsvärdet. I beräkningen av EV ingår inte bara företagets börsvärde utan också kortfristiga och långfristiga räntebärande skulder samt kassa och likvida medel i företagets balansräkning.",
+		"p1": "Företagsvärdet (EV) mäter ett företags totala värde och används ofta som ett mer heltäckande alternativ till börsvärdet. EV beräknas genom att kortfristiga och långfristiga räntebärande skulder läggs till företagets börsvärde och kassa och likvida medel i balansräkningen dras av.",
 		"takeaway1": "Företagsvärdet (EV) mäter ett företags totala värde och används ofta som ett mer heltäckande alternativ till aktiernas börsvärde.",
-		"takeaway2": "I beräkningen av företagsvärdet ingår inte bara företagets börsvärde utan också kortfristiga och långfristiga räntebärande skulder samt kassan i företagets balansräkning.",
+		"takeaway2": "Företagsvärdet beräknas genom att kortfristiga och långfristiga räntebärande skulder läggs till företagets börsvärde och kassan i balansräkningen dras av.",
 		"takeaway3": "Företagsvärdet används som grund för många nyckeltal som mäter hur ett företag presterar."
 	},
 	"liquidationPrice": {
@@ -96,7 +96,7 @@
 		"p1": "Likvidationspriset är det pris vid vilket mäklaren tvångsstänger en handlares position för att förhindra ytterligare förluster. Dessförinnan har handlaren vanligtvis fått en varning, ett krav på att sätta in mer pengar som säkerhet (margin call), men inte uppfyllt det. Mäklaren bestämmer gränsen innan en kund börjar handla på ett marginalkonto.",
 		"takeaway1": "Likvidationsnivån, som vanligtvis uttrycks i procent, är den gräns som, när den nås, startar en automatisk stängning av positioner.",
 		"takeaway2": "Likvidationsnivån bestäms vanligtvis i förväg av mäklarfirman.",
-		"takeaway3": "Likvidationsnivåer förknippas oftast med marginalkonton för valutahandel (forex) och handel med kryptovalutor, men de gäller alla värdepapper som handlas på marginal, även aktier och andra värdepapper.",
+		"takeaway3": "Likvidationsnivåer förknippas oftast med marginalkonton för valutahandel (forex) och handel med kryptovalutor, men de gäller alla värdepapper som handlas på marginal, även aktier.",
 		"takeaway4": "Likvidationsnivån är en säkerhetsspärr eller riskhanteringsfunktion som skyddar handlare och mäklare från att ta betydande förluster bortom en viss gräns."
 	},
 	"dividendYield": {
@@ -105,7 +105,7 @@
 		"takeaway1": "Direktavkastningen är det belopp som ett företag betalar aktieägarna för att äga en aktie, dividerat med aktiens aktuella kurs.",
 		"takeaway2": "Mogna företag är de som mest sannolikt betalar utdelning.",
 		"takeaway3": "Företag inom kraftförsörjning och dagligvaror har ofta relativt hög direktavkastning.",
-		"takeaway4": "Real estate investment trusts, master limited partnerships och business development companies betalar högre utdelningar än genomsnittet, men utdelningarna från dessa bolag beskattas hårdare.",
+		"takeaway4": "Real estate investment trusts, master limited partnerships och business development companies betalar högre utdelningar än genomsnittet, men i USA beskattas utdelningarna från dessa bolag ofta hårdare.",
 		"takeaway5": "Hög direktavkastning betyder inte alltid att investeringen är attraktiv, eftersom en akties direktavkastning kan vara förhöjd på grund av en fallande aktiekurs."
 	}
 }

@@ -7,7 +7,7 @@
 			"heading": "Epleys och Brzyckis formler",
 			"item1": "Epley: 1RM = w × (1 + r / 30)",
 			"item2": "Brzycki: 1RM = w × 36 / (37 − r)",
-			"p1": "Epleys formel gäller för fler än en repetition; för en enda repetition skulle den ge något mer än den lyfta vikten, så kalkylatorn visar då den lyfta vikten som den är. Brzyckis formel ger den lyfta vikten för en repetition. Båda formlerna ger samma resultat vid 10 repetitioner; vid 2–9 repetitioner ger Epleys formel en något högre uppskattning. Till exempel ger 100 lb lyft i 10 repetitioner ungefär 133 lb med båda formlerna, och 100 lb i 6 repetitioner ger ungefär 120 lb med Epleys formel och 116 lb med Brzyckis."
+			"p1": "Epleys formel gäller för fler än en repetition; för en enda repetition skulle den ge något mer än den lyfta vikten, så kalkylatorn visar då den lyfta vikten som den är. Brzyckis formel ger den lyfta vikten för en repetition. Båda formlerna ger samma resultat vid 10 repetitioner; vid 2–9 repetitioner ger Epleys formel en något högre uppskattning. Till exempel ger 100 lb lyft i 10 repetitioner ungefär 133 lb med båda formlerna, och 100 lb i 6 repetitioner ger 120 lb med Epleys formel och ungefär 116 lb med Brzyckis."
 		},
 		"trainingLoads": {
 			"heading": "Träningsvikter",
