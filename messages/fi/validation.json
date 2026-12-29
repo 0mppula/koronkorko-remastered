@@ -121,7 +121,7 @@
 			"sharePrice": "Osakekurssi",
 			"sharesOutstanding": "Ulkona olevat osakkeet",
 			"cash": "Käteisvarat",
-			"debt": "Velat"
+			"debt": "Korolliset velat"
 		}
 	},
 	"liquidationPrice": {

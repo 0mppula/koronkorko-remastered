@@ -135,7 +135,7 @@
 		"deviation": {
 			"heading": "Deviation: Magnetic to Compass",
 			"p1": "Deviation is the compass error caused by the aircraft itself: electrical equipment, radios and magnetized metal parts. Unlike variation, it changes with the heading. After the compass is checked on a compass rose, the remaining corrections are written on a compass card mounted near the compass, usually every 30°.",
-			"p2": "Enter the correction as it is printed on the card, with its sign, for the magnetic heading you are flying. It is added to the magnetic heading: a magnetic heading of 190° with a correction of -2° gives a compass heading of 188°. Without a correction the calculator gives the magnetic heading only."
+			"p2": "Enter the correction as it is printed on the card, with its sign, for the magnetic heading you are flying. It is added to the magnetic heading: a magnetic heading of 190° with a correction of −2° gives a compass heading of 188°. Without a correction the calculator gives the magnetic heading only."
 		},
 		"windDirection": {
 			"heading": "Wind Direction for Runways",
@@ -171,7 +171,7 @@
 		"wind": {
 			"heading": "Wind",
 			"p1": "With a tailwind the airplane glides farther because of the higher groundspeed, and with a headwind it doesn't glide as far. The FAA Glider Flying Handbook gives the example of a glider flying at 60 knots true airspeed: into a 25 knot headwind its groundspeed is only 35 knots, and with a 25 knot tailwind it is 85 knots.",
-			"p2": "The airplane descends at the same rate whatever the wind, so the time aloft is the still-air distance divided by the glide true airspeed. That descent rate is the glide true airspeed divided by the glide ratio: the Glider Flying Handbook gives a glider at 50 knots sinking at 2.1 knots, a glide ratio of about 24:1. The wind only changes how far the airplane moves over the ground in that time: the glide distance is the still-air distance times the groundspeed divided by the true airspeed. A wind therefore needs the glide true airspeed, and a headwind must be lower than it. A wind speed of 0 is the same as no wind. Enter the headwind or tailwind component; the Crosswind Calculator gives it from a reported wind.",
+			"p2": "The airplane descends at the same rate whatever the wind, so the time aloft is the still-air distance divided by the glide true airspeed. That descent rate is the glide true airspeed divided by the glide ratio: the Glider Flying Handbook gives a glider at 50 knots sinking at 2.1 knots, a glide ratio of about 24:1. The wind only changes how far the airplane moves over the ground in that time: the glide distance is the still-air distance times the groundspeed divided by the true airspeed. If you enter a wind, you therefore also have to enter the glide true airspeed, and a headwind must be lower than that airspeed. A wind speed of 0 is the same as no wind. Enter the headwind or tailwind component; the Crosswind Calculator gives it from a reported wind.",
 			"p3": "In a headwind, pilots fly slightly faster than the best glide speed to get the most distance (Airplane Flying Handbook; the Glider Flying Handbook suggests adding half the headwind component). This calculator doesn't model that: it keeps the glide ratio and true airspeed as entered."
 		},
 		"notIncluded": {
@@ -220,7 +220,7 @@
 		},
 		"rulesOfThumb": {
 			"heading": "Rules of Thumb",
-			"item1": "Distance to start the descent: divide the altitude to lose by 300. 6,000 ft ÷ 300 = 20 NM (p. 3-4).",
+			"item1": "How far from the target to start the descent: divide the altitude to lose by 300. 6,000 ft ÷ 300 = 20 NM (p. 3-4).",
 			"item2": "Vertical speed for a 3° path: multiply the groundspeed by 5. 120 knots × 5 = 600 fpm (p. 3-4).",
 			"item3": "A 3° path is about 318 ft/NM (p. 3-12).",
 			"p1": "These are approximations. The exact 3° path is 318.4 ft/NM, so losing 6,000 ft at 120 knots on a 3° path takes 18.84 NM at 637 fpm."
@@ -250,7 +250,7 @@
 		},
 		"cgLimits": {
 			"heading": "Checking the CG Limits",
-			"p1": "The calculator checks the total weight against an optional maximum takeoff weight, but it doesn't check the CG limits. The CG envelope of many aircraft is not a simple range: the forward limit often moves aft at higher weights, so a single pair of forward and aft limits could show a loading as within limits when it is not. Compare the total weight with the CG, or with the moment/1000, on the envelope chart in your aircraft's flight manual."
+			"p1": "The calculator checks the total weight against an optional maximum takeoff weight, but it doesn't check the CG limits. The CG envelope of many aircraft is not a simple range: the forward limit often moves aft at higher weights, so a single pair of forward and aft limits could show a loading as within limits when it is not. Check on the envelope chart in your aircraft's flight manual that the point for the total weight and the CG, or for the total weight and the moment/1000, is within the limits."
 		}
 	}
 }

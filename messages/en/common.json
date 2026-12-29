@@ -19,7 +19,7 @@
 	"calculationName": "Calculation name",
 	"savesLeft": "Saves left {count}",
 	"calculationCount": "Calculations {count}",
-	"noSavedCalculations": "You dont have any saved calculations yet.",
+	"noSavedCalculations": "You don't have any saved calculations yet.",
 	"deposit": "Deposit",
 	"withdraw": "Withdraw",
 	"percent": "Percent",

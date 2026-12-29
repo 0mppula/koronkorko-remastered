@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
 		name: 'KoronKorko',
 		short_name: 'KoronKorko',
 		description:
-			'KoronKorko is a web-application with easy to use finance, aviation, fitness and everyday calculators.',
+			'KoronKorko is a web application with easy-to-use finance, aviation, fitness and everyday calculators.',
 		start_url: '/',
 		display: 'standalone',
 		background_color: '#1B181F',

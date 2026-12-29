@@ -1190,8 +1190,8 @@ describe('cloudBaseFormDataSchema', () => {
 	});
 
 	it.each([
-		[-1500, -1500.1, 'Elevation cannot be lower than -1,500 ft'],
-		[30000, 30000.1, 'Elevation cannot be greater than 30,000 ft'],
+		[-1500, -1500.1, 'Field elevation cannot be lower than -1,500 ft'],
+		[30000, 30000.1, 'Field elevation cannot be greater than 30,000 ft'],
 	])('accepts an elevation of %d and rejects %d', (limit, beyond, message) => {
 		expect(cloudBaseFormDataSchema.safeParse({ ...base, elevation: limit }).success).toBe(true);
 
@@ -1290,13 +1290,13 @@ describe('cloudBaseFormDataSchema', () => {
 				{ temperature: 59, dewPoint: 41, elevation: 9144 },
 				{ temperature: 59, dewPoint: 41, elevation: 9145 },
 				'elevation',
-				'Elevation cannot be greater than 9,144 m',
+				'Field elevation cannot be greater than 9,144 m',
 			],
 			[
 				{ temperature: 59, dewPoint: 41, elevation: -457 },
 				{ temperature: 59, dewPoint: 41, elevation: -458 },
 				'elevation',
-				'Elevation cannot be lower than -457 m',
+				'Field elevation cannot be lower than -457 m',
 			],
 		])('accepts %j and rejects %j', (limit, beyond, field, message) => {
 			expect(schema.safeParse(limit).success).toBe(true);

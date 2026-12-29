@@ -416,7 +416,7 @@ describe('eventProbabilityFormDataSchema', () => {
 	it('rejects fractional tries with the whole number message', () => {
 		const result = eventProbabilityFormDataSchema.safeParse({ ...base, eventTries: 1.5 });
 
-		expect(issueMessages(result)).toEqual(['Event tries must be a whole number']);
+		expect(issueMessages(result)).toEqual(['Total attempts must be a whole number']);
 	});
 
 	itRejectsMissingFields(eventProbabilityFormDataSchema, base);

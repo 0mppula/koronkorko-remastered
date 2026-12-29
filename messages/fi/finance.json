@@ -168,7 +168,7 @@
 		"sharePrice": "Osakekurssi",
 		"sharesOutstanding": "Ulkona olevat osakkeet",
 		"totalCash": "Käteisvarat",
-		"totalDebt": "Kokonaisvelat",
+		"totalDebt": "Korolliset velat",
 		"marketCapitalization": "Markkina-arvo",
 		"enterpriseValue": "Yritysarvo"
 	},

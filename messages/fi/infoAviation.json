@@ -135,7 +135,7 @@
 		"deviation": {
 			"heading": "Eksymä: magneettisesta kompassisuunnaksi",
 			"p1": "Eksymä on ilma-aluksen itsensä aiheuttama kompassivirhe: sähkölaitteet, radiot ja magnetoituneet metalliosat. Toisin kuin eranto, se muuttuu ohjaussuunnan mukaan. Kun kompassi on tarkastettu kompassiruusulla, jäljelle jäävät korjaukset kirjataan kompassin lähelle kiinnitettyyn eksymätaulukkoon, yleensä 30°:n välein.",
-			"p2": "Syötä lentämääsi magneettista ohjaussuuntaa vastaava korjaus etumerkkeineen sellaisena kuin se on taulukossa. Se lisätään magneettiseen ohjaussuuntaan: magneettinen ohjaussuunta 190° ja korjaus -2° antavat kompassiohjaussuunnaksi 188°. Ilman korjausta laskuri antaa vain magneettisen ohjaussuunnan."
+			"p2": "Syötä lentämääsi magneettista ohjaussuuntaa vastaava korjaus etumerkkeineen sellaisena kuin se on taulukossa. Se lisätään magneettiseen ohjaussuuntaan: magneettinen ohjaussuunta 190° ja korjaus −2° antavat kompassiohjaussuunnaksi 188°. Ilman korjausta laskuri antaa vain magneettisen ohjaussuunnan."
 		},
 		"windDirection": {
 			"heading": "Tuulen suunta kiitoteitä varten",
