@@ -18,7 +18,6 @@ import { useQuery } from '@tanstack/react-query';
 import { CircleCheck } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { Button } from '../ui/button';
 import { ScrollArea } from '../ui/scroll-area';
 import { Separator } from '../ui/separator';
@@ -94,7 +93,7 @@ const PremiumModal = () => {
 											</Button>
 										) : (
 											<Button className="w-full" asChild disabled={true}>
-												<Link
+												<a
 													href={
 														sessionData?.user.plan === 'premium'
 															? process.env
@@ -108,7 +107,7 @@ const PremiumModal = () => {
 													{sessionData?.user.plan === 'premium'
 														? t('switchPlan')
 														: t('getStarted')}
-												</Link>
+												</a>
 											</Button>
 										)
 									) : (

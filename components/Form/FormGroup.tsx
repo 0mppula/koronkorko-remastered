@@ -1,4 +1,3 @@
-import { cn } from '@/lib/utils';
 import { PropsWithChildren } from 'react';
 
 interface IFormGroupProps extends PropsWithChildren {
@@ -7,7 +6,9 @@ interface IFormGroupProps extends PropsWithChildren {
 
 const FormGroup = ({ children, inline = false }: IFormGroupProps) => {
 	return (
-		<div className={cn('flex flex-col xs:flex-row gap-4', inline && 'flex-row gap-2 xs:gap-4')}>
+		<div
+			className={inline ? 'field-row gap-x-2 xs:gap-x-4' : 'flex flex-col gap-4 xs:field-row'}
+		>
 			{children}
 		</div>
 	);

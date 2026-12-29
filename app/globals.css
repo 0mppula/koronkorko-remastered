@@ -112,3 +112,27 @@ input[type='number'] {
 		@apply bg-background text-foreground;
 	}
 }
+
+@layer utilities {
+	/* Form fields side by side. Their labels, inputs, hints and messages share four rows, so the
+	   inputs stay level when only one label wraps. */
+	.field-row {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		grid-template-rows: repeat(4, auto);
+		row-gap: 0;
+	}
+
+	.field-row > * {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		align-items: start;
+	}
+
+	.field-row > * > label {
+		align-self: end;
+		justify-self: start;
+	}
+}

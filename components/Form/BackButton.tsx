@@ -1,7 +1,7 @@
+import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { ArrowLeft } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 import { buttonVariants } from '../ui/button';
 
 interface BackButtonProps {

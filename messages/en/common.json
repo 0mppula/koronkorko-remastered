@@ -45,6 +45,8 @@
 	"renameCalculationError": "Something went wrong while renaming your calculation. Please try again later.",
 	"deleteCalculationError": "Something went wrong while deleting your calculation. Please try again later.",
 	"exportFailed": "The spreadsheet could not be created. Please try again.",
+	"notFoundTitle": "Page not found",
+	"notFoundMessage": "This page doesn't exist or has moved.",
 	"disclaimers": {
 		"finance": "For informational and educational purposes only. Not financial advice.",
 		"aviation": "For training and educational use only. Not for flight planning or navigation.",

@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
 	buildLocaleCookie,
+	getChosenPath,
+	getLocaleCookie,
+	getLocalizedPath,
 	isLocale,
 	LOCALE_COOKIE,
 	parseLocale,
@@ -34,6 +37,48 @@ describe('parseLocale', () => {
 	);
 });
 
+describe('getLocalizedPath', () => {
+	it.each([
+		['/', 'en', '/'],
+		['/', 'fi', '/fi'],
+		['/markup-calculator', 'en', '/markup-calculator'],
+		['/markup-calculator', 'sv', '/sv/markup-calculator'],
+	] as const)('%s in %s is %s', (path, locale, expected) => {
+		expect(getLocalizedPath(path, locale)).toBe(expected);
+	});
+});
+
+describe('getChosenPath', () => {
+	it.each([
+		['/', 'fi', '/fi'],
+		['/markup-calculator', 'fi', '/fi/markup-calculator'],
+		['/en', 'sv', '/sv'],
+		['/en/markup-calculator', 'sv', '/sv/markup-calculator'],
+		['/EN/markup-calculator', 'sv', '/sv/markup-calculator'],
+		// Not languages, only addresses that start with the same letters.
+		['/fishing', 'sv', '/sv/fishing'],
+		['/en-calculator', 'fi', '/fi/en-calculator'],
+	] as const)('sends %s to the chosen language %s', (path, chosen, expected) => {
+		expect(getChosenPath(path, chosen)).toBe(expected);
+	});
+
+	it.each(['/fi', '/fi/markup-calculator', '/FI', '/sv', '/sv/markup-calculator'])(
+		'leaves %s alone, whatever was chosen',
+		(path) => {
+			for (const chosen of ['en', 'fi', 'sv'] as const) {
+				expect(getChosenPath(path, chosen)).toBeNull();
+			}
+		}
+	);
+
+	it.each(['/', '/markup-calculator', '/en/markup-calculator'])(
+		'has nothing to change in %s for English',
+		(path) => {
+			expect(getChosenPath(path, 'en')).toBeNull();
+		}
+	);
+});
+
 describe('buildLocaleCookie', () => {
 	it('uses the NEXT_LOCALE name', () => {
 		expect(LOCALE_COOKIE).toBe('NEXT_LOCALE');
@@ -44,6 +89,25 @@ describe('buildLocaleCookie', () => {
 		expect(buildLocaleCookie(locale)).toBe(
 			`NEXT_LOCALE=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`
 		);
+	});
+});
+
+describe('getLocaleCookie', () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	it.each([
+		['NEXT_LOCALE=fi', 'fi'],
+		['theme=dark; NEXT_LOCALE=sv; other=1', 'sv'],
+		['', undefined],
+		['NEXT_LOCALE=', undefined],
+		['NEXT_LOCALE=xx', undefined],
+		['MY_NEXT_LOCALE=fi', undefined],
+	])('reads "%s" as %s', (cookie, expected) => {
+		vi.stubGlobal('document', { cookie });
+
+		expect(getLocaleCookie()).toBe(expected);
 	});
 });
 

@@ -1,20 +1,26 @@
 import { type Locale } from '@/constants/data';
+import { usePathname, useRouter } from '@/i18n/navigation';
 import { setLocaleCookie } from '@/lib/locale';
 import { useLocale } from 'next-intl';
-import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 
 const useLanguage = () => {
 	const locale = useLocale();
 	const router = useRouter();
+	const pathname = usePathname();
 
-	// The cookie is the only stored copy for guests; refresh re-renders server components with it.
+	// The cookie remembers the choice, for addresses without a language. What a page shows depends
+	// only on its address, so the same page opens in the new language.
 	const setLocale = useCallback(
 		(newLocale: Locale) => {
 			setLocaleCookie(newLocale);
-			router.refresh();
+
+			if (newLocale === locale) return;
+
+			const { search, hash } = window.location;
+			router.replace(`${pathname}${search}${hash}`, { locale: newLocale });
 		},
-		[router]
+		[locale, pathname, router]
 	);
 
 	return { locale, setLocale };

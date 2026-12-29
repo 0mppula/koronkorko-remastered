@@ -10,11 +10,11 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import usePremiumModal from '@/hooks/usePremiumModal';
+import { Link } from '@/i18n/navigation';
 import { LogOut } from 'lucide-react';
 import type { User } from 'next-auth';
 import { signOut } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { useMemo } from 'react';
 import { Button } from '../ui/button';
 import HomeLink from './HomeLink';
@@ -83,13 +83,13 @@ const UserAccountNav = ({ user }: UserAccountNavProps) => {
 				</DropdownMenuItem>
 
 				<DropdownMenuItem className="md:hidden" asChild>
-					<Link
+					<a
 						rel="noreferrer"
 						target="_blank"
 						href={process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL! || '#'}
 					>
 						{t('billingPortal')}
-					</Link>
+					</a>
 				</DropdownMenuItem>
 
 				<DropdownMenuSeparator />

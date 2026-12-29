@@ -45,6 +45,8 @@
 	"renameCalculationError": "Något gick fel när namnet på beräkningen skulle ändras. Försök igen senare.",
 	"deleteCalculationError": "Något gick fel när beräkningen togs bort. Försök igen senare.",
 	"exportFailed": "Det gick inte att skapa kalkylbladet. Försök igen.",
+	"notFoundTitle": "Sidan hittades inte",
+	"notFoundMessage": "Den här sidan finns inte eller har flyttats.",
 	"disclaimers": {
 		"finance": "Endast i informations- och utbildningssyfte. Inte finansiell rådgivning.",
 		"aviation": "Endast för utbildning och undervisning. Inte för färdplanering eller navigering.",
