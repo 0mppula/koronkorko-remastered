@@ -80,7 +80,7 @@ const CalculatorSearch = ({ filteredCound }: CalculatorSearchProps) => {
 		<div className="w-full flex flex-wrap xs:flex-nowrap gap-3 sm:gap-4 justify-between items-center">
 			<div className="relative w-full grow-1">
 				<Input
-					className="pl-10 w-full"
+					className="ps-10 w-full"
 					type="search"
 					aria-label={t('searchLabel')}
 					value={internalQuery}
@@ -88,7 +88,7 @@ const CalculatorSearch = ({ filteredCound }: CalculatorSearchProps) => {
 					placeholder={t('searchPlaceholder')}
 				/>
 
-				<div className="absolute top-[4px] left-[4px] pointer-events-none flex items-center justify-center p-2 transition-all text-neutral-700 dark:text-neutral-300">
+				<div className="absolute top-[4px] start-[4px] pointer-events-none flex items-center justify-center p-2 transition-all text-neutral-700 dark:text-neutral-300">
 					<Search className="size-4" />
 				</div>
 			</div>
@@ -115,7 +115,7 @@ const CalculatorSearch = ({ filteredCound }: CalculatorSearchProps) => {
 				<Calculator className="size-6" aria-hidden="true" />
 				<span
 					aria-hidden="true"
-					className="absolute -top-2 -right-2 flex size-[18px] items-center justify-center rounded-full bg-primary text-[10px] font-semibold leading-none tabular-nums text-secondary-foreground"
+					className="absolute -top-2 -end-2 flex size-[18px] items-center justify-center rounded-full bg-primary text-[10px] font-semibold leading-none tabular-nums text-secondary-foreground"
 				>
 					{filteredCound}
 				</span>
@@ -123,7 +123,7 @@ const CalculatorSearch = ({ filteredCound }: CalculatorSearchProps) => {
 			</div>
 
 			<div className="hidden sm:flex justify-center items-center gap-1">
-				<span className="text-xl tabular-nums min-w-[2ch] text-right">{filteredCound}</span>
+				<span className="text-xl tabular-nums min-w-[2ch] text-end">{filteredCound}</span>
 				<Calculator className="size-6" />
 			</div>
 		</div>

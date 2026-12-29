@@ -43,10 +43,10 @@ const ContributionToggleInput = React.forwardRef<HTMLInputElement, ContributionT
 		};
 
 		return (
-			<div className="relative">
+			<div className="relative" dir="ltr">
 				<input
 					className={cn(
-						'!pr-10 text-base flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 ring-offset-background file:border-0 file:bg-transparent file:text-base file:font-medium placeholder:text-neutral-700 dark:placeholder:text-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+						'!pe-10 text-base flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 ring-offset-background file:border-0 file:bg-transparent file:text-base file:font-medium placeholder:text-neutral-700 dark:placeholder:text-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
 						className
 					)}
 					type="number"
@@ -66,7 +66,7 @@ const ContributionToggleInput = React.forwardRef<HTMLInputElement, ContributionT
 							onClick={() => setContributionMultiplier(contributionMultiplier)}
 							variant="ghost"
 							size="icon"
-							className="z-10 h-[35px] w-[35px] my-0.5 mr-[2px] !py-0 absolute top-[0px] right-[0px] flex items-center justify-center p-2 transition-all text-neutral-700 dark:text-neutral-300"
+							className="z-10 h-[35px] w-[35px] my-0.5 me-[2px] !py-0 absolute top-[0px] end-[0px] flex items-center justify-center p-2 transition-all text-neutral-700 dark:text-neutral-300"
 						>
 							{getIcon()}
 						</Button>

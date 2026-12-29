@@ -73,7 +73,7 @@ const HoursMinutesInput = React.forwardRef<HTMLInputElement, HoursMinutesInputPr
 		};
 
 		return (
-			<div className={cn('flex gap-2 [&>div]:flex-1', className)}>
+			<div className={cn('flex gap-2 [&>div]:flex-1', className)} dir="ltr">
 				<NumberInputWithIcon
 					{...props}
 					ref={ref}

@@ -153,7 +153,7 @@ exceed 6,000 ft/min"` (`30.48 m/s`), `"The resulting descent angle would exceed 
 
 - `Calculator.tsx`: defaults (base units) `{ solveFor: 'topOfDescent', descentInput:
 'verticalSpeed', currentAltitude: 7000, targetAltitude: 1000, groundspeed: 120, verticalSpeed:
-600, descentAngle: 3, distance: null }` (IPH p. 3-4). Two `RadioGroup`s ("Solve for", and
+600, descentAngle: 3, distance: 20 }` (IPH p. 3-4). Two `RadioGroup`s ("Solve for", and
   "Descent by" shown only for top of descent); hidden inputs aren't rendered; changing either radio
   group clears the form errors (07). Inputs: "Current Altitude", "Target Altitude" (altitude symbol,
   `min0={false}`), "Groundspeed" (speed), "Vertical Speed" (vertical speed symbol), "Descent Angle"

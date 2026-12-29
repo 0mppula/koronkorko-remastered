@@ -32,7 +32,7 @@ const PrivacySection = ({ title, children }: PrivacySectionProps) => (
 );
 
 const PrivacyList = ({ items }: { items: string[] }) => (
-	<ul className="ml-6 list-disc [&>li]:mt-2">
+	<ul className="ms-6 list-disc [&>li]:mt-2">
 		{items.map((item) => (
 			<li key={item}>{item}</li>
 		))}

@@ -699,15 +699,16 @@ export const createTurnPerformanceFormDataSchema = (
 	});
 };
 
-type DescentSolveFor = (typeof descentSolveForOptions)[number]['value'];
-type DescentInput = (typeof descentInputOptions)[number]['value'];
+export type DescentSolveFor = (typeof descentSolveForOptions)[number]['value'];
+export type DescentInput = (typeof descentInputOptions)[number]['value'];
 type DescentGivenField = 'verticalSpeed' | 'descentAngle' | 'distance';
 
 const DESCENT_ALTITUDE_LIMITS = { min: -1500, max: 60000 };
 const DESCENT_GROUNDSPEED_LIMITS = { min: 20, max: 1000 };
 const DESCENT_LIMITS = { verticalSpeed: 6000, descentAngle: 10, distance: 500 } as const;
 
-const getDescentGivenField = (
+// The field that the chosen question asks for besides the altitudes and the groundspeed.
+export const getDescentGivenField = (
 	solveFor: DescentSolveFor,
 	descentInput: DescentInput
 ): DescentGivenField => {
@@ -922,7 +923,7 @@ export const createDescentPlanningFormDataSchema = (
 	);
 };
 
-type StationType = (typeof stationTypes)[number]['value'];
+export type StationType = (typeof stationTypes)[number]['value'];
 type StationNumberField = 'weight' | 'fuel' | 'arm';
 
 // Base units: kg and mm.

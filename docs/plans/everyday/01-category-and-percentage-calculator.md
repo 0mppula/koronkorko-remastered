@@ -91,8 +91,8 @@ that was changed and opened again without reloading still holds the typed text (
 
 ## UI
 
-- Defaults: `percentOf`, 15% of 80. Switching the question keeps values with the same field name and
-  clears errors.
+- Defaults: `percentOf`, 15% of 80; the hidden fields fit them (`constants/defaultInputs.ts`).
+  Switching the question keeps values with the same field name and clears errors.
 - Percentage fields use the `%` icon of `NumberInputWithIcon`; the other fields have none
   (`iconType="none"`).
 - The report starts with the result and, for a change, the difference; after a divider come the

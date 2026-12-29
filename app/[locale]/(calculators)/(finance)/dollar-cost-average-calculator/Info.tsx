@@ -22,7 +22,7 @@ const Info = async () => {
 			<div className="mt-4">
 				<TypographyH3>{t('keyTakeaways')}</TypographyH3>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					<li>{t('dollarCostAverage.takeaway1')}</li>
 					<li>{t('dollarCostAverage.takeaway2')}</li>
 					<li>{t('dollarCostAverage.takeaway3')}</li>

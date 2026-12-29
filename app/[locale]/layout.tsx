@@ -4,7 +4,7 @@ import Nav from '@/components/Nav';
 import ToTop from '@/components/ToTop';
 import Providers from '@/components/providers';
 import { Toaster } from '@/components/ui/sonner';
-import { htmlLang, siteUrl } from '@/constants/data';
+import { htmlLang, localeDirections, siteUrl } from '@/constants/data';
 import { getClientMessages } from '@/i18n/messages';
 import { isLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
@@ -45,7 +45,7 @@ export default async function RootLayout({
 	const messages = getClientMessages(await getMessages());
 
 	return (
-		<html lang={htmlLang[locale]} suppressHydrationWarning>
+		<html lang={htmlLang[locale]} dir={localeDirections[locale]} suppressHydrationWarning>
 			<body className={cn(poppins.variable, 'overflow-y-scroll')}>
 				<Analytics debug={false} />
 				<NextIntlClientProvider messages={messages}>

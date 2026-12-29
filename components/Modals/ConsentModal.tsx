@@ -66,7 +66,7 @@ const ConsentModal = () => {
 				}}
 			>
 				<DialogHeader>
-					<DialogTitle className="pr-6">{t(`${request.kind}.title`)}</DialogTitle>
+					<DialogTitle className="pe-6">{t(`${request.kind}.title`)}</DialogTitle>
 				</DialogHeader>
 
 				<DialogDescription className="text-base text-foreground">

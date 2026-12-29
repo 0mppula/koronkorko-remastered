@@ -10,7 +10,7 @@ const DownloadButton = () => {
 	return (
 		<Button asChild variant="secondary">
 			<a href={ACCOUNT_DATA_API_URL} download>
-				<Download aria-hidden className="mr-2 h-4 w-4" /> {t('download')}
+				<Download aria-hidden className="me-2 h-4 w-4" /> {t('download')}
 			</a>
 		</Button>
 	);

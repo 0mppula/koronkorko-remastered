@@ -112,7 +112,7 @@ const ConsentCard = ({ consents }: ConsentCardProps) => {
 						}}
 					>
 						<DialogHeader>
-							<DialogTitle className="pr-6">{t('withdrawTitle')}</DialogTitle>
+							<DialogTitle className="pe-6">{t('withdrawTitle')}</DialogTitle>
 						</DialogHeader>
 
 						<DialogDescription className="text-base text-foreground">

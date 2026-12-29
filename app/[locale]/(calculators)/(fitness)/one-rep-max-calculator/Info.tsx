@@ -1,3 +1,4 @@
+import Formula from '@/components/Report/Formula';
 import ReportSection from '@/components/Report/ReportSection';
 import ReportSource from '@/components/Report/ReportSource';
 import TypographyH3 from '@/components/TypographyH3';
@@ -14,9 +15,13 @@ const Info = async () => {
 			<div className="mt-4">
 				<TypographyH3>{t('oneRepMax.formulas.heading')}</TypographyH3>
 
-				<ul className="mt-4 list-disc pl-6 space-y-2">
-					<li>{t('oneRepMax.formulas.item1')}</li>
-					<li>{t('oneRepMax.formulas.item2')}</li>
+				<ul className="mt-4 list-disc ps-6 space-y-2">
+					<li>
+						<Formula>{t('oneRepMax.formulas.item1')}</Formula>
+					</li>
+					<li>
+						<Formula>{t('oneRepMax.formulas.item2')}</Formula>
+					</li>
 				</ul>
 
 				<p className="mt-4">{t('oneRepMax.formulas.p1')}</p>

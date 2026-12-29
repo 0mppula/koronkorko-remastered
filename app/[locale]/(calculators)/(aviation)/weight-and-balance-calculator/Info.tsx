@@ -14,7 +14,7 @@ const Info = async () => {
 			<div className="mt-4">
 				<TypographyH3>{t('keyTerms')}</TypographyH3>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					<li>{t('weightAndBalance.keyTerms.item1')}</li>
 					<li>{t('weightAndBalance.keyTerms.item2')}</li>
 					<li>{t('weightAndBalance.keyTerms.item3')}</li>

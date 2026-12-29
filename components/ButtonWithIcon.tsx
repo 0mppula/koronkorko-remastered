@@ -9,14 +9,14 @@ interface ButtonWithIconProps extends ButtonProps {
 	children?: React.ReactNode;
 	icon?: IconType | LucideIcon;
 	loading?: boolean;
-	iconPosition?: 'left' | 'right';
+	iconPosition?: 'start' | 'end';
 }
 
 export function ButtonWithIcon({
 	icon: Icon,
 	loading,
 	children,
-	iconPosition = 'right',
+	iconPosition = 'end',
 	...props
 }: ButtonWithIconProps) {
 	const icon = (
@@ -26,13 +26,13 @@ export function ButtonWithIcon({
 					aria-hidden
 					className={cn(
 						'h-4 w-4 animate-spin',
-						iconPosition === 'right' ? 'ml-1.5' : 'mr-1.5'
+						iconPosition === 'end' ? 'ms-1.5' : 'me-1.5'
 					)}
 				/>
 			) : Icon ? (
 				<Icon
 					aria-hidden
-					className={cn('h-4 w-4', iconPosition === 'right' ? 'ml-1.5' : 'mr-1.5')}
+					className={cn('h-4 w-4', iconPosition === 'end' ? 'ms-1.5' : 'me-1.5')}
 				/>
 			) : (
 				<></>
@@ -42,7 +42,7 @@ export function ButtonWithIcon({
 
 	return (
 		<Button {...props} disabled={loading || props.disabled}>
-			{iconPosition === 'right' ? (
+			{iconPosition === 'end' ? (
 				<>
 					{children} {icon}
 				</>

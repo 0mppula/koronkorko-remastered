@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useTheme } from 'next-themes';
 import { Toaster as Sonner } from 'sonner';
 
@@ -7,10 +8,12 @@ type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ ...props }: ToasterProps) => {
 	const { theme = 'system' } = useTheme();
+	const direction = useDirection();
 
 	return (
 		<Sonner
 			duration={5000}
+			position={direction === 'rtl' ? 'bottom-left' : 'bottom-right'}
 			theme={theme as ToasterProps['theme']}
 			// Sonner lifts hovered messages by 10 px. At their lower edge they would jump without end.
 			className="toaster group transform-none"

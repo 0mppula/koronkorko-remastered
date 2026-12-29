@@ -17,7 +17,8 @@ New texts of an existing language go through the same steps, only for those text
    order en, fi, sv, es, zh, ar. The proxy, the sitemap, `hreflang`, the setting and the API follow
    from `locales`. A place that still misses the language is a type error (`Record<Locale, …>`).
    `htmlLang` has the code for browsers and search engines. It is the same as the locale unless the
-   language has two ways of writing (`zh-Hans`).
+   language has two ways of writing (`zh-Hans`). `localeDirections` says whether it is written from
+   left to right or from right to left; the layout, the menus and the arrow keys follow from it.
 3. `messages/messages.test.ts`: the tests run for the language by themselves. They want a folder for
    every language in `locales` and the other way round, and no English text left, so the settings and
    all the files go into one commit.

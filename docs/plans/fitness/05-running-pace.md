@@ -45,7 +45,7 @@ iconType="unit"`, `getUnitSymbol('pace', units.pace)`), e.g. 5.5 = 5 min 30 s.
   `solveFor` (first exceeded only): `"The resulting pace would be faster than 1.00 min/km"`,
   `"… slower than 30.00 min/km"`, `"The resulting distance would exceed 500.00 km"`, `"The
 resulting time would exceed 24 h"`.
-- **Defaults, confirmed:** `{ solveFor: 'pace', distance: 10, time: 50, pace: null }` (5 min 0 s
+- **Defaults, confirmed:** `{ solveFor: 'pace', distance: 10, time: 50, pace: 5 }` (5 min 0 s
   /km).
 - **Rules of thumb:** none.
 
@@ -101,7 +101,7 @@ minExclusive`, `max: 500`) and pace (`min: 1, max: 30`) with messages in the use
 ## UI
 
 - `Calculator.tsx`: module-level `runningPaceUnitFields`; defaults (base units)
-  `{ solveFor: 'pace', distance: 10, time: 50, pace: null }`. `RadioGroup` at the top (07,
+  `{ solveFor: 'pace', distance: 10, time: 50, pace: 5 }`. `RadioGroup` at the top (07,
   `clearErrors` on change). Inputs in a `FormGroup`: "Distance" (`NumberInputWithIcon
 iconType="unit"`, running distance symbol), "Time" (`HoursMinutesInput`), "Pace"
   (`NumberInputWithIcon iconType="unit"`, pace symbol); the solved input is not rendered.

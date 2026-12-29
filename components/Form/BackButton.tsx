@@ -23,7 +23,7 @@ const BackButton = async ({ href = '/' }: BackButtonProps) => {
 					})
 				)}
 			>
-				<ArrowLeft className="mr-2 h-4 w-4" aria-hidden />
+				<ArrowLeft className="me-2 h-4 w-4 rtl:-scale-x-100" aria-hidden />
 				<span aria-hidden>{t('calculators')}</span>
 				<span className="sr-only">{t('backToCalculators')}</span>
 			</Link>

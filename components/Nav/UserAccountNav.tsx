@@ -62,8 +62,9 @@ const UserAccountNav = ({ user }: UserAccountNavProps) => {
 
 				<DropdownMenuLabel>
 					{user.email && (
-						<p className="w-[200px] truncate font-normal text-gray-500 dark:text-gray-400">
-							{user.email}
+						<p className="flex w-[200px] font-normal text-gray-500 dark:text-gray-400">
+							{/* Cut off at its end, also on a right-to-left page. */}
+							<bdi className="truncate">{user.email}</bdi>
 						</p>
 					)}
 				</DropdownMenuLabel>
@@ -95,7 +96,7 @@ const UserAccountNav = ({ user }: UserAccountNavProps) => {
 				<DropdownMenuSeparator />
 
 				<DropdownMenuItem className="focus:bg-destructive/25" onClick={() => signOut()}>
-					<LogOut aria-hidden className="mr-2 h-4 w-4" /> {t('signOut')}
+					<LogOut aria-hidden className="me-2 h-4 w-4 rtl:-scale-x-100" /> {t('signOut')}
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>

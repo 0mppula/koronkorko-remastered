@@ -74,7 +74,8 @@ const LoginModal = () => {
 				{/* Desktop Login button */}
 				<DialogTrigger asChild className="hidden md:flex">
 					<Button>
-						{t('login')} <LogIn className="ml-1 h-[1.125rem] w-[1.125rem]" />
+						{t('login')}{' '}
+						<LogIn className="ms-1 h-[1.125rem] w-[1.125rem] rtl:-scale-x-100" />
 					</Button>
 				</DialogTrigger>
 
@@ -102,7 +103,8 @@ const LoginModal = () => {
 
 						<DialogTrigger className="w-full">
 							<DropdownMenuItem>
-								{t('login')} <LogIn className="ml-1 h-[1.125rem] w-[1.125rem]" />
+								{t('login')}{' '}
+								<LogIn className="ms-1 h-[1.125rem] w-[1.125rem] rtl:-scale-x-100" />
 							</DropdownMenuItem>
 						</DialogTrigger>
 					</DropdownMenuContent>

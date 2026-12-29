@@ -51,6 +51,17 @@ export const htmlLang: Record<Locale, string> = {
 	zh: 'zh-Hans',
 };
 
+export type Direction = 'ltr' | 'rtl';
+
+// For `<html dir>` and Radix (components/providers/DirectionProvider.tsx).
+export const localeDirections: Record<Locale, Direction> = {
+	en: 'ltr',
+	fi: 'ltr',
+	sv: 'ltr',
+	es: 'ltr',
+	zh: 'ltr',
+};
+
 export const featuredApps = [
 	{
 		id: 'moneyMapper',

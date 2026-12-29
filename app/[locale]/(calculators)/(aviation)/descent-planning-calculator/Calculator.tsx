@@ -19,12 +19,18 @@ import {
 	DESCENT_PLANNING_CALCULATIONS_QUERY_KEY,
 } from '@/constants/api';
 import { descentInputOptions, descentSolveForOptions } from '@/constants/data';
+import { descentPlanningDefaultValues as defaultValues } from '@/constants/defaultInputs';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
 import { calculateDescentPlanning } from '@/lib/calculatorFns/aviation';
 import { getCalculations } from '@/lib/queryFns/calculations';
 import { getUnitSymbol, UnitFields } from '@/lib/units';
-import { createDescentPlanningFormDataSchema } from '@/schemas/aviation';
+import {
+	createDescentPlanningFormDataSchema,
+	DescentInput,
+	DescentSolveFor,
+	getDescentGivenField,
+} from '@/schemas/aviation';
 import { DescentPlanningReportProps, IDescentPlanningFormData } from '@/types/calculations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DescentPlanningCalculation } from '@prisma/client';
@@ -41,18 +47,6 @@ export const descentPlanningUnitFields: UnitFields<IDescentPlanningFormData> = {
 	groundspeed: 'speed',
 	verticalSpeed: 'verticalSpeed',
 	distance: 'distance',
-};
-
-// Base units: ft, kt, ft/min, degrees and NM. FAA IPH p. 3-4: lose 6,000 ft at 120 kt and 600 fpm.
-const defaultValues: IDescentPlanningFormData = {
-	solveFor: 'topOfDescent',
-	descentInput: 'verticalSpeed',
-	currentAltitude: 7000,
-	targetAltitude: 1000,
-	groundspeed: 120,
-	verticalSpeed: 600,
-	descentAngle: 3,
-	distance: null,
 };
 
 interface CalculatorProps {
@@ -84,6 +78,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 		handleClose,
 		handleDelete,
 		handleImport,
+		fillEmptyFields,
 		report,
 		saveModalOpen,
 		importModalOpen,
@@ -161,10 +156,13 @@ const Calculator = ({ children }: CalculatorProps) => {
 												ref={field.ref}
 												name={field.name}
 												value={field.value}
-												onValueChange={(value) => {
+												onValueChange={(value: DescentSolveFor) => {
 													// Errors of a hidden field would show stale when it's shown again.
 													form.clearErrors();
 													field.onChange(value);
+													fillEmptyFields([
+														getDescentGivenField(value, descentInput),
+													]);
 												}}
 												className="flex flex-wrap gap-x-6 gap-y-2 pt-1"
 											>
@@ -203,9 +201,12 @@ const Calculator = ({ children }: CalculatorProps) => {
 													ref={field.ref}
 													name={field.name}
 													value={field.value}
-													onValueChange={(value) => {
+													onValueChange={(value: DescentInput) => {
 														form.clearErrors();
 														field.onChange(value);
+														fillEmptyFields([
+															getDescentGivenField(solveFor, value),
+														]);
 													}}
 													className="flex flex-wrap gap-x-6 gap-y-2 pt-1"
 												>

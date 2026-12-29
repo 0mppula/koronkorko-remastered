@@ -4,6 +4,7 @@ import CalculatorDisclaimer from '@/components/Report/CalculatorDisclaimer';
 import ReportDivider from '@/components/Report/ReportDivider';
 import ReportGroup from '@/components/Report/ReportGroup';
 import ReportSection from '@/components/Report/ReportSection';
+import ReportValue from '@/components/Report/ReportValue';
 import {
 	Table,
 	TableBody,
@@ -58,24 +59,26 @@ const Report = ({ report }: ReportProps) => {
 				<TableHeader>
 					<TableRow>
 						<TableHead>{t('weightAndBalance.station')}</TableHead>
-						<TableHead className="text-right">{t('weightAndBalance.weight')}</TableHead>
-						<TableHead className="text-right">{t('weightAndBalance.arm')}</TableHead>
-						<TableHead className="text-right">{t('weightAndBalance.moment')}</TableHead>
+						<TableHead className="text-end">{t('weightAndBalance.weight')}</TableHead>
+						<TableHead className="text-end">{t('weightAndBalance.arm')}</TableHead>
+						<TableHead className="text-end">{t('weightAndBalance.moment')}</TableHead>
 					</TableRow>
 				</TableHeader>
 
 				<TableBody>
 					{stationResults.map(({ name, fuel, weight, arm, moment }, index) => (
 						<TableRow key={`station-${index}`}>
-							<TableCell className="min-w-[8rem]">{name}</TableCell>
-							<TableCell className="whitespace-nowrap text-right">
-								{formatStationWeight(fuel, weight)}
+							<TableCell className="min-w-[8rem]">
+								<ReportValue>{name}</ReportValue>
 							</TableCell>
-							<TableCell className="whitespace-nowrap text-right">
-								{formatArm(arm)}
+							<TableCell className="whitespace-nowrap text-end">
+								<ReportValue>{formatStationWeight(fuel, weight)}</ReportValue>
 							</TableCell>
-							<TableCell className="whitespace-nowrap text-right">
-								{formatMoment(moment, units)}
+							<TableCell className="whitespace-nowrap text-end">
+								<ReportValue>{formatArm(arm)}</ReportValue>
+							</TableCell>
+							<TableCell className="whitespace-nowrap text-end">
+								<ReportValue>{formatMoment(moment, units)}</ReportValue>
 							</TableCell>
 						</TableRow>
 					))}

@@ -4,6 +4,7 @@ import CalculatorDisclaimer from '@/components/Report/CalculatorDisclaimer';
 import ReportDivider from '@/components/Report/ReportDivider';
 import ReportGroup from '@/components/Report/ReportGroup';
 import ReportSection from '@/components/Report/ReportSection';
+import ReportValue from '@/components/Report/ReportValue';
 import {
 	Table,
 	TableBody,
@@ -58,7 +59,7 @@ const Report = ({ report }: ReportProps) => {
 					<TableRow>
 						<TableHead>{t('heartRateZones.zone')}</TableHead>
 						<TableHead>%</TableHead>
-						<TableHead className="text-right">
+						<TableHead className="text-end">
 							{t('heartRateZones.heartRateRange')}
 						</TableHead>
 					</TableRow>
@@ -71,10 +72,12 @@ const Report = ({ report }: ReportProps) => {
 								{t('heartRateZones.zoneNumber', { zone: String(zone) })}
 							</TableCell>
 							<TableCell className="whitespace-nowrap">
-								{minPercent}–{maxPercent}%
+								<bdi dir="ltr">
+									{minPercent}–{maxPercent}%
+								</bdi>
 							</TableCell>
-							<TableCell className="whitespace-nowrap text-right">
-								{formatHeartRateRange(low, high)}
+							<TableCell className="whitespace-nowrap text-end">
+								<ReportValue>{formatHeartRateRange(low, high)}</ReportValue>
 							</TableCell>
 						</TableRow>
 					))}

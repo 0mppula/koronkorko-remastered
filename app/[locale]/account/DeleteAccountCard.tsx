@@ -80,7 +80,7 @@ const DeleteAccountCard = ({ canDelete }: DeleteAccountCardProps) => {
 
 						<DialogContent>
 							<DialogHeader>
-								<DialogTitle className="pr-6">{t('deleteTitle')}</DialogTitle>
+								<DialogTitle className="pe-6">{t('deleteTitle')}</DialogTitle>
 							</DialogHeader>
 
 							<DialogDescription className="text-base text-foreground">

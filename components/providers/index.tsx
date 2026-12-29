@@ -8,6 +8,7 @@ import { useLocale } from 'next-intl';
 import { ThemeProvider } from 'next-themes';
 import { PropsWithChildren } from 'react';
 import { TooltipProvider } from '../ui/tooltip';
+import DirectionProvider from './DirectionProvider';
 import UserPreferencesProvider from './UserPreferencesProvider';
 
 const queryClient = new QueryClient();
@@ -26,7 +27,9 @@ const Providers = ({ children }: PropsWithChildren) => {
 			<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
 				<SessionProvider>
 					<UserPreferencesProvider>
-						<TooltipProvider>{children}</TooltipProvider>
+						<DirectionProvider>
+							<TooltipProvider>{children}</TooltipProvider>
+						</DirectionProvider>
 					</UserPreferencesProvider>
 				</SessionProvider>
 			</ThemeProvider>

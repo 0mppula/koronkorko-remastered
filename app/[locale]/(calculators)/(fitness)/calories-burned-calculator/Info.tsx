@@ -1,3 +1,4 @@
+import Formula from '@/components/Report/Formula';
 import ReportSection from '@/components/Report/ReportSection';
 import ReportSource from '@/components/Report/ReportSource';
 import TypographyH3 from '@/components/TypographyH3';
@@ -24,8 +25,10 @@ const Info = async () => {
 
 				<p className="mt-4">{t('caloriesBurned.formula.p1')}</p>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
-					<li>{t('caloriesBurned.formula.item1')}</li>
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
+					<li>
+						<Formula>{t('caloriesBurned.formula.item1')}</Formula>
+					</li>
 					<li>{t('caloriesBurned.formula.item2')}</li>
 				</ul>
 
@@ -37,7 +40,7 @@ const Info = async () => {
 
 				<p className="mt-4">{t('caloriesBurned.activities.p1')}</p>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					{fitnessActivities.map(({ value, met, compendiumCode }) => (
 						<li key={value}>
 							{t('caloriesBurned.activities.item', {

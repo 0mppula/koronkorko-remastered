@@ -49,7 +49,7 @@ One stage after the other. Inside a stage from top to bottom, unless "Side by si
 | [i18n/12](i18n/12-translation-checks.md) Translation checks     | M    | Done. A second agent and tests check every translation      |
 | [i18n/13](i18n/13-spanish.md) Spanish                           | L    | Done. The whole app is in Spanish at `/es`                  |
 | [i18n/14](i18n/14-chinese.md) Chinese                           | L    | Done. The whole app is in Simplified Chinese at `/zh`       |
-| [i18n/15](i18n/15-right-to-left-layout.md) Right-to-left layout | L    | Changes many files a little, so better before the new pages |
+| [i18n/15](i18n/15-right-to-left-layout.md) Right-to-left layout | L    | Done. Every page can be mirrored; nothing changed for today |
 | [i18n/16](i18n/16-arabic.md) Arabic                             | L    |                                                             |
 
 This stage comes before the features on purpose: afterwards every feature is written in six
@@ -212,7 +212,7 @@ You check every pull request by hand, so two or three at once is a sensible limi
 - [ ] Approve the English consent texts of fitness/07 and 10.
 - [x] Approve the change of the `jwt` callback in platform/07. It also ends the possibility that two
       accounts without an email address are mixed up.
-- [ ] Approve `@radix-ui/react-direction` as a direct dependency (i18n/15). It is already installed
+- [x] Approve `@radix-ui/react-direction` as a direct dependency (i18n/15). It was already installed
       as a part of other packages.
 - [ ] Run `npx prisma db push` when the epic goes live, for the new indexes of platform/05, 07, 12
       and fitness/07. Everything works without it, only slower with much data.

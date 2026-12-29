@@ -152,7 +152,9 @@ be bypassed; that is accepted.
    before; one that can't needs a tested upgrade function, and only then a version field.
 10. New schemas: every number, text and list has a maximum, and selects accept only listed values
     (`z.enum`, or a check against the list). Optional fields are `.nullish()` and never transformed
-    into a required `null`; code checks them with `== null` or `??`. Dates inside `Json` data are
+    into a required `null`; code checks them with `== null` or `??`. A required field always has a
+    default, also when it is hidden at first (`constants/defaultInputs.ts`, `fillEmptyFields`). Dates
+    inside `Json` data are
     strings checked by zod: a `Date` object would be stored as `{}` without an error. Numbers come
     back rounded to 16 digits, so a select with values such as 30.416666666666668 saves a text id.
     Reports are calculated from the parsed values, not from the raw stored ones.
@@ -269,9 +271,10 @@ be bypassed; that is accepted.
 27. **New units** (height, runway length) follow step 2 of "Adding an aviation calculator" in
     `AGENTS.md`. Only one open branch at a time may add a unit: `lib/units.ts`, the Prisma type and
     the preferences schema change together.
-28. **Direction-neutral layout** after i18n/15: `ms-`, `pe-`, `start-`, `text-start` instead of left
-    and right; values in `<bdi>`; charts, number fields and drawings of real things stay left to
-    right.
+28. **Direction-neutral layout** since i18n/15: `ms-`, `pe-`, `start-`, `text-start` instead of left
+    and right (a test checks it); values in `ReportValue`, formulas in `Formula`; charts, number
+    fields and drawings of real things stay left to right. Look at new pages with `?dir=rtl` too
+    ("Formatting" in `AGENTS.md`).
 
 ### A new calculator after platform/06
 

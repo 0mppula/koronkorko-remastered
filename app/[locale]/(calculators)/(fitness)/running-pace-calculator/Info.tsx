@@ -16,7 +16,7 @@ const Info = async () => {
 
 				<p className="mt-4">{t('runningPace.howItIsCalculated.p1')}</p>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					<li>{t('runningPace.howItIsCalculated.item1')}</li>
 
 					<li>{t('runningPace.howItIsCalculated.item2')}</li>

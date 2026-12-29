@@ -20,6 +20,7 @@ import {
 	TIME_SPEED_DISTANCE_CALCULATIONS_QUERY_KEY,
 } from '@/constants/api';
 import { timeSpeedDistanceSolveForOptions } from '@/constants/data';
+import { timeSpeedDistanceDefaultValues as defaultValues } from '@/constants/defaultInputs';
 import useCalculator from '@/hooks/useCalculator';
 import useUnitsStore from '@/hooks/useUnits';
 import { calculateTimeSpeedDistance } from '@/lib/calculatorFns/aviation';
@@ -39,14 +40,6 @@ import Report from './Report';
 export const timeSpeedDistanceUnitFields: UnitFields<ITimeSpeedDistanceFormData> = {
 	distance: 'distance',
 	groundspeed: 'speed',
-};
-
-// Base units: NM, kt and minutes. FAA PHAK example: 210 NM at 140 kt.
-const defaultValues: ITimeSpeedDistanceFormData = {
-	solveFor: 'time',
-	distance: 210,
-	groundspeed: 140,
-	time: null,
 };
 
 interface CalculatorProps {
@@ -78,6 +71,7 @@ const Calculator = ({ children }: CalculatorProps) => {
 		handleClose,
 		handleDelete,
 		handleImport,
+		fillEmptyFields,
 		report,
 		saveModalOpen,
 		importModalOpen,
@@ -156,6 +150,8 @@ const Calculator = ({ children }: CalculatorProps) => {
 												// Errors of the hidden field would show stale when it's shown again.
 												form.clearErrors();
 												field.onChange(value);
+												// The field solved for until now is asked for next.
+												fillEmptyFields([solveFor]);
 											}}
 											className="flex flex-wrap gap-x-6 gap-y-2 pt-1"
 										>

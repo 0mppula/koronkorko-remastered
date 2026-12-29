@@ -37,7 +37,8 @@ browser's locale.
 
 ## Design
 
-- `locales`, `localeNames.ar: 'العربية'`, `htmlLang.ar: 'ar'`, `localeDirections.ar: 'rtl'`. Poppins is
+- `locales`, `localeNames.ar: 'العربية'`, `htmlLang.ar: 'ar'`, `localeDirections.ar: 'rtl'` (15; the
+  layout, menus, arrow keys and toasts follow from it). Poppins is
   the variable `--font-poppins` already (14).
 - **Font:** `Noto_Sans_Arabic` from `next/font/google`, `subsets: ['arabic']`,
   `weight: ['400', '500', '600', '700']`, `variable: '--font-arabic'`, **`preload: false`**. Without

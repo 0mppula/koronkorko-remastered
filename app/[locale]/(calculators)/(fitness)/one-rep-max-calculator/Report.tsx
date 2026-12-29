@@ -4,6 +4,7 @@ import CalculatorDisclaimer from '@/components/Report/CalculatorDisclaimer';
 import ReportDivider from '@/components/Report/ReportDivider';
 import ReportGroup from '@/components/Report/ReportGroup';
 import ReportSection from '@/components/Report/ReportSection';
+import ReportValue from '@/components/Report/ReportValue';
 import {
 	Table,
 	TableBody,
@@ -59,16 +60,18 @@ const Report = ({ report }: ReportProps) => {
 				<TableHeader>
 					<TableRow>
 						<TableHead>{t('oneRepMax.percentOfOneRepMax')}</TableHead>
-						<TableHead className="text-right">{t('oneRepMax.load')}</TableHead>
+						<TableHead className="text-end">{t('oneRepMax.load')}</TableHead>
 					</TableRow>
 				</TableHeader>
 
 				<TableBody>
 					{percentageRows.map(({ percentage, load }) => (
 						<TableRow key={percentage}>
-							<TableCell>{percentage}%</TableCell>
-							<TableCell className="whitespace-nowrap text-right">
-								{formatWeight(load)}
+							<TableCell>
+								<bdi dir="ltr">{percentage}%</bdi>
+							</TableCell>
+							<TableCell className="whitespace-nowrap text-end">
+								<ReportValue>{formatWeight(load)}</ReportValue>
 							</TableCell>
 						</TableRow>
 					))}

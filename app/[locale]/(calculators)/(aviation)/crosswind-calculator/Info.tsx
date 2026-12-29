@@ -1,3 +1,4 @@
+import Formula from '@/components/Report/Formula';
 import ReportSection from '@/components/Report/ReportSection';
 import ReportSource from '@/components/Report/ReportSource';
 import TypographyH3 from '@/components/TypographyH3';
@@ -14,7 +15,7 @@ const Info = async () => {
 			<div className="mt-4">
 				<TypographyH3>{t('crosswind.whyTheyMatter.heading')}</TypographyH3>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					<li>{t('crosswind.whyTheyMatter.item1')}</li>
 					<li>{t('crosswind.whyTheyMatter.item2')}</li>
 					<li>{t('crosswind.whyTheyMatter.item3')}</li>
@@ -26,9 +27,13 @@ const Info = async () => {
 
 				<p className="mt-4">{t('crosswind.howItIsCalculated.p1')}</p>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
-					<li>{t('crosswind.howItIsCalculated.item1')}</li>
-					<li>{t('crosswind.howItIsCalculated.item2')}</li>
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
+					<li>
+						<Formula>{t('crosswind.howItIsCalculated.item1')}</Formula>
+					</li>
+					<li>
+						<Formula>{t('crosswind.howItIsCalculated.item2')}</Formula>
+					</li>
 				</ul>
 
 				<p>{t('crosswind.howItIsCalculated.p2')}</p>
@@ -37,7 +42,7 @@ const Info = async () => {
 			<div className="mt-4">
 				<TypographyH3>{t('enteringTheInputs')}</TypographyH3>
 
-				<ul className="my-4 ml-6 list-disc [&>li]:mt-2">
+				<ul className="my-4 ms-6 list-disc [&>li]:mt-2">
 					<li>{t('crosswind.enteringTheInputs.item1')}</li>
 					<li>{t('crosswind.enteringTheInputs.item2')}</li>
 					<li>{t('crosswind.enteringTheInputs.item3')}</li>

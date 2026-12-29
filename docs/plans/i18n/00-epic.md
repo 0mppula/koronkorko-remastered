@@ -27,7 +27,7 @@ the digits 0–9 (`ar`).
 - [x] **[12 Translation checks](12-translation-checks.md)** (M)
 - [x] **[13 Spanish](13-spanish.md)** (L)
 - [x] **[14 Chinese](14-chinese.md)** (L)
-- [ ] **[15 Right-to-left layout](15-right-to-left-layout.md)** (L)
+- [x] **[15 Right-to-left layout](15-right-to-left-layout.md)** (L)
 - [ ] **[16 Arabic](16-arabic.md)** (L)
 
 Order: 10 → 11 → 12 → 13 and 14 side by side → 15 → 16. While 13, 14 or 16 is open, no other branch

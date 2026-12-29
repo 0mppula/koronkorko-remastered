@@ -56,20 +56,25 @@ The language someone chose is kept in the `NEXT_LOCALE` cookie and synced the sa
   `Modals/ConsentModal.tsx` (rendered once in `app/[locale]/layout.tsx`, opened with
   `useConsentModal`),
   `Report/CalculatorDisclaimer.tsx`, `Report/ReportRows.tsx` (shows a `ReportRow[]`),
+  `Report/ReportValue.tsx` (a value that keeps its own direction), `Report/Formula.tsx` (a formula in
+  an Info page), `providers/DirectionProvider.tsx` (the text direction for Radix),
   `Form/HoursMinutesInput.tsx` (durations)
 - `constants/` – `api.ts` (API URLs, query keys; by id: `getCalculationsApiUrl`,
   `getCalculationsQueryKey`), `calculators.ts` (ids, urls, categories; names in messages),
-  `data.ts` (`siteUrl`, `company`, `contactEmail`, `privacyUpdatedAt`, currencies, limits, option
-  values for selects and radio groups such as `windTypes`, `descentSolveForOptions`; labels in
-  messages),
+  `defaultInputs.ts` (default inputs of the calculators with several questions),
+  `data.ts` (`localeDirections`, `siteUrl`, `company`, `contactEmail`, `privacyUpdatedAt`,
+  currencies, limits, option values for selects and radio groups such as `windTypes`,
+  `descentSolveForOptions`; labels in messages),
   `consent.ts` (kinds of consent, `CONSENT_TEXT_VERSION`), `account.ts`
 - `hooks/` – `useCalculator`, `useCalculationMutations`, Zustand stores (`useUnits` for unit preferences), `useLanguage` (locale), misc hooks
-- `lib/` – `calculatorFns/<area>.ts`, `reportRows/<area>.ts` (reports as rows), `utils.ts` (formatting, `cn`), `units.ts` (unit definitions,
+- `lib/` – `calculatorFns/<area>.ts`, `reportRows/<area>.ts` (reports as rows), `utils.ts` (formatting, `cn`,
+  `getTextDirection`), `units.ts` (unit definitions,
   conversions, unit/angle/temperature-difference formatting), `filterCalculators.ts` (landing
   page search and category filter), `locale.ts` (locale cookie, `parseLocale`,
   `getLocalizedPath`, `getChosenPath`), `theme.ts` (`parseTheme`), `pageMetadata.ts`
   (`createPageMetadata`, `indexedPaths`, `getLanguageUrls`), `paymentLinks.ts`
-  (`createPaymentUrl`), `savedInputs.ts` (`withMissingInputs`: saved values for the form), `db.ts`, `stripe.ts`, `queryFns/`,
+  (`createPaymentUrl`), `savedInputs.ts` (`withMissingInputs`, `getMissingDefaults`: saved values
+  for the form), `db.ts`, `stripe.ts`, `queryFns/`,
   `api/` (`handleRequest`, `fitsWithinLimit`; for route handlers), `calculations/` (the save API:
   `registry.ts` has the store and schema of each calculator, `stores.ts` the queries,
   `handlers.ts` the requests), `account.ts` (summary, download and deletion of an account),
@@ -147,7 +152,11 @@ the rows and the API address. A new calculator adds no Prisma model, route file 
    `getTranslations('calculators')` with `getCalculatorWithPathname(...).id`,
    rendering `<Calculator><Info /></Calculator>`), `Calculator.tsx` (form + `useCalculator` +
    `useQuery(getCalculations)` + `FormControlsTop`, with `getCalculationsApiUrl('<id>')` and
-   `getCalculationsQueryKey('<id>')`; `defaultValues` has every field, `null` for optional ones;
+   `getCalculationsQueryKey('<id>')`; `defaultValues` has every field, `null` for optional ones.
+   A required field always has a default value, also when it is hidden at first: every question of a
+   calculator shows the same example from another side. Those with several questions keep their
+   defaults in `constants/defaultInputs.ts`, whose test checks that the questions agree, and call
+   `fillEmptyFields` of `useCalculator` with the fields that a newly chosen question shows;
    schema via `useMemo(() => create<X>FormDataSchema(tValidation), [tValidation])` with
    `const tValidation = useTranslations('validation')`; renders its `children`, the Info page, after
    the report), `Report.tsx` (`ReportSection` with `<ReportRows rows={get<X>Rows(...)} />`, ending
@@ -165,8 +174,9 @@ the rows and the API address. A new calculator adds no Prisma model, route file 
 - `formData` is `Json`, which has no shape in the database: the zod schema is the only check.
 - An empty optional value is missing from the saved data, not `null`. Check optional values with
   `== null` or `??`, never `=== null`. `useCalculator` opens a missing input as `null` (empty), never
-  as its default (`withMissingInputs`). Rows keep their missing keys, so inputs use
-  `value={field.value ?? ''}`.
+  as its default (`withMissingInputs`). Only when someone chooses another question,
+  `fillEmptyFields` gives the required fields that it shows their defaults. Rows keep their missing
+  keys, so inputs use `value={field.value ?? ''}`.
 - Dates are `YYYY-MM-DD` strings. A `Date` object would be stored as `{}`, without an error and
   without a type error.
 - Numbers come back rounded to 16 digits (30.416666666666668 as 30.41666666666667). A select with
@@ -473,6 +483,20 @@ that change by country or year: the user types them.
 
 - `app/globals.css` sets the font: Poppins (`--font-poppins`) for every language, and in Chinese the
   device's own font behind it, because Poppins has no Chinese characters. Chinese has no italics.
+- The layout follows the text direction, so that it can be mirrored for a language written from right
+  to left (`localeDirections` in `constants/data.ts`, all `ltr` today):
+    - Classes: `ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`, `border-s`, `rounded-s`
+      and `gap-` with `flex`, never `ml-`, `left-`, `text-left` or `space-x-`. A test checks it. In
+      a class that overrides another one, both have to be of the same kind: `px-` doesn't
+      replace `ps-`.
+    - A value outside `ReportGroup` and `ReportRows` (a table cell, a chart's tooltip) goes into
+      `ReportValue`, and a formula with a line of its own into `Formula`. Without them `−5.00 °C`
+      would have its minus sign on the wrong side.
+    - Number fields, charts and drawings of real things (runways, wind) stay left to right
+      (`dir="ltr"`). Arrows that mean "back" or "next" are mirrored with `rtl:-scale-x-100`.
+    - A name or an email that is cut off is a `<bdi className="truncate">` inside a `flex`.
+    - To look at it: add `?dir=rtl` to any address while `npm run dev` runs. The production build
+      doesn't have it.
 - Number formatting doesn't change with the language: aviation and fitness values in fixed
   `en-US`, money by currency (`formatCurrency`), other finance numbers, everyday numbers and percentages in the
   browser locale (`formatNumber`, `formatPercentage`).
@@ -489,6 +513,8 @@ that change by country or year: the user types them.
   only `info*`.
 - `lib/pageMetadata.test.ts`: every `page.tsx` calls `createPageMetadata` with its own address,
   every calculator folder is in `constants/calculators.ts`, and what the sitemap has.
+- `lib/directionClasses.test.ts`: no class in `app/` and `components/` names a fixed side. It says
+  which class to use instead. A class that is right in both directions goes into `allowedClasses`.
 - `proxy.test.ts`: where an address leads with and without a chosen language, and which addresses
   `proxy.ts` skips.
 - `lib/filterCalculators.test.ts`: an `en` name and description for every calculator, the `id`

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { withMissingInputs } from './savedInputs';
+import { getMissingDefaults, withMissingInputs } from './savedInputs';
 
 interface FormData {
 	amount?: number | null;
@@ -65,5 +65,40 @@ describe('withMissingInputs', () => {
 
 		expect(saved).toStrictEqual({ rate: 3 });
 		expect(defaultValues).toStrictEqual({ amount: 1000, rate: 5, fee: null });
+	});
+});
+
+describe('getMissingDefaults', () => {
+	const defaults: FormData = { amount: 1000, rate: 5, fee: 2 };
+
+	it('gives empty fields their defaults', () => {
+		const formData = { amount: null, rate: undefined, fee: '' } as unknown as FormData;
+
+		expect(getMissingDefaults(formData, ['amount', 'rate', 'fee'], defaults)).toStrictEqual(
+			defaults
+		);
+	});
+
+	it('leaves entered values alone, zeros too', () => {
+		expect(getMissingDefaults({ amount: 3, rate: 0 }, ['amount', 'rate'], defaults)).toEqual(
+			{}
+		);
+	});
+
+	it('leaves out fields that it is not asked for', () => {
+		expect(getMissingDefaults({ amount: null, rate: null }, ['rate'], defaults)).toStrictEqual({
+			rate: 5,
+		});
+	});
+
+	it('fills an opened calculation when another question is chosen', () => {
+		const opened = withMissingInputs<FormData>({ amount: 7, rate: 3 }, defaults);
+
+		expect(opened.fee).toBeNull();
+		expect({ ...opened, ...getMissingDefaults(opened, ['fee'], defaults) }).toStrictEqual({
+			amount: 7,
+			rate: 3,
+			fee: 2,
+		});
 	});
 });

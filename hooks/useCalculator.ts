@@ -9,7 +9,7 @@ import {
 	saveCalculation,
 	updateCalculation,
 } from '@/lib/queryFns/calculations';
-import { withMissingInputs } from '@/lib/savedInputs';
+import { getMissingDefaults, withMissingInputs } from '@/lib/savedInputs';
 import {
 	BASE_UNITS,
 	changeFormDataUnits,
@@ -29,7 +29,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FieldValues, UseFormReturn } from 'react-hook-form';
+import { FieldValues, Path, UseFormReturn } from 'react-hook-form';
 import { toast } from 'sonner';
 import useCalculationMutations from './useCalculationMutations';
 import useUnitsStore from './useUnits';
@@ -333,6 +333,30 @@ const useCalculator = <
 		}
 	}, [isAuthenticated, setImportModalOpen, t]);
 
+	// Call it with the fields that a newly chosen question shows, never with fields shown before.
+	const fillEmptyFields = useCallback(
+		(fields: readonly Path<TFormData>[]) => {
+			const formData = form.getValues();
+			const missing = getMissingDefaults(formData, fields, formDefaultValues);
+			const values = unitFormValuesRef.current;
+
+			if (values) {
+				unitFormValuesRef.current = {
+					formData: { ...values.formData, ...missing },
+					baseFormData: {
+						...values.baseFormData,
+						...getMissingDefaults(formData, fields, defaultValues),
+					},
+				};
+			}
+
+			for (const field of fields) {
+				if (field in missing) form.setValue(field, missing[field]!);
+			}
+		},
+		[form, formDefaultValues, defaultValues]
+	);
+
 	const ifFieldIsEmpty = useCallback((e: React.FocusEvent<HTMLInputElement>) => {
 		return e.target.value === '';
 	}, []);
@@ -347,6 +371,7 @@ const useCalculator = <
 		handleClose,
 		handleDelete,
 		handleImport,
+		fillEmptyFields,
 		report,
 		setReport,
 		saveModalOpen,
