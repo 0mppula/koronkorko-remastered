@@ -5,8 +5,7 @@
 	"translationNote": "This is a translation. If it differs from the English text, the English text applies.",
 	"responsible": {
 		"title": "Who is responsible",
-		"company": "{company}, business ID {businessId}",
-		"contact": "Email: <link>{email}</link>"
+		"company": "{company}, business ID {businessId}"
 	},
 	"withoutAccount": {
 		"title": "You can use every calculator without an account",
@@ -68,11 +67,5 @@
 			"account": "Your account and your settings: until your account is deleted. Write to us if you want it deleted.",
 			"payments": "Payment records: six years after the end of the year, as accounting law requires."
 		}
-	},
-	"rights": {
-		"title": "Your rights",
-		"p1": "You can ask to see, correct, download or delete your data. You can also ask us to limit how we use it, or object to it.",
-		"p2": "Write to <link>{email}</link>. We answer within one month.",
-		"p3": "You can also complain to the data protection authority of your country. In Finland it is <link>the Office of the Data Protection Ombudsman</link>."
 	}
 }

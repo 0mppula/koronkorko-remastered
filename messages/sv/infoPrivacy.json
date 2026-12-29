@@ -5,8 +5,7 @@
 	"translationNote": "Detta är en översättning. Om den avviker från den engelska texten gäller den engelska texten.",
 	"responsible": {
 		"title": "Vem som är ansvarig",
-		"company": "{company}, FO-nummer {businessId}",
-		"contact": "E-post: <link>{email}</link>"
+		"company": "{company}, FO-nummer {businessId}"
 	},
 	"withoutAccount": {
 		"title": "Du kan använda alla kalkylatorer utan konto",
@@ -68,11 +67,5 @@
 			"account": "Ditt konto och dina inställningar: tills ditt konto tas bort. Skriv till oss om du vill att det tas bort.",
 			"payments": "Betalningsuppgifter: sex år efter årets slut, som bokföringslagen kräver."
 		}
-	},
-	"rights": {
-		"title": "Dina rättigheter",
-		"p1": "Du kan be att få se, rätta, ladda ner eller ta bort dina uppgifter. Du kan också be oss begränsa hur vi använder dem eller invända mot det.",
-		"p2": "Skriv till <link>{email}</link>. Vi svarar inom en månad.",
-		"p3": "Du kan också klaga hos dataskyddsmyndigheten i ditt land. I Finland är det <link>Dataombudsmannens byrå</link>."
 	}
 }
