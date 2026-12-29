@@ -1,5 +1,6 @@
 import { footerLinks, footerSocialMedia } from '@/constants/data';
 import { getTranslations } from 'next-intl/server';
+import NextLink from 'next/link';
 import { Separator } from '../ui/separator';
 import Link from './Link';
 import Logo from './Logo';
@@ -109,6 +110,13 @@ const Footer = async () => {
 							<span className="text-primary">&copy; {year}</span>{' '}
 							Kraidie&nbsp;Consulting&nbsp;Oy. {t('allRightsReserved')}
 						</p>
+
+						<NextLink
+							href="/privacy"
+							className="hover:underline hover:text-primary dark:hover:text-primary"
+						>
+							{t('links.privacy')}
+						</NextLink>
 					</div>
 				</div>
 			</div>

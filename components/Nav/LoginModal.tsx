@@ -3,6 +3,7 @@
 import {
 	Dialog,
 	DialogContent,
+	DialogDescription,
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
@@ -19,6 +20,7 @@ import usePremiumModal from '@/hooks/usePremiumModal';
 import { LogIn, Menu } from 'lucide-react';
 import { signIn } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { useState } from 'react';
 import { FaGithub, FaGoogle } from 'react-icons/fa';
 import { toast } from 'sonner';
@@ -131,6 +133,20 @@ const LoginModal = () => {
 							{t('continueWithGithub')}
 						</ButtonWithIcon>
 					</form>
+
+					<DialogDescription>
+						{t.rich('loginPrivacy', {
+							link: (chunks) => (
+								<Link
+									href="/privacy"
+									className="underline hover:text-primary dark:hover:text-primary"
+									onNavigate={() => setIsLoginModalOpen(false)}
+								>
+									{chunks}
+								</Link>
+							),
+						})}
+					</DialogDescription>
 				</DialogContent>
 			</Dialog>
 		</>
