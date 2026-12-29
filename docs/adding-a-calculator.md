@@ -17,10 +17,11 @@ Plans go in `docs/plans/<area>/NN-<name>.md`, start from [\_template.md](plans/_
 use the closest existing plan as a model (aviation 06–13, fitness 02–05). A group of calculators
 gets an epic or status file (`00-epic.md`).
 
-Those plans predate the i18n epic: take their length, structure and domain content, but files,
-messages and patterns from AGENTS.md and the template. Their `calculatorDisclaimers`, English names
-in `constants/calculators.ts`, `create<X>FormDataSchema(units)` and English validation messages
-are outdated.
+Those plans predate the i18n epic and the shared save API: take their length, structure and domain
+content, but files, messages and patterns from AGENTS.md and the template. Their
+`calculatorDisclaimers`, English names in `constants/calculators.ts`,
+`create<X>FormDataSchema(units)`, English validation messages and route files per calculator are
+outdated.
 
 ## 2. Write the plan (Plan mode, docs only)
 

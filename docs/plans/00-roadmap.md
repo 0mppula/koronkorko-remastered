@@ -34,7 +34,7 @@ One stage after the other. Inside a stage from top to bottom, unless "Side by si
 | [platform/01](platform/01-next-security-patch.md) Security patch             | S    | Done, live since 2026-12-28. It also closed two holes in the app itself |
 | [platform/02](platform/02-next-16-upgrade.md) Next.js 16                     | L    | Done, live since 2026-12-28. Everything later is built on it            |
 | [platform/03](platform/03-privacy-page.md) Privacy page                      | S    | Any time, as soon as you have filled in the facts. Needed before 07     |
-| [platform/04](platform/04-generic-save-api.md) One save API                  | L    | Replaces 56 almost equal files                                          |
+| [platform/04](platform/04-generic-save-api.md) One save API                  | L    | Done. Replaced 56 almost equal files                                    |
 | [platform/05](platform/05-shared-calculations.md) Shared collection          | M    | From here on a new calculator needs no database model and no API route  |
 | [platform/06](platform/06-split-by-area.md) One file per area                | M    | Agents can work on two areas without conflicts                          |
 | [everyday/01](everyday/01-category-and-percentage-calculator.md) Percentages | M    | The smallest real test of the new recipe                                |
@@ -198,9 +198,9 @@ You check every pull request by hand, so two or three at once is a sensible limi
 
 - [x] Check and merge pull request #59 (platform/01). It is live, so these plans can be pushed.
 - [x] Merge both pull requests of platform/02 (#60 and #61). The upgrade is live.
-- [ ] Delete `NEXTAUTH_URL` in the Vercel project and redeploy
+- [x] Delete `NEXTAUTH_URL` in the Vercel project and redeploy
       ([platform/02](platform/02-next-16-upgrade.md), manual steps). Signing in depends on it.
-- [ ] Merge both pull requests of `fix/next-16-follow-up`: into `master` and into `epic/super-app`.
+- [x] Merge both pull requests of `fix/next-16-follow-up`: into `master` and into `epic/super-app`.
 - [ ] Merge `epic/super-app` into `master` once, when every plan is done.
 - [ ] Find out which database the Vercel previews use. If it is the real one, don't test saving
       there, and give the previews their own.
@@ -214,7 +214,8 @@ You check every pull request by hand, so two or three at once is a sensible limi
       as a part of other packages.
 - [ ] Run `npx prisma db push` when the epic goes live, for the new indexes of platform/05, 07, 12
       and fitness/07. Everything works without it, only slower with much data.
-- [ ] Test signing in, paying and cancelling after platform/02. Agents can't.
+- [ ] Test paying and cancelling after platform/02. Agents can't. (Signing in works, checked on
+      2026-12-29.)
 - [ ] Submit the sitemap in Google Search Console when the epic is live (i18n/10 and 11).
 
 ## Decisions made for you

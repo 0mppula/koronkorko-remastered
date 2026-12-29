@@ -105,7 +105,8 @@ export interface ReportTable {
 
 1. `prisma/schema.prisma`, then `npx prisma generate`.
 2. `lib/calculations/stores.ts` (`createSharedStore`), `lib/calculations/registry.ts`
-   (`sharedEntry`), with tests.
+   (`sharedEntry`), with tests. `registry.test.ts` expects a model of its own for every calculator;
+   let it accept the shared collection too.
 3. `types/calculations.ts`: add `SavedCalculation` to the `CalculationType` union once, so that new
    calculators never edit it.
 4. `lib/savedInputs.ts` with test; `hooks/useCalculator.ts`.

@@ -25,8 +25,8 @@ it uses, or which new one it adds.>
 
 ## Scope
 
-- Full-stack calculator (Prisma model, API routes, save, rename, update, import, delete, free-plan
-  limit, tests).
+- Full-stack calculator (Prisma model, registry entry, save, rename, update, import, delete,
+  free-plan limit, tests).
 
 ## Out of scope
 
@@ -84,7 +84,9 @@ that was not opened as **not opened** and don't rely on it.
    (`id` is the url without `-calculator` in camelCase); `"name": "<Name> Calculator"` and
    `"description": "<...> Additionally, logged in users can save their calculations."` under
    `<id>` in `messages/{en,fi,sv}/calculators.json`.
-7. `app/api/<x>-calculations/route.ts` and `[id]/route.ts`.
+7. `lib/calculations/registry.ts`:
+   `<id>: modelEntry(db.<id>Calculation, parseInBaseUnits(create<X>FormDataSchema))` (`parseWith`
+   without unit fields).
 8. `app/(calculators)/(<category>)/<x>-calculator/`: `page.tsx`, `Calculator.tsx`, `Report.tsx`, `Info.tsx`;
    texts under `<id>` in `messages/{en,fi,sv}/<category>.json` and `info<Category>.json`.
 9. (Select or radio options) `constants/data.ts` values, labels in

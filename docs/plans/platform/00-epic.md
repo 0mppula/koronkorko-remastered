@@ -138,7 +138,8 @@ be bypassed; that is accepted.
    every answer matched the stored data.
 8. **Client helpers** in `constants/api.ts`: `getCalculationsApiUrl(id)`,
    `getCalculationsQueryKey(id)`; types `CalculationsApiUrl`, `CalculationsCollection`, derived from
-   the `calculators` list. Existing constants stay; the arrays `API_URLS` and `QUERY_KEYS` go away.
+   the `calculators` list. The constants of the 28 calculators stay; the arrays `API_URLS` and
+   `QUERY_KEYS` are gone.
    `SavedCalculation<TFormData>` in `types/calculations.ts` is the type of a saved calculation in
    the shared collection; platform/05 adds it to `CalculationType` once.
 9. **Old data stays readable.** Empty optional values are absent from the data, so opening sets
@@ -280,7 +281,7 @@ Update this list in the pull request of each plan.
 - [x] **[01 Next.js security patch](01-next-security-patch.md)** (S)
 - [x] **[02 Next.js 16 and React 19](02-next-16-upgrade.md)** (L)
 - [ ] **[03 Privacy page](03-privacy-page.md)** (S)
-- [ ] **[04 One save API for every calculator](04-generic-save-api.md)** (L)
+- [x] **[04 One save API for every calculator](04-generic-save-api.md)** (L)
 - [ ] **[05 Shared collection and report rows](05-shared-calculations.md)** (M)
 - [ ] **[06 One file per area, and less to load](06-split-by-area.md)** (M)
 - [ ] **[07 Account page and consent](07-account-and-consent.md)** (L)
